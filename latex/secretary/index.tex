@@ -1,0 +1,59 @@
+\clearpage
+\thispagestyle{plain}
+\phantomsection\label{index}
+\pdfbookmark[2]{Contents and notation}{toc}
+\noindent{\Large\bfseries Contents\par}
+\newcommand{\entry}[2]{\noindent\makebox[2.15em][l]{\ref{#1}}\hyperref[#1]{#2}\enspace\dotfill\enspace\pageref{#1}\par}
+\newcommand{\grouptitle}[1]{\par\smallskip\noindent{\color{blueink}\bfseries #1}\par\nopagebreak}
+\begingroup\small\parskip=1pt
+\grouptitle{The inequality}
+\entry{sec:intro}{The problem and the result}
+\noindent\hspace*{2.15em}\hyperref[earlier]{Earlier guarantees}\enspace\dotfill\enspace\pageref{earlier}\par
+\entry{sec:model}{Two models for the limiting problem}
+\entry{sec:route}{How the proof works}
+\entry{sec:assembly}{Proof of the main theorem from the structural results}
+\grouptitle{Existence and consequences of equality}
+\entry{at:compact}{Attaining the infimum in a larger class}
+\entry{at:structure}{Structure of an extremal game}
+\entry{sec:rank}{Winning probability and the percentile of an offer}
+\grouptitle{Excluding games in which ordinary offers are plentiful}
+\entry{win:sec}{Final acceptance windows}
+\entry{cap:lower}{The probability of an ordinary success}
+\grouptitle{Identifying the sources of positive offers}
+\entry{ran:setting}{Why the distinguished amount is constant}
+\entry{sec:fixed}{A fixed distinguished offer}
+\entry{sec:raised}{Comparison with a stream whose lowest marks are raised}
+\entry{sec:affine}{Direct comparison in descending order of the marks}
+\entry{sec:finitegames}{Returning to finite games}
+\grouptitle{Numerical appendices}
+\entry{win:num}{Window inequalities}
+\entry{cap:num}{The mass at the distinguished minimum}
+\entry{ran:num}{Ruling out a second distinguished amount}
+\entry{sec:fixnum}{Fixed-offer comparisons}
+\entry{app:witness}{One finite example below the comparison threshold}
+\noindent\hspace*{2.15em}\hyperref[refs]{References}\enspace\dotfill\enspace\pageref{refs}\par
+\endgroup
+
+\medskip
+\noindent{\large\bfseries Notation for later sections}\hfill
+\hyperref[win:ordersec]{Scores and windows in Section~\ref*{win:sec} on page~\pageref*{win:ordersec}}\par\smallskip
+\begingroup\renewcommand{\arraystretch}{1.07}
+\noindent\begin{tabular}{@{}p{5.5em}@{\hspace{.6em}}l@{}}
+$c,\ C$ & Sharp ratios for all finite games and for one constant plus IID draws\\
+$\tau,\ Y$ & Stopping time and amount taken, with $(\tau,Y)=(1,0)$ on expiry\\
+$J,\ M$ & Running reward per unit time and largest regular amount\\
+$V,\ P$ & Online value $\sup\E(Y+J\tau)$ and prophet's benchmark $J+\E M$
+\end{tabular}\par
+\smallskip
+\noindent With $n$ labels, no stream and $J=0$, we have $(V,P)=(V_n,P_n)$.
+In the \hyperref[thm:attain]{normalized extremal game}, $J=1$, $D$ is the distinguished amount and $O$ is the largest ordinary amount (zero if none is positive).\par
+\smallskip
+\noindent\begin{tabular}{@{}p{5.5em}@{\hspace{.6em}}l@{}}
+$d,\ p$ & Minimum of $D$ and its probability $\PP(D=d)$\\
+$a$ & Infimum of the positive points of the ordinary supports\\
+$q,\ \lambda$ & Probability $\PP(O=0)$ and its negative logarithm\\
+$p_i,\ k_i$ & Probability $\PP(X_i>0)$ for ordinary label $i$ and $-\log(1-p_i)$\\
+$A_i(x),\ R_i(x)$ & Expected gain and selection probability for a trial at $x$ in \eqref{at:A}--\eqref{at:R}
+\end{tabular}
+\endgroup
+\clearpage

@@ -1,0 +1,217 @@
+\section{Finitely many offers}\label{sec:finiten}
+Two approximations enter the computation of $C$ by rational linear programs. Restricting the horizon to $n$ replaces $C$ by $c_n$. Restricting the reward law then gives a finite optimization problem. For the second approximation we adapt the extremal comparisons for IID stopping~\cite{hill,kertz} to the two-state recursion. Allowing the probabilities in a finite law to vary will also give an exact characterization of $c_n$ and prove its algebraicity.
+
+\subsection{The horizon error}
+In proving $c_n\to C=\CP$, we let $n$ tend to infinity for a fixed Poisson rate. To bound $c_n-C$ at a given horizon we need to control the factor $\frac{n}{n+1}f(\lambda/(n+1))^2$ in \eqref{eq:reverse} uniformly over the rates used to take the infimum. Proposition~\ref{prop:localize} allows us to restrict to $\lambda\le0.410$. Recall that $f(z)=(1-e^{-z})/z$ for $z>0$.
+
+\begin{corollary}\label{cor:horizon}
+For every $n\ge2$, $0\le c_n-C\le1.41/(n+1)$.
+\end{corollary}
+\begin{proof}
+For $z>0$, the Taylor bound $e^z\ge1+z+z^2/2$ gives
+\[
+ e^z(1-z+z^2/2)\ge (1+z+z^2/2)(1-z+z^2/2)=1+z^4/4.
+\]
+Thus $e^{-z}\le1-z+z^2/2$ and $f(z)\ge1-z/2$. Using $(1-f(z))^2\ge0$ gives $f(z)^2\ge2f(z)-1\ge1-z$. For every reduced instance with $\lambda\le0.410$, \eqref{eq:reverse} now gives
+\[
+ \frac{\VP}{\PP}\ge\Big(1-\frac1{n+1}\Big)\Big(1-\frac{0.410}{n+1}\Big)c_n\ge\Big(1-\frac{1.41}{n+1}\Big)c_n .
+\]
+Taking the infimum over these instances gives $C=\CP$ on the left. Hence $0\le c_n-C\le1.41c_n/(n+1)\le1.41/(n+1)$, where the lower bound follows from the definition of $C$.
+\end{proof}
+
+\subsection{Rational linear programs and algebraicity}\label{sec:lp}
+For fixed $n$, scale all rewards so that $U_n=1$. The supremum of the prophet's value under this normalization is $1/c_n$. By ignoring some offers the observer can play any of the smaller games defining $U_j$ and $V_j$ for $0\le j\le n$, so every continuation value is at most one. For any such value $0\le z\le1$,
+\[
+ \max(X,z)=\max(\min(X,1),z)+(X-1)_+.
+\]
+Consequently the online recursion needs only the law of the capped draw $Y=\min(X,1)$ and the mean excess $a=\E(X-1)_+$. The prophet can take only one draw, so adding all $n$ excesses to the capped maximum gives an upper bound. This bound becomes sharp in the limit when rare jackpots carry the excess.
+
+We will let $Y$ and $a$ vary independently. A single law of $X$ need not realize both of them exactly. The jackpot construction below approaches the resulting prophet objective while keeping the online value at most one.
+
+Fix a positive integer $K$. Let $Y$ be uniform on a list $0\le y_1\le\cdots\le y_K\le1$ with repetitions allowed, and take $d,a\in[0,1]$. With the update
+\[
+ \mathcal M(z)=a+\frac1K\sum_{i=1}^K\max(y_i,z)
+\]
+in place of $\mathcal M_X$, relax \eqref{eq:finitebellman} to the inequalities
+\[
+ \begin{aligned}
+ V_0&=0,\qquad U_0=d,\qquad U_n\le1,\\
+ V_j&\ge \mathcal M(V_{j-1}),\\
+ (j+1)U_j&\ge j\mathcal M(U_{j-1})+\max(d,V_j)\qquad (1\le j\le n).
+ \end{aligned}
+\]
+Since $\mathcal M$ and the maximum are nondecreasing, induction shows that each feasible $V_j,U_j$ dominates the corresponding output of the equality recursion. Conversely, those outputs themselves give a feasible choice whenever the final value is at most one. Thus for fixed $Y,d,a$ the relaxation preserves feasibility.
+
+Each occurrence of $\max(y_i,z)$ or $\max(d,V_j)$ can now be replaced by a variable with two linear lower bounds, one for each argument. The variable enters the right-hand side with a nonnegative coefficient, so decreasing it to the actual maximum preserves the inequalities. This gives an equivalent system of linear constraints.
+
+It remains to express $P_n(Y,d)+na$ as a linear objective, where $P_n(Y,d)=\E\max(d,Y_1,\ldots,Y_n)$ for independent copies $Y_i$ of $Y$. Fix an index $k_d\in\{0,\ldots,K\}$ and impose $y_{k_d}\le d\le y_{{k_d}+1}$, omitting the left constraint for $k_d=0$ and the right one for $k_d=K$. Once this position of $d$ is fixed, the largest sampled index alone determines which term contributes to the maximum. Indeed, let $\iota$ be the largest of $n$ independent uniform indices on $\{1,\ldots,K\}$. Then $\Pr(\iota\le i)=(i/K)^n$. The prophet receives $d$ if $\iota\le k_d$ and $y_\iota$ otherwise, even in the presence of ties. Thus the objective is
+\begin{equation}\label{eq:lpobj}
+ na+\Big(\frac {k_d}K\Big)^nd+\sum_{i={k_d}+1}^K\Big[\Big(\frac iK\Big)^n-\Big(\frac{i-1}K\Big)^n\Big]y_i .
+\end{equation}
+Let $\Omega_{n,K}$ be the largest optimum among the $K+1$ choices of $k_d$. Each program has rational coefficients, admits the all-zero solution, and has objective at most $n+1$ since $a,d,y_i\in[0,1]$. To see attainment, fix $k_d$ and consider just the parameters $d,a,y_1,\ldots,y_K$. The ordering constraints cut out a closed subset of the unit cube. The equality recursion depends continuously on these parameters, so imposing $U_n\le1$ leaves a compact set. Every feasible solution projects into this set and every point of the set extends to a feasible solution by taking the equality recursion and the actual maxima. Since \eqref{eq:lpobj} depends only on the parameters, it attains its maximum for each $k_d$.
+
+For a direct proof of rationality, fix a maximizing position $k_d$ and an optimizer there. If $\Omega_{n,K}$ were irrational, we could extend $1,\Omega_{n,K}$ to a basis of the rational span of $1$ and the coordinates of the optimizer. This gives a $\mathbb Q$-linear map $D$ on that span with $D(1)=0$ and $D(\Omega_{n,K})=1$. Under the perturbation $x\mapsto x+tD(x)$ of each real coordinate, every rational affine expression $b$ becomes $b+tD(b)$. Thus all tight constraints remain tight, since $D(0)=0$, and the finitely many strict inequalities persist for sufficiently small $t>0$. In particular the perturbation preserves every comparison in the maxima, including ties. The objective would increase to $\Omega_{n,K}+t$, a contradiction.
+
+Taking $d=1$, $Y=0$, $a=0$, $U_j=1$ and $V_j=0$ gives a feasible solution for $k_d=K$, so $\Omega_{n,K}\ge1$. Define
+\[
+ R_N=1/\Omega_{N,N^2}\qquad(N\ge2).
+\]
+With $n=N$ and $K=N^2$ there are $N^2+1$ programs. Each of the $N$ rows introduces $2K+1$ auxiliary variables with two lower bounds apiece. Including the two continuation values per row and ordering the list by adjacent comparisons gives $O(N^3)$ variables and constraints per program. The powers in \eqref{eq:lpobj} and their differences have common denominator $K^N$ and numerators between $0$ and $K^N$. They take $O(N\log N)$ bits per coefficient, and the recursion coefficients take only $O(\log N)$ bits. The following bound explains the choice of $K$.
+
+\begin{proposition}[Finite-dimensional characterization]\label{prop:lp}
+For all $n,K\ge1$, $\Omega_{n,K}\le c_n^{-1}\le \Omega_{n,K}+n/K$. Moreover, $c_n$ is a real algebraic number.
+\end{proposition}
+\begin{proof}
+\step{Every feasible objective is bounded by $1/c_n$.} The argument works for any law of $Y$ on $[0,1]$. Fix $d,a\in[0,1]$ for which the equality recursion with $\mathcal M(z)=a+\E\max(Y,z)$ gives $U_n\le1$. For $a>0$, replace each draw independently by a jackpot of size $J=a/\eta$ with probability $\eta$. The resulting reward $X_\eta$ satisfies, for every $z\ge0$,
+\[
+ \mathcal M_{X_\eta}(z)=(1-\eta)\E\max(Y,z)+\eta\max(a/\eta,z)
+ \le \E\max(Y,z)+a,
+\]
+since $\E\max(Y,z)\ge z$. Monotonicity in \eqref{eq:finitebellman} gives $U_n(X_\eta,d)\le U_n\le1$. For $\eta<a$, any jackpot beats both $d$ and every possible draw of $Y$. The probability of at least one jackpot is $1-(1-\eta)^n$, so separating off the event of no jackpot gives
+\[
+ P_n(X_\eta,d)=(1-\eta)^nP_n(Y,d)+a\sum_{j=0}^{n-1}(1-\eta)^j
+ \longrightarrow P_n(Y,d)+na .
+\]
+Taking the limit in $c_n P_n(X_\eta,d)\le1$ yields $c_n(P_n(Y,d)+na)\le1$. When $a=0$ the same inequality holds directly for $Y$, including when $P_n(Y,d)=0$. Applying it to each feasible list proves $\Omega_{n,K}\le c_n^{-1}$.
+
+\step{Approximating an arbitrary instance by a feasible objective.} Put $m=U_n$. If $m=0$ then $P_n=0$ by the first-offer bound in the introduction, so take $m>0$. We work in the original units until the last step. All continuation values lie in $[0,m]$. Indeed, $V_j\le U_j$ follows by induction from \eqref{eq:finitebellman}, since both terms averaged to obtain $U_j$ are at least $V_j$ whenever $U_{j-1}\ge V_{j-1}$. Also $V_j$ is nondecreasing and $U_1\ge U_0$. If $U_j\ge U_{j-1}$, then
+\[
+ (j+2)U_{j+1}\ge j\mathcal M_X(U_{j-1})+U_j+\max(d,V_j)=(j+2)U_j,
+\]
+using $\mathcal M_X(U_j)\ge U_j$ for the extra ordinary term. In particular $d\le m$ and $b=\E(X-m)_+\le\E X=V_1\le m$.
+
+Let $Y=\min(X,m)$ and let $Y'$ be uniform on the list $y_1=0$ and $y_i=Q_Y((i-1)/K)$ for $2\le i\le K$. We need an approximation from below to keep the list feasible. At $0\le z<m$, precisely those indices with $(i-1)/K>\Pr(X\le z)$ have $y_i>z$. Counting these grid points gives
+\[
+ 0\le \Pr(X>z)-\Pr(Y'>z)\le 1/K.
+\]
+Above the cap $Y'$ has zero tail. Thus for $0\le u\le m$,
+\[
+ b+\E\max(Y',u)
+ =\int_m^\infty\Pr(X>z)\,\mathrm{d}z+u+\int_u^m\Pr(Y'>z)\,\mathrm{d}z
+ \le\mathcal M_X(u).
+\]
+Dividing the list, $d$, $b$ and every continuation value by $m$ therefore gives a feasible solution with $a=b/m$ and $k_d=\#\{i:y_i\le d\}$.
+
+For $z\ge d$ the prophet beats $z$ with probability $1-(1-u)^n$ at $u=\Pr(X>z)$. This function vanishes at zero and is $n$-Lipschitz on $[0,1]$. Replacing $X$ by $Y'$ thus costs at most $n/K$ in tail probability on $[d,m)$ and at most $n\Pr(X>z)$ at $z\ge m$. Below $d$ the tails agree. Integration gives
+\[
+ P_n(X,d)\le P_n(Y',d)+nb+\frac{nm}{K}
+ \le m\left(\Omega_{n,K}+\frac nK\right),
+\]
+where the second inequality uses the objective of the scaled solution. Taking the supremum of $P_n(X,d)/U_n$ gives $c_n^{-1}\le\Omega_{n,K}+n/K$.
+
+\step{An exact finite-dimensional problem.} To prove algebraicity we seek a bound on the support size independent of $K$. We can obtain one because the recursion evaluates $\mathcal M$ at only finitely many inputs. We will preserve the update at those inputs while allowing the prophet's value to increase.
+
+Fix a feasible solution of the inequalities and let $Y$ be uniform on its list. Take as \emph{knots} the upper endpoint $1$ and the inputs $U_{j-1},V_{j-1}$ for $1\le j\le n$, replacing any input outside $[0,1]$ by the nearest endpoint. This gives at most $2n+1$ distinct knots, including $V_0=0$ and $U_0=d$.
+
+For each draw independently, leave a value at a knot unchanged. Round a value $y$ between consecutive knots $l<r$ to $r$ with probability $(y-l)/(r-l)$ and to $l$ otherwise. Conditional on $y$, the rounded value has mean $y$.
+
+For each of these inputs $z$, the function $y\mapsto\max(y,z)$ is affine between consecutive knots. Its only possible change of slope is at $z$, which is either a knot or outside $[0,1]$. Thus rounding preserves the expectation of $\max(Y,z)$ at every input used in the inequalities. The same $V_j,U_j$ still satisfy them. By monotonicity they bound the equality recursion for the rounded law from above, so its final online value is at most one.
+
+For the prophet, holding the other draws fixed makes the maximum a convex function of the remaining draw. By conditional Jensen's inequality, rounding one draw can only increase the expected maximum. Applying this successively to the independent draws gives a feasible law on at most $2n+1$ points of $[0,1]$ with objective at least that of the list.
+
+The supremum of $P_n(Y,d)+na$ over such laws and $d,a\in[0,1]$, subject to the equality recursion and $U_n\le1$, is therefore at least $\Omega_{n,K}$ for every $K$. Letting $K\to\infty$ in the preceding approximation bound gives a supremum of at least $1/c_n$. The jackpot argument gives the reverse inequality.
+
+\emph{Attainment in the enlarged space.} Parameterize $Y$ by $2n+1$ locations in $[0,1]$ and nonnegative masses summing to one, allowing repeated locations and zero masses. Together with $d,a\in[0,1]$, these parameters range over a compact set. The equality recursion is continuous, so $U_n\le1$ defines a closed subset. The objective is continuous as well, since each tuple of draws contributes the product of its masses times the maximum of its rewards and $d$. Thus $1/c_n$ is attained in this enlarged space. In the original model, the jackpot construction gives a limiting realization.
+
+\emph{Algebraicity of the optimum.} Include the objective $t$ as an extra coordinate of a maximizing point. Each maximum in the recursion and in the prophet's value compares two arguments. Fixing the outcome of every comparison at this point leaves polynomial expressions with rational coefficients. Thus a finite set of polynomial sign conditions suffices to ensure feasibility and the identity $t=P_n(Y,d)+na$.
+
+Suppose $t$ were transcendental. We will show that for any sequence $t_m\to t$ we can perturb the other coordinates by amounts tending to zero so that all the sign conditions hold eventually. Convergence alone preserves the strict signs. To preserve zeros as well, we need the polynomial relations among the coordinates to hold after substitution. We give a direct argument for this step (see also~\cite{realclosed}).
+
+Start with $\mathbb Q(t)$. Assign to each rational function of $t$ the sequence of its evaluations at $t_m$, ignoring finitely many initial terms. Transcendence makes this assignment independent of the expression for the rational function. Each nonzero denominator stays nonzero eventually. The sequences converge to the original values and respect addition and multiplication up to eventual equality.
+
+Suppose we have made such an assignment on a field $F$, and let $x$ be the next coordinate. If $x$ is transcendental over $F$, take $x_m=x$. Otherwise let $p$ be its minimal polynomial over $F$ and replace the coefficients by their sequences to obtain $p_m$. In characteristic zero the root $x$ is simple, so $p$ has opposite signs at the endpoints of arbitrarily small intervals about $x$. For each fixed such interval $p_m$ eventually has these same endpoint signs and hence a real root inside. Choose $x_m$ to be a root of $p_m$ closest to $x$ in $[x-1,x+1]$ whenever one exists, setting $x_m=x$ otherwise. Then $x_m\to x$ and $p_m(x_m)=0$ eventually.
+
+Every polynomial relation over $F$ at $x$ now holds eventually after substitution. In the transcendental case there are no nonzero polynomial relations, and in the algebraic case every polynomial vanishing at $x$ is divisible by $p$. We may therefore extend the assignment to rational expressions in $x$ over $F$. Denominators with nonzero limits remain nonzero eventually, and cross multiplication shows that any two expressions for the same element of $F(x)$ agree eventually.
+
+After adjoining all coordinates, the polynomial relations preserve the zero signs and convergence preserves the strict signs. Since there are only finitely many conditions, all hold simultaneously for sufficiently large $m$. Taking $t_m=t+1/m$ now gives a feasible point with objective strictly larger than $t$, a contradiction. Thus $1/c_n$, and hence $c_n$, is algebraic.
+\end{proof}
+
+\subsection{Two and three ordinary offers}
+\begin{proposition}\label{prop:two}
+$c_2=3/4$.
+\end{proposition}
+\begin{proof}
+We construct a rule whose probability of beating each reward level is at least three quarters of the prophet's. Write $p=\Pr(X>d)$ and $v_0=\min(p,1/2)$. Using the ranks in \eqref{eq:randomrank}, accept ranks up to $v_0$ on the first ordinary draw and up to $p$ on the second, provided the rule is still active. If the constant arrives with $j$ ordinary draws left, reject it with probability $r_j$, where $r_0=0$. Rejecting the constant more often gives the observer more chances at high rewards but can also increase the risk of taking nothing.
+
+For $0\le k\le1$ let
+\[
+ A_k=\int_0^\infty \min(k,\Pr(X>y))\,\mathrm{d}y.
+\]
+The ranks up to $k$ and the ranks paying more than $y$ form initial intervals. Their intersection has length $\min(k,\Pr(X>y))$, so $A_k$ is the expected contribution of a draw accepted on ranks up to $k$. Comparing the two decisions of the rule with optimal decisions gives, for $z\ge0$ and $0\le r\le1$,
+\[
+ \mathcal M_X(z)\ge A_k+(1-k)z,\qquad
+ \max(d,z)\ge(1-r)d+rz.
+\]
+Substituting in \eqref{eq:finitebellman} bounds $U_2$ below by the expected reward of the rule. Conditional on the position of the constant, the three offers contribute the following amounts.
+\[
+\begin{array}{lccc}
+ \text{Position of the constant} & \text{First draw} & \text{Second draw} & \text{Constant}\\
+ \text{First}  & r_2 A_{v_0} & r_2(1-v_0)A_p & (1-r_2)d\\
+ \text{Second} & A_{v_0} & (1-v_0)r_1 A_p & (1-v_0)(1-r_1)d\\
+ \text{Third}  & A_{v_0} & (1-v_0)A_p & (1-v_0)(1-p)d
+\end{array}
+\]
+For example, when the constant arrives second, the observer reaches the last draw only if the first rank exceeds $v_0$ and the constant is then rejected. This has probability $(1-v_0)r_1$.
+
+Each position has probability $1/3$. Put $w_2=(1-v_0)(r_2+r_1)$. For a level $y\ge d$, let $v=\Pr(X>y)\le p$. To compute the chance of beating $y$, replace each $A_k$ in the table by $\min(v,k)$ and each contribution from the constant by zero. Averaging the rows gives
+\[
+ L(v)=\frac{(2+r_2)\min(v,v_0)+(w_2+1-v_0)v}{3}.
+\]
+For $0\le y<d$, every accepted reward beats $y$. The rule can take nothing only if it rejects the constant in one of the first two positions and misses both ordinary draws. This has probability $(1-p)w_2/3$.
+
+For $y\ge d$, the prophet beats $y$ with probability $1-(1-v)^2$. Our target $\tfrac34[1-(1-v)^2]$ is concave with derivative $3/2$ at zero. Since $L$ is linear up to $v_0$, we can make it agree there with the tangent $3v/2$ by requiring $r_2+w_2=3/2+v_0$. Taking $w_2=r_2=(3+2v_0)/4$ satisfies this relation and gives
+\[
+ r_1=\frac{v_0}{1-v_0}\,r_2 .
+\]
+The cap $v_0\le1/2$ ensures $0\le r_1\le r_2\le1$. This choice also controls the lower levels. Indeed, $(1-p)w_2\le(1-v_0)r_2=(3-v_0-2v_0^2)/4\le3/4$, so the probability of taking nothing is at most $1/4$.
+
+The interval $v_0<v\le p$ can occur only when $v_0=1/2$. Then $w_2=1$ and the slope of $L$ drops to $1/2$. Combining the two pieces gives, for $0\le v\le p$,
+\[
+ L(v)=\tfrac32v-(v-\tfrac12)_+
+ \ \ge\ \tfrac32v-\tfrac34v^2
+ =\tfrac34[1-(1-v)^2].
+\]
+The inequality uses $(v-1/2)_+\le v^2/2$ on $[0,1]$, which follows from $(1-v)^2\ge0$ when $v\ge1/2$. Integrating the two tail bounds gives $U_2\ge3P_2/4$.
+
+The two-draw jackpot family in the proof of Corollary~\ref{cor:equal} gives $c_2\le3/4$.
+\end{proof}
+
+\begin{proposition}\label{prop:three}
+$c_3\le1714857508/2289148885<3/4$.
+\end{proposition}
+\begin{proof}
+As in a related construction in~\cite{separation}, we combine an intermediate reward $x_1$ with a jackpot. We choose the parameters so that in a recursion bounding the online value from above, the observer is indifferent at two decisions. With two ordinary draws left, accepting the constant ties with continuing at $V_2$. With the constant pending, taking $x_1$ ties with continuing at $U_2$. Let $d=1$ and
+\[
+ \alpha=\frac1{28},\qquad {x_1}=\frac{63289}{43120},\qquad \eta=\frac{551367}{1207360},
+\]
+and take $0<p<1/4$. Put $J=\eta/p>x_1$. Let $X$ equal $x_1$ with probability $\alpha$, $J$ with probability $p$, and zero otherwise. Bounding the expected gain from the jackpot by its mean contribution $\eta$ removes $p$ from the upper bound. For $z\ge0$,
+\[
+ \mathcal M_X(z)=z+\alpha(x_1-z)_++p(J-z)_+
+ \le z+\alpha(x_1-z)_++\eta=:\mathcal M(z).
+\]
+Both updates are nondecreasing, so using $\mathcal M$ in \eqref{eq:finitebellman} bounds every continuation value from above. Write $U_{3,J},P_{3,J}$ for the actual values and $U_k,V_k$ for the outputs of the bounding recursion. Put $m=\eta+\alpha{x_1}=1/(2-\alpha)<1<{x_1}$. On $0\le z\le {x_1}$ the update reduces to $\mathcal M(z)=(1-\alpha)z+m$, giving
+\[
+\begin{aligned} V_1&=m,\qquad V_2=(2-\alpha)m=1,\qquad V_3=1+m-\alpha,\\ U_1&=1+\frac{m-\alpha}2,\qquad U_2=\frac{2\big((1-\alpha)U_1+m\big)+1}3={x_1},\end{aligned}
+\]
+where $1<U_1<x_1$ ensures that the same affine formula applies at $U_1$. Reading these equations in order explains the choice of parameters. For fixed $\alpha$, the tie $V_2=1$ forces $m=1/(2-\alpha)$. The second tie $U_2=x_1$ then determines $x_1$, leaving $\eta=m-\alpha x_1$. Since $\mathcal M({x_1})={x_1}+\eta$ and $V_3>1$,
+\[
+ U_{3,J}\le U_3=\frac{3({x_1}+\eta)+V_3}4=\frac{8749273}{4829440}.
+\]
+Separating the cases in which the maximum is $J$, $x_1$ or $1$ gives
+\begin{align*}
+ P_{3,J}
+ &=\eta(3-3p+p^2)+(1-p)^3x_1-(1-\alpha-p)^3(x_1-1)\\
+ &\longrightarrow 3\eta+1+(x_1-1)\big(1-(1-\alpha)^3\big)
+ =\frac{457829777}{189314048}
+ \qquad(p\downarrow0).
+\end{align*}
+Passing to the limit in $c_3P_{3,J}\le U_3$ gives $c_3\le1714857508/2289148885<3/4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+Propositions~\ref{prop:one} and \ref{prop:two} prove part (a). Proposition~\ref{prop:lp} gives part (b), and Corollary~\ref{cor:horizon} gives part (c). For part (d), taking reciprocals in the approximation of $1/c_n$ costs at most the same error. Indeed, Proposition~\ref{prop:lp} and $\Omega_{n,K}\ge1$ give
+\[
+ 0\le\frac1{\Omega_{n,K}}-c_n=\frac{c_n^{-1}-\Omega_{n,K}}{\Omega_{n,K}c_n^{-1}}\le\frac nK,
+\]
+where $n/K=1/N$ for $n=N$ and $K=N^2$. Adding the bound on $c_N-C$ from Corollary~\ref{cor:horizon} gives $0\le R_N-C\le1.41/(N+1)+1/N$.
+\end{proof}

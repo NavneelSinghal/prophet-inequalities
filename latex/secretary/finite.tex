@@ -1,0 +1,129 @@
+\section{One finite example below the comparison threshold}\label{app:witness}
+
+The proof in Section~\ref{sec:assembly} requires the strict inequality
+$C<0.72263539$. We give a finite instance that proves it independently
+of the companion's evaluation of $C$. Its size would make a
+step-by-step calculation expensive. We will bound both recursions
+for the player over whole intervals of the number of draws remaining.
+
+Take one constant offer $d=0.822$ and $n=10^8$ IID draws.
+Here $n$ counts only the random draws, as in the companion.
+We use $m=1000$ intermediate prize levels, and $H=H_{\rm prize}=10^{10}$ is the large prize. A draw pays $H$
+with probability $1/(nH)$. Each intermediate prize has probability
+$p_{\rm mid}=0.407/(nm)$ and amount
+\[
+ y_j=1.2236+0.1924 t_j+0.0247 t_j^2,\qquad
+ t_j=\frac{2j-1}{2m},\quad 1\le j\le m .
+\]
+Thus $d<y_1<\cdots<y_m<1.5$. All other outcomes pay zero.
+
+\paragraph{The player.}
+If rejecting an offer leaves continuation value $x\ge0$, the
+large prize contributes an expected gain of
+$(H-x)_+/(nH)\le1/n$. Including the intermediate prizes, the value of one
+draw followed by this continuation is at most
+\[
+ T_{\rm up}(x)=x+\frac1n+p_{\rm mid}\sum_{j=1}^m(y_j-x)_+ .
+\]
+Each slope of $T_{\rm up}$ is at least $1-mp_{\rm mid}>0$, so we can replace a
+continuation value by any upper bound. With $i$ draws left, write
+$v_i$ for an upper bound on the online value after rejection of the
+constant and $u_i$ for the corresponding bound while it is pending.
+With no draws left, $v_0=0$ and $u_0=d$.
+While the constant is pending, it comes next with probability
+$1/(i+1)$. The player can take $d$ or reject it and keep all
+$i$ draws. In the other case an IID draw arrives, so rejection
+leaves $i-1$ draws and the constant.
+
+We round both the value of a draw and the average over the two
+possible types of arrival upwards.
+Put $h=10^{-18}$, write $\lceil x\rceil_h$ for rounding up to
+a multiple of $h$, and set $T_h(x)=\lceil T_{\rm up}(x)\rceil_h$.
+Thus for $i\ge1$ we can take
+\[
+ v_i=T_h(v_{i-1}),\qquad
+ u_i=\left\lceil\frac{iT_h(u_{i-1})+\max(d,v_i)}{i+1}\right\rceil_h .
+\]
+In particular, $u_n$ bounds the initial online value.
+
+\paragraph{The prophet.}
+Set $y_0=d$. If the maximum reaches $y_j$, credit the prophet
+with the increment $y_j-y_{j-1}$ in addition to the base amount
+$d$ and all earlier increments. The chance of reaching $y_j$ is
+at least $1-(1-(m+1-j)p_{\rm mid})^n$, since it suffices for one
+of the draws to pay an intermediate prize at or above $y_j$.
+
+If any draw pays $H$, we can also credit $H-1.5$, since $y_m<1.5$.
+For $p=1/(nH)$, induction on $k$ gives
+$(1-p)^k\le 1-kp+k^2p^2/2$. Thus the chance of at least one large
+prize is at least $1/H-1/(2H^2)$.
+Since $(H-1.5)(1/H-1/(2H^2))\ge1-2/H$, the prophet's expected
+reward is bounded below by
+\[
+ P_-=d+1-2/H+
+ \sum_{j=1}^m(y_j-y_{j-1})\left[1-(1-(m+1-j)p_{\rm mid})^n\right].
+\]
+
+\paragraph{Bounding many steps at once.}
+The intermediate prizes divide $[0,\infty)$ into intervals on
+which $T_{\rm up}$ is affine. As long as the bounds on the two
+continuation values stay in their respective intervals, the same
+two affine formulas apply throughout a block of steps.
+We use two cubics on each block of consecutive steps, with local
+index $t$ starting at zero. At draw count $k=k_0+t$, the bounds to
+be proved are
+\[
+               v_k\le A(t),\qquad (k+1)u_k\le B(t).
+\]
+The factor $k+1$ clears the denominator in the average. For a block
+of $\ell$ steps, we check on $0\le t\le\ell-1$ that $A(t)$ and
+$B(t)/(k+1)$ lie in the prescribed pieces of $T_{\rm up}$, say
+$a_r x+b_r$ and $a_q x+b_q$, respectively. We then check that
+\[
+ \begin{aligned}
+ A(t+1)&\ge a_r A(t)+b_r+h,\\
+ B(t+1)&\ge a_q B(t)+(k+1)(b_q+h)+\max(d,A(t+1))+(k+2)h .
+ \end{aligned}
+\]
+By monotonicity these bounds propagate from $k$ to $k+1$.
+The two terms involving $h$ in the second line allow for rounding
+the draw and then the average. The first block starts at $(0,d)$,
+and each block ends at the starting values of the next.
+
+Check the second line separately for each argument of the maximum.
+Together with the four inequalities locating the two affine pieces,
+this gives seven polynomial inequalities of degree at most three
+after clearing denominators. For $p(t)=a+bt+ct^2+et^3$ and
+$L=\ell-1$, we check
+\[
+        a\ge0,\quad 3a+bL\ge0,\quad 3a+2bL+cL^2\ge0,\quad p(L)\ge0 .
+\]
+The four left sides are the coefficients of $p(Lx)$ in the basis
+$(1-x)^3,x(1-x)^2,x^2(1-x),x^3$, all nonnegative on $[0,1]$.
+For $L=0$ only the constant term matters. The $1{,}451$ blocks in
+\texttt{Witness/Certificate.lean} cover all $10^8$ steps. Their
+cubic coefficients are given in units of $h^2$, so the seven tests
+and the checks at the joins use only integers after clearing denominators.
+
+\paragraph{Final comparison.}
+We compute the prophet's lower bound on the same grid.
+For each power in $P_-$ we start at one and read the binary digits
+of $n$ from most significant to least significant. At each digit
+we square the current value and, if the digit is one, multiply by
+$1-(m+1-j)p_{\rm mid}$. We round up after every multiplication,
+including each squaring.
+Since the power is subtracted from one, rounding it up gives a
+lower bound on the tail probability. Rounding each summand down
+and combining with the cubic bounds for the player gives
+\[
+ u_n\le 1.440685047=:U_{\rm num},\qquad
+ P_-\ge 1.993654161502539073=:P_{\rm num} .
+\]
+For the comparison, multiply by $10^{26}$ to obtain the integer difference
+\[
+ 72263539\cdot1993654161502539073
+ -10^8\cdot1440685047000000000
+ =552251030900759347 .
+\]
+Thus $0.72263539 P_{\rm num}-U_{\rm num}=5.52251030900759347\cdot10^{-9}>0$ and
+$C\le U_{\rm num}/P_{\rm num}<0.72263539$.

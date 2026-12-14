@@ -1,0 +1,1783 @@
+\section{Attaining the infimum in a larger class}\label{at:compact}
+
+In a minimizing sequence with expected maximum one, the limits
+of the individual laws can miss part of the benchmark. A label
+may pay ever larger amounts with vanishing probability. We clip
+each offer at its largest possible rejection price and transfer
+the expected excess to the running reward. Even among bounded
+offers, many labels with individually vanishing chances of success
+can together produce a Poisson stream.
+
+We first prove $V\ge cP$ for all enlarged games by approximation
+with finite ones. For the limit game it will then suffice to prove
+$P\ge1$ and $V\le c$, since $c>0$ forces equality in both bounds.
+
+Throughout Sections~\ref{at:compact} and~\ref{at:structure}, let $B$
+bound the regular amounts in the game under consideration.
+We restrict $\nu$ to positive marks. Zero marks form an independent
+process which the player can simulate. A zero on an individual
+label, however, reveals that the label can no longer pay.
+Write $\mathcal L(X_i)$ for the law of $X_i$ and put
+\[
+  \mu=\nu+\sum_i \mathcal L(X_i)|_{(0,\infty)},\qquad
+  \bar\mu(x)=\mu((x,\infty)).
+\]
+The measure $\mu$ counts positive offers in expectation. Its tail
+$\bar\mu(x)$ is the expected number of offers above $x$ on the unit interval.
+We require only $\bar\mu(x)<\infty$ for each $x>0$. Almost surely, only
+finitely many amounts exceed each positive rational cutoff. Taking
+such a cutoff below $M$ shows that any positive supremum is attained.
+The benchmark is $P=J+\E M$, and the online objective is
+$\E(Y+J\tau)$, with $(\tau,Y)=(1,0)$ at expiry.
+
+\subsection{Approximating a stream by offers with observable failures}
+
+As in Section~\ref{sec:model}, a label is pending until its clock
+rings. We sample all clocks for the full interval, though the
+player sees each arrival only when it occurs. This lets us average
+over pending sets at a given time without conditioning on survival.
+
+\emph{Truncation.}
+For $x>0$, round all label amounts at most $x$ to zero,
+remove stream marks at most $x$, and retain only the first $k$ labels.
+Write $V_{k,x},P_{k,x}$ for the resulting value and benchmark.
+With $R_k=\sup_{i>k} X_i$ (zero for an empty tail), we have
+\begin{equation}\label{at:cut}
+  0\le V-V_{k,x}\le x+\E R_k,\qquad 0\le P-P_{k,x}\le x+\E R_k .
+\end{equation}
+The maximum drops by at most $x+R_k$. The player in the original
+game can follow any rule for the truncation by rounding observations
+and ignoring the omitted offers.
+
+Conversely, we reconstruct the history for a rule in the original
+game. Keep positive amounts unchanged. When a retained label $i$
+reports zero, show the rule an independent draw from the law of
+$X_i$ given $X_i\le x$. Simulate the omitted labels, their clocks
+and the removed stream independently. Even if $\nu((0,x])$ is
+infinite, each band $(2^{-j-1}x,2^{-j}x]$, $j\ge0$, has finite
+measure and we can simulate its stream separately.
+
+If the rule selects a reconstructed or simulated offer, wait to
+expiry, losing at most $x+R_k$ on that path. Otherwise take its
+selection. We can make all auxiliary draws in advance. For fixed
+draws the rule uses only observations to date, so averaging
+proves \eqref{at:cut}.
+
+Almost surely $R_k\to0$, since only finitely many labels exceed
+each positive rational cutoff. As $R_k\le B$, dominated convergence
+gives $\E R_k\to0$. The bound holds uniformly over pending sets
+and horizons of length at most one, since restricting the set of
+labels can only decrease $R_k$. In particular, we can take
+$x=1/(k+1)$ as $k\to\infty$.
+
+\emph{Changing the stream rate.}
+Add an independent stream with expected count $a$ over the whole
+interval. If payoffs in both games lie in $[0,K]$, the online
+value changes by at most $K(1-e^{-a})\le Ka$. To see this, use the
+same rule in both games, treating all stream points alike.
+To use a rule on histories it may never encounter in its own game,
+accept an offer only if the rule calls for acceptance there and
+at no earlier offer. This test uses only the history to date.
+If the acceptable times have no least element, the test rejects
+every offer and the player expires.
+
+Write $b$ and $b'$ for the rule's expected payoffs before and
+after adding the stream. With probability $e^{-a}$ the added
+stream is empty and the observations have their original law.
+Thus $e^{-a}b\le b'\le e^{-a}b+(1-e^{-a})K$. Taking suprema
+gives the claimed bound.
+
+\emph{Continuation values for finitely many labels and finite stream rate.}
+Write $v_S(s)$ for the value with $s>0$ units of time left and
+pending set $S$, excluding running reward already earned. The
+pending clocks are uniform on the remaining interval. Write $r$
+for the running reward rate and $\lambda$ for the stream's mark
+measure. For a finite measure $\rho$ of bounded amounts put
+\[
+  g_\rho(z)=\int\pos{x-z}\,\rho(dx),\qquad
+  h_i(z)=\E\max(X_i,z)=z+g_{\mathcal L(X_i)}(z).
+\]
+A rejected stream point leaves the pending set unchanged. Rejecting
+label $i$ leaves $S-i=S\setminus\{i\}$, so the player compares
+$X_i$ with $v_{S-i}(s)$. The corresponding equation for the value is
+\begin{equation}\label{at:flow}
+ v'_S(s)=r+g_\lambda(v_S(s))
+     +\frac1s\sum_{i\in S}\bigl[h_i(v_{S-i}(s))-v_S(s)\bigr].
+\end{equation}
+
+We first check continuity in $s$. Rescale the clocks to a common
+unit interval and put $a=\lambda((0,\infty))$. For two horizons
+in $(0,1]$ differing by $h$, changing the running reward costs at
+most $rh$. The larger stream is the smaller plus an independent
+stream of expected count $ah$. By the preceding comparison the
+values differ by at most $(r+(B+r)a)h$. Thus each $v_S$ extends
+continuously to zero. For $S=\varnothing$ the limit is zero.
+
+At the first observation, the better of the amount offered and
+the continuation value after rejection bounds the expected reward
+from then on. Taking the first offer strictly above its continuation
+value attains the resulting bound. Indeed, iterate the bound along
+this rule for $n$ observations. Any loss from using the rule
+thereafter is at most $(B+rs)$ times the probability of more than
+$n$ observations, which tends to zero.
+
+Subtract the payoff $rs$ for waiting to expiry, so the case of no
+observation contributes zero. The probability of no arrival before
+the remaining time reaches $u$ is $(u/s)^{|S|}e^{-a(s-u)}$.
+At that time the arrival rate is $1/u$ for each pending label and
+$a$ for the stream. Multiplying the first-observation identity by
+$s^{|S|}e^{as}$ therefore gives
+\[
+\begin{aligned}
+ s^{|S|}e^{as}(v_S(s)-rs)
+  &=\int_0^s u^{|S|}e^{au}\bigl[g_\lambda(v_S(u))+a(v_S(u)-ru)\bigr]\,du\\
+  &\quad+\sum_{i\in S}\int_0^s u^{|S|-1}e^{au}
+    \bigl[h_i(v_{S-i}(u))-ru\bigr]\,du .
+\end{aligned}
+\]
+Differentiating gives \eqref{at:flow} for $0<s<1$, with the
+left derivative at $s=1$.
+
+To approximate a finite-rate stream, assign each point independently
+and uniformly to one of a finite set of new labels called \emph{slots}.
+Each slot receives an independent Poisson sample. At an independent
+uniform time it pays the largest mark in its sample, or zero for an
+empty sample. This preserves the maximum exactly. We must bound
+the value of learning how many slots have failed.
+
+\begin{lemma}[Approximation by slots]\label{lem:slots}
+Let $\gamma=\nu((0,\infty))<\infty$, and fix integers $m\ge1$ and
+$0\le N\le m$. On an interval of length $s\in(0,1]$, fix a background
+game with a specified set of pending labels on independent uniform
+clocks over this interval, possibly a separate stream, and running reward
+rate $J$. Keep the same observable background in both games. Add
+one of the following, independently of the background.
+\begin{itemize}
+\item A homogeneous stream of intensity $dt\,N\nu(dx)/(ms)$. Thus
+the mark measure integrated over the interval is $(N/m)\nu$.
+\item $N$ slots on independent uniform clocks over this interval,
+each paying the maximum of an independent Poisson sample with
+intensity measure $\nu/m$.
+\end{itemize}
+The maxima of the added offers have the same law. The online values
+$V_{\rm stream}$ and $V_{\rm slots}$ differ by at most
+\begin{equation}\label{at:sloterror}
+ (B+J)\left(\frac{\pi\gamma}{2\sqrt m}+\frac{\gamma^2}{2m}\right),
+\end{equation}
+where $B$ bounds all regular amounts, including the background.
+
+In particular, start with $m$ slots on the unit interval. At time
+$1-s$, fix the same remaining background in both games and compare
+the pending slots with the original stream of intensity $dt\,\nu(dx)$
+over the remaining time $s>0$. As $m\to\infty$, the continuation
+value with slots converges in mean to that with the stream. The
+probability of no further slot success, conditional on the pending
+set, also converges in mean to the probability of no further stream
+point. Both averages are over the pending set determined by the
+clocks, regardless of stopping.
+\end{lemma}
+
+\begin{proof}
+Set $\theta=\gamma/m$ and denote the bound in \eqref{at:sloterror}
+by $E$. Measure time by the fraction $u\in[0,1]$
+of the interval elapsed. The running reward up to $u$ is $Jsu$,
+so the payoff is at most $B+Js\le B+J$.
+We can superpose the background and added streams without changing
+the value. Even if the rule uses the origin of each point, the
+player can simulate these origins independently given the marks.
+By Poisson splitting, the conditional probability of each origin
+is the density of its mark measure with respect to the sum,
+evaluated at the observed mark. This works separately in each
+finite-rate band.
+
+For $x\ge0$, the probability that all $N$ slots pay at most $x$ is
+$\bigl(e^{-\nu((x,\infty))/m}\bigr)^N$, the probability of no
+added stream mark above $x$. Independence gives equality in law
+also for the maxima including the background.
+We may always reject zeros, since waiting until expiry is at least
+as good as taking zero.
+If $N\theta=0$, neither addition produces a positive offer.
+The stream player can draw an independent uniform time for each slot
+and show the slot rule a zero at that time. Thus the online values agree.
+Suppose now that $N\theta>0$.
+
+\emph{Using a stream rule in the slot game.}
+Split the added stream into $N$ independent streams of mean count
+$\theta$ and replace them by slots one at a time. For one such
+stream, draw the Poisson count and then independent marks and
+uniform times. Use the time of the first point in sampling order
+as the slot clock, drawing a fresh uniform time when the count is
+zero. This clock is independent of the maximum mark.
+
+The slot player ignores a failure and treats a positive offer
+as a stream point. The observations shown to the stream rule
+then agree with its original observations unless the count is
+at least two. This has probability at most the expected number
+$\theta^2/2$ of pairs. Each replacement therefore costs at most
+$(B+J)\theta^2/2$, even with the earlier slots in the background.
+Summing over the $N\le m$ replacements gives
+$V_{\rm slots}\ge V_{\rm stream}-E$.
+
+\emph{Bounding the advantage of observing failures.}
+First suppose $J>0$ and the background has finitely many labels
+and finite stream rate. Work in units of the whole interval, so the running
+reward rate is $Js$ and the added stream has rate $N\theta$.
+Let $A$ consist of the background labels and the $N$ slots.
+With a fraction $t$ of the interval left and $S\subseteq A$ pending,
+let $L_S(t)$ be the slot value and $W_S(t)$ the stream value, where
+$W_S$ uses only the background labels in $S$. Write
+$D_S(t)=\pos{L_S(t)-W_S(t)}$.
+
+With $k$ slots still pending, their total arrival rate is $k/t$.
+The rate of positive offers can thus exceed the fixed stream rate
+$N\theta$, depending on which failures the player has seen.
+Let $\sigma$ be a slot's law and $\beta=1-e^{-\theta}$ its probability
+of success. A slot with one mark pays according to $\nu/\gamma$.
+The probabilities of one mark and of two or more are at most
+$\beta$ and $\theta^2/2$, respectively. Thus for $z\ge0$,
+\[
+ \frac{k}{t}g_\sigma(z)-N\theta g_{\nu/\gamma}(z)
+ \le B\left(\left(\frac{\beta k}{t}-N\theta\right)_+
+                   +\frac{k\theta^2}{2t}\right).
+\]
+With these two errors, from the excess rate and multiple marks,
+we claim the following bound on the right derivative of $D_S$.
+\[
+ D'_{S,+}(t)\le\sum_{i\in S}\frac{D_{S-i}(t)-D_S(t)}t
+      +B\left(\left(\frac{\beta k}{t}-N\theta\right)_+
+                   +\frac{k\theta^2}{2t}\right).
+\]
+Indeed, when $L_S\ge W_S$, subtract \eqref{at:flow} for the two games.
+The background stream contributes a nonpositive difference, since
+its gain decreases with the continuation value. For each background
+label use $h_i(v)-h_i(w)\le\pos{v-w}$. For a slot $i$ use the same
+inequality with $w=W_{S-i}=W_S$, leaving the extra gain
+$h_i(w)-w=g_\sigma(w)$. The preceding estimate compares all these
+extra gains to the added stream. At equality the right derivative
+of the positive part is the positive part of the derivative, and
+the upper bound is nonnegative. When $L_S<W_S$ the left side is
+zero and the bound is again nonnegative.
+
+To eliminate the differences between pending sets, average
+$D_S(t)$ over the clocks, without conditioning on play.
+Each label belongs to $S$ independently with probability $t$.
+Differentiating its two weights $t$ and $1-t$ while holding the
+other indicators fixed pairs the sets with and without that label.
+Summing, the derivative of the weights contributes
+\[
+ \E\sum_{i\in S}\frac{D_S(t)-D_{S-i}(t)}t .
+\]
+This cancels the entire sum in the derivative bound. What remains
+depends only on the count $k$, which is binomial with parameters
+$N,t$. Since $\beta\le\theta$, its variance gives
+\[
+ \E\left(\frac{\beta k}{t}-N\theta\right)_+
+ \le\beta\,\E\left|\frac{k}{t}-N\right|
+ \le\beta\sqrt{\frac{N(1-t)}{t}},\qquad \E\frac{k}{t}=N .
+\]
+As $t\downarrow0$ the average tends to zero. With probability
+tending to one no labels remain, and both stream values then tend
+to zero. At $t=1$ the average is $D_A(1)$. The functions are
+Lipschitz on compact subintervals of $(0,1)$, so we may integrate
+there and pass to the endpoints to obtain
+\[
+ D_A(1)\le B\left(\beta\sqrt N\int_0^1\sqrt{\frac{1-t}{t}}\,dt
+                          +\frac{N\theta^2}{2}\right)\le E .
+\]
+Here $t=\sin^2 z$ gives the integral $\pi/2$, and $\beta\le\gamma/m$.
+For general backgrounds apply \eqref{at:cut} in both games,
+retaining all slots. Rounding a slot maximum is the same as first
+discarding marks at most $x$, so the finite comparison applies
+with stream mass at most $\gamma$. Passing to the limit proves
+$V_{\rm stream}\ge V_{\rm slots}-E$ for $J>0$. This extends to
+$J=0$ by continuity, since changing the rate by $\epsilon$ changes
+each rule's expected reward by at most $s\epsilon$.
+
+For the continuation values, let $N_s$ count the slots pending
+at time $1-s$. Given their identities, their clocks are independent
+uniforms on the remaining interval. Their amounts still have the
+same independent laws, so we may renumber these slots from $1$
+to $N_s$. Applying the estimate with
+$N=N_s$ compares these slots with a stream of total measure
+$(N_s/m)\nu$, uniformly in $N_s$ and the background state.
+
+The original stream has remaining measure $s\nu$. The larger
+stream is the smaller plus an independent stream of mean count
+$\gamma|N_s/m-s|$. By the rate comparison, the two stream values
+differ by at most $(B+J)\gamma|N_s/m-s|$. Since
+$N_s\sim\operatorname{Binomial}(m,s)$ and $\Var(N_s/m)=s(1-s)/m$,
+we have $\E|N_s/m-s|\le1/\sqrt m$. Together with $E\to0$, this
+proves mean convergence of the values.
+The probabilities $e^{-N_s\gamma/m}$ and $e^{-s\gamma}$ of no success
+differ by at most $\gamma|N_s/m-s|$.
+\end{proof}
+
+\begin{proposition}[Universal comparison]\label{at:universal}
+Every game in the enlarged class satisfies $V\ge cP$.
+\end{proposition}
+
+\begin{proof}
+Suppose first that there are finitely many labels, the stream has
+finite rate and $J=0$. Replace the stream by $m$ slots as in
+Lemma~\ref{lem:slots} with $N=m$. The resulting games have benchmark
+$P$ and online values tending to $V$. Each is a finite instance
+of the original problem, since the player can simulate uniform
+arrival times from the order. Thus each online value is at least
+$cP$, and so is the limit. When $P=0$ the inequality follows
+directly by waiting.
+
+To include the running reward, replace it with an independent stream of
+rate $J/H_{\rm prize}$ paying $H_{\rm prize}>B$. The game still
+has finite stream rate. By \eqref{eq:prizebounds},
+\[
+ c e^{-J/H_{\rm prize}}P\le cP_{\rm prize}\le V_{\rm prize}\le V .
+\]
+Let $H_{\rm prize}\to\infty$.
+
+For a general game, take $x=1/(k+1)$ in \eqref{at:cut}.
+The finite case gives $cP_{k,x}\le V_{k,x}\le V$, and
+$P_{k,x}\to P$.
+\end{proof}
+
+\subsection{Clipping the offers}
+
+Let $\mathcal I$ be the label set of an original finite game and
+$v(S)$ its online value restricted to $S\subseteq\mathcal I$,
+with $v(\varnothing)=0$. Given the remaining labels, the order
+is uniform and there is no running reward, so the continuation
+value is independent of time. The player can ignore extra labels.
+Hence the largest continuation value after rejecting $i$ is
+$b_i=v(\mathcal I\setminus\{i\})$, attained when $i$ arrives first.
+
+Above $b_i$ the player would always take $X_i$. We clip it there
+and add its expected excess to the running reward rate. Put
+\[
+ X'_i=\min(X_i,b_i),\qquad j_i=\E\pos{X_i-b_i},\qquad
+ J=\sum_{i\in \mathcal I}j_i.
+\]
+
+\begin{lemma}[Transferring the excess to the running reward]\label{at:clip}
+The game with offers $X'_i$ and running reward rate $J$ satisfies
+\[
+        cP\le V\le v(\mathcal I),\qquad
+        P\ge\E\max_{i\in \mathcal I}X_i,\qquad J\le V .
+\]
+\end{lemma}
+
+\begin{proof}
+First pay the expected excess $j_i$ as soon as the player reaches
+label $i$, whether or not the player accepts the clipped offer.
+With these payments and no running reward, the value on each
+subset $S$ is exactly $v(S)$. We prove this by induction on $|S|$.
+For $S=\varnothing$ both values are zero. If $i$ arrives next,
+the induction hypothesis gives the continuation value
+$w=v(S\setminus\{i\})\le b_i$, and
+\[
+           \E\max(X_i,w)=j_i+\E\max(X'_i,w).
+\]
+Averaging over the identity of the next label proves the induction.
+The same bound applies to rules using the clocks, since the player
+can simulate the ordered arrival times as in Section~\ref{sec:model}.
+
+Spreading these payments over time cannot raise the value. This
+is immediate for $J=0$. For $J>0$, follow the optimal rule in the
+clipped game with running reward, taking the first amount strictly
+above its continuation value after rejection. To cover the expected
+payment $j_i\E\tau$ in the auxiliary game, it suffices to reach
+$i$ with probability at least $\E\tau$.
+
+Resample label $i$ independently, giving it a fresh uniform clock
+$U$ and a fresh clipped amount. If the original run lasts until
+$U$, so does the new run. Indeed, before $U$ each offer in the
+new run also occurs in the original run, and the new pending set
+contains the original one, possibly with $i$ added. An extra
+pending label can be ignored, so any such offer accepted in the
+new run would also be accepted in the original run if reached.
+Since resampling preserves the law and $U$ is independent of the
+original stopping time $\tau$, we obtain
+\[
+ \PP(i\text{ is reached})\ge\PP(U\le\tau)=\E\tau .
+\]
+Copying the rule into the auxiliary game therefore earns
+at least $\E Y+\sum_i j_i\E\tau=V$.
+
+The lower bound follows from Proposition~\ref{at:universal}. For the
+benchmark, the clipped maximum plus the sum of the realized excesses
+dominates the original maximum. Waiting to expiry gives $J\le V$.
+\end{proof}
+
+\subsection{Bounding the number of offers above a fixed level}
+
+Choose finite games with ratios tending to $c$. Divide the offers
+in each by its positive expected maximum. This scales the online
+value by the same factor, so the normalized games have expected
+maximum one and online values $v_n\to c$. Call the $n$th game a
+\emph{row} and denote its number
+of labels by $N_n$. After clipping, write $\widehat V_n,\widehat P_n$
+for its online value and benchmark, $J_n$ for the running reward rate, and
+$X'_{ni}$ for the amounts. By Lemma~\ref{at:clip},
+\[
+ c\le c\widehat P_n\le\widehat V_n\le v_n\to c,
+ \qquad X'_{ni}\le v_n\le1 .
+\]
+The clipped maximum is at most $v_n$, so
+$1\le\widehat P_n\le v_n+J_n$. Since $J_n\le\widehat V_n$,
+we have $1-v_n\le J_n\le v_n$. Thus every subsequential limit
+$J$ satisfies $1-c\le J\le c$ and in particular is positive.
+
+Write $\bar\mu_n(x)=\sum_{i=1}^{N_n}\PP(X'_{ni}>x)$ for the expected
+number of clipped offers above $x$ in row $n$. If this number is
+large, even a short final interval is likely to contain an offer
+above $x$. We compare the gain from reserving that interval with
+the cost of ending the earlier search sooner.
+
+\begin{lemma}[Uniform bounds above each positive level]\label{at:counts}
+For every $x>0$, $\sup_n \bar\mu_n(x)<\infty$. Moreover,
+\begin{equation}\label{at:logcount}
+ \log\bigl(1+\limsup_n \bar\mu_n(x)\bigr)
+   =O\bigl(1+\log^2(1/x)\bigr)\qquad(x\downarrow0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Work in a single clipped row. Write $V,P,J,\bar\mu$ for
+$\widehat V_n,\widehat P_n,J_n,\bar\mu_n$. For $0<x<y$ and $0<u<1$, we claim
+\begin{equation}\label{at:wait}
+ V\ge x(1-e^{-u \bar\mu(x)})+c(P-y)-u(J+B \bar\mu(y)).
+\end{equation}
+Run a rule for the shifted amounts $\pos{X'_i-y}$ with the same
+$J$. If it takes a positive shifted amount by time $1-u$,
+take that offer at its full clipped amount $X'_i$. In every other
+case, take the first clipped offer above $x$ in $(1-u,1]$,
+if any.
+
+Let $E_z$ be the event of an offer above $z$ in the final interval.
+Compared with the shifted rule, we gain at least
+\[
+             x\ind_{E_x}-uJ-B\ind_{E_y}
+\]
+on every path. Indeed, if we select early, we gain $y>x$.
+Otherwise we receive at least $x$ on $E_x$ and lose at most $uJ$
+in running reward. The shifted rule can then receive a positive
+amount only on $E_y$, and that amount is at most $B$.
+
+The shifted maximum is at least $\max_i X'_i-y$, so the supremum
+of the shifted rule's expected reward is at least $c(P-y)$ by
+Proposition~\ref{at:universal}. We have $\PP(E_y)\le u\bar\mu(y)$
+by the expected count. The probability of $E_x^c$ is
+$\prod_i(1-u\PP(X'_i>x))\le e^{-u \bar\mu(x)}$. This proves \eqref{at:wait}.
+
+Choose $y$ just above $x$ so that the gain $x$ can cover
+the benchmark loss $cy$, and $u$ small enough to limit the cost
+of reserving the final interval in \eqref{at:wait}. For $0<x<1$,
+take $y=1.2x$ and $u=0.05x/(1+\bar\mu(y))$. Using $B=1$ and
+$J\le1$ in this row gives
+\[
+ e^{-u\bar\mu(x)}\ge 1-1.2c-0.05-(V-cP)/x .
+\]
+For each fixed $x$, we eventually have
+$\widehat V_n-c\widehat P_n\le v_n-c\le0.01x$.
+By Lemma~\ref{lem:half}, the right side then exceeds
+$1-1.2(0.723)-0.05-0.01=0.0724>0.07$.
+As $-\log(0.07)<3$, substituting for $u$ in $u\bar\mu_n(x)<3$
+gives, for all sufficiently large $n$,
+\[
+       \bar\mu_n(x)\le 60(1+\bar\mu_n(1.2x))/x .
+\]
+Iterate until reaching a level at least one, where the count
+vanishes because $X'_{ni}\le v_n\le1$.
+For fixed $x$, take the largest of the finitely many starting indices
+needed at $x,1.2x,\ldots$ up to that level. Only finitely many rows
+are excluded, each with finite count. In the remaining rows,
+each step bounds $1+\bar\mu_n$ by at most $61/x$ times its value
+at the next level. Thus for $0<x<1$,
+\[
+ \log\bigl(1+\limsup_n\bar\mu_n(x)\bigr)
+ \le \left\lceil\frac{\log(1/x)}{\log 1.2}\right\rceil\log(61/x).
+\]
+For $x<1/61$ the right side is at most
+$4\log^2(1/x)/\log 1.2$, proving \eqref{at:logcount}.
+\end{proof}
+
+\subsection{Passing to the limit}
+
+Lemma~\ref{at:counts} bounds the number of labels with a substantial
+chance of exceeding a given cutoff, but the labels may depend on
+the cutoff. We order each row so that at every positive level
+the probabilities of exceedance are uniformly small far down
+the list. There the probability of no exceedance will be close
+to the Poisson probability with the same expected count.
+
+For the online value we will show that replacing a label by a
+stream with the same expected counts can only lower this value.
+This uses a different stream from the one preserving the maximum
+in Example~\ref{ex:two}.
+
+\begin{proposition}[Existence of an extremal game]\label{at:compactprop}
+There is a game with $P=1$, $V=c$, $1-c\le J\le c$, and all regular
+amounts at most $c$. Its count function satisfies
+\begin{equation}\label{at:rough}
+      \log(1+\bar\mu(x))=O(1+\log^2(1/x))\qquad(x\downarrow0).
+\end{equation}
+If a sequence of original finite games with at most $n_0$ offers
+per game has ratios tending to $c$, the limit can be taken with
+at most $n_0$ labels and no stream.
+\end{proposition}
+
+\begin{proof}
+\emph{Extracting the tails.}
+Use the normalized rows above, starting with the given sequence
+if the number of offers is bounded by $n_0$. Pass to a subsequence
+on which $N_n$ is nondecreasing and
+$v_n<1$, so $J_n\ge1-v_n>0$. For $x\ge0$ put
+$p_{ni}(x)=\PP(X'_{ni}>x)$, taking $p_{ni}=0$ for $i>N_n$.
+To control the size and probability of an offer simultaneously,
+order each row by decreasing
+\[
+      \sup\{z\ge0:p_{ni}(z)\ge z\}.
+\]
+Fix $x,\epsilon>0$ and let $\delta=\min(x,\epsilon)$.
+If $p_{ni}(x)>\epsilon$, the supremum for label $i$ is at least
+$\delta$. Thus for every preceding label $j$ some $z>\delta/2$
+has $p_{nj}(z)\ge z$, so $p_{nj}(\delta/2)\ge\delta/2$.
+Hence $(i-1)\delta/2\le\bar\mu_n(\delta/2)$. By Lemma~\ref{at:counts},
+\begin{equation}\label{at:smalltail}
+       \sup_n\sup_{i>k}p_{ni}(x)\longrightarrow0
+       \qquad(k\to\infty,\ x>0).
+\end{equation}
+
+Take a common subsequence along which $J_n\to J$ and, for every $x>0$,
+\[
+   \bar\mu_n(x)\to f(x),\qquad p_{ni}(x)\to f_i(x)\quad(i\ge1).
+\]
+Indeed, the bounds of Lemma~\ref{at:counts} allow diagonal extraction
+at all positive rational levels. For each of these decreasing
+functions the rational limits squeeze the values at every other
+level except where the left and right limits differ. There are only
+countably many such levels across all the functions, so a second
+diagonal extraction suffices.
+
+The individual limits need not account for the full count $f$.
+The difference
+\[
+                 q(x)=f(x)-\sum_i f_i(x)
+\]
+is itself nonnegative and decreasing. Indeed, for each $x>0$ the
+sum over any finite set of labels is at most $f(x)$ by passage to
+the limit in the rows. Applying the same argument to the counts
+in $(x,y]$ gives
+$\sum_i(f_i(x)-f_i(y))\le f(x)-f(y)$ for $0<x<y$.
+All these functions vanish
+for $x>c$ since $X'_{ni}\le v_n\to c$.
+
+\emph{Constructing the game.}
+A tail for strict exceedance must be right-continuous. To realize
+the right limits of $q,f_1,f_2,\ldots$, define for each such $h$
+\[
+ D_h(u)=\sup\bigl(\{0\}\cup\{z\in(0,c]:u<h(z)\}\bigr).
+\]
+For $u,x>0$, $D_h(u)>x$ exactly when $u<h(x+)$.
+For every label $i$ appearing in some row, use the law of $D_{f_i}(U)$
+with $U$ uniform on $(0,1)$, since $f_i\le1$. For the stream use the
+image of Lebesgue measure on $(0,\infty)$ under $D_q$, restricted
+to positive amounts. Take these sources independently and use the
+running reward rate $J$. The count of this game satisfies
+\[
+      \bar\mu(x)=q(x+)+\sum_i f_i(x+)\le f(x),
+\]
+with equality except at countably many levels. This proves
+\eqref{at:rough} by \eqref{at:logcount}. When all rows have at
+most $n_0$ labels, the sum defining $q$ is finite and $q=0$, so
+there is no stream.
+
+\emph{The maximum.}
+Fix $x>0$ where $q$ and all $f_i$ are continuous. We factor the
+probability of no exceedance into the Poisson probability and
+a correction for each label. For $0\le p\le1$ put
+$b(p)=(1-p)e^p$. The inequalities $e^{-p}\ge1-p$ and
+$e^p\ge1+p$ give $0\le b(p)\le1$ and $1-b(p)\le p^2$,
+respectively. Write $M_n$ for the clipped maximum.
+Independence gives
+\[
+  \PP(M_n\le x)=e^{-\bar\mu_n(x)}\prod_i b(p_{ni}(x)).
+\]
+Omitting the factors beyond $k$ changes the product by at most
+\[
+ \sum_{i>k}p_{ni}(x)^2
+ \le \bar\mu_n(x)\sup_{i>k}p_{ni}(x),
+\]
+which tends to zero uniformly in $n$ by \eqref{at:smalltail}.
+Taking limits first in each finite product and then in $k$ gives
+\[
+ \lim_n\PP(M_n\le x)
+    =e^{-f(x)}\prod_i b(f_i(x))
+    =e^{-q(x)}\prod_i(1-f_i(x))=\PP(M\le x).
+\]
+The exceptional levels form a countable set. Integrating the
+complementary probabilities on $[0,1]$ gives $\E M_n\to\E M$
+by dominated convergence. Since $J_n\to J$ and every clipped
+benchmark is at least one, we obtain
+$P=\lim_n\widehat P_n\ge1$.
+
+\emph{Replacing a label by a stream.}
+For the two comparisons below we use games with finitely many
+labels, finite stream rate and positive running reward, as in the
+clipped rows and the truncations of the limit. Replace
+label $i$ by an independent stream whose mark measure is its law
+restricted to positive amounts. We claim this can only lower the
+online value. Write $w_S(s)$ for the new continuation values and
+$v_S(s)$ for the old ones. Without conditioning on play, the probability
+that $i$ is still pending with $s$ units left is $s$. For $i\notin S$,
+this suggests averaging the original values as follows.
+\[
+       a_S(s)=(1-s)v_S(s)+s v_{S\cup\{i\}}(s).
+\]
+We prove $w_S\le a_S$ by induction on $|S|$. At $s=1$, the average
+reduces to $v_{S\cup\{i\}}(1)$, giving the desired comparison.
+
+Differentiating the weights contributes $v_{S\cup\{i\}}-v_S$.
+This cancels the opposite difference in the term for $i$ in
+\eqref{at:flow}, leaving $g_{\mathcal L(X_i)}(v_S)$.
+Since the player can ignore $i$, we have $v_S\le a_S$. The gain
+decreases with its argument, so this term is at least the gain
+$g_{\mathcal L(X_i)}(a_S)$ from the new stream. For the original
+stream and each other label, convexity of $g_\lambda$ and $h_j$
+bounds the average from below by the function at the average.
+Writing $\lambda'$ for the new total stream measure, we get
+\[
+ a'_S\ge r+g_{\lambda'}(a_S)
+              +\frac1s\sum_{j\in S}\bigl[h_j(a_{S-j})-a_S\bigr].
+\]
+Where $d=w_S-a_S\ge0$, the stream gain at $w_S$ is no larger,
+and $h_j(w_{S-j})\le h_j(a_{S-j})$ by induction. Hence
+$d'\le-|S|d/s$. It follows that $s^{|S|}\pos{d(s)}$ is nonincreasing.
+It tends to zero at zero by boundedness when $S\ne\varnothing$,
+and when $S=\varnothing$ both values tend to zero. This proves
+the induction.
+
+\emph{Comparing online values.}
+To compare the resulting games with a truncation of the limit,
+we need a bound on the effect of errors in the gains. Consider two
+games with the same finite set of labels and finite stream rates,
+with continuation values $v_S,w_S$.
+Suppose the running reward rate in the first game is at most that
+in the second plus $\epsilon>0$. Assume the same inequality for
+the gains $g_\rho(z)$ of the stream and of each label, uniformly
+in $z\ge0$. Then
+\[
+            v_S(s)\le w_S(s)+(|S|+2s)\epsilon .
+\]
+Indeed, let $d$ be the left side minus the right side and induct on
+$|S|$. Where $d\ge0$, we have $v_S\ge w_S$, so the running reward
+and stream terms in the first game sum to at most their sum in
+the second plus $2\epsilon$. For each label, the induction bound
+on the value after rejection contributes at most
+$(|S|-1+2s)\epsilon$ to the difference of the two expected maxima,
+since $h_i$ is increasing and $1$-Lipschitz. The difference in label gains
+adds at most another $\epsilon$. Substitution in \eqref{at:flow}
+gives $d'\le-|S|d/s$, and the same argument at zero applies.
+
+Fix a truncation of the limit game as in \eqref{at:cut}, retaining
+the first $k$ labels and using cutoff $x>0$. In each row replace
+all labels beyond $k$ by streams as above, leaving the amounts
+unrounded, and pool the streams by superposition. The resulting
+online value is at most $\widehat V_n$.
+Since $N_n$ is nondecreasing, the retained label sets eventually
+agree with that of the truncation. At almost every level $y>0$
+the pooled stream tail tends to
+\[
+       f(y)-\sum_{i\le k} f_i(y)\ge q(y),
+\]
+which dominates the truncated stream tail. It includes the counts
+of the limiting labels beyond $k$ as well as the residual count.
+Each retained label's tail also tends to a limit $f_i(y)$ at least
+as large as its truncated tail.
+
+For each such source write $\rho$ for its truncated measure and
+$\rho_n$ for its counterpart in the row. For every $z\ge0$,
+\[
+ g_\rho(z)-g_{\rho_n}(z)
+ \le\int_0^1\pos{\rho((y,1])-\rho_n((y,1])}\,dy .
+\]
+Indeed, the gain is the integral of the tail above $z$. Keeping
+only the positive difference gives a bound independent of $z$.
+The integrand tends to zero almost everywhere and is bounded by
+the finite mass of $\rho$, so the bound tends to zero by dominated
+convergence. There are only finitely many sources to compare, and
+$J_n\to J$. Hence for any $\epsilon>0$ the comparison applies for
+all sufficiently large $n$, giving
+\[
+       V_{k,x}\le\widehat V_n+(k+2)\epsilon\le v_n+(k+2)\epsilon .
+\]
+Let $n\to\infty$ and then $\epsilon\downarrow0$ to get $V_{k,x}\le c$.
+Taking $x=1/(k+1)$ and sending $k\to\infty$ in \eqref{at:cut}
+gives $V\le c$. Since $P\ge1$, the universal comparison yields
+$c\le cP\le V\le c$. Thus $V=c$ and, since $c>0$, $P=1$.
+\end{proof}
+
+\section{Structure of an extremal game}\label{at:structure}
+
+The extremal game of Proposition~\ref{at:compactprop} may have
+infinitely many positive offers near zero. We will show that one
+label pays at least a fixed positive amount almost surely. This
+will exclude small positive offers from all other sources.
+
+We derive calibration by varying one law at a time. At each
+positive support point, the probability of selection equals
+$c$ times the chance of beating every rival. This will bound the
+number of offers above each cutoff and allow us to compare the
+cost of restoring all the smaller offers with that of paying the
+cutoff on just one label.
+
+\subsection{Continuation values and thresholds}
+
+Changing one law can alter decisions even before the offer arrives.
+To differentiate the value we need small changes in prices to
+affect decisions only rarely, even for laws with atoms.
+
+For $J>0$, let $v_S(s)$ be the continuation value with $s>0$ units
+left and pending labels $S$, excluding running reward already
+earned. The pending clocks are independent uniforms on the remaining
+interval, and the stream rate per unit time is unchanged. The value
+is nondecreasing in $S$, since the player can ignore extra labels.
+
+Call a proposed offer of $x$ at time $t$ a \emph{trial}. Its
+\emph{rejection price}, or simply its \emph{price}, is the
+continuation value after rejecting it. With $s$ units of time left,
+this price is $v_S(s)$, where $S$ consists of the labels still pending
+after rejection. A label trial removes its label from the pending
+set. A stream trial leaves the set unchanged.
+\begin{lemma}[Time dependence and the optimal stopping rule]\label{lem:slope}
+For $0<s_0<1$, there is $\kappa>0$, uniform in $S$, such that
+\begin{equation}\label{at:dilation}
+      v_S(s')-v_S(s)\ge \kappa(s'-s)
+         \qquad (s_0\le s<s'\le1).
+\end{equation}
+The continuation value is continuous in $s>0$. When
+$\mu((0,\infty))<\infty$, one choice of $\kappa$ works for all $s>0$.
+It is optimal to take the first offer above its rejection price.
+Almost surely, no offer equals its price.
+\end{lemma}
+
+\begin{proof}
+\emph{Dilation of time.}
+On the longer horizon $s'$, retain each stream point independently
+with probability $s/s'$. Even at infinite rate we can do this
+on arrival, using a separate sequence of independent coin flips
+for each of countably many disjoint bands of finite measure.
+Show the shorter rule each retained point
+and each label at time $ts/s'$ if it arrives at time $t$. This
+restores the original stream rate on $[0,s]$ and preserves the
+relative arrival times of the labels. Write $T\in[0,1]$ for the
+fraction of the shorter horizon used, with $T=1$ on expiry.
+A stop at $sT$ now occurs at $s'T$, gaining $J(s'-s)\E T$ in
+expected running reward.
+
+We need a lower bound on $\E T$ uniform in the pending set.
+A rule stopping very early can rarely find a large offer. Indeed,
+fix $h>0$ and $\delta\in(0,1)$. The expected number of offers
+above $h$ in the first fraction $\delta$ is at most
+$\delta\bar\mu(h)$. On $T\le\delta$, the selected amount $Y$ is at
+most $h$ plus $B$ times this count. On $T>\delta$, we use $Y\le B$.
+Since $s\le1$, Markov's inequality gives
+\[
+ \begin{aligned}
+ \E(Y+JsT)&\le h+B\delta \bar\mu(h)+B\PP(T>\delta)+J\E T\\
+ &\le h+B\delta \bar\mu(h)+(B/\delta+J)\E T .
+ \end{aligned}
+\]
+Take $h=Js_0/8$ and choose $\delta$ so that $B\delta\bar\mu(h)\le h$.
+Since waiting earns at least $Js_0$, we may restrict the supremum
+to rules earning at least $Js_0/2$. For all these rules
+\[
+ \E T\ge\frac{Js_0}{4(B/\delta+J)}.
+\]
+Letting the rule's expected reward approach the online value proves
+\eqref{at:dilation} with $\kappa=J^2s_0/[4(B/\delta+J)]$.
+
+We may also require the rule to reject zeros, since it can wait
+to expiry whenever it would take zero. If $\mu((0,\infty))<\infty$,
+the first fraction $\delta$ contains
+at most $\delta\mu((0,\infty))$ positive offers in expectation.
+A rule rejecting zeros therefore has
+$\E T\ge\delta(1-\delta\mu((0,\infty)))$.
+Choosing $\delta$ small gives a positive slope independent of $s_0$.
+
+Continuity follows from the finite case proved at \eqref{at:flow}
+and the uniform estimate \eqref{at:cut}. The same approximation
+gives measurability in $S$ and $s$, since the approximating values
+are continuous in time and depend on only finitely many pending
+indicators.
+
+\emph{Absence of ties.}
+Sample clocks for the full interval as in Section~\ref{at:compact}.
+Fix all label clocks except that of the label on trial, or all
+label clocks for a stream trial. The price at elapsed time $t$ is
+$v_S(1-t)$, where $S$ comprises the labels on these clocks that
+are still pending. As $t$ increases, $S$ can only shrink. Thus
+\eqref{at:dilation} makes the price strictly decreasing, with a
+drop of at least $\kappa$ times the change in $t$ on each interval
+$[0,t_0]$, $0<t_0<1$, using $s_0=1-t_0$. For fixed $x$, at most
+one trial time can give a tie. A label's independent uniform clock
+hits that time with probability zero, even conditional on its amount.
+
+In each band of finite positive measure, sample the Poisson count
+and then a list of independent points with the normalized law
+on the band. Given the count and the marks, each point has a uniform
+clock independent of the label clocks. The same argument applies
+because the price depends only on the label clocks and the trial
+time. Taking a countable union over bands, points and labels
+excludes all ties almost surely.
+
+\emph{Constructing the rule by finite approximation.}
+With infinitely many labels, there may be no next arrival after
+a given time. Yet on $[0,t_0]$, $t_0<1$, waiting guarantees
+$J(1-t_0)$. We need only order the observations above $J(1-t_0)/2$,
+which we call candidates. Almost surely there are finitely many.
+All earlier arrivals, including failures, enter the decision at a
+candidate through the pending set.
+
+Take a countable sequence $t_0\uparrow1$. Extending the interval
+lowers the cutoff for candidacy, but every newly included candidate
+in the old interval has amount at most $J(1-t_0)/2$ and price at
+least $J(1-t_0)$. The decisions therefore agree on overlaps and
+define a rule up to expiry. Each comparison is measurable by the
+joint measurability of $v_S(s)$. Almost surely every arrival
+precedes expiry, so if any offer qualifies, some interval in the
+sequence contains a qualifying offer and hence the first one.
+
+To prove optimality, couple the finite truncations in \eqref{at:cut}
+to the game using the same clocks and points. Let the cutoff tend
+to zero and retain enough labels that the uniform error tends to
+zero. In each truncation the rule is optimal by the first-arrival
+argument for \eqref{at:flow}. On a fixed $[0,t_0]$ the truncations
+eventually retain every candidate almost surely. If there are any,
+the smallest absolute gap between a candidate and its price is
+positive by absence of ties. Once the error is smaller than this
+gap, the decisions agree up to the first stop.
+
+For a path still active after $t_0$, replace its final payoff by $J$.
+The modified expected payoffs converge by bounded convergence.
+In every game under comparison the expected absolute change is
+at most $B(1-t_0)\bar\mu(h)+h+J(1-t_0)$. Indeed,
+the chance of any later offer above $h>0$ is at most
+$(1-t_0)\bar\mu(h)$, and the remaining running reward is at most
+$J(1-t_0)$. Letting $t_0\uparrow1$ and then $h\downarrow0$ shows
+that the expected payoff of the rule is the limit of the truncated
+values, hence $V$ by \eqref{at:cut}.
+\end{proof}
+
+\subsection{Varying a label law or the stream intensity}
+
+For a trial of $x$ on label $i$ at time $t$, we \emph{withhold}
+$i$ before $t$, suppressing its arrival but keeping it pending in
+the optimal rule. Let $H_i(t)$ indicate that this rule has not
+stopped before $t$. To compute the rejection price $W_i(t)$ we
+\emph{omit} $i$, since it can no longer pay. Compute this price
+from the other pending clocks even if play has stopped. Write
+$M_{-i}$ for the maximum of all regular offers except $i$.
+
+Use index $0$ for a trial inserted in the stream. Then $H_0(t)$
+indicates survival to $t$ in the original game, $W_0(t)$ uses all
+pending labels, and $M_{-0}=M$. In either case, the rule before $t$
+uses the original law, so neither $H_i(t)$ nor $W_i(t)$ depends on $x$.
+
+Averaging over the uniform trial time, put
+\begin{align}
+ A_i(x)&=\E\int_0^1 H_i(t)\pos{x-W_i(t)}\,dt,\label{at:A}\\
+ R_i(x)&=\E\int_0^1 H_i(t)\ind_{\{W_i(t)<x\}}\,dt,\label{at:R}\\
+ G_i(x)&=A_i(x)-c\,\E\pos{x-M_{-i}} .\label{at:G}
+\end{align}
+The factor $H_i(t)$ counts only trials the player reaches. With
+earlier decisions fixed, $A_i(x)$ is the expected gain from having
+the option to take $x$, and $R_i(x)$ is its selection probability.
+Subtracting $c$ times the prophet's gain gives $G_i(x)$.
+
+For fixed $x$ and other clocks, $W_i(t)=x$ at most once in
+$(0,1)$ by Lemma~\ref{lem:slope}. Off this null set of times
+the difference quotients of $\pos{x-W_i(t)}$ converge to
+$\ind_{\{W_i(t)<x\}}$ and have absolute value at most one.
+Bounded convergence gives $A_i'=R_i$ for $x>0$ and the same
+right derivative at zero. It also gives continuity of $R_i$,
+since the indicators converge off the same null set.
+
+Withholding $i$ keeps it pending at every earlier offer, so
+the price there can only increase. At the trial itself, omitting
+$i$ can only lower the price. Thus $H_i\ge H_0$ and $W_i\le W_0$
+on common paths, giving $R_i\ge R_0$ and $A_i\ge A_0$.
+
+\filbreak
+\begin{lemma}[First variations]\label{at:variation}
+In a game of the enlarged class with $J>0$, replace a label law
+$\mathcal P_i$ by $(1-\epsilon)\mathcal P_i+\epsilon\mathcal P'$
+for any bounded nonnegative offer
+law $\mathcal P'$. The right derivative of $V$ at zero is
+$\int A_i\,d(\mathcal P'-\mathcal P_i)$. Adding $\epsilon\sigma$ to the stream
+measure for a finite positive measure $\sigma$ of bounded marks
+has derivative $\int A_0\,d\sigma$. Removing $\epsilon\sigma$ when
+$\sigma\le\nu$ gives the negative of this derivative.
+For the benchmark, the same formulas hold with $A_i(x)$ replaced by
+$\E\pos{x-M_{-i}}$.
+\end{lemma}
+
+\begin{proof}
+Write the change at source $i$ as $\epsilon\Delta$, where
+$\Delta=\mathcal P'-\mathcal P_i$ for a label and $\Delta=\sigma$
+or $-\sigma$ for the stream. Let $\rho$ be $\mathcal P'+\mathcal P_i$
+in the label case and $\sigma$ in the stream case. Put
+\[
+ g_\Delta(w)=\int\pos{x-w}\,\Delta(dx),\qquad
+ C_\rho=\int x\,\rho(dx).
+\]
+For $w\ge0$ we have $|g_\Delta(w)|\le C_\rho$.
+Use tildes for the changed values and prices. We compare the
+effect of the change under two rules, both run on observations
+from the \emph{original} game. One uses the original prices until
+the trial. The other uses the changed prices, so its survival
+indicator $\widetilde H_i(t)$ can differ from $H_i(t)$ even on
+the same path. For $0<\epsilon\le1$ we claim
+\begin{equation}\label{at:trialbounds}
+ \E\int_0^1 H_i(t)g_\Delta(\widetilde W_i(t))\,dt
+ \le \frac{\widetilde V-V}{\epsilon}
+ \le \E\int_0^1 \widetilde H_i(t)g_\Delta(\widetilde W_i(t))\,dt .
+\end{equation}
+Both bounds evaluate the gain at the new rejection price, which
+for a label coincides with the old price since the label is gone
+after rejection. The only difference between the bounds is which
+trials the player reaches.
+
+\emph{Finite comparison.}
+First take finitely many labels and finite stream rate $\gamma$.
+Let $S$ be the set of pending labels other than the withheld label.
+For a label trial put $S^+=S\cup\{i\}$ and $a(s)=s$.
+For a stream trial put $S^+=S$ and $a(s)=1$. Write
+\[
+ D_S(s)=a(s)\frac{\widetilde v_{S^+}(s)-v_{S^+}(s)}{\epsilon},
+ \qquad f_S(s)=g_\Delta(\widetilde v_S(s)).
+\]
+The factor $s$ for a label accounts for the probability that
+its clock is still pending. Indeed, the term for $i$ in the
+difference of the two equations \eqref{at:flow} is
+\[
+ \frac{\epsilon f_S(s)-(\widetilde v_{S^+}(s)-v_{S^+}(s))}{s}.
+\]
+Multiplying by $s$ and differentiating the product cancels the
+second term. For a stream change, splitting the new stream integral
+into the original integral and $\epsilon f_S(s)$ gives the same
+contribution $f_S(s)$ to $D_S'(s)$.
+
+Write $p_S=v_{S^+}$ and $\widetilde p_S=\widetilde v_{S^+}$ for
+the prices before the trial. For a family of prices $p$, put
+\[
+ (L_p D)_S(s)=\nu((0,p_S(s)])D_S(s)
+ +\frac1s\sum_{k\in S}\PP(X_k\le p_{S-k}(s))D_{S-k}(s).
+\]
+The operator $L_p$ counts continuations after rejection under
+prices $p$. A stream rejection leaves $S$ unchanged, while rejection
+of label $k$ takes us to $S-k$. We can bound the change in the
+maximum at each decision using the two rejection indicators.
+For rejection values $u,w$,
+\[
+ \ind_{\{x\le w\}}(u-w)
+ \le \max(x,u)-\max(x,w)
+ \le \ind_{\{x\le u\}}(u-w).
+\]
+Apply these inequalities to the remaining terms of \eqref{at:flow},
+writing $\pos{x-w}=\max(x,w)-w$ for the stream. This gives
+\[
+ f_S+(L_pD)_S
+ \le D_S'+(\gamma+|S|/s)D_S
+ \le f_S+(L_{\widetilde p}D)_S .
+\]
+
+To interpret the lower inequality, start with $s$ units left
+and sample the labels in $S$ and the original stream. Use prices
+$p$ until stopping. Let $Q_S(s)$ be the expected integral up to
+stopping of $f_T(u)$, where $T$ comprises the labels in $S$ still
+pending with $u$ units left. With probability
+$k_S(s,u)=(u/s)^{|S|}e^{-\gamma(s-u)}$ there is no arrival in
+the first $s-u$ units. Conditioning on the first arrival gives
+\[
+ Q_S(s)=\int_0^s k_S(s,u)\bigl[f_S(u)+(L_pQ)_S(u)\bigr]\,du .
+\]
+The first term integrates up to that arrival. The second continues
+only on rejection, with arrival rates $\gamma$ for the stream and
+$1/u$ for each label. Since $\partial_u k_S=(\gamma+|S|/u)k_S$,
+the lower differential inequality bounds the derivative of
+$k_S(s,u)D_S(u)$ from below. For fixed $\epsilon>0$, $D$ is
+bounded. The factor $u^{|S|}$ cancels the possible singularity
+of each label term and makes the boundary term at zero vanish
+when $S\ne\varnothing$. For $S=\varnothing$, either $a(u)=u$ or
+both values with no labels are $O(u)$. Integration thus gives
+\[
+ D_S(s)\ge\int_0^s k_S(s,u)\bigl[f_S(u)+(L_pD)_S(u)\bigr]\,du .
+\]
+
+We show $Q_S\le D_S$ by induction on $|S|$. In the difference of
+the integral bounds the label terms are nonpositive by induction.
+The remaining term involves $Q_S-D_S$ itself, since a stream
+rejection leaves $S$ unchanged. Its coefficient has integral
+strictly below one. Indeed, $M_S=\sup_{0<s\le1}\pos{Q_S(s)-D_S(s)}$
+satisfies
+\[
+ M_S\le M_S\sup_{0<s\le1}\int_0^s e^{-\gamma(s-u)}\gamma\,du
+      =(1-e^{-\gamma})M_S .
+\]
+Hence $M_S=0$. The upper inequality similarly gives $D_S\le
+\widetilde Q_S$, where $\widetilde Q$ uses $\widetilde p$ with
+the same $f$ and sampling law. At $s=1$ with all other labels
+pending these are exactly \eqref{at:trialbounds}.
+
+\emph{Passing to the limit.}
+Truncate both games as in \eqref{at:cut}, retaining the tested label
+if there is one. Both sets of prices converge uniformly. At any
+sequence of nonnegative prices converging to $w$, the truncated
+gains converge to $g_\Delta(w)$ by dominated convergence, since
+the rounded positive parts are bounded by $x$ and $\rho$ has
+finite first moment.
+
+We also need convergence of the two survival indicators on the
+original observations. On each $[0,t]$, $t<1$, only finitely many
+offers can beat $J(1-t)$, and almost surely all are eventually
+retained. None ties either price. Indeed, strict decrease of a
+price with the trial time uses only the game setting that price,
+while independence of the trial clock uses only the sampling law.
+The argument holds with a label withheld, since we simply keep
+that label pending at every earlier offer. Thus the decisions on
+these finitely many offers eventually agree with the corresponding
+untruncated decisions. The bound $C_\rho$ on both integrands now
+gives \eqref{at:trialbounds} by bounded convergence.
+
+In particular $|\widetilde V-V|\le\epsilon C_\rho$. Applying this
+comparison to every continuation game gives the same bound on
+the change of any price. A label change has no effect after its
+clock, and on a horizon of length $s$ a stream change has measure
+$s\epsilon\Delta$ in relative time. As $\epsilon\downarrow0$ the
+finite-candidate argument just given therefore yields
+$\widetilde H_i(t)\to H_i(t)$ almost surely for each $t<1$.
+By bounded convergence both bounds tend to
+$\E\int_0^1 H_i(t)g_\Delta(W_i(t))\,dt=\int A_i\,d\Delta$.
+
+\emph{Benchmark.}
+Conditioning on the rivals of a label gives the exact difference
+$\epsilon\int\E\pos{x-M_{-i}}\,\Delta(dx)$. For the stream, write
+$F(z)=\PP(M\le z)$ and take $B$ large enough to bound both games.
+The Poisson void probability gives
+$\widetilde F(z)=F(z)\exp(-\epsilon\Delta((z,\infty)))$ for $z>0$.
+Writing $m=\sigma((0,\infty))$, we have
+$|\partial_\epsilon\widetilde F(z)|\le m e^m$ for
+$0\le\epsilon\le1$. We may therefore differentiate
+$J+\int_0^B(1-\widetilde F(z))\,dz$ at zero, obtaining
+\[
+ \int_0^B F(z)\Delta((z,\infty))\,dz
+   =\int \E\pos{x-M}\,\Delta(dx).
+\]
+The equality follows by integrating $\ind_{\{M\le z<x\}}$
+first in $z$.
+\end{proof}
+
+In an extremal game, varying a law identifies the amounts
+minimizing $G_i$. Varying the amount at a minimum then gives
+calibration and identifies $\eta=1-c$ as the expiry probability.
+
+To pass from stream trials to actual selections we use the Poisson
+insertion identity (the Mecke formula, also used in
+\cite[Lemma 2.3]{iid}). Sum a nonnegative measurable function of a
+point and the configuration left after its removal over all stream
+points. The expected sum equals the integral against $dt\,\nu(dx)$
+of the expected function for a trial $(t,x)$ and the unchanged
+configuration. To see this, restrict the sum to a band $E$ of
+finite measure. Condition on the independent configuration outside
+$E$ and on the Poisson count $N_E$ inside. Given the count, the
+points are independent and identically distributed. For $k\ge1$,
+the $k$ choices of a point give the factor
+$k\PP(N_E=k)=\nu(E)\PP(N_E=k-1)$, as required for insertion.
+Sum over disjoint bands covering the positive amounts.
+
+\begin{lemma}[Minimization over offer laws and calibration]\label{lem:cal}
+In an extremal game with $J>0$, for each label $i$ and all $x\ge0$,
+\begin{equation}\label{at:priors}
+ G_i(x)\ge g_i^{\min}=\int G_i\,d\mathcal P_i,\qquad
+ G_i(x)=g_i^{\min}\quad (x\in\supp\mathcal P_i).
+\end{equation}
+The minimum $g_i^{\min}$ is nonpositive, with equality if
+$0\in\supp\mathcal P_i$.
+For the stream, $G_0\ge0$ with equality on the positive support of
+$\nu$. At every positive support point $x$ of the indicated source,
+\begin{equation}\label{at:cal}
+       R_i(x)=c\,\PP(M_{-i}<x)=c\,\PP(M_{-i}\le x).
+\end{equation}
+The maximum is positive and unique almost surely. For each source
+and each measurable set of amounts, the probability of selecting
+an offer from that source in the set is $c$ times the probability
+that the winning offer comes from that source and lies in the set.
+In particular,
+\begin{equation}\label{at:expiry}
+                   \PP(\text{expiry})=\eta,\qquad \E\tau=c .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Each variation in Lemma~\ref{at:variation} preserves boundedness
+and finite expected counts above every positive cutoff. Thus
+Proposition~\ref{at:universal} keeps $V-cP$ nonnegative, starting
+from zero. For a label, testing with $\mathcal P'=\delta_x$ gives
+$G_i(x)-\int G_i\,d\mathcal P_i\ge0$. This difference integrates
+to zero against $\mathcal P_i$, hence vanishes on the support by
+continuity. Since $G_i(0)=0$, this proves \eqref{at:priors} and
+the assertions about $g_i^{\min}$.
+
+Adding a point mass at any positive mark gives $G_0\ge0$, with
+$G_0(0)=0$ directly. For a positive support point $x$ of $\nu$,
+remove a fraction of the finite measure $\nu|_{(x/2,\infty)}$.
+This gives $\int_{(x/2,\infty)} G_0\,d\nu\le0$, so $G_0$ vanishes
+almost everywhere there and hence at $x$ by continuity.
+
+At any positive minimizing amount $x$, the online gain has
+derivative $R_i(x)$. For the prophet's gain the right difference
+quotients converge under the expectation to $\ind_{\{M_{-i}\le x\}}$
+and the left ones to $\ind_{\{M_{-i}<x\}}$, both bounded by one.
+The right derivative of $G_i$ is nonnegative and the left derivative
+nonpositive, so \eqref{at:G} gives
+\[
+    c\,\PP(M_{-i}\le x)\le R_i(x)\le c\,\PP(M_{-i}<x).
+\]
+Since the outer probabilities are ordered the other way, equality
+holds throughout. Thus \eqref{at:cal} excludes an atom of the rival
+maximum at the support point, even when the source has no atom
+there. Conditioning on each label amount and using insertion for
+stream points excludes all positive ties at the maximum.
+
+At zero, $G_0$ also has a minimum. Since $W_0(t)\ge J(1-t)>0$
+for $t<1$, bounded convergence in \eqref{at:A} gives $A_0'(0+)=0$.
+Thus $0\le G_0'(0+)=-c\,\PP(M=0)$, so $M>0$ almost surely.
+
+Integrate \eqref{at:cal} over any measurable set of positive amounts
+against the source's law or intensity. By the independent clocks
+and insertion, the left side gives the probability of selection
+from this set and source. The right side gives $c$ times the
+corresponding probability of winning. The identity extends to zero
+since the maximum is positive and the price with $s>0$ left is
+at least $Js>0$.
+
+There is exactly one winner almost surely. Summing over the sources
+therefore gives selection probability $c$, hence expiry probability
+$\eta$. Weighting by the amount gives $\E Y=c\,\E M$. Substituting
+into $\E Y+J\E\tau=c(\E M+J)$ yields $\E\tau=c$ because $J>0$.
+\end{proof}
+
+\begin{remark}\label{rem:moveamount}
+We will also use \eqref{at:trialbounds} for finite changes.
+Replacing the entire law of one label gives
+\[
+        \widetilde V-V\ge\int A_i\,d(\mathcal P'-\mathcal P_i),
+\]
+since $\widetilde W_i=W_i$ and we may take $\epsilon=1$.
+For a stream addition $\epsilon\sigma$, the same comparison gives
+$0\le\widetilde V-V\le\epsilon\int x\,\sigma(dx)$. Thus the value
+is Lipschitz along an interpolation of the stream intensity.
+\end{remark}
+
+\subsection{Selection near expiry and summability}
+
+A small offer $x$ can be taken only near expiry, since waiting
+earns $Js$ with $s$ units left. Paths that expire give a lower
+bound on the probability that the player is still active when
+the price falls below $x$. By calibration, at a support point this
+also bounds from below the chance that \emph{all} rivals fall
+below $x$. Independence will then give an upper bound on the
+expected number of large rivals.
+
+\begin{lemma}[Selection probabilities and the sum of the means]\label{at:delete}
+In an extremal game with $J>0$, we have $R_i(x)\ge R_0(x)>0$
+for all $x>0$. For every label with $\PP(X_i>0)>0$,
+\begin{equation}\label{at:strict}
+          \operatorname{ess\,sup}X_i<v_{-i}(1),
+\end{equation}
+where $v_{-i}(s)$ is the continuation value with all labels
+except $i$ pending and $s$ units of time left.
+For the extremal game of Proposition~\ref{at:compactprop}, in addition,
+\begin{equation}\label{at:summable}
+       \sum_i\E X_i+\int x\,\nu(dx)=\int_0^B \bar\mu(x)\,dx<\infty .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Without conditioning on survival, the expected number of offers
+above $z$ after time $1-s$ is $s\bar\mu(z)$. Bounding the future
+maximum by $z$ plus $B$ times this count gives
+\[
+              \E W_0(1-s)\le Js+z+B s \bar\mu(z)
+\]
+for each $z>0$. With $z=\eta x/4$ and
+$s<\eta x/[4(J+B \bar\mu(z))]$, Markov's inequality gives
+$\PP(W_0(1-s)\ge x)\le\eta/2$. By \eqref{at:expiry}, paths
+that expire have probability $\eta$. All reach the trial, so
+even after excluding every path with price at least $x$ there
+remains probability at least $\eta/2$ of taking $x$.
+Integrating over these times gives
+\begin{equation}\label{at:eligible}
+ R_i(x)\ge R_0(x)\ge\frac{\eta}{2}
+     \min\left(1,\frac{\eta x}{4(J+B \bar\mu(\eta x/4))}\right)>0 .
+\end{equation}
+Since $A_0(0)=0$ and $A_0'=R_0$ on $(0,\infty)$, the mean value
+theorem gives $A_0(x)>0$ for $x>0$.
+
+Each label $i$ with a positive chance of success therefore has
+positive probability of selection. Withholding such a label
+strictly increases the mean time spent playing. Indeed, write
+$U_i$ for its clock and $\tau_i$ for the stopping time when it
+is withheld, with $\tau_i=1$ on expiry. Thus
+$H_i(t)=\ind_{\{\tau_i\ge t\}}$. Withholding $i$ can only enlarge
+the pending set at each common offer, so $\tau_i\ge\tau$.
+
+On paths where $i$ is selected, the rule with $i$ withheld is
+still active at $U_i$, and almost surely no other clock rings
+there. Until $(1+U_i)/2$ only finitely many offers can beat the
+running reward for waiting to expiry. Thus $\tau_i>U_i$ on
+these paths almost surely, giving $\E\tau_i>\E\tau=c$.
+
+For $0<t<1$, the pending set $S$ after a trial of $i$ excludes
+$i$. Adding the other labels back and then increasing the remaining
+time gives
+\[
+ W_i(t)=v_S(1-t)\le v_{-i}(1-t)<v_{-i}(1),
+\]
+where the strict inequality is Lemma~\ref{lem:slope}. Thus, for
+$x\ge v_{-i}(1)$,
+$R_i(x)=\E\int_0^1 H_i(t)\,dt=\E\tau_i>c$.
+This contradicts calibration at any positive support point in this
+range. The upper support endpoint is itself such a point if it lies
+in the range, proving \eqref{at:strict}.
+
+To prove summability in the game of Proposition~\ref{at:compactprop},
+we convert the lower bound on $R_0(x)$ into an upper bound on
+$\bar\mu(x)$. The level $x$ need not be a support point. Instead
+take any support point $y>x$ of any source $i$. Monotonicity and
+calibration give
+\[
+ R_0(x)\le R_i(y)=c\,\PP(M_{-i}<y)
+          \le c\exp\bigl(1-\mu([y,\infty))\bigr).
+\]
+Indeed, every rival must be strictly below $y$. For the stream use
+the Poisson void probability on $[y,\infty)$, and for a rival label
+use $1-u\le e^{-u}$ with $u=\PP(X_k\ge y)$. Omitting one label
+reduces the expected count by at most one.
+
+The union of the positive supports of the sources carries all of
+$\mu$. If there are supported levels above $x$, take the least one
+or a sequence decreasing to their infimum if there is no least one.
+The closed tails at these levels exhaust $(x,\infty)$ up to a
+$\mu$-null set. For $0<x\le1$, using $J\le c$, $B=c$ and $c<1$
+in \eqref{at:eligible} gives
+\[
+ R_0(x)\ge\frac{\eta^2 x}{8(1+\bar\mu(\eta x/4))}.
+\]
+Taking logarithms in the closed-tail bound and passing to the
+limit therefore gives
+\[
+ \bar\mu(x)\le 1+\log(8/\eta^2)+\log(1/x)+\log(1+\bar\mu(\eta x/4)).
+\]
+This also holds when the tail is empty. Now \eqref{at:rough}
+gives $\bar\mu(x)=O(1+\log^2(1/x))$, which is integrable near zero.
+Integrating the tails and applying Tonelli's theorem gives
+\eqref{at:summable}. The integral is unchanged for any larger
+choice of $B$.
+\end{proof}
+
+\subsection{The cost of small offers}
+
+In the game of Proposition~\ref{at:compactprop}, we will restore
+small offers one source at a time, using Remark~\ref{rem:moveamount}
+for each label and Lemma~\ref{at:variation} for the stream. We
+need an estimate uniform in the source and in the changes already made.
+
+An amount $y$ can be taken only with $s\le y/J$ units left.
+By summability, with high probability the pending labels then
+contribute little to the price compared with $s$. We estimate
+the price using only the stream and running reward, and separately
+estimate the probability of reaching the trial.
+
+Write $\alpha_i=\E H_i(1)$ for the probability of expiry when label
+$i$ is withheld. We have $\alpha_i\ge\eta$ and $\alpha_0=\eta$.
+Put
+\[
+                        K_0=J+\int x\,\nu(dx)>0 .
+\]
+
+\begin{lemma}[Uniform estimate at small amounts]\label{at:small}
+Let $b\downarrow0$. Keep the restriction of each label's law to
+$(b,\infty)$ fixed and allow its remaining mass to be distributed
+arbitrarily on $[0,b]$.
+Assume that a single function $\omega(b)\to0$ bounds
+$\sum_i \E[X_i^{\rm new}\ind_{\{X_i^{\rm new}\le b\}}]$ for
+every allowed change. The stream at or below $b$ may
+also be thinned by any mark-dependent factor. Uniformly over these
+changes, all sources $i$, and $0<y\le b$,
+\begin{equation}\label{at:smallA}
+ R_i^{\rm new}(y)=\left(\frac{\alpha_i}{K_0}+o(1)\right)y,\qquad
+ A_i^{\rm new}(y)=\left(\frac{\alpha_i}{2K_0}+o(1)\right)y^2 .
+\end{equation}
+The constants $\alpha_i$ and $K_0$ are from the unchanged game.
+\end{lemma}
+
+\begin{proof}
+We first estimate the price without conditioning on survival.
+For each fixed $\epsilon>0$ we show
+\begin{equation}\label{at:localvalue}
+ \sup_{\rm changes}\ \sup_i\ \sup_{0<s\le b/J}
+ \PP\!\left(\left|W_i^{\rm new}(1-s)/s-K_0\right|>\epsilon\right)
+ \longrightarrow0 .
+\end{equation}
+For a lower bound the player can ignore all labels and use just
+the stream above a fixed $h>0$. Write $q(s)$ for the value with
+this stream and no labels. The running reward plus the expected
+sum of all future marks gives $0\le q(s)\le sK_0$. By \eqref{at:flow},
+\[
+ q'(s)=J+\int_{(h,\infty)}\pos{x-q(s)}\,\nu(dx)
+      \longrightarrow J+\int_{(h,\infty)}x\,\nu(dx)
+      \qquad(s\downarrow0).
+\]
+By the mean value theorem $q(s)/s$ has the same limit. Choose $h$
+so that the omitted stream mean is below $\epsilon/4$, using
+\eqref{at:summable}. For sufficiently small $b<h$, every changed
+game retains this stream, so $W_i^{\rm new}(1-s)\ge q(s)\ge
+s(K_0-\epsilon/2)$ throughout $0<s\le b/J$.
+
+For the upper bound we may add all pending label means to $sK_0$.
+Their sum need not be small compared with $s$ in expectation.
+Instead, fix $\delta>0$ and use \eqref{at:summable} to choose a
+finite set $I_\delta$ of labels leaving total original mean at most
+$\delta$ outside it. The probability that any label in $I_\delta$
+is pending is at most $s|I_\delta|$. The remaining pending means
+have expected sum at most $s(\delta+\omega(b))$, allowing for all
+changes below the cutoff. Markov's inequality at threshold
+$s\epsilon/2$ now bounds the probability in \eqref{at:localvalue} by
+\[
+ s|I_\delta|+\frac{2(\delta+\omega(b))}{\epsilon}
+ \ \le\ b|I_\delta|/J+\frac{2(\delta+\omega(b))}{\epsilon}.
+\]
+Omitting any one label can only decrease these bounds. With
+$\epsilon$ fixed, first send $b\downarrow0$, then $\delta\downarrow0$.
+
+Next, we show in the same range that
+\begin{equation}\label{at:localsurv}
+                    \E H_i^{\rm new}(1-s)=\alpha_i+o(1).
+\end{equation}
+To prove uniformity, consider any sequence $b\downarrow0$ and
+allow the changes, the withheld source $i$ and $s\in(0,b/J]$ to
+vary along it. Fix $h>0$ and $k$. Once $b<h$, truncating both
+games at $h$ and the first $k$ labels gives identical laws.
+By \eqref{at:cut} the error in either continuation value is at most
+\[
+             h+\sum_{j>k}\E X_j+\omega(b).
+\]
+Here the extra term covers all new low label outcomes. By
+\eqref{at:summable} we can make the bound arbitrarily small,
+uniformly over pending sets and remaining times.
+
+Uniform convergence of prices alone need not control decisions
+all the way to expiry, where the lower bound $J(1-t)$ vanishes.
+To compare survival, use the same truncated observations in both
+games, with the full prices of each. Keep every label clock,
+setting omitted label amounts to zero. This preserves the pending
+sets at the retained offers. An omitted amount $x$ can affect
+survival only at times $t$ with $x>J(1-t)$, an interval of length
+at most $x/J$. For the first $k$ labels and the stream we omit
+only $x\le h$, so $\min(x,h)/J$ bounds this length for each
+omitted offer. Summing over labels and bounding the probability of
+a stream point in this region by its expected count gives, in each
+game, an error in survival probability at most
+\[
+   \frac1J\left(\sum_{j>k}\E X_j+
+     \sum_{j\le k}\E\min(X_j,h)+\int\min(x,h)\,\nu(dx)+\omega(b)\right).
+\]
+This bound holds for every withheld source. The first three
+terms use the original laws, since all increases in low label
+means together cost at most $\omega(b)$ and the stream only thins.
+
+For fixed $k,h$ the common observations contain only finitely
+many positive offers almost surely. Fix one such offer. Its gap
+from the original price is nonzero almost surely for every choice
+of withheld source leaving it present, by countability and absence
+of ties. We need the absolute gaps to be bounded away from zero
+even when the withheld label varies. As its index tends to infinity,
+the price tends to that with no label withheld. Indeed, withholding
+a label beyond a finite truncation has no effect on the truncated
+value, and \eqref{at:cut} is uniform. The limiting gap is also
+nonzero, giving the required positive lower bound.
+
+Consequently, along our sequence, almost surely all retained
+decisions eventually agree for every withheld source. All retained
+positive offers also precede $1-b/J$ eventually. On these
+observations survival to $1-s$ in the changed game then agrees
+with expiry in the original game. Bounded convergence gives a
+vanishing difference of probabilities. In the bound for omitted
+offers the remaining terms vanish as $k\to\infty$ and $h\downarrow0$
+by dominated convergence and \eqref{at:summable}. This proves
+\eqref{at:localsurv} uniformly, since any failure of uniformity
+would give a sequence with the difference bounded away from zero.
+
+For $0<y\le b$, the integrand in \eqref{at:R} vanishes unless $s\le y/J$.
+Fix $0<\epsilon<K_0$. By \eqref{at:localvalue}, for each $s$ in
+this interval, outside an event of uniformly vanishing probability,
+\[
+ \ind_{\{s<y/(K_0+\epsilon)\}}
+ \le \ind_{\{W_i^{\rm new}(1-s)<y\}}
+ \le \ind_{\{s<y/(K_0-\epsilon)\}} .
+\]
+Multiply by $H_i^{\rm new}(1-s)$ and integrate in expectation.
+The exceptional events cost only $o(y)$, since the interval has
+length $y/J$ and survival is an indicator. This avoids any
+independence assumption between survival and the price. The
+lower interval has length $y/(K_0+\epsilon)$ since $K_0\ge J$.
+For the upper bound we may use the full length $y/(K_0-\epsilon)$
+even if it exceeds $y/J$. Thus \eqref{at:localsurv} gives
+\[
+ \frac{\alpha_i}{K_0+\epsilon}-o(1)
+ \le \frac{R_i^{\rm new}(y)}{y}
+ \le \frac{\alpha_i}{K_0-\epsilon}+o(1).
+\]
+Let $\epsilon\downarrow0$ to obtain the first estimate in
+\eqref{at:smallA}. By Cauchy's mean value theorem applied to
+$A_i^{\rm new}(x)$ and $x^2$ on $[0,y]$, for some $0<z<y$,
+\[
+        \frac{A_i^{\rm new}(y)}{y^2}=\frac{R_i^{\rm new}(z)}{2z}.
+\]
+Uniformity of the first estimate gives the second.
+\end{proof}
+
+\subsection{Why the maximum has a positive floor}
+
+\begin{proposition}[A positive lower bound for the maximum]\label{at:floor}
+The game of Proposition~\ref{at:compactprop} satisfies
+$\operatorname{ess\,inf}M>0$.
+\end{proposition}
+
+\begin{proof}
+Suppose $\operatorname{ess\,inf}M=0$. Write
+\[
+  p(x)=\PP(M\le x),\qquad m(x)=\E[M\ind_{\{M\le x\}}].
+\]
+Thus $p(x)>0$ for every $x>0$. After suppressing all amounts at
+most $b$, we can either restore the original offers or pay $b$
+on the low outcomes of just one label. The second choice guarantees
+the prophet at least $b$. At a small support level $b$, the gain
+to the player will be so small that extremality forces the
+conditional mean $m(b)/p(b)$ to be close to $b$. We then find
+a rival offer that puts too much probability at or below $3b/4$
+for this to hold.
+
+For a label $i$, put $F_i(x)=\PP(X_i\le x)$, and put $F_0(x)=1$
+for the stream. For each source $i$ define
+\[
+ L_i(x)=\PP(M_{-i}\le x),\qquad w_i(x)=\alpha_i F_i(x).
+\]
+Independence gives $p(x)=F_i(x)L_i(x)$. Since $X_i\le M$, every
+label must have zero in its support. Thus $G_i$ has minimum zero
+for every source, and Lemma~\ref{lem:cal} gives
+\[
+ A_i(x)\ge c\,\E\pos{x-M_{-i}}
+\]
+for every source and $x>0$, with equality on its positive support.
+
+To compare the cost of paying $b$ on one label with the cost
+for the stream, we need a label $k$ with $\alpha_k\le1.00001\eta$.
+If there are finitely many labels, append a label paying zero.
+Its independent clock can be ignored or simulated, so $V$ and $P$
+are unchanged. The same holds for all continuation values, so
+withholding it gives $\alpha_k=\eta$. The extra label leaves
+the count function and maximum unchanged. We use it only in
+this proof.
+For infinitely many labels, $\alpha_k\to\eta$ as $k\to\infty$.
+Indeed, withholding a label preserves expiry on every path that
+expires. On a path that stops, fix the accepted offer. For all
+sufficiently large $k$ it is still present, and keeping $k$ pending
+changes its price by a quantity tending to zero, by the uniform
+truncation bound \eqref{at:cut}. The offer still strictly
+beats its price, so the path cannot expire. Bounded convergence
+proves the claim.
+
+Only one label can acquire a larger low outcome than in the
+original game. Thus the sum of the means of label outcomes
+at most $b$ is bounded by $b+\sum_i\E[X_i\ind_{\{X_i\le b\}}]$,
+which tends to zero by \eqref{at:summable}. Since $\alpha_i\ge\eta>0$,
+Lemma~\ref{at:small} lets us take $b$ so small that throughout
+these changes, including the original game,
+\[
+ \frac{K_0 R_i^{\rm new}(x)}{\alpha_i x},\quad
+ \frac{2K_0 A_i^{\rm new}(x)}{\alpha_i x^2}
+       \ \in [0.99999,1.00001]\qquad(0<x\le b).
+\]
+At a support point $x\in(0,b]$ of source $i$, multiplying
+\eqref{at:cal} by $K_0 F_i(x)$ now gives
+\begin{equation}\label{at:weight}
+ 0.99999\,w_i(x)x\le cK_0 p(x)\le 1.00001\,w_i(x)x .
+\end{equation}
+
+\emph{Restoring the low offers.}
+Turn all label amounts at most $b$ into zeros and remove the stream
+on $(0,b]$. Write $V_b$ for the resulting online value. We claim
+\begin{equation}\label{at:restore}
+             2(V-V_b)\ge 0.99997\,c\,m(b).
+\end{equation}
+The factor two comes from comparing the quadratic gain with
+the linear selection probability. The preceding bounds give
+\[
+       2A_i^{\rm new}(x)\ge 0.99997\,x R_i(x)
+                  \qquad(0\le x\le b),
+\]
+where $R_i$ is always from the original game, even during
+restoration. This lets us add the contributions of different
+sources using a single selection rule.
+
+First restore the stream on a band $(h,b]$ of finite measure,
+$0<h<b$, multiplying its intensity there by $t$ as $t$ increases
+from zero to one. By \eqref{at:trialbounds} the value is Lipschitz
+in $t$ with constant $\int_{(h,b]}x\,\nu(dx)$. Lemma~\ref{at:variation}
+gives, for $t<1$, twice its right derivative as
+\[
+ 2\int_{(h,b]} A_0^{\rm new}(x)\,\nu(dx)
+ \ge 0.99997\int_{(h,b]}xR_0(x)\,\nu(dx).
+\]
+This constant lower bound also holds for twice the total increase,
+by the mean value inequality for right derivatives.
+
+Next restore the labels one by one. Changing a label law does not
+affect the rejection price after that label arrives. Apply the
+lower bound in \eqref{at:trialbounds} with $\epsilon=1$.
+Since $A_i^{\rm new}(0)=0$, twice the increase on
+restoring label $i$ is at least
+\[
+  2\int_{[0,b]} A_i^{\rm new}(x)\,\mathcal P_i(dx)
+  \ge 0.99997\int_{[0,b]} xR_i(x)\,\mathcal P_i(dx),
+\]
+with $A_i^{\rm new}$ evaluated just before this restoration.
+Restore the first $n$ labels (all of them if fewer) and take
+$h\downarrow0$ as $n\to\infty$. The restored and original games
+agree on the truncation with cutoff $h$ and the first $n$ labels.
+By \eqref{at:cut} the error in either value is at most
+$h+\sum_{i>n}\E X_i$, which tends to zero by \eqref{at:summable}.
+On the right, monotone convergence gives the sum of the integrals
+of $xR_i(x)$ up to $b$ against the original laws and intensity,
+times $0.99997$. As in Lemma~\ref{lem:cal}, the sum before this
+factor is $\E[Y\ind_{\{Y\le b\}}]=c\,m(b)$, proving \eqref{at:restore}.
+
+\emph{Paying $b$ on one label.}
+Start instead from the game of value $V_b$ and pay $b$ on
+label $k$ whenever its original amount was at most $b$. The
+maximum is now $\max(M,b)$, so the benchmark exceeds the original
+$P$ by $bp(b)-m(b)$. Write $V_k$ for the new value. We need an
+upper bound on the increase from $V_b$. Apply the lower bound in
+\eqref{at:trialbounds} in reverse, moving the mass $F_k(b)$ back
+from $b$ to zero. With $A_k^{\rm new}$ from the game of value
+$V_k$, this gives
+\[
+  2K_0(V_k-V_b)\le 2K_0 F_k(b)A_k^{\rm new}(b)
+                    \le 1.00001\,w_k(b)b^2 .
+\]
+By Proposition~\ref{at:universal} and extremality,
+$V_k\ge V+c(bp(b)-m(b))$. Thus $V_k-V_b$ must cover both the
+cost $V-V_b$ of restoration and $c$ times the prophet's additional
+gain. For any source $i$ we can arrange $w_k(b)\le1.00001\,w_i(b)$.
+Take $k=i$ for a label. For the stream, $w_0(b)=\eta$ and we
+use the label found above. Combining with \eqref{at:restore}
+gives, for every $i$,
+\begin{equation}\label{at:comparelow}
+  2cK_0 bp(b)\le 1.00003\bigl(cK_0 m(b)+w_i(b)b^2\bigr).
+\end{equation}
+Since $m(b)\le bp(b)$, this forces
+$w_i(b)b^2\ge0.9999\,cK_0 bp(b)$ even for sources that do not
+have $b$ in their support.
+
+Now choose $b$ in the positive support of some source $j$.
+Such levels are arbitrarily small since $M>0$ almost surely,
+$p(x)>0$ for $x>0$, and the maximum is attained almost surely
+at a support point. With $i=j$, \eqref{at:weight} bounds
+$w_j(b)b$ above by $cK_0p(b)/0.99999$. Thus \eqref{at:comparelow}
+implies
+\begin{equation}\label{at:gap}
+ m(b)\ge (2/1.00003-1/0.99999)\,bp(b)>0.9998\,bp(b).
+\end{equation}
+
+\emph{A rival at a lower level.}
+To contradict \eqref{at:gap} we need a lower bound on $p(y)$
+for some $y\le3b/4$. We first locate a rival support point there
+using the gains of source $j$. Put $T=M_{-j}$ and $L=L_j$. At $b$
+we have $A_j(b)=c\,\E\pos{b-T}$ and $R_j(b)=cL(b)$.
+At $b/4$ we still have $A_j(b/4)\ge c\,\E\pos{b/4-T}$.
+Dividing the small-offer bounds for these two gains by the bound
+for $R_j(b)$ gives
+\[
+ \E\pos{b-T}\ge0.49\,bL(b),\qquad
+ \E\pos{b/4-T}\le0.033\,bL(b).
+\]
+The first expectation is at most
+$(b/4)L(b)+(3b/4)L(3b/4)$, and the second is at least
+$(b/8)L(b/8)$. Hence
+\[
+ L(b/8)\le0.3L(b)<L(3b/4).
+\]
+We need a rival support point $y\in[b/8,3b/4]$ with
+$L(y)\ge0.05L(b)$. If none existed, then almost surely on
+$\{T\le3b/4\}$ we would have $L(T)\le0.3L(b)$. Indeed, this
+follows from the first inequality above when $T\le b/8$, and
+otherwise local finiteness ensures that $T$ is attained at a
+rival support point almost surely. Yet $\PP(L(T)\le r)\le r$
+even with atoms. The set of $t$ with $L(t)\le r$ is an initial
+interval. If nonempty, it is the union of an increasing sequence
+of intervals $(-\infty,t]$ of probability at most $r$. Taking
+$r=0.3L(b)$ would contradict $L(3b/4)>r$. Fix such a $y$ and a
+rival source $i$ supporting it.
+
+If $i$ is a label, independence factors $L$ as $F_i$ times the
+distribution function of the remaining rivals. This second factor
+is nondecreasing, so $F_i(y)\ge0.05F_i(b)$. This also holds for
+the stream since $F_0=1$. Applying \eqref{at:weight} at $y$ and
+the lower bound following \eqref{at:comparelow} at $b$, we obtain
+\[
+ cK_0 p(y)\ge0.99999\,w_i(y)y
+ \ge 0.99999\cdot0.05\,w_i(b)b/8
+ >0.006\,cK_0p(b).
+\]
+But $bp(b)-m(b)\ge(b-y)p(y)\ge(b/4)p(y)$, contradicting
+\eqref{at:gap}.
+\end{proof}
+
+\subsection{The distinguished label}
+
+\begin{theorem}[Normalized extremal game]\label{thm:attain}
+There exists a game with unit running reward rate, a finite expected
+number $\mu((0,\infty))$ of positive offers, and all regular amounts
+bounded by $V$, satisfying
+\[
+       V=cP,\qquad P=1+\E M,\qquad
+       \E\tau=c,\qquad \PP(\text{expiry})=1-c .
+\]
+Exactly one label has an almost surely positive amount, which we
+denote by $D$. Call the other labels and the stream \emph{ordinary},
+and write $O$ for their maximum, zero in their absence.
+There are numbers $0<d<a$ such that
+\[
+ \begin{gathered}
+    q=\PP(O=0)\in(0,1),\qquad
+    a=\inf\{\text{positive ordinary support levels}\},\\
+    p=\PP(D=d)>0,\qquad
+    \PP\bigl(D\in\{d\}\cup(a,V]\bigr)=1 .
+ \end{gathered}
+\]
+We also use $D$ as the index of the distinguished offer, as in
+$A_D$. The maximum is unique almost surely, the minimization and
+selection identities of Lemma~\ref{lem:cal} hold, and every label
+with positive success probability satisfies \eqref{at:strict}.
+The minimum of $G_i$ is zero for every ordinary source. If finite
+games with at most $n_0$ offers have ratios approaching the original
+infimum, this extremal game can be chosen with at most $n_0$ labels
+and no stream.
+\end{theorem}
+
+\begin{proof}
+Write $d_0=\operatorname{ess\,inf}M>0$ as in
+Proposition~\ref{at:floor}. For each $0<x<d_0$, some individual
+label must exceed $x$ almost surely. Indeed, for any $x>0$ the
+stream has positive probability of no amount above $x$, and the
+probabilities $r_i=\PP(X_i>x)$ have finite sum. If every $r_i<1$,
+then $\prod_i(1-r_i)>0$, since $-\log(1-r_i)\le2r_i$ for
+$r_i\le1/2$ and only finitely many $r_i$ exceed $1/2$. Independence
+would then give $\PP(M\le x)>0$.
+
+The label could depend on $x$, but only finitely many labels
+exceed $d_0/2$ almost surely. Among these choose $D$ with largest
+essential infimum.
+For any $x>\operatorname{ess\,inf}D$, every label has positive
+probability of paying at most $x$, so $\PP(M\le x)>0$ by the same
+argument. Since $D\le M$, it follows that
+$\operatorname{ess\,inf}D=d_0$.
+
+The other sources must pay strictly more than $d_0$ whenever
+they succeed. Indeed, at a positive support point $x$ of any
+such source, the rival maximum includes $D$. Lemma~\ref{lem:cal}
+gives $G_i(x)=g_i^{\min}\le0$ for a label and $G_0(x)=0$ for the
+stream. Combining with \eqref{at:eligible} gives
+\[
+            0<A_0(x)\le A_i(x)\le c\pos{x-d_0}.
+\]
+Thus $x>d_0$, and monotonicity of $A_0$ gives the uniform bound
+$x\ge d_0+A_0(d_0)/c>d_0$. A second always-positive label would
+force the same lower bound on $M$, contradicting the definition
+of $d_0$.
+
+The expected number of positive ordinary offers is therefore at
+most $\bar\mu(d_0)<\infty$, and $D$ adds just one. The ordinary
+labels' success probabilities are all below one and have finite
+sum. As above, their failure probabilities have positive product.
+The stream also has positive probability of no arrivals, so
+independence gives $q>0$.
+
+By Proposition~\ref{at:compactprop}, $J\ge1-c>0$. Scale all amounts
+and the running reward rate by $1/J$. The benchmark scales by
+the same factor. For the online value, first keep finitely many
+labels and the full stream, which now has finite rate. Dividing
+the rewards and continuation values by $J$ divides every term
+of \eqref{at:flow} by $J$. Relabeling only permutes the pending
+sets.
+
+To see that the scaled functions are the new values, compare
+the two solutions by induction on $|S|$. Once they agree on all
+smaller sets, their difference $e_S$ satisfies
+\[
+ (s^{|S|}e_S(s))'=s^{|S|}Q_S(s),
+\]
+where $Q_S$ is the difference of the stream gains at the two
+values. Since the gain is nonincreasing in the price, $e_S Q_S\le0$.
+Thus $(s^{|S|}e_S(s))^2$ is nonincreasing. It tends to zero at
+zero by boundedness for nonempty $S$, and for $S=\varnothing$
+both solutions tend to zero. This proves equality. Letting the
+finite lists increase to all labels gives the scaling of $V$ by
+\eqref{at:cut}, since the error from omitted labels tends to zero.
+Thus the game remains extremal, with unit rate and all amounts
+bounded by the new online value $V$.
+
+If $q=1$, only $D$ can pay a positive amount. Accept $D$ if its
+clock rings after time $0.27$, and otherwise wait to expiry. In
+the latter case the running reward is one. Averaging over the
+clock gives
+\[
+ V\ge 0.27+\int_{0.27}^1(t+\E D)\,dt
+   =0.73355+0.73\,\E D>0.723(1+\E D)=0.723P,
+\]
+contradicting Lemma~\ref{lem:half}. Hence $q<1$ and $a$ is defined.
+
+\emph{Making the lower part of $D$ a single atom.}
+Using the original units for $d_0$, $A_0(d_0)$, and $J$, our two
+bounds in the new units read
+\[
+ \operatorname{ess\,inf}D=\frac{d_0}{J}
+ <\frac{d_0+A_0(d_0)/c}{J}\le a .
+\]
+Thus $\PP(D<a)>0$. Replace $D$ on $\{D\le a\}$ by the conditional
+mean $d=\E[D\mid D\le a]$. We have $0<d<a$, and the new amount has
+an atom of mass $\PP(D\le a)>0$ at $d$.
+
+The prophet's gain $\E\pos{x-O}=qx$ is linear on $[0,a]$, since
+$O$ is zero or at least $a$. Thus replacing the low amounts by
+their mean leaves the benchmark unchanged. The player's gain at
+a fixed price $w$ is convex in the amount. Jensen's inequality gives
+\[
+ \PP(D\le a)\pos{d-w}
+    \le \E[\pos{D-w}\ind_{\{D\le a\}}].
+\]
+Hence the lower bound in \eqref{at:trialbounds} with $\epsilon=1$,
+applied from the modified law back to the original, is nonnegative.
+The replacement cannot raise $V$, so Proposition~\ref{at:universal}
+forces equality.
+
+Lemmas~\ref{lem:cal} and~\ref{at:delete} now apply
+to the modified game. Each ordinary label has $\PP(X_i=0)\ge q>0$,
+so \eqref{at:priors} gives $g_i^{\min}=G_i(0)=0$. For the stream,
+$G_0\ge0$ and $G_0(0)=0$. If the approximating games have at most
+$n_0$ offers each, start with the corresponding game of
+Proposition~\ref{at:compactprop}. The scaling, relabeling and
+replacement preserve its bound of $n_0$ labels and its zero
+stream measure.
+\end{proof}

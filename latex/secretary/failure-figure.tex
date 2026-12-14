@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=10.4cm,y=2.58cm,font=\small]
+\draw[->,thin] (0,0)--(1.04,0) node[below left,yshift=-12pt]{elapsed time};
+\draw[->,thin] (0,0)--(0,1.66) node[right]{continuation value};
+\draw[thin,dashed,rustink] (0,.85)--(1,.85) node[right]{$0.85$};
+\draw[thin,densely dotted] (.45,0)--(.45,1.1125);
+\draw[blueink,line width=1.2pt] (0,1.45)--(.45,1.1125);
+\draw[tealink,line width=1.2pt] (.45,.55)--(1,0);
+\draw[blueink,fill=white] (.45,1.1125) circle[radius=2pt];
+\fill[tealink] (.45,.55) circle[radius=2pt];
+\node[above,blueink] at (.25,1.36) {other label pending};
+\node[right,tealink] at (.552,.55) {other label failed};
+\draw[->,thin] (.576,1.30) node[above right]{zero observed} -- (.453,1.128);
+\foreach \x/\lab in {0/0,.45/0.45,1/1}{\draw (\x,0)--(\x,-.035) node[below]{$\lab$};}
+\foreach \y/\lab in {.55/0.55,.85/0.85,1.45/1.45}{\draw (0,\y)--(-.008,\y) node[left]{$\lab$};}
+\end{tikzpicture}

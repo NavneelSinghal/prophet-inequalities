@@ -1,0 +1,1422 @@
+\section{Why the distinguished amount is constant}\label{ran:setting}
+
+The distinguished offer wins whenever every ordinary source fails.
+By Corollary~\ref{cap:remaining}, this happens with probability
+greater than $1/2$. We show that the distinguished offer can win
+only in this way.
+
+\begin{lemma}[Constancy of the distinguished offer]\label{lem:ranbase}
+In the normalized extremal game, $D=d$ almost surely.
+\end{lemma}
+
+Let $c_+$ be the higher target in Theorem~\ref{thm:windows}.
+The same theorem gives $c\ge0.72$. Every restricted game is
+admissible, so $c\le C<c_+$ by Proposition~\ref{thm:restricted}.
+Together with Lemma~\ref{lem:moment}, this gives
+\[
+  0.72\le c\le c_+:=0.72263539,\qquad
+  0.04<\lambda<0.65,\qquad 1.3606<V<1.93 .
+\]
+Recall from Theorem~\ref{thm:attain} that the ordinary maximum
+$O$ vanishes with probability $q=e^{-\lambda}$ and otherwise lies
+in $[a,V]$, where $a$ is the infimum of the positive ordinary
+support. The distinguished offer $D$ attains its minimum $d<a$
+with probability $p>0$. All its other values lie strictly above $a$
+almost surely. Write
+\[
+ b=\max\supp D,\qquad \bar d=\E D,\qquad w=1-q,\qquad
+ F_O(x)=\PP(O\le x),\qquad M_o=\E O.
+\]
+By Corollary~\ref{cap:remaining}, $q>0.52205$, so $w<1/2$ and
+$M_o\le wV<1$. Suppose for a contradiction that $b>d$. Then
+$d<a<b$. Put
+\[
+ \Delta_a=a-d,\qquad \Delta_b=b-a,\qquad \vartheta=\frac{\bar d-d}{b-d}.
+\]
+Thus $\bar d$ is the weighted mean of $d$ and $b$ with weight
+$\vartheta$ on $b$. We have $0<\vartheta<1$ and $p\le1-\vartheta$
+since $\bar d-d\le(1-p)(b-d)$.
+
+Consider the plays on which the rule would reject $d$ but take
+$b$ at the distinguished clock. Calibration determines their
+probability. Since $d$ and $b$ both minimize $G_D$, the equality
+$G_D(d)=G_D(b)$ also determines the mean rejection price on these
+plays. We shall see that this mean is at least $a$. Prices in
+$(d,a)$ must therefore be offset by prices in $(a,b)$. A lower bound
+on the density of prices in $(d,a)$ will limit the length $\Delta_a$
+of this interval.
+
+Ordinary trials give a bound in the opposite direction. By
+Lemma~\ref{lem:contact}, the mean surplus on acceptance tends to
+$\Delta_a$ as the trial amount decreases to $a$, even if no ordinary
+source pays $a$. We bound this surplus from below after $D$ has
+arrived and estimate how often the trial can be taken before then.
+Both arguments use the information conveyed by the arrival of
+each label, even one that pays zero.
+
+\subsection{The distribution of the price at the distinguished clock}
+
+Throughout this section $s$ denotes time remaining, so the elapsed
+time of Section~\ref{at:structure} is $1-s$. Withhold $D$ but keep it
+pending for decisions. As in \eqref{at:R}, $H_D(1-s)$ indicates
+whether this run is still active. Fixing the ordinary label clocks
+determines the pending sets $S_s$ and hence the rejection prices
+$v_s=W_D(1-s)=v_{S_s}(s)$, even beyond the time when play stops.
+
+The fixed schedule serves only to identify the state $(S_s,s)$.
+As in Lemma~\ref{lem:first}, $v_{S_s}(s)$ is the online value
+with $D$ removed, computed under the usual future law at that state.
+The pending clocks are independent uniforms on the remaining
+interval, the amounts have their original laws, and the future
+stream is independent. Write $v_{\rm all}(1)$ for this value with
+all ordinary sources and a full unit of time. A proposal of $x$
+at the distinguished clock is taken with probability
+\[
+ R_D(x)=\E\int_0^1 H_D(1-s)\ind_{\{v_s<x\}}\,ds .
+\]
+Thus $\mathrm{d}R_D$ gives the distribution of the price on plays
+that reach the distinguished clock, with total mass equal to the
+probability of reaching it. The expected gain $A_D(x)$ of
+\eqref{at:A} is the integral of $R_D$ from zero to $x$.
+
+To bound the density of prices from above, we need a lower bound
+on the rate at which the price increases with $s$. For $v\ge0$, put
+\[
+ T_0(v)=\int_0^1 e^{-vu}\,du .
+\]
+For a fixed set of ordinary labels, the value with $D$ removed
+increases by at least $T_0(\lambda)=w/\lambda$ per unit of extra
+time. Indeed, dilate the optimal rule on the shorter horizon and
+thin the stream as in Lemma~\ref{lem:slope}. The selected amount
+has the same law, and the extra running reward equals the increase
+in the horizon times the fraction of the game played.
+
+The rule rejects every zero before expiry, since waiting alone
+earns a positive reward. Thus it reaches fraction $u$ of the horizon
+whenever no positive offer has arrived by then. For a label of
+success probability $p_i$, the probability of no success by this
+time is $1-p_i u\ge(1-p_i)^u$. For the stream it is at least
+$e^{-\gamma u}$ since the horizon is at most one. Multiplying gives
+a probability of at least $e^{-\lambda u}$ even with all labels
+present. Integration gives the claimed lower bound $T_0(\lambda)$
+on the expected fraction played. We abbreviate it to $T_0$.
+
+On a fixed schedule, increasing $s$ can only add pending labels.
+Thus $v_s$ satisfies the same lower slope bound, with possible
+upward jumps. It spends at most $\epsilon/T_0$ time in any price
+interval of width $\epsilon$, so $R_D$ is Lipschitz with constant
+$1/T_0$.
+
+Between $d$ and $b$, the mass of $\mathrm{d}R_D$ counts the plays
+on which the decision changes. On each such play the conditional
+gain from taking $b$ instead of continuing is $b-v_s$. Weighting
+the measure by $b-x$ at price $x$ therefore gives the contribution
+of these plays to the expected gain.
+
+\begin{lemma}[Mass and first moment between the two amounts]\label{ran:area}
+Split the probability $w$ of an ordinary success at the level $b$.
+Put $r=\PP(0<O\le b)=F_O(b)-q$ and $z=\PP(O>b)=w-r$.
+Write $m=R_D(b)-R_D(d)$ for the
+mass of prices between $d$ and $b$ on plays that reach the clock,
+and $I=\int_d^b(b-x)\,dR_D(x)$ for the expected gain on these paths. Then
+\begin{equation}\label{ran:1}
+ \begin{gathered}
+  0<r\le w,\qquad m=cr,\qquad
+  I=c\,\E[(b-O)\ind_{\{0<O\le b\}}],\\
+  T_0m^2/2\le I\le m\Delta_b.
+ \end{gathered}
+\end{equation}
+There exists $\zeta>0$ such that every point of $\supp D$ above
+$d$ is at least $a+\zeta$. In addition, $d\ge cq$ and
+\begin{equation}\label{ran:2}
+ V\le\frac{c(1+(1-z)b)}{1-cz},\qquad
+ wa\le M_o\le zV+rb-I/c .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At every positive point $x$ of $\supp D$, calibration gives
+$R_D(x)=c\PP(O<x)=cF_O(x)$. In particular $O$ has no atom at
+$b$, even if $b$ itself has zero probability under $D$.
+Since $d<a$, we have $R_D(d)=cq$. Subtracting at $b$ and $d$
+gives $m=cr$. Also $v_s\ge s$, so $cq=R_D(d)\le d$.
+
+To prove positivity and the support gap we need
+$R_D(x)>R_D(d)$ for $d<x\le b$. By the strict deletion
+bound \eqref{at:strict}, $v_{\rm all}(1)>b$. We look for a price
+strictly between $d$ and $x$. If $d<1$, use the stream alone.
+Its value is continuous for positive horizons and at least one
+at horizon one. It tends to zero as $s$ decreases to zero, since
+it is at most $s(1+\gamma V)$.
+If $d\ge1$, keep all ordinary labels pending. Their value with
+the stream is at most $M_o+s$ at horizon $s$, so for small $s$
+it is below $d$ since $M_o<1$. Continuity at positive horizons
+again gives the desired price.
+
+In either case there is an open interval of interior horizons on
+which the chosen price stays a positive distance inside $(d,x)$.
+At each such horizon, require the first $n$ labels all to have
+arrived in the first case, or all to be pending in the second.
+This event has positive probability. The error from the remaining
+labels is at most the sum of their means. Since
+$\sum_i\E X_i\le V\sum_i p_i\le V\lambda$ for the ordinary labels,
+we may take $n$ so large that the price remains in $(d,x)$. Given
+the clocks, the run survives with probability at least $q$, since
+it survives whenever all ordinary sources fail. Hence these
+prices contribute positive mass.
+
+In particular, $R_D(b)>R_D(d)$, so $r>0$. If $a\in\supp D$,
+calibration would give $R_D(a)=c\PP(O<a)=cq=R_D(d)$, a
+contradiction. The support is closed and has no points in
+$(d,a)$, proving the asserted gap above $a$.
+
+Stationarity at the two minima gave the mass identity. Equality of
+the minimum values gives the first moment identity. Indeed,
+$\int_d^b(R_D-cF_O)\,dx=G_D(b)-G_D(d)=0$. Subtracting $R_D(d)=cq$
+from both integrands and integrating by parts gives
+\[
+ I=\int_d^b[R_D(x)-R_D(d)]\,dx
+ =c\int_d^b [F_O(x)-q]\,dx .
+\]
+This equals $c\,\E[(b-O)\ind_{\{0<O\le b\}}]$, at most
+$cr(b-a)=m\Delta_b$ since every positive $O$ is at least $a$.
+For the opposite bound, Lipschitz continuity gives $b-T_0m\ge d$
+and $R_D(x)-R_D(d)\ge m-(b-x)/T_0$. Integrating this line over
+$[b-T_0m,b]$ gives $I\ge T_0m^2/2$.
+
+Finally, $\E[O\ind_{\{0<O\le b\}}]=rb-I/c$, and the contribution
+from $O>b$ is at most $zV$. This gives the bounds on $M_o$.
+Since $D\le b$, we also have
+$V=c(1+\E\max(D,O))\le c(1+(1-z)b+zV)$.
+\end{proof}
+
+In particular, conditional on a change of decision, the mean price
+is $b-I/m=\E[O\mid 0<O\le b]\ge a$. To see how this restricts
+$\Delta_a$, suppose that $\mathrm{d}R_D$ has density at least
+$\rho_*$ on $(d,a)$. This interval alone then gives
+\[
+ \rho_*\Delta_a(\Delta_b+\Delta_a/2)=\rho_*\int_d^a(b-x)\,dx\le I\le cr\Delta_b .
+\]
+To estimate the density at $x$, we shall need a lower bound on
+the time remaining when the price reaches $x$. A longer remaining
+horizon makes it more likely that a given label is still pending.
+For $0<x\le b$, put
+\begin{equation}\label{ran:cutoff}
+ \sigma(x)=\frac{2(\min(x,a)-M_o)_+}{1+q}
+                    +(x-\max(a,M_o))_+ .
+\end{equation}
+First consider finitely many independent labels with no stream,
+unit running reward, maximum law $F_O$ and positive amounts at
+least $a$. We shall use such games to approximate the price path.
+We claim that reaching level $x$ requires $s\ge\sigma(x)$. It
+suffices to consider all labels pending.
+
+For $x\le a$, if the optimum reaches $x$, so does the rule taking
+the first positive offer, by Lemma~\ref{lem:first}. Its mean selected
+amount is at most $M_o$. To bound the running reward, observe that
+the rule reaches fraction $u$ of the horizon with probability
+$\prod_i(1-p_i u)$. Each term in the second derivative of this
+product is nonnegative, since it differentiates two distinct
+decreasing factors. The chord from $1$ to $q$ thus bounds the
+survival probability above. Integrating gives
+$x\le M_o+s(1+q)/2$, as required.
+
+Above $a$, the optimal rule may reject positive offers. Increasing
+$s$ by $\epsilon$ changes only the running reward of a fixed rule
+in relative time, by at most $\epsilon$. The optimum satisfies the
+same bound. If $M_o<a$, reaching $a$ already requires
+$2(a-M_o)/(1+q)$ time, and reaching $x>a$ requires at least $x-a$
+more. If $M_o\ge a$, the value is at most $M_o+s$. This proves
+the claim in both cases.
+
+The same estimate holds in the original game. For a horizon $s>0$
+increase the stream measure per unit time to $\nu/s$. Thinning
+with retention probability $s$ recovers the original stream, so
+the change can only help. In relative time the stream now has
+measure $\nu$ for every horizon. The maximum again has law $F_O$,
+and the first-positive survival probability acquires the factor
+$e^{-\gamma u}$. The chord argument still applies, since the
+exponential is decreasing and convex and the finite products
+converge pointwise. We will derive the two endpoint bounds on
+$\sigma$ directly from the finite approximations.
+
+\paragraph{Recovering the ordinary law from a Poisson maximum.}
+The estimates for individual labels will have to hold for every
+decomposition of the same ordinary maximum $O$ into independent
+sources. Taking logarithms turns the product of their distribution
+functions into a sum. Equivalently, $O$ has the law of the maximum
+of a Poisson stream with mark measure $\ell$ on $(0,V]$ if
+$e^{-\ell((x,V])}=F_O(x)$ for $x\ge0$. This defines the ordinary
+log measure $\ell$ by its tail $-\log F_O(x)$. Its first moment
+is the quantity $K_O$ from Lemma~\ref{lem:cutoff}. Write
+\[
+ K_O=\int y\,d\ell(y)=\int_0^V-\log F_O(x)\,dx,\qquad
+ \lambda_b=-\log(1-z).
+\]
+The total mass of $\ell$ is $\lambda$, of which $\lambda_b$ lies
+above $b$. Since the failure probabilities multiply, each ordinary
+label contributes its own log measure with tail
+$-\log(1-\PP(X_i>x))$. The stream contributes its intensity measure.
+For $0\le x<y$, we have $0<q\le F_O(x)\le F_O(y)\le1$. Integrating
+$1/u$ from $F_O(x)$ to $F_O(y)$ gives
+\[
+ F_O(y)-F_O(x)\le\ell((x,y])=\log F_O(y)-\log F_O(x)
+ \le \frac{F_O(y)-F_O(x)}{F_O(x)} .
+\]
+Thus $\ell$ dominates $dF_O$ on $(0,V]$. Applying the lower bound
+to the individual label distributions shows that $\ell$ also
+dominates the sum of the positive label laws and the stream intensity.
+On $(b,V]$, we have $d\ell\le dF_O/(1-z)$ since $F_O(b)=1-z$.
+These interval bounds include atoms.
+
+We can now sharpen the bounds on $V$ and $K_O$ by using the gain
+$I$. For fixed $O$, the convex function $D\mapsto\max(D,O)$ lies
+below its chord between $d$ and $b$. By independence, the mean
+weights on the two endpoints conditional on $O$ are $1-\vartheta$
+and $\vartheta$. On $0<O\le b$ the mean chord value is therefore
+$b-(1-\vartheta)(b-O)$. Integrating the last term over this event
+gives the correction $(1-\vartheta)I/c$. On $O=0$ the mean is
+$\bar d$, and on $O>b$ the maximum is at most $V$. Since
+$V=c(1+\E\max(D,O))$, we obtain
+\begin{equation}\label{ran:11}
+ \begin{aligned}
+ \E\max(D,O)&\le q\bar d+rb+zV-(1-\vartheta)I/c,\\
+ V&\le\frac{c(1+q\bar d+rb)-(1-\vartheta)I}{1-cz}.
+ \end{aligned}
+\end{equation}
+We also have
+\begin{equation}\label{ran:12}
+ \begin{gathered}
+ \lambda a\le K_O\le
+ \min\{\lambda V,M_o/T_0,\lambda_b V+(\lambda-\lambda_b)b-I/c\},\\
+ M_o\le K_O-(\lambda-w)a .
+ \end{gathered}
+\end{equation}
+The bounds $\lambda a\le K_O\le\lambda V$ follow from the support
+of $\ell$. For $K_O\le M_o/T_0$, use $1-e^{-y}\ge T_0 y$ on
+$[0,\lambda]$ with $y=-\log F_O(x)$ and integrate over $x$.
+To obtain the third upper bound, use $V$ above $b$ and subtract
+$\int_{(0,b]}(b-x)\,d\ell(x)\ge I/c$ from $(\lambda-\lambda_b)b$.
+Finally, the positive measure $d\ell-dF_O$ on $(0,V]$ has mass
+$\lambda-w$ supported on $[a,V]$, so $K_O-M_o\ge(\lambda-w)a$.
+Waiting solely for $D$ gives $\bar d+1/2\le V$. Combining this with
+$V\le c(1+q\bar d+wV)$ yields $V\le c(1+w)/(2(1-c))$.
+
+\subsection{Continuous crossings of a price interval}
+
+A lower bound for the density of $dR_D$ must account for two
+ways a price interval can contribute little to $I$. Play may have
+stopped before the price enters the interval. Even on an active
+path, the price can jump over the entire interval when a label
+joins the pending set in reverse time.
+
+For instance, on the failure path in Figure~\ref{fig:jump}, the
+price as a function of remaining time is $s$ up to $0.55$, then
+$0.7+0.75s$. A uniform trial on this path gives price density $1$
+below $0.55$, zero between $0.55$ and $1.1125$, and $4/3$ between
+$1.1125$ and $1.45$. The gap is caused by the jump. To estimate
+the density at a given level, we must bound both the chance of
+skipping it and the speed at which it is crossed.
+
+To ensure survival, count only the plays with no previous ordinary
+success. Given the label clocks, write $q_s=q(S_s,s)$ as in
+Lemma~\ref{lem:first} for the probability of no future ordinary
+success. Failure of the pending labels and future stream is
+independent of past failures, and the probability of failure over
+the full horizon is $q$. Thus the chance of no previous success
+is $q/q_s$. Define the corresponding measure of prices by
+\[
+ \Xi(E)=\E\int_0^1\frac q{q_s}\ind_{\{v_s\in E\}}\,ds
+ \qquad (E\text{ Borel}).
+\]
+In the run withholding $D$, every zero is rejected before expiry,
+so these plays all survive. Other plays may survive by rejecting
+positive offers. Thus $\Xi\le dR_D$.
+
+To count continuous crossings, we first reduce to finitely many
+labels and no stream. The reduction preserves the law of $O$
+exactly, so the same bounds on the time of a crossing apply in
+every approximation.
+
+\begin{lemma}[Finite approximation for the price path]\label{ran:slots}
+Retain the first $n$ ordinary labels, replacing any omitted labels
+by one draw of their maximum on a fresh uniform clock. Represent the
+stream by $n$ independent labels drawing the maxima of streams of
+mark measure $\nu/n$. These operations preserve $F_O$ exactly.
+At each fixed $s>0$, the finite price $v_s^{(n)}$ and the probability
+$q_s^{(n)}$ of no future ordinary success converge in mean under a
+coupling to $v_s$ and $q_s$, respectively. The finite measures
+\[
+ \Xi_n(E)=\E\int_0^1\frac q{q_s^{(n)}}\ind_{\{v_s^{(n)}\in E\}}\,ds
+\]
+converge weakly to $\Xi$.
+\end{lemma}
+
+\begin{proof}
+Keep the original clocks of the retained labels and take fresh
+independent uniform clocks for the tail maximum and the stream
+slots. Combining the retained labels with the tail draw preserves
+the label maximum law. Superposition gives the original stream
+maximum law for the maximum over the slots, independently of
+the labels.
+
+Let $R_n$ be the omitted label maximum. Compare both price
+paths with the one using just the retained labels and the original
+stream. By \eqref{at:cut} the original price exceeds this common
+lower bound by at most $\E R_n$, taking the positive cutoff to
+zero. Adding the single tail draw raises the price by at most
+$V\PP(R_n>0)$. The failure probabilities differ by at most
+$\PP(R_n>0)$, since each tail failure factor lies between
+$\PP(R_n=0)$ and one. These errors vanish, as only finitely many
+labels succeed almost surely.
+
+Now replace the stream. At remaining time $s$, the number $N$ of
+pending slots has law $\operatorname{Binomial}(n,s)$. Given their
+identities, apply Lemma~\ref{lem:slots} on the relative unit horizon
+with running reward $s$ and amount bound $V$. This compares the
+slots to a stream of total mark measure $(N/n)\nu$ with error
+tending to zero uniformly in $N\le n$. Changing this measure to
+$s\nu$ changes the value by at most $(V+s)\gamma|N/n-s|$ by
+thinning. The two failure factors $e^{-\gamma N/n}$ and
+$e^{-\gamma s}$ differ by at most $\gamma|N/n-s|$.
+Since $\E|N/n-s|\le1/\sqrt n$, both errors tend to zero in
+mean. At $s=1$ the prices are deterministic almost surely, so
+$v_{\rm all}^{(n)}(1)>b$ for all sufficiently large $n$.
+For any bounded continuous $\phi$, this convergence gives
+\[
+ \int \phi\,d\Xi_n=\E\int_0^1
+       \frac q{q_s^{(n)}}\phi(v_s^{(n)})\,ds
+ \ \longrightarrow\ \E\int_0^1\frac q{q_s}\phi(v_s)\,ds
+ =\int\phi\,d\Xi .
+\]
+Indeed, the pairs of prices and failure probabilities lie in
+$[0,V+1]\times[q,1]$. Uniform continuity of $(v,r)\mapsto
+q\phi(v)/r$ there gives convergence in mean for each $s>0$.
+The bound $\|\phi\|_\infty$ then permits integration in $s$.
+\end{proof}
+
+In particular $\sigma(b)\le1$ by applying the time bound to a
+finite approximation with $v_{\rm all}^{(n)}(1)>b$. To obtain
+$\sigma(d)\le c$, fix $0<y<d$. The finite price is below $y$
+for $s<\sigma(y)$, and $q/q_s^{(n)}\ge q$. Hence
+$\Xi_n((-\infty,y])\ge q\sigma(y)$. Test weak convergence with
+the function equal to one up to $y$, zero from $d$ onwards and
+linear in between. This gives
+\[
+ q\sigma(y)\le\Xi((-\infty,d])\le R_D(d)=cq .
+\]
+Let $y$ increase to $d$ and use continuity of $\sigma$.
+
+Fix a finite approximation with $v_{\rm all}^{(n)}(1)>b$ and
+suppress the superscript $(n)$ on prices and probabilities.
+For $x\in(d,b)$ any crossing occurs at remaining time at least
+$\sigma(x)$ by \eqref{ran:cutoff}. We allow any lower bound
+$0\le s_0\le\sigma(x)$.
+
+The speed of a continuous crossing depends on how long the rule
+expects to play. To bound that duration, we identify a final
+fraction of the horizon in which every positive offer is taken if
+reached. Its square will enter the duration estimate, so put
+\[
+ \phi_x=\left(1-\frac{(x-a)_+}{T_0s_0}\right)_+^2 ,
+\]
+with the dependence on $s_0$ understood. When $s_0=0$, set
+$\phi_x=1$ for $x\le a$ and $\phi_x=0$ for $x>a$.
+Suppose the value is $x$ with time $s\ge s_0$ left. When the
+remaining time falls to $u$ with $u/s<\sqrt{\phi_x}$, the lower
+slope bound and deletion of labels give a price at most
+$x-T_0(s-u)<a$. Thus the final fraction $\sqrt{\phi_x}$ has the
+required property, vacuously so when $\phi_x=0$.
+
+For a fixed set $S$ of pending ordinary labels, let
+$t_S=t_S(x)=\int_0^1\ind_{\{v_S(s)<x\}}ds$. Since the online
+value $v_S$ increases with the horizon, $t_S$ is the cutoff
+between values below $x$ and values at least $x$.
+If $i\notin S$, call
+$\delta_i\in[0,1]$ a bound on the displacement at $x$ if
+$t_S-t_{S\cup\{i\}}\le\delta_i$ for all such $S$. We use
+$K_i=p_i/(1-p_i)$ for the odds of success on label $i$ and
+$k_i=-\log(1-p_i)$. Labels that always fail may be omitted.
+
+For one extra label, a jump skips $x$ precisely when the remaining
+time at its arrival lies strictly between $t_{S\cup\{i\}}$ and
+$t_S$, up to endpoint ties. Indeed, the price with the label then
+exceeds $x$ and the price without it is below $x$. This interval
+has length at most $\delta_i$. With several labels its location
+depends on which others are pending. The next lemma gives a product
+bound despite this dependence.
+
+\begin{lemma}[Counting crossings]\label{ran:density}
+For almost every $x\in(d,b)$ and any such bounds $\delta_i$, we have
+\begin{equation}\label{ran:displace}
+ \frac{d\Xi_n}{dx}(x)\ge q\left[
+ (1+\phi_x/2)\prod_i(1-\delta_i+K_i s_0)
+       -(\phi_x/2)\prod_i(1-\delta_i)\right].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $N$ be the number of labels and $q_S=\prod_{j\in S}(1-p_j)$.
+At remaining time $s$ the probability of pending set $S$ is
+$s^{|S|}(1-s)^{N-|S|}$. Averaging over the clocks first gives
+\[
+ \Xi_n((-\infty,x])=
+ \sum_S\frac q{q_S}\int_0^{t_S(x)}s^{|S|}(1-s)^{N-|S|}\,ds .
+\]
+Each $t_S$ is nondecreasing. Hence almost every level is a point
+of differentiability for all these finitely many functions.
+At such a level, writing $s=t_S(x)$, the contribution of $S$ is
+$q s^{|S|}(1-s)^{N-|S|}t'_S(x)/q_S$. The weight vanishes for
+$s=0$ or $1$ since $t_\varnothing>0$ and $t_{\rm all}<1$.
+For $0<s<1$, the factor $s^{|S|}(1-s)^{N-|S|}$ is precisely the
+probability of a continuous crossing with pending set $S$. Indeed,
+$v_S(s)=x$ and almost surely no clock rings at this fixed time.
+
+We first bound the time per unit of price, $t'_S(x)$. Under the
+future law from $(S,s)$, every positive offer in the final fraction
+$f=\sqrt{\phi_x}$ is taken if reached. For $0\le u<f$, the
+probability of a positive offer between remaining fractions $f$
+and $u$ is
+\[
+ 1-\prod_{j\in S}(1-p_j(f-u))\ge (1-q_S)(f-u),
+\]
+by the chord bound for the convex product as a function of $f-u$.
+On this event play has stopped by remaining fraction $u$. Integrating
+in $u$ shows that the expected fraction left unplayed is at least
+$(1-q_S)f^2/2$. Playing the same rule in relative time on a shorter
+horizon $r$ preserves the selected amount and loses only the running
+reward on the fraction played. Hence
+\[
+ x-v_S(r)\le (s-r)[1-(1-q_S)\phi_x/2].
+\]
+For small $h>0$ take $r=t_S(x-h)$, so the left side equals $h$.
+Dividing by $h$ and letting $h$ decrease to zero bounds $t'_S(x)$
+below by the reciprocal of the bracket. Using $1/(1-z)\ge1+z$
+for $0\le z<1$ and dividing by $q_S$ gives
+\begin{equation}\label{ran:5}
+ \frac{t'_S(x)}{q_S}\ge 1+(1+\phi_x/2)(1/q_S-1).
+\end{equation}
+To sum over pending sets, expand $1/q_S=\prod_{i\in S}(1+K_i)$.
+The monomial indexed by $\mathcal I$ occurs exactly for sets $S$
+containing $\mathcal I$. Its weights sum to the probability of a
+continuous crossing with at least these labels pending, since the
+price is strictly increasing and the events for distinct pending
+sets are disjoint up to clock ties. We claim
+\[
+ \sum_{S\supseteq\mathcal I}t_S^{|S|}(1-t_S)^{N-|S|}
+ \ge s_0^{|\mathcal I|}\prod_{i\notin\mathcal I}(1-\delta_i).
+\]
+Here $s_0^0=1$. Write $S=R\cup\mathcal I$ with $R$ a subset of the
+$N'=N-|\mathcal I|$ other labels. Since $t_S\ge t_{\rm all}\ge s_0$,
+we can take out $s_0^{|\mathcal I|}$. It remains to show
+\[
+ \sum_R t_{R\cup\mathcal I}^{|R|}
+         (1-t_{R\cup\mathcal I})^{N'-|R|}
+ \ge\prod_{i\notin\mathcal I}(1-\delta_i).
+\]
+In the following volume calculation all coordinates range over
+these $N'$ labels. Write $S$ for $R$ and include $\mathcal I$
+implicitly in $t_S$.
+
+Each term is the volume of a box. For every $i\notin S$, translate
+the $i$th interval to the left by $\delta_i$. We claim that
+$\prod_i[0,1-\delta_i]$ is covered by the resulting boxes
+\[
+ \prod_{i\in S}[0,t_S]\ \times\
+ \prod_{i\notin S}[t_S-\delta_i,1-\delta_i].
+\]
+Given a point of $\prod_i[0,1-\delta_i]$, visit its coordinates
+in increasing order, starting with $S$ empty.
+Add $i$ to $S$ if its coordinate is at most $t_{S\cup\{i\}}$.
+The last coordinate added is at most the final $t_S$, hence so are
+all earlier additions. If we skip $i$, its coordinate exceeds
+$t_{S\cup\{i\}}\ge t_S-\delta_i$. As $S$ grows, $t_S$ can only
+decrease, so this lower bound still holds for the final set. The
+point thus lies in the box for that set.
+
+Even if these boxes overlap, the sum of their volumes is at least
+$\prod_{i\notin \mathcal I}(1-\delta_i)$. Multiplying by
+$s_0^{|\mathcal I|}$ proves the claim. In \eqref{ran:5} the
+constant monomial has coefficient one and all others carry the
+factor $1+\phi_x/2$. Summing the claim with these coefficients
+and the factors $\prod_{i\in\mathcal I}K_i$ gives \eqref{ran:displace}.
+\end{proof}
+
+\subsection{The effect of one label on a cutoff}
+
+Adding a label $i$ can improve the value by at most its mean
+$p_i m_i$, where $m_i$ is its conditional mean on success. We need
+to allow for what the player forgoes by taking $i$. Up to level $a$
+we can compute this loss for the rule taking the first positive
+offer. Above $a$, where the player may reject positive offers, we
+compare optimal values using the equation for the first arrival.
+
+\begin{lemma}[Movement of a cutoff when a label is added]\label{ran:movement}
+In the finite approximation with no stream, for $i\notin S$,
+\begin{equation}\label{ran:disp}
+ t_S-t_{S\cup\{i\}}\le\frac{p_i}{1-p_i/2}
+ \begin{cases}
+  m_i-x/2,&0<x\le a,\\
+  (m_i-a/2)/T_0(\lambda-k_i),&x>a.
+ \end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The proof works for any finite set of labels with no stream,
+unit running reward, bounded amounts in $\{0\}\cup[a,\infty)$
+and $p_j<1$ for each label. Here $\lambda=\sum_j k_j$. A label
+that always fails does not change any value and we may set its
+$m_j$ to zero. If the cutoffs coincide there is nothing to prove.
+Otherwise choose $t_{S\cup\{i\}}<s<t<t_S$, so
+$v_{S\cup\{i\}}(s)\ge x>v_S(t)$. We bound $t-s$ uniformly and
+then let the two times approach the cutoffs. For
+$R\subseteq S\cup\{i\}$ put
+\[
+ \Pi_R(u)=\prod_{j\in R}(1-up_j),\qquad T_R=\int_0^1\Pi_R(u)\,du .
+\]
+
+\emph{If $x\le a$,} the rule taking the first positive offer has value
+\[
+ F_S(s)=sT_S+\sum_{j\in S}p_jm_j T_{S\setminus\{j\}} .
+\]
+Indeed, at elapsed fraction $u$ we are still playing with probability
+$\Pi_S(u)$, and label $j$ wins if it succeeds there and no other
+label succeeded earlier. Inserting $i$ multiplies each such survival
+probability by $1-up_i$. For every $R\subseteq S$,
+\[
+ \int_0^1 u\Pi_R(u)\,du
+ \ge \int_0^1\Pi_R(u)\int_0^u\Pi_R(v)\,dv\,du
+ = T_R^2/2\ge T_ST_R/2 .
+\]
+It follows that each old term, including the running reward, is
+multiplied by at most $1-p_iT_S/2$. The new term is $p_im_iT_S$.
+By Lemma~\ref{lem:first}, $F_{S\cup\{i\}}(s)\ge x$ and $F_S(t)<x$.
+Thus the deficit $\epsilon=x-F_S(s)$ exceeds the increase from
+extending the horizon to $t$ and is at most the gain from adding $i$.
+Substituting $F_S(s)=x-\epsilon$ gives
+\[
+ T_S(t-s)\le\epsilon\le p_iT_S(m_i-x/2+\epsilon/2).
+\]
+Since $0<T_S\le1$, this gives the first bound of \eqref{ran:disp}.
+
+\emph{If $x>a$,} write $\mu_i=p_im_i$ and put
+$g_j(v)=\E(X_j-v)_+$. For a pending set $R$, abbreviate
+$R\setminus\{j\}$ to $R-j$ and put
+$B_R(u)=\sum_{j\in R}g_j(v_{R-j}(u))$.
+With $n=|R|$, the first-arrival equation \eqref{at:flow} becomes
+\[
+ u v_R'(u)+n v_R(u)=u+B_R(u)+\sum_{j\in R} v_{R-j}(u).
+\]
+
+We first bound the sum $B_R(u)$ of the gains that appear in this
+equation. We claim $u+B_R(u)\le v_R(u)$, with equality for the
+empty set. For the induction step fix a horizon $h$ and put
+$L=B_R(h)$. For $0<u\le h$ and $j\in R$, the induction hypothesis
+for $R-j$ gives
+\[
+ v_{R-j}(u)+g_j(v_{R-j}(u))\ge u+L ,
+\]
+since shortening the horizon and removing $j$ can only increase
+the gains of the other labels. Summing over $j$ in the first-arrival
+equation gives $uD'(u)+nD(u)\le0$ for $D(u)=u+L-v_R(u)$. Hence
+$u^nD(u)$ is nonincreasing. Boundedness gives limit zero at zero
+for $n>0$, so $D(h)\le0$ as claimed.
+
+We now compare the gain from $i$ with the value already available.
+Choose $\theta=\min(a,v_S(s))/v_S(s)$, so $\theta v_R(u)\le a$
+for every $R\subseteq S$ and $0<u\le s$. Since every success on
+$i$ pays at least $a$, we have
+$g_i(v_R(u))\le\mu_i-p_i\theta v_R(u)$. With $w_i=1-p_i\theta/2$
+we claim that throughout this range
+\[
+ v_{R\cup\{i\}}(u)\le\mu_i+w_i v_R(u).
+\]
+The choice $2(1-w_i)=p_i\theta$ lets us use the preceding bound
+on $B_R$. Subtract $w_i$ times the equation for $R$ from that for
+$R\cup\{i\}$. Adding $i$ cannot increase the gains of the other
+labels. When we apply the claim inductively to $R-j$ for each
+$j\in R$, the terms $\mu_i$ cancel in the equation for
+$D(u)=v_{R\cup\{i\}}(u)-\mu_i-w_i v_R(u)$, leaving
+\[
+ uD'(u)+(n+1)D(u)
+ \le (1-w_i)(u+B_R(u)-v_R(u))\le0 .
+\]
+This also holds for $R=\varnothing$, when the sum is empty.
+As before, $u^{n+1}D(u)$ has limit zero at zero, proving the claim.
+
+Finally let $\epsilon=x-v_S(s)$. Taking $R=S$ and $u=s$ in
+the claim bounds $\epsilon$ by $p_i(m_i-\min(a,v_S(s))/2)$.
+Since $x>a$, we have $\min(a,v_S(s))\ge a-\epsilon$, giving
+$\epsilon\le p_i(m_i-a/2+\epsilon/2)$. The total log rate on $S$
+is at most $\lambda-k_i$, so the slope estimate gives
+$T_0(\lambda-k_i)(t-s)\le v_S(t)-v_S(s)\le\epsilon$.
+Solving gives the second bound of \eqref{ran:disp}.
+\end{proof}
+
+The crossing bound still depends on each label separately. To pass
+to the original game, we express the total effect of the labels in
+terms of $\lambda$ and the excess $\int(y-a)\,d\ell(y)$, both
+determined by the law of $O$.
+
+\begin{lemma}[A density bound using the ordinary excess]\label{ran:combined}
+Set $N_a=K_O-\lambda a$ and $H_{\rm den}=e^{-\lambda/2}(1+\lambda^2/32)$.
+Choose a measurable $s_0$ with $0\le s_0(x)\le\sigma(x)$. In the
+original game, for almost every level $x\in(d,b)$, we have
+\begin{equation}\label{ran:23}
+ R_D'(x)\ge q(1-J_x)_+
+      \left[1+\tfrac12 \phi_x(1-e^{-\lambda s_0})\right].
+\end{equation}
+The two formulas for $J_x$ are
+\begin{align}
+ x\le a:\quad J_x&=\lambda(a-x/2-s_0)_++N_a
+       +\min\left\{\frac{\lambda N_a}{2},
+            \frac{\lambda^2}{2}\left(\frac{V-a}{4}-s_0\right)_+\right\},
+       \label{ran:24}\\
+ x>a:\quad J_x&=\frac{\lambda(a/2-H_{\rm den}s_0)_++N_a}{H_{\rm den}}.\label{ran:25}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+In the finite approximation, take $\delta_i$ to be the smaller
+of one and the right side of \eqref{ran:disp}. The factor
+$1-\delta_i+K_i s_0$ in \eqref{ran:displace} may exceed one.
+Only its deficit $r_i=(\delta_i-K_i s_0)_+$ can reduce the product.
+Thus a bound on $\sum_i r_i$ suffices, since
+\[
+ \prod_i(1-\delta_i+K_i s_0)
+ \ge\prod_i(1-r_i)\ge\Big(1-\sum_i r_i\Big)_+ .
+\]
+In \eqref{ran:displace}, the first product is at least
+$e^{\lambda s_0}$ times the second. Indeed, convexity gives
+$e^{k_i s_0}\le1-s_0+s_0e^{k_i}=1+K_i s_0$ since $0\le s_0\le1$.
+Thus
+\[
+ 1-\delta_i+K_i s_0\ge(1-\delta_i)(1+K_i s_0)
+ \ge(1-\delta_i)e^{k_i s_0}.
+\]
+The bracket in \eqref{ran:displace} is therefore at
+least the first product times $1+\phi_x(1-e^{-\lambda s_0})/2$.
+It remains to show that $\sum_i r_i\le J_x$.
+
+Separate the amount $a$ common to every success from the excess
+above it. Write $h_i=\E(X_i-a)_+$ and
+$N_{a,i}=\int_a^V-\log(1-\PP(X_i>y))\,dy$. Since
+$-\log(1-u)\ge u$, we have $h_i\le N_{a,i}$. The logarithmic
+tails sum to $-\log F_O(y)$, which equals $\lambda$ below $a$,
+so $\sum_i N_{a,i}=K_O-\lambda a=N_a$.
+
+\emph{If $x\le a$,} use
+$p_i/(1-p_i/2)=2\tanh(k_i/2)\le k_i$, so
+$1/(1-p_i/2)=1+p_i/(2-p_i)\le 1+k_i/2$. Splitting $p_i m_i=p_i a+h_i$ gives
+\[
+ \delta_i\le k_i(a-x/2)+(1+k_i/2)h_i .
+\]
+Since $K_i\ge k_i+k_i^2/2$,
+\[
+ r_i\le k_i(a-x/2-s_0)_+
+     +\left(h_i+\tfrac12 k_i h_i-\tfrac12 k_i^2s_0\right)_+ .
+\]
+Dropping $-k_i^2s_0/2$ and using $\sum_i k_i h_i\le\lambda N_a$
+gives the first alternative in \eqref{ran:24}. To retain this
+negative term, we need a quadratic improvement on $h_i\le N_{a,i}$.
+Put $u(y)=\PP(X_i>y)$ and $\bar u=h_i/(V-a)$. Integrating
+$-\log(1-u)\ge u+u^2/2$ on $[a,V]$ and using
+$\int_a^V(u(y)-\bar u)^2\,dy\ge0$ gives
+$h_i+h_i^2/[2(V-a)]\le N_{a,i}$. Completing the square in
+$k_i h_i/2-h_i^2/[2(V-a)]$ yields
+\[
+ h_i+\tfrac12 k_i h_i-\tfrac12 k_i^2s_0
+ \le N_{a,i}+\tfrac12 k_i^2\big((V-a)/4-s_0\big).
+\]
+Taking the positive part of the last correction and using
+$\sum_i k_i^2\le\lambda^2$ gives the other option in \eqref{ran:24}.
+
+\emph{If $x>a$,} the denominator in \eqref{ran:disp} contains
+two factors that vary in opposite directions with $k_i$. To obtain
+a uniform lower bound, write
+\begin{align*}
+ (1-p_i/2)T_0(\lambda-k_i)
+ &=e^{-\lambda/2}\cosh(k_i/2)
+     \frac{\sinh((\lambda-k_i)/2)}{(\lambda-k_i)/2}\\
+ &\ge e^{-\lambda/2}\big(1+k_i^2/8+(\lambda-k_i)^2/24\big)\ge H_{\rm den} ,
+\end{align*}
+taking the quotient to be one at zero. The first inequality
+keeps the constant and quadratic terms of both power series.
+The quadratic $k_i^2/8+(\lambda-k_i)^2/24$ has minimum $\lambda^2/32$
+at $k_i=\lambda/4$. Since $p_i\le k_i$, we obtain
+$\delta_i\le(k_i a/2+h_i)/H_{\rm den}$. Subtracting $K_i s_0$,
+using $K_i\ge k_i$, and taking positive parts yields
+\[
+ r_i\le\frac{k_i(a/2-H_{\rm den}s_0)_++h_i}{H_{\rm den}}.
+\]
+Summing proves \eqref{ran:25}.
+
+\emph{Passage to the original game.}
+Fix a measurable choice $0\le s_0(x)\le\sigma(x)$ and denote the
+right side of \eqref{ran:23} by $g_{\rm den}(x)$. All the finite
+approximations have the same law of $O$ and the same bound $V$
+on amounts. Hence the function $g_{\rm den}$ is independent of
+$n$, and $d\Xi_n/dx\ge g_{\rm den}$ almost everywhere on $(d,b)$
+for all sufficiently large $n$. Fix $d<x<y<b$. Integrating
+the derivative bound gives
+\[
+ \int_x^y g_{\rm den}(u)\,du\le\Xi_n((x,y]).
+\]
+Indeed, for a nondecreasing function the integral of its derivative
+is at most its increment. For small $\epsilon>0$ majorize the
+interval indicator by a continuous function equal to one on
+$[x,y]$, zero outside $(x-\epsilon,y+\epsilon)$ and linear on
+the two intervening intervals. Lemma~\ref{ran:slots} gives
+\[
+ \int_x^y g_{\rm den}(u)\,du
+ \le\Xi((x-\epsilon,y+\epsilon])
+ \le R_D(y+\epsilon)-R_D(x-\epsilon).
+\]
+The last step counts only plays with no previous ordinary success,
+all of which survive. Let $\epsilon$ decrease to zero, using
+continuity of $R_D$. Thus $R_D(x)-\int_d^x g_{\rm den}(u)\,du$
+is nondecreasing on $(d,b)$. Its derivative is nonnegative almost
+everywhere, giving \eqref{ran:23}.
+\end{proof}
+
+\subsection{Trials at the lower endpoint of the ordinary support}
+
+We now seek a lower bound on $\Delta_a$ to compare with the
+restriction from the density of $dR_D$. Use the ordinary trials of
+Lemma~\ref{lem:contact}. If a source has an atom at $a$, keep that
+source $i$ fixed. Otherwise take support points $y$ decreasing to
+$a$, allowing their sources $i$ to vary. In either case evaluate
+the trial functions at the common endpoint $a$. With $q_i$ the
+failure probability omitting label $i$, and $q_i=q$ for a stream
+trial, the lemma gives
+\begin{equation}\label{ran:limits}
+         A_i(a)=cpq_i \Delta_a+o(1),\qquad R_i(a)=cpq_i+o(1).
+\end{equation}
+Since $q_i\ge q>0$, the ratio $A_i(a)/R_i(a)$ tends to $\Delta_a$.
+Equivalently, the mean rejection price on acceptance tends to $d$,
+as in Lemma~\ref{lem:contact}. The gain alone will bound $p$ from
+below. To bound the ratio we shall estimate both the gain and the
+probability of acceptance after $D$ has arrived.
+
+\paragraph{A bound on the mass at the minimum.}
+In \eqref{ran:limits} a small $p$ would leave little gain from
+trials at $a$. Yet on plays that reach expiry in the virtual run,
+a late trial can have substantial surplus. The estimates in
+\eqref{cap:trial2} hold for every $q$ and every $\bar V\ge V$.
+Take $\bar V=V$ and let $\bar q$ be the subsequential limit of
+$q_i$ used there. With the virtual expiry bound
+$\alpha_{\rm exp}\ge 1-c$ and $\Gamma_{\bar q}=1+V\log(1/\bar q)$
+we obtain
+\[
+ cp\bar q \Delta_a\ge(1-c)\int_0^1(1-s)(a-\Gamma_{\bar q}s)_+\,ds
+      \ge \frac{(1-c)a^2}{2\Gamma_{\bar q}}\left(1-\frac{a}{3\Gamma_{\bar q}}\right).
+\]
+For $a\le \Gamma_{\bar q}$, integrate up to $a/\Gamma_{\bar q}$ to obtain equality in the
+second step. For $a>\Gamma_{\bar q}$, integrating up to one gives
+$a/2-\Gamma_{\bar q}/6$, which exceeds $a^2(1-a/(3\Gamma_{\bar q}))/(2\Gamma_{\bar q})$ by
+$(a-\Gamma_{\bar q})^3/(6\Gamma_{\bar q}^2)$.
+
+For $0<\bar q\le1$ and $v>0$, apply $\log t\le t-1$ with
+$t=\exp(1/v-1)/\bar q$ to get
+\[
+ \bar q(1+v\log(1/\bar q))\le v\exp(1/v-1).
+\]
+The left side is affine in $v$, so we need only bound it at
+$1$ and $1.93$. The right side equals one at the first endpoint
+and is less than $1.2$ at the second, since for $z'=1-1/1.93$
+we have $e^{z'}\ge1+z'+(z')^2/2+(z')^3/6>1.93/1.2$.
+Thus $\bar q\Gamma_{\bar q}\le 1+0.22(V-1)$ throughout the
+range of $V$. Using also $\Gamma_{\bar q}\ge1$, we obtain
+\begin{equation}\label{ran:mass}
+ p\ge\frac{(1-c)a^2(1-a/3)}{2c\Delta_a\,\big(1+0.22(V-1)\big)} .
+\end{equation}
+This bound improves as the upper estimate on $V$ decreases.
+
+\subsection{The surplus per accepted trial}
+
+After rejection of $D$, every positive offer is at least $a$.
+Lemma~\ref{lem:first} therefore determines when the player would
+accept a trial at $a$, even though the optimal rule may reject
+some higher amounts.
+
+Consider the virtual run withholding the trial. Start an interval
+when the player rejects $D$ and end it at the next positive
+observation or at expiry. Each rejection of a positive observation
+starts another interval. We compare the expected surplus with
+the probability of acceptance in each interval, conditional on
+the history at its start. The lower bound on their ratio must
+hold for every possible starting state.
+
+Start with any subset of the ordinary labels excluding the trial
+label and a remaining horizon $\xi\in(0,1]$. At $s\le\xi$, let
+$q_s=q(S_s,s)$ denote the probability of no future ordinary success
+given the pending set $S_s$, now for this reduced set of sources.
+Write $v_s$ for the corresponding continuation value. The unindexed
+$q$ still refers to the full ordinary game. Given the label clocks,
+the probability of no positive offer between $\xi$ and $s$ is $q_\xi/q_s$.
+This is exactly the probability of still being in the interval
+at $s$, even though the run itself may continue beyond its end.
+
+For a label trial, keep the withheld label pending for decisions
+before the trial. For a stream trial, insert the trial independently
+into the original game. In either case the trial time is independent
+of the virtual run and uniform on the full unit horizon. Its
+density on the interval is therefore one, with no division by $\xi$.
+Writing $E_s=\{v_s<a\}$ for eligibility, the conditional contributions
+of the interval to acceptance probability and expected surplus are
+$q_\xi R(\xi)$ and $q_\xi A(\xi)$, respectively, where
+\[
+ R(\xi)=\int_0^\xi \E\!\left[\frac{\ind_{E_s}}{q_s}\right]ds,\qquad
+ A(\xi)=\int_0^\xi \E\!\left[\frac{(a-v_s)_+}{q_s}\right]ds .
+\]
+Both depend on the initial set as well as on $\xi$. The common
+factor $q_\xi$ cancels in their ratio.
+
+With no ordinary sources left the price is $s$, so the mean surplus
+on acceptance is $a-\min(a,\xi)/2\ge a/2$. In general the weight
+$q_s^{-1}$ favors states with many labels pending, in which the
+price can be high. To bound the resulting decrease in surplus, we
+use the odds $T$ of at least one ordinary success and the time
+$s_a=\sigma(a)$ from \eqref{ran:cutoff}. Put
+\[
+ T=(1-q)/q=e^\lambda-1,\qquad
+ Z=\frac{qa+(1-q)s_a/6}{1+q}
+   =\frac{a/2+Ts_a/12}{1+T/2}.
+\]
+We shall compare the price at $s$ with the price a little later,
+when some of the pending labels may have arrived. This yields a
+lower bound on $A(\xi)$ with the same factor $q_s^{-1}-1$ that
+appears in $R(\xi)$. The choice of $Z$ makes the resulting bound
+on $A(\xi)-ZR(\xi)$ an integral against a decreasing function of
+mean zero.
+
+\begin{lemma}[Conditional ratio]\label{ran:ratio}
+For every initial subset and horizon $\xi\in(0,1]$, we have
+\begin{equation}\label{ran:19}
+ A(\xi)\ge ZR(\xi) .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First take finitely many labels, keeping the stream and using
+$s_a$ and $Z$ from the full game. We may assume $\xi\ge s_a$.
+Indeed, when $\xi<s_a$ the trial is eligible throughout the
+interval by \eqref{ran:cutoff}. Stretch the horizon by $s_a/\xi$
+and reduce the stream measure per unit time to $(\xi/s_a)\nu$.
+At corresponding relative times the pending sets and remaining
+stream laws agree, so the failure probabilities agree as well.
+The extra running reward can only raise the price. Even so, the
+stretched game has at most the original labels and stream rate,
+so \eqref{ran:cutoff} still guarantees eligibility except possibly
+at the initial instant. Thus $R(s_a)/s_a=R(\xi)/\xi$ and
+$A(s_a)/s_a\le A(\xi)/\xi$, with the left sides referring to the
+stretched game. It suffices to prove the inequality there.
+
+\emph{Thinning the pending set.}
+We first absorb the weight $q_s^{-1}$ into the surplus.
+Use Lemma~\ref{lem:first} at comparison level $a$ and recall
+$G_s(z)=G_{S_s,s}(z)=e^{s\gamma z}\prod_{i\in S_s}(1+K_i z)$,
+where $\gamma$ is the current stream rate. Thus $G_s(1)=q_s^{-1}$.
+With $B_s=B(S_s,s)$ the lemma gives
+\[
+ \ind_{E_s}=\ind_{\{B_s<a\}},\qquad q_s^{-1}(a-v_s)_+=(a-B_s)_+ .
+\]
+Collect the integrands in that lemma to write $B_s=\int_0^1 b_s(z)\,dz$ with
+\[
+ b_s(z)=s\left(1+\int(y-a)\nu(dy)\right)G_s(z)
+       +\sum_{i\in S_s}K_i(m_i-a)G_{S_s\setminus\{i\}}(z).
+\]
+Here $\nu$ includes any rescaling of the stream measure per unit
+time. Fix $0<\omega<1$. Conditional on $S_s$, each label remains
+pending at time $\omega s$ independently with probability $\omega$.
+Averaging therefore replaces $1+K_i z$ by $1+K_i\omega z$ in
+each product, and the stream exponential also takes argument
+$\omega z$. Both terms in $b_s$ acquire one further factor
+$\omega$. In the first it comes from the time $s$. In the sum it
+is the probability that $i$ is still pending, independently of
+the labels in the product omitting $i$. Thus
+\[
+ \E[b_{\omega s}(z)\mid S_s]=\omega b_s(\omega z),\qquad
+ \E[B_{\omega s}\mid S_s]=\int_0^\omega b_s(z)\,dz .
+\]
+
+To compare surplus at these two times, count at $\omega s$ only
+the trials already eligible at $s$. Changing variables, omitting
+$(\omega\xi,\xi]$, and then conditioning on $S_s$ gives
+\[
+ \frac{A(\xi)}{\omega}\ \ge\ \int_0^\xi \E(a-B_{\omega s})_+\,ds
+ \ \ge\ A(\xi)+\int_0^\xi \E\left[\ind_{E_s}\int_\omega^1 b_s(z)\,dz\right]ds .
+\]
+For the second inequality we used
+$(a-B_{\omega s})_+\ge\ind_{E_s}(a-B_{\omega s})$. The extra
+integral is the contribution of
+$B_s-\E[B_{\omega s}\mid S_s]$ on $E_s$. Since $b_s$ is
+nondecreasing, its integral on $[\omega,1]$ is at least
+$(1-\omega)b_s(\omega)$. Subtract $A(\xi)$, divide by
+$1-\omega$ and let $\omega\uparrow1$. The left side tends to
+$A(\xi)$ and the lower bound on the right increases to
+$\int_0^\xi \E[\ind_{E_s} b_s(1)]ds$ by dominated convergence,
+using $0\le b_s(\omega)\le b_s(1)$ and boundedness for the finite
+set of labels.
+
+Since all excesses over $a$ are nonnegative, $b_s(z)-sG_s(z)$ is
+nondecreasing in $z$. Convexity bounds $G_s$ above by the chord
+from $G_s(0)=1$ to $G_s(1)=q_s^{-1}$. Thus
+\[
+ b_s(1)-B_s\ge s\left(q_s^{-1}-\int_0^1 G_s(z)\,dz\right)
+ \ge s(q_s^{-1}-1)/2.
+\]
+Averaging the lower bound involving $b_s(1)$ with the identity
+$A(\xi)=\int_0^\xi\E[\ind_{E_s}(a-B_s)]ds$ leaves precisely the
+difference $b_s(1)-B_s$ to estimate. Hence
+\begin{equation}\label{ran:surplus}
+ A(\xi)\ge\int_0^\xi \E\left[\ind_{E_s}\left(\frac a2+\frac s4(q_s^{-1}-1)\right)\right]ds .
+\end{equation}
+
+\emph{Averaging over the clock.}
+It remains to compare the weight in \eqref{ran:surplus} with
+$q_s^{-1}=1+(q_s^{-1}-1)$ in $R(\xi)$. Put $u=s/\xi$ and
+$P_s=\PP(E_s)$. Adding a pending label can only decrease the
+eligibility indicator and increase $q_s^{-1}$. Independence of
+the pending indicators therefore gives the first inequality in
+\[
+ \E[\ind_{E_s}(q_s^{-1}-1)]\le P_s(\E[q_s^{-1}]-1)\le P_s u T .
+\]
+Indeed, conditional on one pending indicator, the two conditional
+means vary in opposite directions with that indicator. Their
+covariance is nonpositive, and induction on the number of remaining
+indicators gives the same sign for the conditional covariance.
+For the second inequality,
+$\E[q_s^{-1}]=e^{\gamma\xi u}\prod_{i\in S_\xi}(1+uK_i)$ is
+convex in $u$, with endpoints one and at most $1/q$. The chord
+bound gives $\E[q_s^{-1}]-1\le u(1/q-1)=uT$.
+
+To see why an upper estimate suffices, replace $s=\xi u$ by its
+lower bound $s_a u$ in \eqref{ran:surplus} and subtract $ZR(\xi)$.
+The coefficient of $\ind_{E_s}(q_s^{-1}-1)$ becomes $-(Z-s_a u/4)$.
+Since $M_o\ge(1-q)a$, \eqref{ran:cutoff} gives
+$s_a\le 2qa/(1+q)=a/(1+T/2)$ and hence $Z\ge s_a/2$.
+Thus the coefficient is nonpositive and $u(Z-s_a u/4)$ is
+nondecreasing on $[0,1]$. Substitution gives
+\[
+ A(\xi)-ZR(\xi)\ge\int_0^\xi P_s\left[a/2-Z-Tu(Z-s_a u/4)\right]ds .
+\]
+The bracket decreases with $s$, and we chose $Z$ so that its
+mean is $a/2-Z-T(Z/2-s_a/12)=0$. On each clock schedule, increasing
+$s$ extends the horizon and adds pending labels, so $v_s$ increases
+and $P_s$ decreases. Choose $s_*$ at which the continuous bracket
+vanishes. Replacing $P_s$ by $P_{s_*}$ decreases the integrand
+on both sides of $s_*$ and gives integral zero.
+
+For countably many labels, retain increasing finite subsets on the
+same clocks. The prices converge from below with error bounded by
+the sum of omitted means. The failure probabilities converge by the
+product formula and stay above $q$, so the surplus integrals converge
+by dominated convergence. In the acceptance integrals a price
+approaching $a$ from below could give the wrong limiting indicator.
+Replace each finite indicator by $\ind_{E_s}$ for the full set.
+This only decreases the right side of \eqref{ran:19}, and the
+resulting integrals converge to $R(\xi)$ even at ties.
+\end{proof}
+
+\paragraph{From one interval to the whole active period.}
+Write $R_i^{\rm after}(a)$ for the probability of accepting the trial
+after $D$ arrives. We want $A_i(a)-ZR_i^{\rm after}(a)\ge0$.
+First retain finitely many labels, including $D$ and the trial
+label if there is one. Keep $Z$ from the full game.
+
+Use the first-arrival equation for $Q$ in the proof of
+Lemma~\ref{at:variation}. The state $S$ excludes the withheld
+label. In this paragraph $v_S(s)$ includes $D$ if it belongs to
+$S$. At a trial with $s$ units left, count the surplus and
+subtract $Z$ for acceptance after $D$, giving the integrand
+\[
+ f_S(s)=(a-v_S(s))_+-Z\ind_{\{D\notin S,\ v_S(s)<a\}} .
+\]
+Let $Q^0_S(\xi)$ be the expected integral up to the first positive
+offer or expiry, obtained with all decision thresholds zero.
+When $D\notin S$, the calculation preceding Lemma~\ref{ran:ratio}
+gives
+\[
+ Q^0_S(\xi)=q_\xi[A(\xi)-ZR(\xi)]\ge0 .
+\]
+When $D\in S$, the integrand stays nonnegative up to the first
+positive offer, since $D$ itself is positive. Thus $Q^0$ is
+nonnegative in every state.
+
+Now let $Q^\pi$ use the actual prices $\pi$ before the trial, with
+the trial label kept pending for decisions. Every positive offer
+rejected under $\pi$ starts another interval. To see that these
+intervals can only help in expectation, observe that
+$L_0Q^0\le L_\pi Q^0$, since $\pi\ge0$ and $Q^0\ge0$. Thus $Q^0$
+satisfies the first-arrival integral equation for $Q^\pi$ with
+$\le$ in place of equality. The comparison by induction on $|S|$
+in Lemma~\ref{at:variation} gives $Q^0\le Q^\pi$. Starting at
+$\xi=1$ with all labels other than the withheld one gives
+$Q^\pi=A_i(a)-ZR_i^{\rm after}(a)\ge0$.
+
+This last inequality passes to the full game on the same clocks.
+As in Lemma~\ref{lem:slope}, decisions before the trial eventually
+agree almost surely. There are only finitely many positive offers
+almost surely, their prices converge uniformly as the omitted
+means tend to zero, and ties have probability zero. The surplus
+therefore converges in mean. Every trial strictly accepted after
+$D$ in the full game is eventually accepted after $D$ in the
+finite games. Fatou's lemma gives the required direction for
+$R_i^{\rm after}(a)$.
+
+We still need to account for trials taken while $D$ is pending.
+Waiting for $D$ is then worth $\bar d+s/2$, so acceptance at $a$
+requires $s<2(a-\bar d)_+$. The distinguished label is pending
+with probability $s$, giving a contribution to $R_i(a)$ of at most
+$\int_0^{2(a-\bar d)_+}s\,ds=2(a-\bar d)_+^2$. Consequently
+\[
+ A_i(a)\ge ZR_i^{\rm after}(a)\ge Z[R_i(a)-2(a-\bar d)_+^2].
+\]
+By \eqref{ran:limits},
+$cpq_i(Z-\Delta_a)\le 2Z(a-\bar d)_+^2+o(1)$. If $Z-\Delta_a\ge0$, use $q_i\ge q$ and
+take the limit. For $Z-\Delta_a<0$, the left side is negative.
+In both cases,
+\begin{equation}\label{ran:18}
+ cpq(Z-\Delta_a)\le 2Z(a-\bar d)_+^2 .
+\end{equation}
+
+If $\bar d\ge a$, this gives $\Delta_a\ge Z$. Otherwise, some trials
+may be accepted before $D$ appears, accounting for the correction
+on the right of \eqref{ran:18}.
+
+\subsection{The upper amount of the distinguished label}
+
+The price comparison used the difference between proposals of
+$d$ and $b$. We can also determine the expected payoff for the
+proposal of $b$ alone, even if $b$ is not an atom. Keep the
+original decisions before the distinguished clock and reveal $b$
+there. Compare this rule with simply waiting for $b$, which earns
+$b+1/2$ in expectation. On reaching the clock the player can only
+improve on taking $b$ by having the option to continue. Any loss
+must come from taking an ordinary offer earlier.
+
+Write $P_{\rm pre}$ for the probability of such an early selection.
+The original rule anticipates a mean distinguished amount $\bar d$,
+so the difference $b-\bar d$ limits the loss it can incur. To
+bound the losses on ordinary amounts at most $b$ and above $b$,
+respectively, put
+\[
+ u_b=b-\bar d,\qquad L_{\le}=4u_b^3/3,\qquad
+ L_{>}(\epsilon)=(1/2-\epsilon)_+^2-\tfrac23(1/2-\epsilon)_+^3 .
+\]
+
+Recall that $z=\PP(O>b)$ and $\lambda_b=-\log(1-z)$. We combine
+the loss above $b$ with the prophet's gain on that event in
+$H_{\rm loss}$. An upper bound $p_*$ on $P_{\rm pre}$ will also
+give a lower bound on the probability of reaching and rejecting
+$b$. Define
+\begin{equation}\label{ran:17params}
+ \begin{aligned}
+ H_{\rm loss}&=\max_{\epsilon\in\{0,V-b\}}\{c\epsilon+L_{>}(\epsilon)/(1-z)\},\\
+ p_*&=\min\{1-T_0,(\lambda-\lambda_b)\min(1/2,2u_b^2)+\lambda_b/2\},\\
+ r_0&=1-p_*-c_+.
+ \end{aligned}
+\end{equation}
+
+\begin{lemma}[The cost of an early selection when proposing $b$]\label{ran:compare}
+We have $P_{\rm pre}\le p_*$ and
+\begin{equation}\label{ran:17}
+ \tfrac12-c+(1-c)b\le
+ L_{\le}\left(\lambda-\frac{I}{c(b-d)}-z-z^2/2\right)+zH_{\rm loss}
+       -\tfrac12 T_0(r_0+c_+z)_+^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $V_{\rm prop}(x)$ be the expected payoff when proposing
+$x\ge0$ at the distinguished clock. Until that clock the rule
+uses the original law of $D$, so the histories reaching the clock
+are the same for every proposal. Replacing zero by $x$ adds exactly
+$A_D(x)$ in expectation. The corresponding increase in the benchmark
+is $\E(x-O)_+$, whence
+\[
+ V_{\rm prop}(x)-c(1+\E\max(x,O))
+ =V_{\rm prop}(0)-c(1+\E O)+G_D(x).
+\]
+By Lemma~\ref{lem:cal} the right side is constant on $\supp D$.
+Averaging over the law of $D$ recovers the original game, in which
+$V=cP$. Thus the constant is zero. Even if $\PP(D=b)=0$,
+\[
+ V_{\rm prop}(b)=V+A_D(b)-\E A_D(D)=c(1+b+\E(O-b)_+).
+\]
+
+We bound the probability and the cost of early selection by
+counting all ordinary offers that could be taken before $D$.
+With $s$ units left, waiting for $D$ is worth $\bar d+s/2$.
+Thus only $y>\bar d+s/2$ can be taken. For such an offer we
+count one for the probability bound and $(b+s/2-y)_+$ for the
+loss bound, since the distinguished clock is uniform on the
+remaining interval. Let $\mu_o$ be the sum of the positive
+ordinary label laws and the stream intensity. Put
+\[
+ \mathcal C(f)=\int\int_0^1 s f(s,y)\,ds\,\mu_o(dy),
+ \qquad
+ f_{\alpha,\beta}(s,y)=\ind_{\{y>\bar d+s/2\}}
+             [\alpha+\beta(b+s/2-y)_+] .
+\]
+The factor $s$ is the probability that $D$ is pending.
+Write $A_{\rm rej}=\E\int_0^1 H_D(1-s)(v_s-b)_+\,ds$ for the
+gain on reaching and rejecting $b$. We claim that
+\[
+ P_{\rm pre}\le \mathcal C(f_{1,0}),\qquad
+ b+1/2-V_{\rm prop}(b)\le \mathcal C(f_{0,1})-A_{\rm rej}.
+\]
+
+To prove both bounds, first keep finitely many labels and the
+stream. Use $\alpha,\beta\ge0$ and a bounded continuous nonnegative
+majorant $f$ of $f_{\alpha,\beta}$ on the range of observations,
+with $f(s,0)=0$. For a set $S$ of pending ordinary labels, write
+$\pi_S(s)=v_{S\cup\{D\}}(s)$ for the value with $D$ pending and
+$v_S(s)$ for the value without it. Define
+\[
+ \begin{aligned}
+ W(s)&=\alpha+\beta(b+s/2),\\
+ \mathcal C_S(s)&=\int_0^s u\int f(u,y)\,\nu(dy)\,du
+       +\frac1s\sum_{i\in S}\int_0^s u\,\E f(u,X_i)\,du,\\
+ B_S(s)&=s[W(s)-\beta\pi_S(s)]-\mathcal C_S(s).
+ \end{aligned}
+\]
+The label term in $\mathcal C_S$ uses the conditional clock density $1/s$.
+With all ordinary labels pending at $s=1$, $\mathcal C_S(1)=\mathcal C(f)$ for
+the finite game. For the trial at $D$ use the integrand
+\[
+ F_S(s)=\alpha+\beta[b-\E\max(D,v_S(s))].
+\]
+We show that $B_S$ is at most the expected integral of $F$ up to
+stopping with prices $\pi$.
+
+Indeed, differentiating the label clock density in $\mathcal C_S$
+subtracts the contribution of each arriving label. Explicitly,
+\[
+ \mathcal C'_S(s)=s\int f(s,y)\,\nu(dy)
+ +\sum_{i\in S}\left[\E f(s,X_i)
+       -\frac{\mathcal C_S(s)-\mathcal C_{S-i}(s)}s\right].
+\]
+Now differentiate $B_S$ using \eqref{at:flow}. In
+$B'_S+(\gamma+|S|/s)B_S$, the term for $D$ combines with
+$(sW)'$ and the running reward to give $F_S$. The remaining
+terms all have the form
+\[
+ s[W(s)-\beta\max(y,\pi_T(s))]-\mathcal C_T(s)-sf(s,y).
+\]
+For the stream integrate this expression against $\nu$ with $T=S$.
+For each label $i$ take its expectation at $y=X_i$ with $T=S-i$
+and divide by $s$. On rejection the expression is at most $B_T(s)$.
+On acceptance, $y>\pi_T(s)\ge\bar d+s/2$, so
+$f(s,y)\ge W(s)-\beta y$ and the expression is nonpositive.
+Consequently
+\[
+ B'_S+(\gamma+|S|/s)B_S\le F_S+(L_\pi B)_S .
+\]
+Since $B_S(s)\to0$ at zero, the first-arrival comparison in
+Lemma~\ref{at:variation} gives the asserted bound.
+
+For countably many labels the finite costs are bounded above
+by $\mathcal C(f)$. Values and trial integrals converge as in
+Lemma~\ref{at:variation}, since $F_S$ is continuous in the price.
+Finally replace the indicator in $f_{\alpha,\beta}$ by a linear
+ramp from zero to one on $[\bar d+s/2-\epsilon,\bar d+s/2]$
+with $0<\epsilon<\bar d$. Let $\epsilon$ decrease to zero.
+Dominated convergence applies since $\mu_o$ is finite and for
+each $y$ the boundary is at most a single time. Thus, with all
+ordinary labels initially pending and $D$ withheld, we have
+\[
+ \alpha+\beta(b+1/2-V)-\mathcal C(f_{\alpha,\beta})
+ \le \E\int_0^1 H_D(1-s) F_{S_s}(s)\,ds .
+\]
+For $(\alpha,\beta)=(1,0)$ the trial integral is $1-P_{\rm pre}$.
+For $(0,1)$ it is $A_D(b)-\E A_D(D)-A_{\rm rej}$, by writing
+$b-v_s=(b-v_s)_+-(v_s-b)_+$. Substituting these two expressions
+proves the claim. In particular,
+\[
+ (1-c)b+\tfrac12-c\le \mathcal C(f_{0,1})+c\,\E(O-b)_+-A_{\rm rej}.
+\]
+
+The probability of reaching the distinguished clock and taking
+$b$ there is $R_D(b)=c(1-z)$. The mass reaching the
+clock and rejecting $b$ is $m'=1-P_{\rm pre}-c(1-z)$. At each price $v$
+we have $(v-b)_++(b+h-v)_+-(b-v)_+\ge h$ for $h\ge0$.
+Integrating on plays reaching the clock and using the Lipschitz
+bound for $R_D$ gives
+\[
+ h(1-P_{\rm pre})\le A_{\rm rej}+A_D(b+h)-A_D(b)
+ \le A_{\rm rej}+hR_D(b)+h^2/(2T_0).
+\]
+Choosing $h=T_0m'$ gives $A_{\rm rej}\ge T_0(m')^2/2$.
+
+Split $\mathcal C(f_{0,1})=L_{\rm low}+L_{\rm high}$ at $b$, including
+$b$ in the first part. In both parts we can bound $\mu_o$ above
+by $d\ell$. For each $y$ the time integral runs up to
+$\min(1,2(y-\bar d)_+)$.
+
+For $a\le y\le b$, put $l=(y-\bar d)_+$. Extending the time
+integral to $2l$ gives the bound
+\[
+ \int_0^{2l}s(b-y+s/2)\,ds
+       =2l^2(u_b-l/3)\le L_{\le}\,\frac{y-d}{b-d}.
+\]
+Indeed, $2l^2(u_b-l/3)$ has second derivative $4(u_b-l)\ge0$
+on $[0,u_b]$. Its chord there has value $L_{\le}l/u_b$ and
+$l/u_b\le(y-d)/(b-d)$. The advantage of the last fraction is that
+it equals $1-(b-y)/(b-d)$, so we can use the known gain $I$ after
+integrating. We obtain
+\[
+ L_{\rm low}\le L_{\le}\left[\lambda-\lambda_b
+   -\frac{1}{b-d}\int_{[a,b]}(b-y)\,d\ell(y)\right]
+ \le L_{\le}\left[\lambda-\lambda_b-\frac{I}{c(b-d)}\right]
+\]
+by \eqref{ran:1} and $d\ell\ge dF_O$.
+
+For $y=b+\epsilon>b$, the loss integral is at most
+$\int_0^1s(s/2-\epsilon)_+ds=L_{>}(\epsilon)$. Add the benchmark term
+$c\E(O-b)_+$ and use $d\ell\le dF_O/(1-z)$ above $b$.
+As an integral of positive parts of affine functions, $L_{>}$ is convex.
+Thus $c\epsilon+L_{>}(\epsilon)/(1-z)$ attains its maximum at an
+endpoint of $[0,V-b]$. Hence
+\[
+ L_{\rm high}+c\,\E(O-b)_+\le z H_{\rm loss}.
+\]
+
+Finally, the probability of no ordinary success before the
+distinguished clock is at least $\int_0^1 e^{-\lambda t}\,dt=T_0$.
+This gives $P_{\rm pre}\le1-T_0$. Alternatively, integrate $s$ up
+to $\min(1,2(y-\bar d)_+)$, giving at most $\min(1/2,2u_b^2)$ for
+$y\le b$ and $1/2$ above $b$. The two regions have $\ell$-masses
+$\lambda-\lambda_b$ and $\lambda_b$, respectively. Thus
+$P_{\rm pre}\le p_*$ and
+\[
+ 1-P_{\rm pre}-c(1-z)\ge (1-p_*-c_+(1-z))_+=(r_0+c_+z)_+ .
+\]
+Inserting the loss and gain estimates and using
+$\lambda_b\ge z+z^2/2$ proves \eqref{ran:17}.
+\end{proof}
+
+\subsection{Combining the constraints}
+
+The density estimate also gives a second lower bound on
+$p=\PP(D=d)$. Indeed, it forces the next point of $\supp D$ to
+lie some distance above $a$. For a fixed mean $\bar d$, this
+limits the probability that $D$ can exceed $d$.
+
+Let $\rho_*\ge0$ bound $R_D'$ below almost everywhere on $(d,a)$.
+Fix any point $y$ of $\supp D$ above $d$. By
+Lemma~\ref{ran:area}, $y>a$. Whether or not $y$ is an atom,
+both $d$ and $y$ minimize $G_D$. As in \eqref{ran:1}, the measures
+$\mathrm{d}R_D$ and $c\,\mathrm{d}F_O$ have equal masses and first
+moments on $(d,y)$. Centering at $a$ gives
+\[
+ \int_d^y(x-a)\,dR_D(x)=c\int_d^y(x-a)\,dF_O(x)\ge0 ,
+\]
+since $O$ takes no values in $(d,a)$. On $(a,y)$, the density of
+$dR_D$ is at most $1/T_0$, so the positive contribution on the left
+is at most $(y-a)^2/(2T_0)$. On $(d,a)$, the negative contribution
+is at most $-\rho_*\Delta_a^2/2$. Thus $y-a\ge\Delta_a\sqrt{T_0\rho_*}$.
+This holds for every such $y$, so integrating over $D$ gives
+$\bar d-d\ge(1-p)\Delta_a(1+\sqrt{T_0\rho_*})$. Hence
+\begin{equation}\label{ran:29}
+ p\ge1-\frac{\bar d-d}{\Delta_a+\Delta_a\sqrt{T_0\rho_*}}.
+\end{equation}
+
+Finally, $\{O\le b\}$ has probability $q+r$. On this event, the chord
+in \eqref{ran:11} gives $\E[M\ind_{\{O\le b\}}]\le q\bar d+rb-(1-\vartheta)I/c$.
+Applying Lemma~\ref{lem:moment} for the lower bound gives
+\begin{equation}\label{ran:31}
+ q\bar d+rb-(1-\vartheta)I/c\ge\sqrt{1+c(q+r)^2/(1-c)}-1.
+\end{equation}
+
+\paragraph{The parameters of the comparison.}
+The five quantities that we vary are the probability $w$ of an
+ordinary success, the three distances $d,\Delta_a,\Delta_b$ between successive
+levels $0,d,a,b$, and the relative position $\vartheta$ of the mean of $D$
+between its two extremes. They determine
+\[
+ \begin{gathered}
+ q=1-w,\qquad \lambda=-\log q,\qquad
+ a=d+\Delta_a,\qquad b=a+\Delta_b,\\
+ \bar d=d+\vartheta(\Delta_a+\Delta_b).
+ \end{gathered}
+\]
+The following quantities need only be bounded.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Meaning\\
+\midrule
+$p=\PP(D=d)$ & Mass at the distinguished minimum\\
+$r=\PP(0<O\le b)$ & Probability that the ordinary maximum lies in $(0,b]$\\
+$z=w-r$ & Probability that the ordinary maximum exceeds $b$\\
+$m=cr$ & Probability of a switch from rejecting $d$ to taking $b$\\
+$I=\int_d^b(b-x)\,dR_D(x)$ & Expected gain from the decisions that change\\
+$M_o=\E O$ & Mean ordinary maximum\\
+$K_O=\int_0^V-\log F_O(x)\,dx$ & First moment of the measure $\ell$\\
+$V$ & Online value, including running reward\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For fixed values of the five coordinates, the density estimate
+\eqref{ran:23} bounds both $m$ and $I$ from below by integration.
+For instance, a density of at least $\rho_*$ on $(d,a)$ already
+requires $I\ge\rho_*\Delta_a(\Delta_b+\Delta_a/2)$, whereas
+\eqref{ran:1} gives $I\le cr\Delta_b\le cw\Delta_b$. Making
+$\Delta_a$ small weakens this restriction but raises the lower
+bound on $p$ in \eqref{ran:mass}. Moreover, if $\bar d\ge a$,
+\eqref{ran:18} requires $\Delta_a\ge Z$. The following lemma
+combines these comparisons, including the correction in
+\eqref{ran:18} when $\bar d<a$.
+
+\begin{lemma}[Incompatibility of the two price comparisons]\label{ran:finite}
+Let $0.04\le\lambda\le0.65$ and $0.72\le c\le c_+$.
+With the preceding definitions, no choice of
+$(d,\Delta_a,\Delta_b,\vartheta,p,r,I,M_o,K_O,V)$ satisfies all the conditions
+below. Require $\Delta_a,\Delta_b>0$, $0<r\le w$, $0<\vartheta<1$,
+$0<p\le 1-\vartheta$, and
+\[
+ 1.3606<V\le\frac{c(1+w)}{2(1-c)},\quad
+ b\le V,\quad \bar d+1/2\le V,\quad d\ge cq,\quad
+ \sigma(d)\le c,\quad \sigma(b)\le1 .
+\]
+Impose the following additional conditions.
+\begin{enumerate}
+\item Set $m=cr$. Require $T_0m^2/2\le I\le m\Delta_b$ from
+\eqref{ran:1} and the scalar bounds on $V$, $M_o$, $K_O$, and $q\bar d+rb-(1-\vartheta)I/c$
+in \eqref{ran:2}, \eqref{ran:11}, \eqref{ran:12}, and \eqref{ran:31}.
+For $d\le1$, \eqref{ran:13} requires
+\[
+ cq\le d(1-\delta)+\max(d,1/2)\delta^2
+\]
+whenever $0\le\delta\le\min(d,1/2)$ and $\delta+\lambda(d+\delta)/2\le K_O$.
+\item Integrate the right side of \eqref{ran:23} on $(d,b)$ using
+\eqref{ran:24}--\eqref{ran:25}. With weights $1$ and $b-x$, the
+integrals must be at most $m$ and $I$, respectively. Also require
+\eqref{ran:29} for each uniform nonnegative lower bound $\rho_*$
+supplied by \eqref{ran:23} on $(d,a)$.
+\item Require the ordinary trial bounds \eqref{ran:mass} and
+\eqref{ran:18} and the comparison at $b$ in \eqref{ran:17}.
+\end{enumerate}
+The density constraints in item~2 must hold for every measurable
+choice of $0\le s_0(x)\le\sigma(x)$.
+\end{lemma}
+
+\begin{proof}
+Appendix~\ref{ran:num} gives the finite calculation. It subdivides
+only five coordinates, $(1-q,d,\Delta_a,\Delta_b,\vartheta)$. On each
+final box, at least one condition fails even
+when the other quantities range over all values consistent with
+the earlier bounds.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:ranbase}]
+If $D$ took a second amount, its support would have a maximum $b>a$.
+The price distribution at its clock and the law of $O$ would then
+give the parameters of Lemma~\ref{ran:finite}. The preceding
+estimates prove all the required conditions. This contradiction
+forces $D=d$ almost surely.
+\end{proof}

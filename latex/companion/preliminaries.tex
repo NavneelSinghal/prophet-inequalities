@@ -1,0 +1,220 @@
+\section{Preliminaries}\label{sec:prelim}
+\subsection{The finite recursion and one ordinary offer}\label{sec:finiterec}
+While the observer is active, the law of the future offers depends only on how many ordinary offers remain and whether the constant offer is still pending. Indeed, the unseen ordinary rewards are IID and independent of the past, and the remaining labels arrive in a uniformly random order. With $k$ ordinary offers left, write $U_k$ for the optimal expected reward while the constant is pending and $V_k$ for the value after its rejection. This extends the two-state calculation in~\cite[Sections 2.1--2.2]{separation} from a discrete example to arbitrary ordinary reward laws. The expected reward from comparing an ordinary draw with a continuation value $z$ is
+\[
+ \mathcal M_X(z)=\E\max(X,z)\qquad(z\ge0).
+\]
+Suppose $k\ge1$. After rejection of the constant, the next offer is ordinary and the observer compares it with $V_{k-1}$. While the constant is pending, the next offer is ordinary with probability $k/(k+1)$, and rejecting it leaves value $U_{k-1}$. With the remaining probability $1/(k+1)$, the constant arrives next. Rejecting it leaves all $k$ ordinary offers, so the observer compares $d$ with $V_k$. Conditioning on these alternatives gives
+\begin{equation}\label{eq:finitebellman}
+ V_0=0,\quad U_0=d,\quad V_k=\mathcal M_X(V_{k-1}),\qquad
+ (k+1)U_k=k\mathcal M_X(U_{k-1})+\max(d,V_k)\quad (k\ge1).
+\end{equation}
+The optimal online value is $U_n$. The map $\mathcal M_X$ is nondecreasing and $1$-Lipschitz, since $|\max(x,z)-\max(x,z')|\le|z-z'|$.
+
+\begin{proposition}\label{prop:one}
+$c_1=3/4$.
+\end{proposition}
+\begin{proof}
+If the ordinary offer comes first, the observer can obtain the maximum by taking it whenever it beats $d$. If the constant comes first, the observer must compare $d$ with $\E X$. The prophet's value is $P_1=\mathcal M_X(d)$. Since the two orders are equally likely,
+\[
+ U_1=\tfrac12P_1+\tfrac12\max(d,\E X)\ge\tfrac34P_1,
+\]
+since $P_1\le d+\E X\le2\max(d,\E X)$.
+
+For sharpness, make the observer indifferent when the constant comes first and let $P_1$ approach $d+\E X$. Take $d=1$ and let $X$ pay a jackpot $J\ge1$ with probability $1/J$ and zero otherwise. Then $\E X=1$, $P_1=2-1/J$, and $c_1P_1\le U_1=(P_1+1)/2\le3/2$. Letting $J\to\infty$ gives $c_1\le3/4$.
+\end{proof}
+
+\subsection{Ranks and the reduction}\label{sec:ranks}
+We represent an ordinary reward $Y$ in either model by a uniform rank $\zeta$ on $[0,1]$, with smaller ranks corresponding to weakly larger rewards. At an atom $y$, the probability mass strictly above $y$ and the mass at or above $y$ differ. We spread the atom uniformly over the interval between these two probabilities. More precisely, on observing $y$, draw $\xi$ independently and uniformly on $[0,1]$ and set
+\begin{equation}\label{eq:randomrank}
+ \zeta=\Pr(Y>y)+\xi\Pr(Y=y).
+\end{equation}
+The observer evaluates the probabilities under the known law of $Y$, holding $y$ fixed. For example, if $Y$ takes values $5$ and $2$ with probabilities $0.3$ and $0.7$, the conditional ranks are uniform on $[0,0.3]$ and $[0.3,1]$, respectively.
+
+To verify uniformity, fix $q\in(0,1)$ and find the reward whose rank interval contains $q$. For $0<u<1$, let $Q_Y(u)=\inf\{y\ge0:\Pr(Y\le y)\ge u\}$. Monotonicity and right-continuity of the distribution function give $\Pr(Y<Q_Y(u))\le u\le\Pr(Y\le Q_Y(u))$. Hence $y_q=Q_Y(1-q)$ satisfies
+\[
+ \Pr(Y>y_q)\le q\le \Pr(Y\ge y_q).
+\]
+Every $y>y_q$ has rank at most $q$, since its upper endpoint $\Pr(Y\ge y)$ is at most $\Pr(Y>y_q)$. Every $y<y_q$ has rank greater than $q$, since $\Pr(Y\le y)<1-q$ by the definition of the quantile. At $y_q$ itself, the mass of the atom is exactly the length of the displayed interval. Uniform randomization assigns to ranks at most $q$ the portion of this length up to $q$. Thus
+\[
+ \Pr(\zeta\le q)=\Pr(Y>y_q)+\big(q-\Pr(Y>y_q)\big)=q.
+\]
+If $\Pr(Y=y_q)=0$, both endpoints equal $q$ and the second term vanishes. This proves uniformity for arbitrary reward laws.
+
+Although we randomize the rank, the reward can be recovered from it almost surely. Fix $y\ge0$.
+On $\{Y>y\}$ we have $\zeta\le\Pr(Y>y)$, and on $\{Y\le y\}$ the reverse inequality holds. Equality has probability zero by uniformity. Thus, up to a null event, $\{Y>y\}=\{1-\zeta>\Pr(Y\le y)\}=\{Q_Y(1-\zeta)>y\}$, where the second equality uses the quantile definition. Outside a single null set this holds for every nonnegative rational $y$. Such levels separate any two distinct nonnegative rewards, so $Y=Q_Y(1-\zeta)$ almost surely.
+
+In the Poisson model of rate $\lambda_0>0$, use fresh independent randomization in \eqref{eq:randomrank} at each arrival. The ranks are independent of one another and of the arrival times. Scale them to $v=\lambda_0\zeta$ so that the length of a rank interval equals the expected number of arrivals in it. The reward at rank $0<v<\lambda_0$ is $x(v)=Q_Y(1-v/\lambda_0)$. In terms of the measure $\nu(B)=\lambda_0\Pr(Y\in B)$, this says
+\[
+ x(v)=\sup\big(\{0\}\cup\{z\ge0:\nu((z,\infty))>v\}\big),\qquad
+ x(v)>z\ \Longleftrightarrow\ v<\nu((z,\infty))\quad(z\ge0).
+\]
+Indeed, the strict tail is right-continuous, so if it exceeds $v$ at $z$ it still exceeds $v$ just to the right of $z$. It tends to zero at infinity, making the supremum finite for $v>0$. The same description applies when $\nu$ is restricted to rewards above $d$.
+
+The function $x$ is nonnegative, nonincreasing and integrable, with $\int_0^{\lambda_0} x(v)\,\mathrm{d}v=\lambda_0\E Y$. Conversely, any such function defines a reward law by evaluating it at a uniform rank on $[0,\lambda_0]$. For unbounded rewards we may have $x(v)\to\infty$ as $v\downarrow0$. Almost surely no arrival has an endpoint rank, so we may use arbitrary finite nonnegative endpoint values in integrals. Monotonicity and statements about rank intervals refer to the interior.
+
+With this scaling, the ordinary arrivals form a Poisson point process of unit intensity on the rectangle $[0,1]\times[0,\lambda_0]$ of times $t$ and ranks $v$. Indeed, given $j$ ordinary arrivals, their unordered times are independent uniforms on $[0,1]$ and their ranks are independent uniforms on $[0,\lambda_0]$, independent of the times. The $j$ points are therefore independent and uniform on the rectangle. For disjoint measurable regions of areas $a_1,\ldots,a_m$, the conditional counts are multinomial with cell probabilities $a_i/\lambda_0$ and the remaining probability outside the regions. Averaging over $j\sim\operatorname{Poisson}(\lambda_0)$ gives independent Poisson counts with means $a_1,\ldots,a_m$. In particular, the probability that a region of area $a$ is empty, its \emph{void probability}, is $e^{-a}$.
+
+The constant offer arrives separately at an independent uniform time. The expected sum of all rewards is $d+\lambda_0\E Y=d+\int_0^{\lambda_0} x(v)\,\mathrm{d}v$. Since the observer can generate each rank at the moment the reward is revealed, any online rule using these ranks is admissible in the original model.
+
+The reduction in Section~\ref{sec:intro-poisson} now amounts, in the Poisson model, to restricting the rectangle to an initial interval of ranks.
+
+\begin{lemma}\label{lem:reduce}
+In a finite instance, replace every ordinary value at most $d$ by zero. In a Poisson instance, delete every ordinary offer worth at most $d$. Both operations preserve the prophet's value and cannot increase the optimal online value.
+
+We may therefore take the infima defining $c_n$ and $\CP$ over \emph{reduced} instances. In the finite case, each ordinary reward is either zero or greater than $d$, and we may assume $\Pr(X>d)>0$. In the Poisson case, we may assume that the retained rate $\lambda$ is positive and that $x(v)>d$ for almost every $v\in(0,\lambda)$.
+\end{lemma}
+\begin{proof}
+In both models, for $z<d$ the maximum exceeds $z$ with certainty. For $z\ge d$ the modification leaves every offer above $z$ unchanged and creates no new one. Thus it preserves the distribution of the maximum.
+
+In the finite model put $X'=X\mathbf 1_{\{X>d\}}$. Then $\mathcal M_{X'}(z)\le\mathcal M_X(z)$ for every $z\ge0$. Both recursions start at $V_0=0$ and $U_0=d$. If the modified values at $k-1$ are no larger, monotonicity in \eqref{eq:finitebellman} gives the same comparison first for $V_k$ and then for $U_k$.
+
+In the Poisson model write $\nu'(B)=\nu(B\cap(d,\infty))$ and $\lambda=\nu'(\mathbb R)=\lambda_0\Pr(Y>d)$. The retained ranks form the interval $(0,\lambda)$ up to endpoints. Restriction to this strip preserves independent Poisson counts on disjoint regions. For $\lambda>0$, the inverse tail of $\nu'$ gives the retained rewards, since for each $z\ge0$ the set of ranks paying more than $z$ has length $\nu'((z,\infty))$. In particular a uniform rank on this interval gives the conditional law of $Y$ given $Y>d$.
+
+The original observer can run any rule for the restricted process by ignoring ordinary arrivals worth at most $d$. At every retained arrival and at the constant offer the rule sees precisely the history it would see in the restricted process. This gives the same reward, even if the retained process is empty.
+
+If no ordinary offer can beat $d$, taking the constant gives ratio one whenever the benchmark is positive. In each model the reduced class with positive chance of beating $d$ is nonempty (take $d=0$ and unit ordinary rewards), and all ratios are at most one. We may therefore omit cases with no chance of beating $d$. Every remaining instance has a reduced counterpart with ratio no larger, and every such reduced instance belongs to the original class. This proves both infimum identities.
+
+\end{proof}
+
+Unless otherwise stated, we now work with reduced Poisson instances of positive rate $\lambda$. Their ordinary rewards exceed $d$ almost surely.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=9cm,y=3.1cm,font=\small]
+\fill[rankblue!11] (0,0) rectangle (1,.23);
+\draw[black!65] (0,0) rectangle (1,1);
+\draw[dashed,rankblue] (0,.23)--(1,.23);
+\foreach \t/\v in {.07/.8,.17/.52,.28/.63,.35/.34,.43/.91,.52/.23,.67/.41,.79/.75,.91/.47}
+ \fill[rankblue] (\t,\v) circle[radius=2.2pt];
+\draw[rankblue,thick] (.52,.23) circle[radius=5pt];
+\node[above right] at (.52,.23) {smallest rank};
+\node at (.25,.1) {empty strip};
+\node[below] at (0,0) {$0$};\node[below] at (1,0) {$1$};
+\node[below] at (.5,-.08) {elapsed time $t$};
+\node[left] at (0,0) {$0$};\node[left] at (0,.23) {$v$};\node[left] at (0,1) {$\lambda$};
+\node[rotate=90] at (-.1,.5) {rank};
+\end{tikzpicture}
+\caption{A realization in the time--rank rectangle. If any point exists, the prophet takes the point of smallest rank. Otherwise, the prophet takes the constant offer. For each fixed $v$, the strip below rank $v$ has area $v$ and is empty with probability $e^{-v}$. The constant offer is not a point of this process.}\label{fig:rank-rectangle}
+\end{figure}
+
+Let the prophet break ties among ordinary offers by choosing the smallest rank (Figure~\ref{fig:rank-rectangle}). For $0\le v\le\lambda$, the prophet takes an ordinary rank at most $v$ exactly when the strip $[0,1]\times[0,v]$ contains a point. Hence
+\[
+ \Pr(\text{the prophet selects an ordinary rank at most }v)=1-e^{-v},
+\]
+so differentiation gives the unconditional density $e^{-v}$ on $(0,\lambda)$. Its integral is $1-e^{-\lambda}$. With the remaining probability $e^{-\lambda}$ there are no ordinary arrivals and the prophet takes the constant.
+
+This density holds even for reward laws with atoms. Weighting each selection by its reward gives
+\begin{equation}\label{eq:prophet-rank-value}
+ \PP=e^{-\lambda}d+\int_0^\lambda e^{-v}x(v)\,\mathrm{d}v.
+\end{equation}
+For an online rule we must account for the possibility of taking nothing.
+
+\subsection{Selection probabilities and continuation values}\label{sec:tools}
+A fixed point $(t,v)$ has probability zero of occurring. To compute a selection density there, we insert an extra offer at $(t,v)$ and ask how often the rule selects it. The following special case of the Mecke equation justifies this calculation.
+
+\begin{lemma}\label{lem:insert}
+Fix a rule using only past observations, the current offer, and independent random draws. We use the representation of Section~\ref{sec:ranks}, in which each ordinary point supplies both a rank and its reward. Any further randomization by the rule is independent of the point process. For almost every $(t,v)$ in the time--rank rectangle, let $\pi(t,v)$ be the probability of selecting an ordinary offer inserted at time $t$ with rank $v$ and reward $x(v)$. Generate the other ordinary arrivals, the arrival time of the constant offer, and all remaining randomization as usual. Run the rule from the start without telling it which point was inserted. The inserted offer has the assigned rank $v$ throughout the experiment. If the rule stops before $t$, the inserted point contributes zero. Define both integrands below to be zero on the boundary. This convention requires no value of $x$ at rank zero.
+
+Then, for every measurable region $\mathcal A\subseteq[0,1]\times[0,\lambda]$,
+\[
+ \Pr(\text{the rule accepts an ordinary offer with (time, rank) in }\mathcal A)=\iint_{\mathcal A}\pi(t,v)\,\mathrm{d}t\,\mathrm{d}v,
+\]
+and the expected reward from such acceptances is $\iint_{\mathcal A} x(v)\pi(t,v)\,\mathrm{d}t\,\mathrm{d}v$. If we fix the arrival time of the constant offer at $t_d$, the same identities hold with $\pi(t,v\mid t_d)$. The line $t=t_d$ has area zero, so we may set both integrands to zero there as well. Conditioning on $t_d$ in this calculation gives the rule no advance information. We call $\pi(t,v)$ the \emph{acceptance probability} of the rule at $(t,v)$.
+\end{lemma}
+\begin{proof}
+Let $N$ be the number of ordinary points. Given $N=j\ge1$, index the $j$ independent uniform points before sorting them by time. Conditional on the first indexed point being at an interior position $(t,v)$, the other $j-1$ points remain independent uniforms. Write $\pi_{j-1}(t,v)$ for the probability of selecting this point, with the usual independent time of the constant and randomization of the rule. We integrate over the position of this point and sum over the $j$ possible indices. By exchangeability and disjointness of the selection events, the probability of selection in $\mathcal A$ given $N=j$ is
+\[
+ \frac{j}{\lambda}\iint_{\mathcal A}\pi_{j-1}(t,v)\,\mathrm{d}t\,\mathrm{d}v.
+\]
+The factor $1/\lambda$ is the uniform density on the rectangle. Averaging over $N$ cancels $j/\lambda$ against the Poisson weights, since $j\Pr(N=j)=\lambda\Pr(N=j-1)$. Reindexing by the number of other points gives
+\begin{align*}
+ \Pr(\text{select an ordinary point in }\mathcal A)
+ &=\iint_{\mathcal A}\sum_{k=0}^\infty\Pr(N=k)\pi_k(t,v)\,\mathrm{d}t\,\mathrm{d}v\\
+ &=\iint_{\mathcal A}\pi(t,v)\,\mathrm{d}t\,\mathrm{d}v.
+\end{align*}
+The last equality holds because in the insertion experiment the number of other points has the original Poisson law. Weighting each selected point by $x(v)$ gives the reward identity by the same calculation. All terms are nonnegative, so Tonelli's theorem justifies the interchanges. Independence allows us to fix the time of the constant throughout.
+
+\end{proof}
+
+Let $\beta$ be the probability of selecting the constant offer. For almost every rank, put
+\begin{equation}\label{eq:selection-density}
+ \ell(v)=\int_0^1\pi(t,v)\,\mathrm{d}t.
+\end{equation}
+Lemma~\ref{lem:insert} with $\mathcal A=[0,1]\times E$ gives $\Pr(\text{select an ordinary rank in }E)=\int_E\ell(v)\,\mathrm{d}v$ for every measurable rank set $E$. Thus $\ell$ is the ordinary selection density even if decisions depend on the rewards themselves. Its integral equals the probability of selecting an ordinary offer, which may be less than one.
+
+No arrival falls in a fixed null set of ranks with positive probability. When $\ell$ has a continuous version on an interval, we use its one-sided limits from within the interval as endpoint values. These may differ from the arbitrary values used on the boundary in the integrals. The rule's expected reward is
+\begin{equation}\label{eq:online-rank-value}
+ \beta d+\int_0^\lambda\ell(v)x(v)\,\mathrm{d}v.
+\end{equation}
+
+To optimize over rules we return to the two states of Section~\ref{sec:finiterec}. In the Poisson model, time remaining takes the place of the number of unseen draws. With $0<s\le1$ units of time left, write $V(s)$ for the optimal expected reward of an active observer after rejection of the constant and $U(s)$ for the value while it is pending. For real $z$, write $z_+=\max(z,0)$ and define
+\[
+ A(z)=\int_0^\lambda\max(x(v),z)\,\mathrm{d}v,\qquad
+ G(z)=\int_0^\lambda(x(v)-z)_+\,\mathrm{d}v=A(z)-\lambda z.
+\]
+If $Y$ has the retained reward law, then $G(z)=\lambda\E(Y-z)_+$. This is the expected gain per unit time from accepting ordinary offers above a fixed continuation value $z$. Both integrals are finite and $\lambda$-Lipschitz in $z$ because their integrands are $1$-Lipschitz in $z$.
+
+While the constant is pending its time is uniform on the remaining interval of length $s$. Working with $sU(s)$ cancels the density $1/s$ when we average over this time. The resulting equation extends to $s=0$.
+
+\begin{lemma}[Two-state Bellman equations]\label{lem:poissonbellman}
+The functions $V$ and $W(s)=sU(s)$ are the unique solution on $[0,1]$ of
+\begin{equation}\label{eq:poissonbellman}
+ V'=G(V),\quad V(0)=0,\qquad
+ W'=\int_0^\lambda(sx(v)-W)_+\,\mathrm{d}v+\max(d,V),\quad W(0)=0.
+\end{equation}
+For $s>0$, the second equation reads $(sU)'=sG(U)+\max(d,V)$, with $U(s)\to d$ as $s\downarrow0$. The online value is $\VP=U(1)$. An optimal rule accepts an ordinary reward if it is at least the current continuation value, $U(s)$ while the constant offer is pending or $V(s)$ after its rejection. It accepts the constant offer if $d\ge V(s)$. Thus, at each time and in each state, the accepted ranks form an initial interval. The decision on the constant offer depends only on time.
+\end{lemma}
+\begin{proof}
+\step{Solving the equations.} We first solve for $V$ and then for $W$, treating them as candidate values until we have verified optimality. Each equation has the form
+\[
+ y'(s)=\int_0^\lambda\big(a(s)x(v)-y(s)\big)_+\,\mathrm{d}v+c(s),\qquad y(0)=0,
+\]
+with $(a,c)=(1,0)$ for $V$ and $(a(s),c(s))=(s,\max(d,V(s)))$ for $W$. Replacing $y$ on the right by $y_+$ makes the right-hand side bounded between zero and $\int_0^\lambda x(v)\,\mathrm{d}v+\max_{[0,1]}c$. It is continuous and uniformly $\lambda$-Lipschitz in $y$, so the Picard--Lindelöf theorem gives a unique solution on $[0,1]$. For both the modified and original equations any solution is nondecreasing from zero. The replacement therefore preserves the solutions. Since $W'(0)=d$, the quotient $U(s)=W(s)/s$ extends continuously to $U(0)=d$.
+
+For the comparison with the finite recursion we will also use an integral form of these equations. Writing $G(z)=A(z)-\lambda z$, multiplying by $e^{\lambda s}$ and integrating gives
+\begin{equation}\label{eq:firstevent}
+ \begin{aligned}
+ V(s)&=\int_0^s e^{-\lambda t}A(V(s-t))\,\mathrm{d}t,\\
+ W(s)&=\int_0^s e^{-\lambda t}\big[(s-t)A(U(s-t))+\max(d,V(s-t))\big]\,\mathrm{d}t.
+ \end{aligned}
+\end{equation}
+
+\step{Ordinary offers.} Fix any admissible rule on a remaining interval of length $s>0$ and measure elapsed time $t$ from its start. If the constant is pending, condition for now on its arrival time $T\in(0,s)$, without revealing $T$ to the rule. Write $B(t)=U(s-t)$ before $T$ and $B(t)=V(s-t)$ after $T$. If the constant has already been rejected, use $B(t)=V(s-t)$ throughout.
+
+Let $\tau$ be the stopping time and $R$ the reward, taking $\tau=s$ and $R=0$ if the rule accepts nothing. We separate out the positive excess over the candidate value at an ordinary acceptance. Put $H=(R-B(\tau))_+$ at such an acceptance and $H=0$ otherwise. We claim that
+\[
+ \E H\le \E\int_0^\tau G(B(t))\,\mathrm{d}t
+\]
+with equality for the stated threshold rule. To see this, apply the insertion calculation of Lemma~\ref{lem:insert} on $[0,s]$ with weight $(x(v)-B(t))_+$. Inserting a point at $t$ cannot change earlier decisions, so its selection probability is at most the probability of being active just before $t$. Wherever the weight is positive, the threshold rule selects the point whenever active. Integrating the weight over ranks gives $G(B(t))$, and integrating over times when the rule is active gives the stated bound. The expectations are finite since $R$ is bounded by the sum of all rewards and $0\le G(B(t))\le G(0)$.
+
+If the constant has already been rejected, then $R-H\le V(s-\tau)$, with equality for the threshold rule even when it takes nothing, since $V(0)=0$. Along each realization the integral of $G(B(t))$ up to $\tau$ equals $V(s)-V(s-\tau)$ by $V'=G(V)$. Hence
+\[
+ R-H+\int_0^\tau G(B(t))\,\mathrm{d}t\le V(s).
+\]
+Taking expectations and using the bound on $\E H$ gives $\E R\le V(s)$, with equality for the threshold rule.
+
+\step{Averaging over the constant offer.} When the constant is pending, we must also account for the change from $U$ to $V$ at rejection. Fix the ordinary points and the rule's independent randomness, now allowing $T$ to vary. Run the rule as if the constant had not arrived before the end, and let $a$ be the time it would stop, with $a=s$ if it would take nothing. This time is independent of $T$, and the actual history agrees with the one just constructed up to the first of $a$ and $T$. Write
+\[
+ K(t)=\int_0^t G(U(s-u))\,\mathrm{d}u,\qquad D(t)=\max(d,V(s-t)).
+\]
+Here $K$ accumulates the integral while the constant is pending, and $D$ compares the two choices at its arrival. Apart from simultaneous arrivals, which have probability zero,
+\[
+ R-H+\int_0^\tau G(B(t))\,\mathrm{d}t
+ \le
+ \begin{cases}
+ K(a)+U(s-a), & a<T,\\
+ K(T)+D(T), & T\le a .
+ \end{cases}
+\]
+If $a<T$, the rule takes an ordinary offer at $a$ and $R-H\le U(s-a)$. If $T\le a$, it either takes $d$ or rejects it. After rejection the preceding pathwise bound, applied from $T$ onward, gives at most $V(s-T)$ for the remaining expression. The threshold rule attains equality in both cases.
+
+The integral of this bound over $T$ is independent of $a$. Indeed, the second Bellman equation gives
+\[
+ \frac{\mathrm{d}}{\mathrm{d}t}\big[W(s-t)+(s-t)K(t)\big]=-D(t)-K(t)
+\]
+because $(s-t)K'(t)=(s-t)G(U(s-t))$ cancels the corresponding term in $-W'(s-t)$. Integrating up to $a$ and using $K(0)=0$ and $W(s-a)=(s-a)U(s-a)$ yields
+\[
+ \int_0^a [K(t)+D(t)]\,\mathrm{d}t+(s-a)[K(a)+U(s-a)]=W(s).
+\]
+The two terms on the left integrate the cases $T\le a$ and $a<T$, respectively. Dividing by $s$ and averaging over the ordinary points and the rule's randomness gives $\E[R-H+\int_0^\tau G(B(t))\,\mathrm{d}t]\le W(s)/s$. The insertion bound on $\E H$ now gives $\E R\le W(s)/s=U(s)$. Every inequality is an equality for the threshold rule. Continuity of the thresholds in remaining time gives measurability, and monotonicity of $x$ gives initial intervals of accepted ranks. Ties may be accepted throughout.
+\end{proof}

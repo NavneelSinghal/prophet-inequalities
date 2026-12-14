@@ -1,0 +1,5 @@
+PASS   0.74544032 < Gamma_star < 0.74544034
+PASS   scale 10000000000000, integral bound 2154367476724, worst bound -9625614008, lower endpoint 55000000000
+PASS   strips 182, rectangles 2014, largest grid 264, edges 13834730
+Worst upper bound in units of 1/100000000000000: -400139911
+PASS   all three numerical checks

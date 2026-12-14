@@ -1,0 +1,1333 @@
+\section{Final acceptance windows}\label{win:sec}
+
+For each label and amount, choose a final interval of eligibility,
+or \emph{window}. Take the first offer to arrive in its window.
+The rule uses only the label, the amount, and the time of arrival.
+
+We give longer windows on a label to offers more likely to beat
+their rivals. Lengthening a window can reduce the chances of selecting
+other offers and shorten the time we earn the running reward.
+Lemma~\ref{lem:rank} limits how often each label needs a long
+window. This suffices for the first guarantee below, which we use
+in Section~\ref{cap:lower} to establish the mass bound needed for
+the second.
+\begin{theorem}[Two guarantees from final windows]\label{thm:windows}
+We have $c\ge 0.72$. In the normalized extremal game, suppose
+$0<q\le 0.52205$, with the additional condition $p=\PP(D=d)\ge 0.45q$
+when $q\ge 0.25$. Then
+\[
+                        V\ge 0.72263539\,P .
+\]
+\end{theorem}
+
+Consider first a game with finitely many labels, no stream, and unit
+running reward rate. Break ties for the maximum by fixed priority.
+The \emph{score} $Q_i$ of label $i$ is its conditional probability
+of winning given its amount. We count one winner even if all amounts
+are zero, so $\sum_i\E Q_i=1$. In principle a zero could then have
+positive score and be selected. In our applications one offer is
+always positive.
+
+To attain a ratio $g$ we ask that the rule select each offer with
+probability $gQ_i$ given its amount, yielding $g$ times the expected
+maximum. Since all nonempty windows end at time one, they overlap.
+We solve for their lengths simultaneously, at first allowing them to
+exceed one. One bound will ensure both that the windows fit and that
+the expected time until selection or expiry is at least $g$.
+\begin{example}[Two windows]\label{ex:windows}
+Return to Example~\ref{ex:two}. The constant offer of $1$ has score $1/2$.
+The other label has score $1$ when it pays $2$ and score $0$ when
+it fails. Take $g=17/24$. As in Figure~\ref{fig:window-time}, give
+the $2$ the last $5/6$ of the time and the $1$ the last $1/2$.
+Ignore failures.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=8.5cm,y=.55cm,font=\small]
+\draw[gray!65] (0,0)--(1,0) (0,1)--(1,1);
+\draw[blueink,line width=3pt] (1/6,1)--(1,1);
+\draw[tealink,line width=3pt] (.5,0)--(1,0);
+\node[left] at (0,1) {offer of $2$};
+\node[left] at (0,0) {offer of $1$};
+\foreach \x/\lab in {0/0,0.16666667/{1/6},0.5/{1/2},1/1}
+{\draw[densely dotted] (\x,1.27)--(\x,-.32) node[below]{$\lab$};}
+\node[right] at (1.025,-.67) {elapsed time};
+\end{tikzpicture}
+\caption{The offer of $2$ is eligible from elapsed time $1/6$.
+The constant offer of $1$ becomes eligible at $1/2$. Select the
+first offer to arrive in its window.}
+\label{fig:window-time}
+\end{figure}
+
+If the $2$ arrives with $s$ time left in its window, the $1$ has
+already been taken with probability $(1/2-s)_+$. Thus the conditional
+chance of selecting the $2$, given that it occurs, is
+\[
+ \int_0^{5/6}\big[1-(1/2-s)_+\big]\,ds=5/6-1/8=17/24 .
+\]
+For the $1$, the competing window starts earlier, but the competing
+offer succeeds only half the time. The chance of taking the $1$ is
+\[
+ \int_0^{1/2}\big[1-\tfrac12(5/6-s)\big]\,ds=17/48 .
+\]
+These are precisely $g$ times the two positive scores. The calculation
+concerns selection probabilities and is independent of the running reward rate.
+\end{example}
+
+\paragraph{The restrictions on scores.}
+From now on, $t$ denotes a \emph{score level}, and $s$ denotes
+\emph{remaining time}. Write
+\[
+ \rho_i(t)=\PP(Q_i>t),\qquad
+ h(t)=\max\{0.150t,0.277t/(1+1.085t)\},\qquad 0\le t\le1 .
+\]
+The function $h$ is increasing. In the extremal game the maximum is
+almost surely unique, so at almost every amount on a label the score
+equals the strict winning probability $f$ of Section~\ref{sec:rank}.
+Except at the distinguished minimum, Lemma~\ref{lem:rank} places
+an offer of score $f>t$ at a percentile of at least $h(f)\ge h(t)$
+on its label. Thus such offers can occupy at most a fraction
+$1-h(t)$ of that label's distribution.
+
+\paragraph{Finite game hypotheses.}\phantomsection\label{win:hyp}
+Assume the labels are finite in number and independent, with bounded
+amounts, independent uniform clocks, and fixed priority for ties.
+There is no stream and the running reward rate is one. Suppose
+$D\ge d>0$ and each ordinary amount is zero or strictly above $d$.
+Write $q$ for the probability of no positive ordinary offer and assume
+$0<q<1$. Every ordinary label fails with probability at least $q$,
+and a failure has score zero. The distinguished offer wins whenever
+all ordinary labels fail, and at $D=d$ only then. Thus $D$ has score
+at least $q$, with equality at $d$.
+
+Let $\beta q$ be a lower bound on the mass at $d$.
+Combining these restrictions with the percentile bound, we require
+for almost every $t\in[0,1]$
+\begin{equation}\label{win:caps}
+ \begin{aligned}
+ \rho_i(t)&\le 1-\max\{q,h(t)\} &&(i\text{ ordinary}),\\
+ \rho_D(t)&=1 &&(t<q),\\
+ \rho_D(t)&\le 1-\max\{\beta q,h(t)\} &&(t>q).
+ \end{aligned}
+\end{equation}
+For $g=0.72$ we take $\beta=0$ throughout $0<q<1$, so we need no
+information about the mass at $d$. For $g=0.72263539$ we take
+$\beta=0$ on $0<q<0.25$ and $\beta=0.45$ on $[0.25,0.52205]$.
+
+We prove the bound $gP$ for every finite game satisfying these
+hypotheses. In Section~\ref{win:return} we verify \eqref{win:caps}
+for finite approximations of the extremal game and pass to the limit.
+
+\subsection{Solving for the windows}
+
+For a score $x$ on label $i$, let $d_i(x)$ be the length of its final
+interval. Define
+\[
+ B_i(s)=1-\E\pos{d_i(Q_i)-s},\qquad
+ S(s)=\prod_i B_i(s),\qquad S_{-i}(s)=\prod_{j\ne i} B_j(s).
+\]
+Suppose the lengths are at most one. When $s$ units of time remain,
+$\pos{d_i(Q_i)-s}$ units of label $i$'s window have elapsed.
+Thus $B_i(s)$ is the probability that label $i$ has not arrived
+in its window by then. By independence, $S(s)$ is the probability
+that the rule is still active, and $S_{-i}(s)$ is the same probability
+with label $i$ omitted.
+
+Given score $x$ on label $i$ and arrival with $s\le d_i(x)$ units
+left, selection requires precisely that no rival has arrived in its
+window earlier. Integrating this probability $S_{-i}(s)$ over the
+clock gives the left side of \eqref{win:dur}. We solve these equations
+on the entire half-line, even where the formulas cease to represent
+probabilities.
+\begin{lemma}[Simultaneous choice of window lengths]\label{win:exist}
+For $0<g<1$, there are continuous increasing functions $d_i$ on $[0,1]$
+such that
+\begin{equation}\label{win:dur}
+ \int_0^{d_i(x)} S_{-i}(s)\,ds=gx,\qquad
+ B_i(0)>0,\qquad S(0)=1-g .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Start with all lengths zero. In each step use the old $S_{-i}$ in
+\eqref{win:dur} to determine the new lengths. Suppose the old factors
+are positive and $S_{\rm old}(0)\ge1-g$, as they are initially.
+Each factor is nondecreasing and at most one, so each integrand is
+at least $1-g$. The new lengths thus exist uniquely and are at most
+$g/(1-g)$. Longer windows can only decrease the integrands and
+hence increase the next lengths. Starting at zero, the lengths
+therefore never decrease.
+We must check that a step preserves positivity and the bound at zero.
+Fix $s$ where all new factors are nonnegative, so they remain so on
+$[s,\infty)$. Each new factor is Lipschitz with derivative
+$\PP(d_{i,\rm new}(Q_i)>v)$ almost everywhere. Integrate the product
+derivative on this interval, where the old factors dominate the new
+ones. Extending the resulting upper bound down to zero lets us use
+the equations defining the new lengths and $\sum_i\E Q_i=1$.
+\[
+ \begin{aligned}
+ 1-S_{\rm new}(s)
+ &=\sum_i\int_s^\infty \PP(d_{i,\rm new}(Q_i)>v)S_{-i,\rm new}(v)\,dv\\
+ &\le\sum_i \E\int_0^{d_{i,\rm new}(Q_i)} S_{-i,\rm old}(v)\,dv
+ =g .
+ \end{aligned}
+\]
+If any new factor were nonpositive at zero, the minimum of the
+new factors would vanish somewhere between zero and $g/(1-g)$,
+by continuity and the bound on the new lengths. There all factors
+would be nonnegative and their product zero, contradicting
+$1-S_{\rm new}(s)\le g<1$. We may therefore take $s=0$, completing
+the induction.
+
+The lengths have pointwise limits and a common finite bound. Bounded
+convergence first gives convergence of the factors and then passes
+the integral equations to the limit. The limiting integrands are
+continuous and at least $1-g$, so the limiting lengths are continuous
+and strictly increasing in the score. With old and new factors now
+equal, the product calculation at $s=0$ gives $1-S(0)=g$.
+\end{proof}
+
+We want a single upper bound for every $d_i(x)$. Consider a
+fictitious trial that competes against \emph{all} labels, with
+their windows held fixed. Its integrand $S=B_iS_{-i}$ is at most
+$S_{-i}$, so it needs at least as much time as label $i$ to reach
+the same integral. To compare the two trials at a common length $s$,
+divide their integrals by $g$. This gives the \emph{common score}
+$y(s)$ and the score $x_i(y(s))$ on label $i$, respectively.
+\[
+ y(s)=g^{-1}\int_0^s S(v)\,dv,\qquad
+ x_i(y(s))=g^{-1}\int_0^s S_{-i}(v)\,dv.
+\]
+Both scores increase strictly to infinity, since the integrands are
+at least $1-g$. Write $s(y)$ for the inverse of $y(s)$ and put
+$T=s(1)$. For an individual score $x\in[0,1]$, let $y_i(x)$ solve
+$x_i(y_i(x))=x$. We have $x_i(y)\ge y$ and hence $y_i(x)\le x$.
+Thus \eqref{win:dur} gives
+\[
+ d_i(x)=s(y_i(x))\le s(x)\le T.
+\]
+Suppose $T\le1$, so all windows fit. Label $i$ is selected if it
+arrives in its window and no rival has arrived in its own window
+earlier. The clocks are almost surely distinct, so these events
+are disjoint over $i$ up to null sets. Conditioning on $X_i$ and
+the clock of label $i$, we can use $S_{-i}$ for the probability
+that no rival has arrived in its window earlier. Thus
+\[
+ \E Y\ge\sum_i\E\left[X_i\int_0^{d_i(Q_i)}S_{-i}(s)\,ds\right]
+ =g\sum_i\E[X_iQ_i]=g\E M .
+\]
+The first equality uses \eqref{win:dur}, and the second uses the
+unique winner under our tie rule. If no label has arrived in its
+window before elapsed time $1-s$, then $\tau\ge1-s$. Hence
+\[
+ \E\tau=\int_0^1\PP(\tau\ge1-s)\,ds
+ \ge\int_0^1 S(s)\,ds\ge\int_0^T S(s)\,ds=g .
+\]
+At unit running reward rate the two bounds give
+$V\ge g(1+\E M)=gP$.
+
+To estimate $T$, use $y$ as the independent variable. The profile
+$F(y)=s'(y)$ gives the time per unit increase in common score. We
+can express it in terms of the excess of each label's score over
+$x_i(y)$. Put
+\[
+ \Phi_i(x)=\E\pos{Q_i-x},\qquad
+ \Delta(y)=\sum_i\Phi_i(x_i(y)).
+\]
+In the product derivative calculation of Lemma~\ref{win:exist},
+integrated from $s$ to infinity, label $i$ contributes only when
+$d_i(Q_i)>s$. On this event subtracting the integral up to $s$
+from \eqref{win:dur} gives
+\[
+ \int_s^{d_i(Q_i)}S_{-i}(v)\,dv=g[Q_i-x_i(y(s))].
+\]
+Otherwise the bracket is nonpositive. Taking its positive part,
+averaging over $Q_i$ and summing gives $1-S(s)=g\Delta(y(s))$.
+Since $s'(y)=g/S(s(y))$, we obtain for $0\le y\le1$
+\begin{equation}\label{win:profile}
+ F=\frac{g}{1-g\Delta},\qquad T=\int_0^1 F(y)\,dy,\qquad
+ g\le F(y)\le\frac{g}{1-g(1-y)} .
+\end{equation}
+For the upper bound, $x_i(y)\ge y$ and $Q_i\le1$ give
+$\pos{Q_i-x_i(y)}\le Q_i(1-y)$. Summing in expectation gives
+$\Delta(y)\le1-y$.
+
+Differentiating the two score integrals gives
+$x_i'(y)=1/B_i(s(y))$. This derivative is nonincreasing, so $x_i$
+is concave. Composing with the convex nonincreasing function
+$\Phi_i$ and summing shows that $\Delta$ is convex and nonincreasing.
+By \eqref{win:profile} the same holds for $F$, and $1/F$ is concave.
+The bounds $B_i\ge1-g$ and $1-g\Delta\ge1-g$ also show that
+$\Delta$ and $F$ are Lipschitz.
+
+The tail bounds \eqref{win:caps} are expressed in the individual
+score $x$. To use them we need the inverse $y_i(x)$, whose
+derivative is $w_i(x)=B_i(s(y_i(x)))$. It satisfies
+\begin{equation}\label{win:inverse}
+ y_i'=w_i,\qquad (\log w_i)'=\rho_i(x)F(y_i(x))\quad\text{a.e.},\qquad
+ y_i(0)=0,\quad w_i(1)=1,\quad 1-g\le w_i\le1 .
+\end{equation}
+Indeed $B_i'(s)=\PP(d_i(Q_i)>s)$ almost everywhere. At
+$s=s(y_i(x))=d_i(x)$ the event in this probability is $Q_i>x$.
+The chain rule gives $w_i'(x)=\rho_i(x)F(y_i(x))w_i(x)$, and
+$w_i(1)=1$ since $d_i(1)$ is the longest possible window on label $i$.
+
+Integrating the upper bound in \eqref{win:profile} gives only
+$T\le-\log(1-g)$, which exceeds one for both targets. The estimate
+$\Delta(y)\le1-y$ used just the sum of the mean scores. In fact,
+for \emph{every subset} of labels the events that they win are
+disjoint. We use this to sharpen the pointwise bound on $F$.
+To bound its integral we also use the restrictions on individual
+tails in \eqref{win:caps}.
+
+\paragraph{The loss from a pointwise bound.}
+Return to the two windows in Figure~\ref{fig:window-time}. At
+\(g=17/24\), the windows have lengths \(1/2\) and \(5/6\). With \(s\)
+units of time left, the probability that the rule is still active is
+\[
+ S(s)=[1-(1/2-s)_+]\,[1-\tfrac12(5/6-s)_+].
+\]
+Figure~\ref{fig:window-area} plots \(F(y(s))=g/S(s)\) against
+\(y(s)=g^{-1}\int_0^s S(v)\,{\rm d}v\). The two corners occur at
+\(y(1/2)=13/34\) and \(y(5/6)=83/102\). After the second corner,
+\(S=1\), so the total time required by the fictitious trial is
+\[
+ T=\frac56+g\left(1-\frac{83}{102}\right)
+ =\frac{139}{144}<1 .
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=10.25cm,y=1.90cm,font=\small\sffamily]
+ \draw[navy,->] (0,0)--(1.07,0) node[right] {\(y\)};
+ \draw[navy,->] (0,0)--(0,2.65);
+ \path[fill=rust!12] (0,2.428571)--(.382353,.85)--(.813725,.708333) --(1,.708333) -- plot coordinates {(0.813725,0.708333) (0.803939,0.710801) (0.794186,0.713287) (0.784467,0.715789) (0.774782,0.718310) (0.765131,0.720848) (0.755515,0.723404) (0.745932,0.725979) (0.736383,0.728571) (0.726869,0.731183) (0.717388,0.733813) (0.707942,0.736462) (0.698529,0.739130) (0.689151,0.741818) (0.679807,0.744526) (0.670496,0.747253) (0.661220,0.750000) (0.651978,0.752768) (0.642770,0.755556) (0.633595,0.758364) (0.624455,0.761194) (0.615349,0.764045) (0.606277,0.766917) (0.597239,0.769811) (0.588235,0.772727) (0.579265,0.775665) (0.570330,0.778626) (0.561428,0.781609) (0.552560,0.784615) (0.543726,0.787645) (0.534926,0.790698) (0.526161,0.793774) (0.517429,0.796875) (0.508732,0.800000) (0.500068,0.803150) (0.491439,0.806324) (0.482843,0.809524) (0.474282,0.812749) (0.465754,0.816000) (0.457261,0.819277) (0.448802,0.822581) (0.440376,0.825911) (0.431985,0.829268) (0.423628,0.832653) (0.415305,0.836066) (0.407016,0.839506) (0.398761,0.842975) (0.390540,0.846473) (0.382353,0.850000) (0.374228,0.859525) (0.366194,0.869215) (0.358250,0.879074) (0.350394,0.889104) (0.342628,0.899311) (0.334950,0.909699) (0.327360,0.920272) (0.319858,0.931034) (0.312443,0.941991) (0.305114,0.953147) (0.297871,0.964507) (0.290714,0.976077) (0.283641,0.987860) (0.276654,0.999864) (0.269750,1.012093) (0.262931,1.024554) (0.256194,1.037252) (0.249540,1.050193) (0.242969,1.063385) (0.236479,1.076833) (0.230071,1.090545) (0.223743,1.104527) (0.217496,1.118787) (0.211329,1.133333) (0.205241,1.148173) (0.199232,1.163314) (0.193302,1.178765) (0.187450,1.194535) (0.181675,1.210633) (0.175977,1.227068) (0.170356,1.243850) (0.164811,1.260989) (0.159341,1.278496) (0.153947,1.296381) (0.148628,1.314657) (0.143382,1.333333) (0.138211,1.352424) (0.133113,1.371941) (0.128087,1.391898) (0.123134,1.412308) (0.118253,1.433185) (0.113443,1.454545) (0.108704,1.476403) (0.104036,1.498776) (0.099437,1.521678) (0.094908,1.545129) (0.090448,1.569147) (0.086057,1.593750) (0.081733,1.618958) (0.077478,1.644793) (0.073289,1.671275) (0.069167,1.698427) (0.065111,1.726274) (0.061121,1.754839) (0.057197,1.784148) (0.053337,1.814229) (0.049541,1.845110) (0.045809,1.876821) (0.042140,1.909392) (0.038535,1.942857) (0.034992,1.977250) (0.031510,2.012606) (0.028091,2.048964) (0.024732,2.086364) (0.021433,2.124846) (0.018195,2.164456) (0.015016,2.205240) (0.011897,2.247246) (0.008836,2.290526) (0.005833,2.335135) (0.002888,2.381130) (0.000000,2.428571)} --cycle;
+ \draw[gray!66,densely dotted] (.382353,0)--(.382353,.85) (.813725,0)--(.813725,.708333) (1,0)--(1,.708333);
+ \draw[sea,densely dashed,thick] (0,.708333)--(1,.708333);
+ \draw[rust,very thick] (0,2.428571)--(.382353,.85)--(.813725,.708333)--(1,.708333);
+ \draw[navy,thick] plot coordinates {(0.000000,2.428571) (0.002888,2.381130) (0.005833,2.335135) (0.008836,2.290526) (0.011897,2.247246) (0.015016,2.205240) (0.018195,2.164456) (0.021433,2.124846) (0.024732,2.086364) (0.028091,2.048964) (0.031510,2.012606) (0.034992,1.977250) (0.038535,1.942857) (0.042140,1.909392) (0.045809,1.876821) (0.049541,1.845110) (0.053337,1.814229) (0.057197,1.784148) (0.061121,1.754839) (0.065111,1.726274) (0.069167,1.698427) (0.073289,1.671275) (0.077478,1.644793) (0.081733,1.618958) (0.086057,1.593750) (0.090448,1.569147) (0.094908,1.545129) (0.099437,1.521678) (0.104036,1.498776) (0.108704,1.476403) (0.113443,1.454545) (0.118253,1.433185) (0.123134,1.412308) (0.128087,1.391898) (0.133113,1.371941) (0.138211,1.352424) (0.143382,1.333333) (0.148628,1.314657) (0.153947,1.296381) (0.159341,1.278496) (0.164811,1.260989) (0.170356,1.243850) (0.175977,1.227068) (0.181675,1.210633) (0.187450,1.194535) (0.193302,1.178765) (0.199232,1.163314) (0.205241,1.148173) (0.211329,1.133333) (0.217496,1.118787) (0.223743,1.104527) (0.230071,1.090545) (0.236479,1.076833) (0.242969,1.063385) (0.249540,1.050193) (0.256194,1.037252) (0.262931,1.024554) (0.269750,1.012093) (0.276654,0.999864) (0.283641,0.987860) (0.290714,0.976077) (0.297871,0.964507) (0.305114,0.953147) (0.312443,0.941991) (0.319858,0.931034) (0.327360,0.920272) (0.334950,0.909699) (0.342628,0.899311) (0.350394,0.889104) (0.358250,0.879074) (0.366194,0.869215) (0.374228,0.859525) (0.382353,0.850000) (0.390540,0.846473) (0.398761,0.842975) (0.407016,0.839506) (0.415305,0.836066) (0.423628,0.832653) (0.431985,0.829268) (0.440376,0.825911) (0.448802,0.822581) (0.457261,0.819277) (0.465754,0.816000) (0.474282,0.812749) (0.482843,0.809524) (0.491439,0.806324) (0.500068,0.803150) (0.508732,0.800000) (0.517429,0.796875) (0.526161,0.793774) (0.534926,0.790698) (0.543726,0.787645) (0.552560,0.784615) (0.561428,0.781609) (0.570330,0.778626) (0.579265,0.775665) (0.588235,0.772727) (0.597239,0.769811) (0.606277,0.766917) (0.615349,0.764045) (0.624455,0.761194) (0.633595,0.758364) (0.642770,0.755556) (0.651978,0.752768) (0.661220,0.750000) (0.670496,0.747253) (0.679807,0.744526) (0.689151,0.741818) (0.698529,0.739130) (0.707942,0.736462) (0.717388,0.733813) (0.726869,0.731183) (0.736383,0.728571) (0.745932,0.725979) (0.755515,0.723404) (0.765131,0.720848) (0.774782,0.718310) (0.784467,0.715789) (0.794186,0.713287) (0.803939,0.710801) (0.813725,0.708333)} --(1,.708333);
+ \fill[navy] (0,2.428571) circle (1.7pt) (.382353,.85) circle (1.7pt) (.813725,.708333) circle (1.7pt) (1,.708333) circle (1.7pt);
+ \node[left,navy] at (0,2.428571) {\(17/7\)};
+ \node[left,navy] at (0,.708333) {\(g\)};
+ \node[below] at (0,0) {0};
+ \node[below] at (.382353,0) {\(13/34\)};
+ \node[below] at (.813725,0) {\(83/102\)};
+ \node[below] at (1,0) {1};
+ \draw[rust] (.196,1.619343)--(.28,2.09) node[right] {upper chords \(U\)};
+ \draw[navy] (.143382,1.333333)--(.107,1.055) node[below,inner sep=1.4pt] {cost \(F\)};
+ \node[sea,below] at (.37,.70) {lower bound \(L=g\)};
+\end{tikzpicture}
+\caption{The area under $F$ is $139/144$, less than the available
+time of one. Replacing $F$ by its upper chords $U$ adds the shaded
+area and raises the bound to $2759/2520>1$.}
+\label{fig:window-area}
+\end{figure}
+
+The upper bound \(U\) joins consecutive marked points by chords.
+Convexity gives \(F\le U\). The three trapezoids under \(U\) have total area
+\[
+ \int_0^1U(y)\,{\rm d} y
+ =\frac{13}{34}\frac{17/7+17/20}{2}
+  +\left(\frac{83}{102}-\frac{13}{34}\right)\frac{17/20+17/24}{2}
+  +\frac{19}{102}\frac{17}{24}
+ =\frac{2759}{2520}>1 .
+\]
+Even with exact values at both corners and both endpoints, the
+chord bound loses more than the time we have to spare. We will
+need a lower bound on the area between $U$ and $F$.
+
+\subsection{A bound from ordering the winning masses}\label{win:ordersec}
+
+Suppose for a contradiction that $T=\int_0^1 F>1$. We will use
+this assumption to deduce lower bounds on integrals of $F$ from
+a pointwise upper bound $U$. These integral estimates will in turn
+improve $U$. Section~\ref{win:weightsec} then treats the area
+under $F$.
+\begin{center}
+\small
+\begin{tabular}{@{}l@{\hspace{1.2em}}l@{}}
+\multicolumn{2}{@{}l}{\textbf{Scores, time and area}\qquad
+\hyperref[win:dur]{Windows}\enspace$\cdot$\enspace
+\hyperref[win:profile]{Time per unit score}\enspace$\cdot$\enspace
+\hyperref[win:contrib]{Weighted area}}\\[3pt]
+$Q_i,\ \rho_i(t)$ & Winning probability given the amount, and $\PP(Q_i>t)$\\
+$d_i(x)$ & Length of the final window for score $x$ on label $i$\\
+$x_i(y),\ y_i(x)$ & Formal score on $i$ (possibly above one), and inverse for $0\le x\le1$\\
+$F(y),\ L(y),\ U(y)$ & Time per unit of common score and its lower and upper bounds\\
+$W(y),\ \chi(y)$ & Integral weight and fraction of $U-F$ reserved in Section~\ref{win:weightsec}
+\end{tabular}
+\end{center}
+
+Take $U$ continuous and nonincreasing. Initially we join the upper
+estimates in \eqref{win:profile} at consecutive grid points by
+chords. Given $U$, we will bound $\Delta$ at the nodes and hence
+$F$ by \eqref{win:profile}. Joining the improved estimates by
+chords gives another upper bound by convexity of $F$, so we can
+repeat the calculation. Appendix~\ref{win:initial} gives the details.
+
+Fix $0<y<1$. To bound a summand $\Phi_i(x_i(y))$ of $\Delta(y)$
+we will need lower bounds on the differences $s(y)-s(t)$
+for $0\le t\le y$ and on the mean of $F$ over $[y,1]$.
+Put $\epsilon=\int_0^1 U-1$. Since $T>1$ and $U-F\ge0$, the integral
+of $U-F$ over any subinterval is less than $\epsilon$. Thus we
+can integrate $U$ and subtract $\epsilon$, or use the lower
+bound $F\ge g$ directly.
+
+For the first estimate we also need a bound $m_0$ on the magnitude
+of the slopes of the resulting function $E_y$, with $m_0-1<2g$
+for the convexity argument in Lemma~\ref{win:order}. Take $m_0=2.4$,
+which works at both targets. We cap the node values of $U$ at $m_0$
+and interpolate linearly to obtain $U_c$. Any nonincreasing
+$g\le U_c\le\min(U,m_0)$ will do. Define
+\[
+ E_y(t)=\max\left\{g(y-t),\ \int_t^y U_c(v)\,dv-\epsilon\right\},
+ \qquad
+ b_y=\max\left\{g,\frac{1-\int_0^y U}{1-y}\right\}.
+\]
+Then $E_y(t)\le\int_t^y F$ for $0\le t\le y$. Both functions
+in the maximum are convex and nonincreasing with slopes of
+magnitude at most $m_0$, so $E_y$ has these properties too.
+It vanishes at $y$, giving $E_y(0)\le m_0y$, and $E_y(0)\le1$
+since $\int_0^y U_c-\epsilon\le1$. On the other side of $y$,
+$\int_y^1 F>1-\int_0^y U$ gives the lower bound $b_y$ on the mean.
+Also $b_y\le1$, since $U$ is nonincreasing with mean greater than
+one and hence $\int_0^y U\ge y$.
+
+Fix label $i$ and put $x=x_i(y)$. A window on this label is longer
+than $s(y)$ precisely when $Q_i>x$. Distinguish the probability
+$\pi$ of this event from the probability $z$ that it occurs and
+label $i$ wins. In terms of these two probabilities the contribution
+$v$ to $\Delta(y)$ is given by
+\[
+ \pi=\rho_i(x)=\PP(Q_i>x),\quad
+ z=\E[Q_i\ind_{\{Q_i>x\}}],\qquad v=\Phi_i(x)=z-\pi x .
+\]
+We take $\rho_i(x)=0$ for $x\ge1$. A label with $z=0$ contributes
+nothing, so assume $z>0$. Then $0<z\le\pi$ and $x<1$.
+
+For fixed $\pi$ and $z$, an upper bound on $v$ requires a lower
+bound on $x=\int_0^y 1/B_i(s(t))\,dt$. We estimate the denominator
+in two steps. First, for $t\le y$ the chance that a window exceeds
+$s(t)$ is at least $\pi$. Integrating the derivative of $B_i(s(t))$
+and using $s'=F$ gives
+\[
+ B_i(s(t))\le w_i(x)-\pi\int_t^y F\le w_i(x)-\pi E_y(t).
+\]
+Second, we bound $w_i(x)=B_i(s(y))$ using the remaining interval
+$[s(y),T]$. There $a_i(u)=\PP(d_i(Q_i)>u)/B_i(u)$ is nonincreasing
+and equals $(\log B_i)'$ almost everywhere. The product $S a_i$
+is label $i$'s term in $S'$, so $\int_{s(y)}^T S a_i=gv$ by the
+calculation leading to \eqref{win:profile}. As $S$ and $a_i$ vary
+in opposite directions, their covariance under uniform measure on
+this interval is nonpositive. Hence
+\[
+ (T-s(y))gv\le
+ \left(\int_{s(y)}^T S\right)\left(\int_{s(y)}^T a_i\right)
+ =g(1-y)(-\log w_i(x)).
+\]
+Now $T-s(y)\ge b_y(1-y)$, so $w_i(x)\le e^{-b_y v}$.
+Substituting in the bound on $B_i(s(t))$, taking reciprocals,
+integrating and using $z=v+\pi x$ gives
+\begin{equation}\label{win:live}
+ v+\int_0^y\frac{\pi\,dt}{e^{-b_y v}-\pi E_y(t)}\le z
+\end{equation}
+with strictly positive denominators. We next eliminate $\pi$ from
+this bound by considering the winning probabilities $z$ jointly.
+
+\begin{lemma}[An ordering bound for the contributions to $\Delta$]\label{win:order}
+Fix $0<y<1$. The positive masses $z_i$ above can be ordered so that
+$\Delta(y)\le\sum_i z_i\delta_i$. Here $r_i=1-\sum_{j\text{ before }i}z_j$
+is the mass remaining before label $i$. Let $\delta_i$ be the
+largest $\delta>0$ satisfying
+\begin{equation}\label{win:edge}
+ 1-\delta\ \ge\
+ \int_0^y\frac{dt}{r_i e^{-b_y z_i\delta}-z_i E_y(t)}
+\end{equation}
+with positive denominators. Set $\delta_i=0$ if no such $\delta$ exists.
+\end{lemma}
+
+\begin{proof}
+Write $z_i,\pi_i$ for the masses and tail probabilities defined
+above. For every subset $I$ of labels,
+\[
+ \sum_{i\in I}z_i\le 1-\prod_{i\in I}(1-\pi_i).
+\]
+Indeed the winning events on the left are disjoint, and their union
+requires at least one of the independent score events on the right.
+We would like to replace each $\pi_i$ in \eqref{win:live} by
+$z_i/r_i$. For these replacements the subset inequality becomes an
+equality on every initial segment of the order, since the product
+telescopes. Taking negative logarithms turns the product comparison
+into one between partial sums of $\xi_i=-\log(1-\pi_i)$. To control
+the change in the sum of the contributions, we need convexity of
+the bound in this variable.
+
+\emph{The one-label bound.}
+Write $E=E_y$, $b=b_y$ and fix $0<z\le1$. In the integrand of
+\eqref{win:live}, $\pi$ and $v$ occur only through
+$\kappa=\pi e^{bv}$. Thus we may parametrize equality by
+$0<\kappa<1/E(0)$ as follows.
+\[
+ J(\kappa)=\int_0^y\frac{\kappa\,dt}{1-\kappa E(t)},\qquad
+ v=z-J(\kappa),\qquad e_v=e^{-bv},\qquad \pi=\kappa e_v .
+\]
+Indeed $\pi/(e_v-\pi E(t))=\kappa/(1-\kappa E(t))$.
+Both $J$ and $\pi=\kappa e_v$ increase strictly and continuously
+with $\kappa$. We need the full range $z\le\pi\le1$, including
+the endpoint $\pi=1$. At $\kappa=z/2$ the integrand
+is at most $z$ since $E\le1$, so $v\ge0$ and $\pi\le z$.
+At $\kappa=1/(E(0)+\eta)$ with $\eta>0$, the slope bound gives
+\[
+ J(\kappa)\ge\int_0^y\frac{dt}{\eta+m_0t}
+ =\frac{1}{m_0}\log\left(1+\frac{m_0y}{\eta}\right).
+\]
+Taking $\eta=m_0y e^{-24}$ gives $J\ge10$ and $v\le-9$.
+Thus $\pi\ge e^{9b}/(1+m_0)>1$ since $b\ge g>0.7$.
+For fixed $\pi\in[z,1]$ the left side of
+\eqref{win:live} increases strictly with $v$ as long as the
+denominators are positive. Equality therefore gives the largest
+permitted $v$, which we denote by $V_z(\pi)$. We allow negative
+values so that the comparison remains defined at $z_i/r_i$.
+
+For $z\le\pi<1$, put $D=J'(\kappa)$ and use primes for derivatives
+in $\kappa$. Since $v'=-D$ and $\xi'=\pi'/(1-\pi)$, the slope of
+$V_z(\pi)$ as a function of $\xi$ is
+\[
+ -\gamma=-\frac{(1-\pi)D}{\pi'},\qquad
+ \pi'=e_v(1+\kappa bD)>0 .
+\]
+Convexity amounts to showing that $\gamma$ is nonincreasing.
+We first bound $D$ and $D'$ in terms of $E$. With
+$I(t)=(1-\kappa E(t))^{-2}$ we have
+\[
+ D=\int_0^y I\le\frac{y}{1-\kappa E(0)},\qquad
+ D'=2\int_0^y I(t)\frac{E(t)}{1-\kappa E(t)}\,dt\le m_0 D^2 .
+\]
+For the first inequality replace $E(t)$ by its upper chord
+$E(0)(1-t/y)$ in $I(t)$ and integrate. For the second,
+the line $E(t)-m_0(v-t)$ lies below $E(v)$ for $t\le v\le y$ and
+reaches zero at $u=t+E(t)/m_0\le y$. Thus
+\[
+ m_0\int_t^y I(v)\,dv\ge
+ m_0\int_t^u\frac{dv}{[1-\kappa E(t)+\kappa m_0(v-t)]^2}
+ =\frac{E(t)}{1-\kappa E(t)} .
+\]
+Multiplying by $2I(t)$ and integrating over $t$ gives the bound
+on $D'$ since, by symmetry,
+$2\int_0^y I(t)\int_t^y I(v)\,dv\,dt=(\int_0^y I)^2$.
+
+To control the $D'$ term in $\gamma'$ we also need a lower bound
+on $e_v/D$. If $v\ge0$, then $\kappa\ge\pi$ and
+$v\le z-\kappa y\le\pi(1-y)$. Thus $e_v\ge1-\pi(1-y)$ since
+$b\le1$, and this also holds for $v<0$. Using $E(0)\le m_0y$ gives
+\[
+ \frac{e_v}{D}\ge\frac{e_v-\pi E(0)}{y}
+ \ge\frac{1-\pi}{y}-(m_0-1)\pi
+ \ge m_0(1-\pi)-2b .
+\]
+The last step uses $1/y\ge1$ and $2b>m_0-1$. Combining this
+estimate with $D'\le m_0D^2$ gives the sign in the derivative
+\[
+ \frac{(\pi')^2}{e_v}\gamma'
+ =(1-\pi)D'-2bD^2-e_vD-\kappa b^2D^3\le0 .
+\]
+Thus $-\gamma$ is nondecreasing in $\xi$. Fix the slope
+$-\gamma_0$ at any point in $z\le\pi<1$. The derivative of
+$v+\gamma_0\xi$ in $\kappa$ is $(\gamma_0-\gamma)\xi'$. It is
+nonpositive to the left of that point and nonnegative to the right,
+so the tangent lies below the curve throughout this range.
+
+\emph{Ordering the masses.}
+Give label $i$ weight $\gamma_i$ equal to the magnitude of the slope
+at $\pi_i$, taking weight zero if $\pi_i=1$. Order the labels by
+nonincreasing weight. By the subset bound, $z_i\le r_i\le1$, so
+$\pi_i^*=z_i/r_i$ lies in $[z_i,1]$. For every initial segment
+ending at a positive weight,
+\[
+ \prod_{i=1}^k(1-\pi_i^*)
+ =\prod_{i=1}^k\frac{r_i-z_i}{r_i}
+ =1-\sum_{i=1}^k z_i\ge\prod_{i=1}^k(1-\pi_i)>0 .
+\]
+Taking negative logarithms gives $\sum_{i=1}^k(\xi_i^*-\xi_i)\le0$.
+Summation by parts weights these partial sums by successive drops
+in $\gamma_i$, giving $\sum_{\gamma_i>0}\gamma_i(\xi_i^*-\xi_i)\le0$.
+These are exactly the error terms in the tangent inequalities at
+the original $\pi_i$,
+\[
+ V_{z_i}(\pi_i)\le V_{z_i}(\pi_i^*)+\gamma_i(\xi_i^*-\xi_i).
+\]
+For a zero weight we have $V_{z_i}(\pi_i)\le V_{z_i}(\pi_i^*)$
+directly, since $\pi_i=1$ and $V_{z_i}$ is decreasing. Finally,
+substituting $\pi=z_i/r_i$ and $v=z_i\delta$ in \eqref{win:live}
+and dividing by $z_i$ gives \eqref{win:edge}, so
+$z_i\delta_i=\max\{0,V_{z_i}(\pi_i^*)\}$. Summing the comparisons
+gives $\Delta(y)\le\sum_i V_{z_i}(\pi_i)\le\sum_i z_i\delta_i$.
+\end{proof}
+
+The remaining maximization ranges over ordered lists of positive
+masses with sum at most one. Each term $z_i\delta_i$ depends only on
+$z_i$ and the remaining mass $r_i$. Appendix~\ref{win:initial}
+constructs a nonnegative function of the remaining mass whose
+decrease from $r_i$ to $r_i-z_i$ is at least $z_i\delta_i$.
+Summing gives a telescoping bound valid for every such list.
+
+\subsection{Accounting for the rank of the winner}\label{win:weightsec}
+
+Suppose we have continuous nonincreasing piecewise linear bounds
+$g\le L\le F\le U$. Appendix~\ref{win:regions} improves on $L=g$
+by testing proposed upper bounds on $F$ at individual points.
+If such a bound forces $\int_0^1 F\le1$, our assumption $T>1$
+rules it out.
+
+We need to subtract a lower bound for $\int_0^1(U-F)$ from
+$\int_0^1 U$. The advantage of passing to reciprocals is that
+$1/F=1/g-\Delta$ separates the contributions of the labels.
+Indeed $U-F=FU(1/F-1/U)$ and $FU\ge LU$, so we may weight the
+reciprocal difference by any nonnegative step function $W\le LU$.
+We reserve a fraction $0\le\chi(y)\le1$ of $U-F$ to use where the
+distinguished tail equals one in Section~\ref{win:kernel-bound}.
+Accordingly we require $W\le(1-\chi)LU$, giving
+\[
+ F\le U-W(1/F-1/U)-\chi(U-F)
+\]
+Put $H(y)=\int_0^y W(v)\,dv$. Substituting $1/F=1/g-\Delta$ and
+integrating, we obtain for each label the term
+\begin{equation}\label{win:contrib}
+ \int_0^1 W(y)\Phi_i(x_i(y))\,dy
+ =\int_0^1 \rho_i(x)H(y_i(x))\,dx=:\mathcal M_i .
+\end{equation}
+Here $\Phi_i(x_i(y))=\int_{x_i(y)}^1\rho_i(x)\,dx$ when
+$x_i(y)\le1$, and it vanishes otherwise. Reversing the order of
+integration gives the equality since $x_i(y)<x$ exactly when
+$y<y_i(x)$.
+
+Even a small positive error per ordinary label could accumulate
+without bound. We seek comparison integrals that dominate
+$\mathcal M_i$ on ordinary labels and whose sum we can evaluate
+exactly using the rank of the winner.
+Generate each amount in increasing order from an independent uniform
+percentile $u$. Conditional on an atom, $u$ is uniform over the
+corresponding interval. Write $Q_i(u)$ for the nondecreasing score.
+Order observations lexicographically by the key (amount, label
+priority, percentile). The largest triple is the \emph{winning key}.
+The last coordinate breaks ties between draws of the same amount
+on the same label, so two independent winning keys agree with
+probability zero.
+
+\begin{lemma}[The rank of the winning key]\label{win:rank}
+Draw all the offers and let $i$ and $u$ denote the label and
+percentile of the winner. With both $i$ and $u$ random, the product
+$uQ_i(u)$ is uniform on $[0,1]$. In particular, for every bounded
+measurable $Z$,
+\begin{equation}\label{win:rankid}
+ \sum_i\int_0^1\int_{1-\rho_i(t)}^1 Z(tu)\,du\,dt
+       =\int_0^1(-\log r)Z(r)\,dr .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a fixed key on label $i$ at percentile $u$, define its rank as
+the probability that the winning key in an independent game is at
+most this large. In that game label $i$ must have percentile at most
+$u$ and every rival must lose to the fixed key. These independent
+events give rank $uQ_i(u)$.
+
+The rank $R$ of the winning key has no atoms. Indeed label $i$ wins
+with percentile in $du$ with probability $Q_i(u)\,du$, and
+$uQ_i(u)$ is strictly increasing where $Q_i(u)>0$. Rank is
+nondecreasing in the key by definition. Thus two independent winners
+almost surely have distinct ranks in the same order as their keys.
+Writing $C$ for the distribution function of $R$, we may therefore
+compute the rank of the winning key by comparing ranks, which gives
+$R=C(R)$ almost surely. For any $y$, the events $R\le y$ and
+$R\le C(y)$ then agree up to a null set. Indeed, $R\le y$ implies
+$R=C(R)\le C(y)$, while $y<R\le C(y)$ forces $R=C(y)$ by
+monotonicity. Hence $C(C(y))=C(y)$. Since $C$ is continuous,
+$C(0)=0$ and $C(1)=1$, every $r\in[0,1]$ is of the form $C(y)$.
+Thus $C(r)=r$, proving uniformity. For bounded
+measurable $\psi$,
+\[
+ \sum_i\int_0^1 Q_i(u)\psi(uQ_i(u))\,du=\int_0^1\psi(r)\,dr .
+\]
+To express the left side in terms of score tails, average $Z$ over
+the interval from zero to the rank. That is, set
+$\psi(r)=r^{-1}\int_0^r Z$ for $r>0$, with arbitrary value at zero.
+For $u>0$ the factor $Q_i(u)$ cancels the normalization to give
+$Q_i(u)\psi(uQ_i(u))=\int_0^{Q_i(u)}Z(tu)\,dt$. At fixed $t$,
+the condition $Q_i(u)>t$ selects the top $\rho_i(t)$ of the
+percentiles up to endpoints. On the right, reversing the order of
+integration gives the weight $\int_r^1 dv/v=-\log r$, proving
+\eqref{win:rankid}.
+\end{proof}
+
+In Example~\ref{ex:windows}, each label wins with probability $1/2$.
+When the constant wins, its percentile remains uniform on $[0,1]$
+and its score is $1/2$, so the product is uniform on $[0,1/2]$.
+When the other label wins, it pays $2$. Its percentile is then
+uniform on $[1/2,1]$, and its score is one. Mixing the two halves
+gives the uniform law on $[0,1]$.
+
+Let $J_i(Z)$ denote label $i$'s double integral in \eqref{win:rankid}.
+Subtract it from $\mathcal M_i$ and add back the known sum.
+The integrated bound from \eqref{win:contrib} becomes
+\[
+ \begin{aligned}
+ T\le{}&\int_0^1[U+W(1/U-1/g)-\chi(U-F)]\,dy\\
+ &+\int_0^1(-\log r)Z(r)\,dr+\sum_i\big(\mathcal M_i-J_i(Z)\big).
+ \end{aligned}
+\]
+We want each ordinary difference to be nonpositive. We can allow
+a positive difference for the single distinguished label.
+For this we take $Z=H+\ell$, where $\ell$ is continuous and
+piecewise linear. Adjusting $\ell$ changes the comparison for each
+label while the total adjustment remains explicit. For the $H$
+term, reversing the order of integration gives
+$\int_0^1(-\log r)H(r)\,dr=\int_0^1 W(y)\mathcal D(y)\,dy$,
+where $\mathcal D(y)=\int_y^1(-\log r)\,dr=1-y+y\log y$ for $y>0$
+and $\mathcal D(0)=1$. Appendix~\ref{win:residuals} verifies for
+each region of profiles a choice of $\ell$ that keeps $Z$
+nondecreasing and gives $\mathcal M_i-J_i(Z)\le0$ on ordinary labels.
+
+\subsection{How a new score level changes one label's contribution}
+
+Fix a label and write $\rho=\rho_i$. In $J_i(Z)$ the contribution
+at score level $t$ depends only on $\rho(t)$. In $\mathcal M_i$,
+by contrast, the whole tail enters through the inverse $y_i$.
+To compare the two integrals level by level we truncate the score
+at $t$ and differentiate with respect to $t$. The score $\min(Q_i,t)$
+has tail $\rho(x)$ for $x<t$ and zero for $x\ge t$. We continue
+to write $\rho(t)$ for the original tail at $t$.
+
+We hold the profile fixed as we increase $t$. Later, in
+Section~\ref{win:kernel-bound}, we will vary the profile from $L$
+to $F$ at a fixed truncation of the distinguished score. We therefore
+carry out the calculation for any intermediate profile
+\[
+ G=G_\theta=L+\theta(F-L),\qquad 0\le\theta\le1.
+\]
+Each $G$ is nonnegative, nonincreasing, and Lipschitz, with $L\le G\le F$.
+
+Fix $\theta$. Above $t$ the truncated tail vanishes, so the slope
+in \eqref{win:inverse} stays at its terminal value one. On $[0,t]$
+write $Y_t(x)$ for the common score corresponding to $x$ with this
+tail and profile $G$, and put $Y=Y_t(t)$. We seek absolutely
+continuous $Y_t$ and $\log w_t$ satisfying the boundary conditions
+below and the differential equations almost everywhere.
+\begin{equation}\label{win:cut}
+ Y_t'=w_t,\qquad (\log w_t)'=\rho(x)G(Y_t(x)),\qquad
+ Y_t(0)=0,\qquad w_t(t)=1\quad(0\le x\le t).
+\end{equation}
+Set
+\[
+ \mathcal M_G(t)=\int_0^t \rho(x)H(Y_t(x))\,dx .
+\]
+In particular $\mathcal M_F(1)=\mathcal M_i$. Increasing $t$
+adds a term at the upper limit of integration. It also moves
+the terminal condition to the right, lowering the common scores
+$Y_t(x)$ at earlier levels. To bound the net increase from above
+we need to know how much we lose at those earlier levels.
+
+\begin{lemma}[Variation with the largest allowed score]\label{win:variation}
+For each $0\le\theta\le1$, the solution of \eqref{win:cut} is unique and satisfies
+\[
+ 1-g\le w_t(x)\le1,\qquad (1-g)x\le Y_t(x)\le x \qquad (0\le x\le t).
+\]
+In the coordinate $y=Y_t(x)$, put $\zeta(y)=w_t(x)$ and
+$\widetilde\rho(y)=\rho(x)$. For almost every $t$,
+\begin{equation}\label{win:der}
+ \mathcal M_G'(t)=\rho(t)
+ \left[H(Y)-G(Y)\int_0^t\rho(x)W(Y_t(x))\varphi_t(Y_t(x))\,dx\right],
+\end{equation}
+where, with derivatives taken in $y$, the function $\varphi_t$ satisfies
+\[
+ \varphi_t(0)=0,\qquad \varphi_t'(Y)=1,\qquad \varphi_t''=\widetilde\rho G' \varphi_t/\zeta\quad\text{a.e.}
+\]
+The function $\varphi_t$ is concave with $\varphi_t(y)\ge y$. The function $\mathcal M_G$ is
+absolutely continuous.
+\end{lemma}
+
+\begin{proof}
+If we increase the cutoff and restrict the new solution to $[0,t]$,
+only its terminal slope changes in \eqref{win:cut}. We therefore
+allow $w(t)=e^{-a}$ with $a\ge0$. Starting from $w=1$, iterate
+\[
+ w(x)\ \longmapsto\
+ \exp\left(-a-\int_x^t \rho(v)G\left(\int_0^v w(u)\,du\right)dv\right).
+\]
+Since $G$ is nonincreasing, the map preserves order. Its first
+iterate is at most one, so the iterates decrease to a solution by
+bounded convergence. They dominate any function between zero and
+one that the map sends to a larger or equal function. For $a=0$
+this applies to $w_i$ from \eqref{win:inverse}, since $t\le1$ and
+$G\le F$. Thus the solution $(Y_t,w_t)$ obtained at $a=0$ satisfies
+the stated bounds.
+
+We compare $(Y_t,w_t)$ with any solution $(\widehat Y,w)$ of
+terminal slope $e^{-a}$. Since $w\le1$ and the map for $a=0$
+sends $w$ to $e^a w$, we have $w\le w_t$ and $\widehat Y\le Y_t$.
+To control the difference at zero, integrate the slope equation,
+write $\rho(x)=\PP(Q_i>x)$ and change variables to $y=\widehat Y(x)$.
+\[
+ w(t)-w(0)=\int_0^t \rho(x)G(\widehat Y(x))w(x)\,dx
+ =\E\int_0^{\widehat Y(\min(Q_i,t))}G(y)\,dy .
+\]
+The last integral can only increase if we replace $\widehat Y$ by
+$Y_t$. Hence $w(t)-w(0)\le w_t(t)-w_t(0)$ and
+$w_t(0)-w(0)\le1-e^{-a}\le a$. The difference $\log w_t-\log w$
+is largest at zero, since its derivative is
+$\rho(G(Y_t)-G(\widehat Y))\le0$. Using
+$F(0)$ as a common upper bound on $G$, we have
+$w(0)\ge e^{-2F(0)}$ whenever $0\le a\le F(0)$. Thus
+\[
+ 0\le w_t(x)-w(x)\le\log w_t(x)-\log w(x)
+ \le\frac{w_t(0)-w(0)}{w(0)}\le a e^{2F(0)}.
+\]
+Taking $a=0$ proves uniqueness. For $t<b\le1$ the solution at
+$b$ restricted to $[0,t]$ has terminal slope $e^{-a}$ with
+\[
+ a=a_b=\int_t^b\rho(x)G(Y_b(x))\,dx\le (b-t)F(0).
+\]
+The comparison bounds $w_t-w_b$ and hence $Y_t-Y_b$ uniformly
+on $[0,t]$ by a constant times $b-t$. Since $Y_b'\le1$, the
+endpoint $Y_t(t)$ is Lipschitz in $t$. So is $\mathcal M_G(t)$,
+by the Lipschitz bound on $H$.
+
+Fix $0<t<1$ where $\rho$ is continuous and $\mathcal M_G$ is
+differentiable. As $b\downarrow t$, we measure the change on
+$[0,t]$ per unit change in the logarithm of the terminal slope.
+For $a_b>0$, use $a=a_b$ and $(\widehat Y,w)=(Y_b,w_b)$ on
+$[0,t]$. If $a_b=0$, uniqueness gives no change on $[0,t]$.
+To keep the quotients defined in this case we use the solution
+obtained by iteration with $a=(b-t)F(0)$ instead. In either
+case $0<a\le(b-t)F(0)$. Put
+\[
+ D_a=\frac{Y_t-\widehat Y}{a},\qquad R_a=\frac{\log w_t-\log w}{a}.
+\]
+The bound on $(w_t-w)/a$ gives a uniform Lipschitz bound on $D_a$, which
+vanishes at zero. By Arzelà--Ascoli we may pass to a subsequence
+with $D_a\to D$ uniformly. Subtracting the two equations for the
+logarithms gives
+\[
+ \begin{aligned}
+ R_a(x)&=1-\int_x^t\rho(v)\frac{G(Y_t(v))-G(\widehat Y(v))}{a}\,dv\\
+ &\longrightarrow 1-\int_x^t\rho(v)G'(Y_t(v))D(v)\,dv=:R(x).
+ \end{aligned}
+\]
+Here $Y_t$ has a Lipschitz inverse, so $G$ is differentiable at
+$Y_t(v)$ for almost every $v$. The Lipschitz bound on $G$ and
+the uniform bound on $D_a$ justify dominated convergence. Likewise
+$(w_t-w)/a\to w_t R$ by differentiation of the exponential, so
+$D(x)=\int_0^x w_t R$.
+
+Changing variables to $y=Y_t(x)$ removes the factor $w_t$ from
+this integral. Define $\varphi_t(Y_t(x))=D(x)$. Then
+$\varphi_t'(Y_t(x))=R(x)$ and $R(t)=1$. Differentiating once more
+gives the claimed equation almost everywhere. Since $D\ge0$ and
+$G'\le0$, $R$ is nonincreasing. Thus $\varphi_t$ is concave with
+slope at least one, and $\varphi_t(0)=0$ gives $\varphi_t(y)\ge y$.
+
+In the difference quotient of $\mathcal M_G$, separate the new
+interval $[t,b]$ from the change on $[0,t]$. This gives
+\[
+ \frac{1}{b-t}\int_t^b\rho(x)H(Y_b(x))\,dx
+ -\frac{a_b}{b-t}\int_0^t\rho(x)\frac{H(Y_t(x))-H(\widehat Y(x))}{a}\,dx .
+\]
+When $a_b=0$ the second term vanishes because the earlier scores
+are unchanged. Continuity at $t$ gives the limits $\rho(t)H(Y)$
+for the first term and $\rho(t)G(Y)$ for $a_b/(b-t)$. Applying
+the same dominated convergence argument to $H$ gives \eqref{win:der}
+along the chosen subsequence, which suffices since the derivative
+exists at $t$.
+\end{proof}
+
+Put $\pi=\rho(t)$. To estimate the loss in \eqref{win:der},
+split the earlier tail into the constant part $\pi$ and the
+nonnegative excess $\rho(x)-\pi$. For the constant part it is
+convenient to work in the common score $y$, where
+$\zeta'=\widetilde\rho G$ and $\zeta(Y)=1$. Replacing
+$\widetilde\rho$ by $\pi$ at fixed $Y$ and $G$ gives the slope
+$\zeta_0$ below. Define
+\begin{equation}\label{win:average}
+ \begin{aligned}
+ \zeta_0(y)&=1-\pi\int_y^Y G,\qquad
+ A=\int_0^Y \zeta_0^{-2},\qquad A_H=\int_0^Y H \zeta_0^{-2},\\
+ K_G(\pi,Y)&=\frac{H(Y)+\pi G(Y)A_H}{1+\pi G(Y)A}.
+ \end{aligned}
+\end{equation}
+Since $\widetilde\rho\ge\pi$, we have $\zeta_0\ge\zeta\ge1-g$.
+Thus $A$ and $A_H$ are finite and $K_G$ is a weighted average
+of $H$ on $[0,Y]$. Keeping $Y$ fixed means that the individual
+score for this constant tail is now
+$\int_0^Y \zeta_0(y)^{-1}\,dy\le\int_0^Y\zeta(y)^{-1}\,dy=t$.
+For the excess we want a bound in the original score $x$ that
+does not depend on $Y_t$. Choose any nonnegative measurable
+$\omega$ with $\omega(x)\le y W(y)$ for $(1-g)x\le y\le x$
+away from step boundaries.
+
+\begin{lemma}[Comparison with a constant score tail]\label{win:single}
+For every fixed $G=G_\theta$ as above, $Y$ satisfies
+\begin{equation}\label{win:feas}
+ 0\le Y\le t,\qquad \pi\int_0^Y L\le g,\qquad
+ \int_0^Y\frac{dy}{1-\pi\int_y^Y L}\le t .
+\end{equation}
+For almost every $t$,
+\begin{equation}\label{win:singleb}
+ \mathcal M_G'(t)
+ \le\pi K_L(\pi,Y)
+    -\pi L(Y)\int_0^t\omega(x)(\rho(x)-\pi)\,dx .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The bounds \eqref{win:feas} follow from $Y\le t$ and
+$1-\pi\int_y^Y L\ge\zeta_0(y)\ge\zeta(y)\ge1-g$ by evaluating
+at zero and integrating reciprocals. For \eqref{win:singleb}
+we need a lower bound on the loss from the constant part of
+$\rho$. In the individual score $x$ put
+\[
+ D(x)=\varphi_t(Y_t(x)),\qquad R(x)=\varphi_t'(Y_t(x)),\qquad
+ B(x)=\zeta_0(Y_t(x)).
+\]
+To compare $D$ with $B$ we differentiate $D/B$.
+By Lemma~\ref{win:variation}, $D'=w_t R$ and $R'=\rho G'(Y_t)D$
+almost everywhere, with $R$ absolutely continuous. Since
+$B'=\pi G(Y_t)w_t$, the numerator in the quotient rule is
+$w_t P$ for the following $P$. The terms involving $R$ cancel
+in $P'$.
+\[
+ P(x)=B(x)R(x)-\pi G(Y_t(x))D(x),\qquad
+ P'=(B\rho-\pi w_t)G'(Y_t)D\le0 .
+\]
+The sign follows from $B\ge w_t$, $\rho\ge\pi$, $G'\le0$ and
+$D\ge0$. With $a=w_t/B^2$ we have
+\[
+ (D/B)'=P a,\qquad \int_0^t a=A,\qquad
+ P(t)+\pi G(Y)\int_0^t P a=1 ,
+\]
+where the last identity follows by integrating the first and using
+$B(t)=R(t)=1$ and $D(0)=0$.
+
+The constant $\alpha=(1+\pi G(Y)A)^{-1}$ satisfies the same
+terminal identity in place of $P$. Since $P$ is nonincreasing,
+$\int_0^x(P-\alpha)a\ge0$ for every $x$. Indeed this is immediate
+if $P(x)\ge\alpha$. Otherwise $P(t)<\alpha$, so subtracting the
+terminal identities gives the inequality at $t$, and the integral
+over $[x,t]$ is nonpositive. Hence
+$D(x)=B(x)\int_0^x Pa\ge\alpha w_t(x)\int_0^x a$.
+
+For the constant part of $\rho$ in \eqref{win:der}, this lower
+bound supplies the factor $w_t$ needed to integrate by parts.
+\[
+ \int_0^t W(Y_t(x))D(x)\,dx
+ \ge\alpha\int_0^t (H(Y_t(x)))'\int_0^x a(v)\,dv\,dx
+ =\alpha\big[H(Y)A-A_H\big].
+\]
+Substituting $\alpha$ shows that
+$H(Y)-\pi G(Y)\int_0^t W(Y_t(x))D(x)\,dx\le K_G(\pi,Y)$.
+For the excess, $D(x)\ge Y_t(x)$ and $(1-g)x\le Y_t(x)\le x$
+give $W(Y_t(x))D(x)\ge\omega(x)$ almost everywhere. Indeed,
+$Y_t$ is strictly increasing, so only finitely many $x$ map to
+step boundaries of $W$. Using
+$G(Y)\ge L(Y)$ gives the subtraction in \eqref{win:singleb}.
+
+It remains to show $K_G\le K_L$. Before normalization the weights
+for $G$ consist of unit mass at $Y$ and density
+$f_G=\pi G(Y)\zeta_0^{-2}$. Define $f_L$ analogously. The averages
+agree when $\pi=0$. Otherwise the ratio
+\[
+ \frac{f_G(y)}{f_L(y)}=\frac{G(Y)}{L(Y)}
+ \left(1+\frac{\pi\int_y^Y(G-L)}{1-\pi\int_y^Y G}\right)^2
+\]
+is nonincreasing and at least one. Choose $s$ with
+$H(s)=k:=K_L(\pi,Y)$ and put $\lambda=f_G(s)/f_L(s)$.
+Below $s$ the ratio is at least $\lambda$ and $H-k\le0$, while
+above $s$ both inequalities reverse. Thus
+$(H-k)f_G\le\lambda(H-k)f_L$ throughout. This comparison also
+holds for the unit atom since $H(Y)\ge k$ and $\lambda\ge1$.
+The right side sums to zero by definition of $k$, giving
+$H(Y)-k+\int_0^Y(H-k)f_G\le0$ and hence $K_G\le K_L$.
+\end{proof}
+
+\subsection{The initial segment of the distinguished tail}\label{win:kernel-bound}
+
+Below any $q_*\le q$ the distinguished tail is identically one.
+Here we can quantify the loss from replacing $F$ by $L$, and use
+it to estimate the fraction $\chi$ of the gap reserved in
+Section~\ref{win:weightsec}. Appendix~\ref{win:num} takes $q_*$
+to be the left endpoint of the first interval in each row of
+the table, even when the row contains several intervals.
+If $q_*=0$, take $\chi=0$ and omit this step.
+
+Keep $W$ fixed and vary $\theta$ from zero to one in
+$G=G_\theta=L+\theta(F-L)$. In \eqref{win:cut} with constant
+tail one, change variables to the common score. Its endpoint
+$Y=Y(G)$ at individual score $q_*$ satisfies
+\[
+ q_*=\int_0^Y\frac{dy}{\zeta(y)},\qquad \zeta(y)=1-\int_y^Y G,\qquad
+ \mathcal M_G(q_*)=\int_0^Y\frac{H(y)}{\zeta(y)}\,dy .
+\]
+The first integral increases strictly with $Y$ while $\zeta(0)>0$,
+so the endpoint is unique. If $\zeta(0)$ tends to zero, the integral
+diverges since $\zeta(y)\le\zeta(0)+y\|G\|_\infty$. Increasing
+$G$ at fixed $Y$ decreases $\zeta$ weakly and thus increases the
+integral weakly. To keep it equal to $q_*$, $Y$ can only decrease.
+
+The change in $Y$ affects both integrals. We eliminate it using the
+fact that the first integral is constant. Write $Y_+,\zeta_+$ for
+the endpoint and slope at $\theta+h$, and $\dot G=F-L$. For
+$f=1,H$, put $I_f(\theta)=\int_0^Y f/\zeta$. Separating the two
+changes in $\zeta(y)-\zeta_+(y)=h\int_y^{Y_+}\dot G+\int_Y^{Y_+}G$
+gives
+\[
+ \begin{aligned}
+ I_f(\theta+h)-I_f(\theta)
+ &=h\int_0^{Y_+}\frac{f(y)}{\zeta(y)\zeta_+(y)}
+                  \int_y^{Y_+}\dot G(v)\,dv\,dy\\
+ &\quad+\left(\int_Y^{Y_+}G\right)
+          \int_0^{Y_+}\frac{f(y)}{\zeta(y)\zeta_+(y)}\,dy
+          +\int_Y^{Y_+}\frac{f(y)}{\zeta(y)}\,dy .
+ \end{aligned}
+\]
+Both slope formulas extend beyond their respective endpoints.
+Their minima occur at zero and are at least $e^{-F(0)}$ by
+\eqref{win:cut}, since $G_\theta\le F(0)$ and $q_*\le1$.
+For $f=1$ the left side vanishes. When $h>0$, $Y_+\le Y$,
+so the last two terms are nonpositive and the last has magnitude
+at least $Y-Y_+$ since $\zeta\le1$ there. The first term is
+uniformly $O(h)$. Interchanging the two profiles when $h<0$
+gives $|Y_+-Y|=O(|h|)$ throughout.
+
+Write the last two terms as $(Y_+-Y)B_f(h)$ by taking interval
+averages, with the point value for a degenerate interval. Continuity
+gives $B_f(h)\to G(Y)\int_0^Y f/\zeta^2+f(Y)$. Thus subtracting
+$B_H(h)/B_1(h)$ times the identity for $f=1$ from that for $f=H$
+cancels the endpoint change exactly. The ratio tends to $K_G(1,Y)$
+by \eqref{win:average}. Dividing by $h$, passing to the limit and
+reversing the order of integration gives
+\[
+ \dot{\mathcal M}_G(q_*)=-\int_0^Y k_G(v)\dot G(v)\,dv,\qquad
+ k_G(v)=\int_0^v (K_G(1,Y)-H(y))\zeta(y)^{-2}\,dy .
+\]
+Although $K_G(1,Y)-H(y)$ can change sign, each of these initial
+integrals is nonnegative. Substitute \eqref{win:average} and split
+$A$ and $A_H$ at $v$. The products of integrals over $[0,v]$
+cancel, leaving only differences of $H$ at ordered points.
+\begin{equation}\label{win:kernel}
+ \begin{aligned}
+ (1+G(Y)A)k_G(v)
+ &=\int_0^v (H(Y)-H(y))\zeta(y)^{-2}\,dy\\
+ &\quad+G(Y)\int_0^v\int_v^Y
+ (H(z)-H(y))\zeta(y)^{-2}\zeta(z)^{-2}\,dz\,dy\ \ge0 .
+ \end{aligned}
+\end{equation}
+Extend $k_G$ by zero beyond $Y$ and choose a step function $\chi$
+with $0\le\chi\le k_G$ almost everywhere for every $\theta$ and
+$W\le(1-\chi)LU$. Since $\dot G=F-L\ge0$, replacing $k_G$ by
+$\chi$ bounds the derivative from above independently of $\theta$.
+The mean value theorem gives
+\begin{equation}\label{win:deduct}
+ \mathcal M_F(q_*)\le
+ \mathcal M_L(q_*)-\int_0^1\chi(y)(F(y)-L(y))\,dy .
+\end{equation}
+For fixed $q_*$, Appendix~\ref{win:num} constructs such weights from $L,U$ alone.
+
+\subsection{A finite bound for all decreasing tails}
+
+For an ordinary label we integrate \eqref{win:singleb} from zero
+to one and subtract $J_i(Z)$ to bound $\mathcal M_i-J_i(Z)$.
+This leads to the following residual for a nonincreasing tail
+$\rho$ and a measurable choice of $Y(t)$ satisfying \eqref{win:feas}
+with $\pi=\rho(t)$.
+\begin{equation}\label{win:res}
+ \begin{aligned}
+ \mathcal R(\rho,Y)=\int_0^1\bigg[&
+ \pi K_L(\pi,Y(t))-\int_{1-\pi}^1 Z(tu)\,du\\
+ &-\pi L(Y(t))\int_0^t\omega(x)(\rho(x)-\pi)\,dx\bigg]\,dt .
+ \end{aligned}
+\end{equation}
+For the distinguished label, \eqref{win:deduct} already accounts for
+$\mathcal M_F(q_*)$. Write $\mathcal R_D^*$ for \eqref{win:res}
+with $\rho=\rho_D$, omitting only $\pi K_L$ for $t<q_*$.
+We still subtract all of $J_D(Z)$. The inner integral in the
+second line vanishes for $t<q_*$ since $\rho(x)=\pi=1$ there.
+For $t\ge q_*$ it still includes every $0\le x\le t$.
+
+Apply Lemma~\ref{win:single} with $G=F$ over the full interval
+for each ordinary label and above $q_*$ for the distinguished
+label. Take $Y_i(t)$ to be the corresponding endpoint $Y_t(t)$
+from \eqref{win:cut}. The two terms involving $\chi$ now combine
+to eliminate $F$, since $-\chi(U-F)-\chi(F-L)=-\chi(U-L)$.
+Using \eqref{win:contrib} and \eqref{win:rankid} gives
+\begin{equation}\label{win:sum}
+ \begin{aligned}
+ T&\le \mathcal B+\mathcal M_L(q_*)+
+    \int_0^1(-\log r)\ell(r)\,dr+\mathcal R_D^*
+    +\sum_{i\ne D}\mathcal R(\rho_i,Y_i),\\
+ \mathcal B&=\int_0^1
+ \left[U+W(1/U-1/g+\mathcal D(y))-\chi(U-L)\right]dy .
+ \end{aligned}
+\end{equation}
+Here $\mathcal M_L(q_*)$ uses the constant distinguished tail,
+so it depends only on $L$, $W$ and $q_*$. Only the residuals still
+depend on the tails of the individual labels.
+
+To bound these residuals for arbitrary score distributions, we
+discretize scores and probabilities separately. Divide the
+\emph{score} interval $[0,1]$ into $m$ equal cells, taking $\omega$
+constant on each and choosing $q_*$ at a cell boundary, so
+$m q_*\in\mathbb Z$. The \emph{probability} grid consists of
+$u=j/n$ for $0\le j\le n$. For instance the row of
+Appendix~\ref{win:num} for $0.47225\le q\le0.510$ uses
+$q_*=0.47225$, on the score grid since $4000q_*=1889$ but
+off the probability grid since $1000q_*=472.25$.
+
+When we round $\pi$ up or down to a positive grid point $u=j/n$,
+we know that $\pi\ge(j-1)/n$. For each score cell $I$ choose
+$K_{I,j}$ and $l_{I,j}$ so that
+\[
+ K_L(\pi,Y)\le K_{I,j},\qquad 0\le l_{I,j}\le L(Y)
+\]
+whenever $t\in I$, $\pi\ge(j-1)/n$, and \eqref{win:feas} holds.
+Write $t_I$ for the left endpoint of $I$ and set
+\[
+ \mathcal C_I(u)=u K_{I,j}-\int_{1-u}^1 Z(t_I v)\,dv,\qquad
+ l_I(u)=l_{I,j}.
+\]
+For the distinguished label in cells ending at or before $q_*$,
+omit $u K_{I,j}$ from $\mathcal C_I(u)$. Here the tail is one
+almost everywhere, so we require $u=1$.
+Put $\mathcal C_I(0)=l_I(0)=0$ and write $b_I=\int_I\omega$.
+
+\paragraph{Allowed sequences.}
+Fix the type of label and a test interval $[q_0,q_1]$ containing
+$q$, with $q_*\le q_0$. Put $\mathcal U=\{0,1/n,\ldots,1\}$.
+For a cell $I$ with left endpoint $t_I$, choose nonnegative lower
+bounds $h_I\le h(t_I)$ and $p_{\min}\le\beta q_0$ valid throughout the
+test interval. Write
+\[
+ \mathcal U(b)=\{u\in\mathcal U:u\le\lceil nb\rceil/n\}.
+\]
+For an ordinary label, set
+$\mathcal A_I=\mathcal U(1-\max\{q_0,h_I\})$.
+For the distinguished label, set
+\[
+ \mathcal A_I=
+ \begin{cases}
+   \{1\}, & t_I+1/m\le q_0,\\
+   \mathcal U(1-\max\{p_{\min},h_I\}), & t_I\ge q_1,\\
+   \mathcal U, & \text{otherwise}.
+ \end{cases}
+\]
+An \emph{allowed sequence} is any nonincreasing sequence $(u_I)$ with
+$u_I\in\mathcal A_I$ in each cell. Since $h$ is increasing and
+$q_0\le q\le q_1$, rounding a tail value allowed by \eqref{win:caps}
+at an interior point of $I$ either up or down to the grid gives
+an element of $\mathcal A_I$. A cell that straddles $q$ imposes
+no restriction on the distinguished choice.
+
+\begin{lemma}[Rounding a decreasing tail]\label{win:grid}
+For each tail satisfying \eqref{win:caps} and each measurable
+choice of endpoints satisfying \eqref{win:feas}, the corresponding
+residual $\mathcal R$ or $\mathcal R_D^*$ is at most the maximum
+over allowed sequences of
+\begin{equation}\label{win:disc}
+ \frac1m\sum_I\left[\mathcal C_I(u_I)-
+ l_I(u_I)u_I\sum_{J<I} b_J(u_J-u_I)\right].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First discard the subtraction in \eqref{win:res} for pairs $x<t$
+in the same cell. Since $\rho(x)\ge\rho(t)$, this gives an upper
+bound. Its dependence on earlier cells is linear in their mean
+tail probabilities, allowing us to choose one score $s_I$ per
+cell before rounding probabilities.
+Write $\pi_I=\rho(s_I)$, $Y_I=Y(s_I)$, and
+$J(s,u)=\int_{1-u}^1 Z(sv)\,dv$. We claim that we can choose the
+scores so that the residual is at most
+\[
+ \frac1m\sum_I\left[
+ \pi_I K_L(\pi_I,Y_I)-J(s_I,\pi_I)
+ -\pi_I L(Y_I)\sum_{J<I}b_J(\pi_J-\pi_I)\right],
+\]
+with the same convention for omitting $K_L$ as in the residual.
+
+Multiply the modified integral by $m$ and choose the scores from
+the last cell backwards. Each unchosen cell contributes the average
+of its integrand, with $\bar\pi_J=m\int_J\rho$ for the tail in
+each earlier cell $J$ because $\omega$ is constant there.
+When we come to cell $I$, the later terms depend on $\bar\pi_I$
+only through $-r b_I\bar\pi_I$, where $r=\sum_{J>I}\pi_J L(Y_J)$
+is already fixed. Thus replacing $\bar\pi_I$ by $\rho(s_I)$ in all
+later terms and evaluating the current integrand at $s_I$ leaves
+the sum unchanged on average over $s_I\in I$. Choose an interior
+point satisfying \eqref{win:caps} where the sum is at least this
+average. Repeating proves the claim.
+
+To preserve the order of the $\pi_I$ we round them all with the
+same shift $0<\theta<1$, taking $u=\lfloor n\pi+\theta\rfloor/n$
+for $\pi=\pi_I$. This fixes zero and one and gives an allowed
+sequence. Averaged over $\theta$, $u$ has mean $\pi$.
+When $u=j/n>0$, we have $\pi\ge(j-1)/n$, so
+$u K_{I,j}\ge u K_L(\pi,Y_I)$ for each retained term. For $u=0$
+the contribution on both sides is zero. Since $Z$ is nondecreasing,
+\[
+ J(t_I,u)\le J(s_I,u)\le J(s_I,\pi)+(u-\pi)Z(s_I(1-\pi)).
+\]
+The second inequality bounds the integral on the added or removed
+interval by using the value of the integrand at the old endpoint.
+
+It remains to control the product of two rounded probabilities in
+the subtraction. For an earlier probability $\pi'\ge\pi$ with
+rounded value $u'$, put $a=\lfloor n\pi\rfloor/n$ and
+$a'=\lfloor n\pi'\rfloor/n$. Then
+\[
+ u(u'-u)\le \pi(u'-u)+(u-\pi)(a'-a).
+\]
+The left side minus the right is
+$(u-\pi)[(u'-a')-(u-a)]$. If $u=a$ the first factor is nonpositive
+and the second nonnegative. If $u=a+1/n$ both signs reverse.
+Thus the product is nonpositive, and the right side has mean
+$\pi(\pi'-\pi)$.
+
+Since $u(u'-u)\ge0$, replacing $l_I(u)$ by the larger $L(Y_I)$
+in the subtraction gives a lower bound on \eqref{win:disc}.
+The preceding inequalities then bound \eqref{win:disc} from
+below by an affine function of the rounded values. Its mean is the
+sum in the claim, including the factor $1/m$. Some shift attains
+at least this mean, proving the lemma.
+\end{proof}
+
+\paragraph{Backward recursion.}
+For each cell $I$, the previous choices affect the allowable
+probabilities only through the preceding value $v$. They affect
+the subtraction in \eqref{win:disc} only through their weighted
+mean $r$. Omit the factor $1/m$ for now and put
+\[
+ \Omega_I=\sum_{J<I}b_J,\qquad
+ r=\frac{\sum_{J<I}b_Ju_J}{\Omega_I}
+ \quad\text{if }\Omega_I>0.
+\]
+Take $r=v$ if $\Omega_I=0$. In either case $v\le r\le1$. Choosing
+$u\in\mathcal A_I$ with $u\le v$ gives the next state $(u,r')$, where
+\[
+ r'=u+(r-u)\frac{\Omega_I}{\Omega_I+b_I}
+ \quad\text{if }\Omega_I+b_I>0,\qquad r'=u\quad\text{otherwise}.
+\]
+Let $\mathcal T_I(v,r)$ be the largest remaining sum of brackets in
+\eqref{win:disc}. With $I^+$ denoting the next cell and the value
+after the last cell set to zero, the recursion is
+\[
+ \mathcal T_I(v,r)=\max_{\substack{u\in\mathcal A_I\\u\le v}}
+ \left\{\mathcal C_I(u)-l_I(u)u\,\Omega_I(r-u)+\mathcal T_{I^+}(u,r')\right\}.
+\]
+Only states admitting a continuation are needed. In particular,
+when the current choice must be one, the preceding value must be one.
+
+The mean $r$ need not lie on the probability grid. For each $v$ we
+bound $\mathcal T_I(v,r)$ by an affine function on $[v,1]$,
+specified by its values at $v$ and $1$, which coincide if $v=1$.
+Start with zero after the last cell and substitute the next affine
+bound in the recursion. For each allowed $u\le v$ the resulting
+expression is affine in $r$ because $r'$ is. Comparing it with
+the proposed bound at both endpoints therefore suffices. Working
+backwards gives an upper bound at the first cell, where $v=r=1$.
+Dividing by $m$ restores the factor in \eqref{win:disc}.
+Appendix~\ref{win:residuals} compares adjacent columns and uses
+polynomial interpolation to bound whole blocks of entries.
+
+\begin{lemma}[Finite window inequalities]\label{win:finite}
+Assume the \hyperref[win:hyp]{finite game hypotheses} of Section~\ref{win:sec}, including
+\eqref{win:caps}, and suppose $T>1$. Consider either of the following
+choices.
+\begin{itemize}
+ \item $g=0.72$, $0<q<1$, and $\beta=0$.
+ \item $g=0.72263539$ and $0<q\le0.52205$, with $\beta=0$ for
+       $q<0.25$ and $\beta=0.45$ for $q\ge0.25$.
+\end{itemize}
+For each target, the pairs $(q,F)$ arising from these games are
+covered by finitely many tests. Each test specifies an interval
+$[q_0,q_1]$, a cutoff $q_*\le q_0$, and a region of profiles with
+common bounds $L\le F\le U$. For each test there are choices of
+$W,\chi,\ell,\omega$ as above such that, with $m=4000$ and $n=1000$,
+the recursion bounds \eqref{win:disc} by zero for every ordinary
+label. If $d_*$ is the bound it gives for the distinguished label,
+then $\mathcal R_D^*\le d_*$ and
+\[
+ \mathcal B+\mathcal M_L(q_*)+\int_0^1(-\log r)\ell(r)\,dr+d_*
+ \ \le\
+ \begin{cases}
+ 0.999598300 & (g=0.72),\\
+ 0.999999115 & (g=0.72263539).
+ \end{cases}
+\]
+\end{lemma}
+
+Appendix~\ref{win:num} verifies these finite inequalities.
+By Lemma~\ref{win:grid} every ordinary residual in \eqref{win:sum}
+is nonpositive, and the remaining terms sum to less than one.
+This contradicts $T>1$. Thus the windows fit and give the desired
+comparison in every game satisfying the finite game hypotheses.
+
+\subsection{Applying the windows to the extremal game}\label{win:return}
+
+The extremal game may contain countably many labels and a Poisson
+stream. We need finite approximations that preserve the restrictions
+on scores as well as the benchmark.
+
+\begin{proof}[Proof of Theorem~\ref{thm:windows}]
+Consider the game of Theorem~\ref{thm:attain}. At almost every
+positive amount on a label, except at $D=d$, Lemma~\ref{lem:rank}
+gives probability at least $h(f)$ that an independent draw on the
+same label is strictly lower. Here $f$ is the score. Since $h$
+is increasing, scores above $t$ at such observations can occupy
+only percentiles above $h(t)$. Each ordinary label fails with
+probability at least $q$, and failures have score zero. The
+distinguished score is always at least $q$ and equals $q$ at $d$,
+so mass at least $\beta q$ there bounds the distinguished tail
+above $q$ by $1-\beta q$. Together these give \eqref{win:caps}.
+
+Retain finitely many labels, including the distinguished one,
+and replace all omitted labels by one offer of their maximum.
+Assign each stream point independently and uniformly to one of
+$N$ groups. These groups are independent Poisson streams with
+mark measure $\nu/N$. Each group gives one label paying its
+largest amount, or zero if empty. Give each new label a fresh
+independent uniform clock.
+
+These replacements preserve the law of the ordinary maximum
+and hence $q$ and $P$. They also preserve the law of the rival
+maximum for each retained label $i$. Indeed, at a positive support
+point $x$ with $\PP(X_i\le x)>0$, the probability that all rivals
+are at most $x$ is $\PP(M\le x)/\PP(X_i\le x)$ in either game.
+By \eqref{at:cal} this equals the original strict winning
+probability. It bounds the new score from above, so the percentile
+restriction still applies.
+
+For the new labels it suffices to bound the chance of success.
+The probability that the omitted maximum is positive is at most
+the sum of the omitted success probabilities. The full sum is finite,
+so this bound tends to zero as we retain more labels. Each group
+maximum is positive with probability $1-e^{-\gamma/N}$, where
+$\gamma$ is the stream rate. Since $h(1)<1$, eventually every
+new label fails with probability at least $h(1)$. Its failure
+probability is also at least $q$, since the ordinary maximum
+still vanishes with probability $q$. As failures have score zero,
+this gives the ordinary bound in \eqref{win:caps} for every new
+label.
+
+We now have $V_{\rm finite}\ge gP$. To compare online values,
+first replace the omitted maximum $X$ on its new label $i$ by
+zero. By the lower bound in \eqref{at:trialbounds} with
+$\epsilon=1$ this costs at most $\E A_i(X)\le\E X\le V\PP(X>0)$,
+using \eqref{at:A} and the bound $V$ on regular amounts.
+We may ignore the resulting zero label. Next restore the stream.
+By Lemma~\ref{lem:slots} with $m=N$ on the whole interval, this
+costs at most \eqref{at:sloterror} with $B=V$ and $J=1$.
+The resulting game has value at most $V$, since it retains only
+a subset of the original labels. Both errors vanish as the retained
+sets exhaust the labels and $N\to\infty$, giving $V\ge gP$.
+
+For $g=0.72$, there is no mass assumption, so $V=cP$ proves $c\ge0.72$.
+The second choice of $g$ gives the conditional assertion.
+\end{proof}

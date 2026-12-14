@@ -1,0 +1,13 @@
+PASS  convex quadrature, 0.74544032 < Gamma_star < 0.74544034
+Upper bound on J(0.74544032) in 10^-12 units 999999977472
+Lower bound on J(0.74544034) in 10^-12 units 1000000015076
+PASS  bound for d >= 0.802
+PASS  normalized bound, scale 100000000000000000000
+Integral upper bound 21548271207093034812
+Uniform upper bound -56097642482787684
+Worst bin lower endpoint 590820312500000000
+PASS  partition check, strips 182 rectangles 2014
+Largest grid 264 cells, endpoint pairs 13834730
+Worst rectangle, line 182 in 10^-6 units (73000, 77000, 4148, 4579)
+Worst upper bound (rounded up to 10^-12 units) -4001549
+PASS  all three numerical checks

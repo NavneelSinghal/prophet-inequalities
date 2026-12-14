@@ -1,0 +1,701 @@
+\section{The probability of an ordinary success}\label{cap:lower}
+
+Fix the normalized extremal game of Theorem~\ref{thm:attain}.
+The ordinary sources are the stream and all labels other than $D$.
+Write $O$ for their maximum and $q=\PP(O=0)$.
+Theorem~\ref{thm:windows} gives $c\ge0.72$. To use its stronger
+conclusion throughout $0<q\le0.52205$, we still need to prove
+$p=\PP(D=d)\ge0.45q$ when $0.25\le q\le0.52205$.
+
+Let $a>d$ be the infimum of positive ordinary amounts. Outside
+$\{D=d\}$ the distinguished amount exceeds $a$. Thus if $p$ is
+small, an ordinary trial near $a$ seldom wins, and calibration
+forces the player to pass it up on most paths. Yet after $D$ has
+arrived, such a trial can be worth taking near expiry. We will
+compare both the probability of taking it and the gain from doing
+so with the predictions of calibration. For the gain comparison
+we need an upper bound on $a-d$, which we obtain by estimating
+how often the player can take $d$ itself.
+
+Throughout this section, $\eta=1-c$, $\bar d=\E D$, and $s=1-t$
+is the time remaining at elapsed time $t$. We first bound all
+amounts in terms of $q$. The rule that ignores every ordinary
+offer and takes $D$ at its uniform arrival time $t_D$ earns
+$t_D+D$, so $V\ge\bar d+1/2$.
+On $\{O=0\}$, we have $M=D$. On the complementary event, $M\le V$
+by Theorem~\ref{thm:attain}. Independence of $D$ and $O$ now
+allows us to use $\bar d\le V-1/2$ in $V=c(1+\E M)$, giving
+\begin{equation}\label{cap:wait}
+ V\le c(1+q\bar d+(1-q)V)\le c(1+V-q/2)
+ \quad\Longrightarrow\quad
+ V\le \frac{c(2-q)}{2(1-c)} .
+\end{equation}
+
+\subsection{The decision at the distinguished minimum}
+
+Suppose the distinguished offer of $d$ has just arrived.
+To decide whether to take it, it suffices to compare $d$ with
+the value of taking the first positive ordinary offer. If that
+rule is worth more than $d$, rejection is better. If it is worth
+at most $d$, we will show that its value stays at most $d$ in all
+future states. Every positive offer then pays at least the value
+of continuing with this rule, which makes the rule optimal.
+
+Omit identically zero labels. For each ordinary label $i$, write
+$p_i=\PP(X_i>0)$ for its success probability and $k_i=-\log(1-p_i)$.
+The odds of success $K_i$ and the conditional mean $m_i$ on success
+are given by
+\[
+ K_i=e^{k_i}-1=\frac{p_i}{1-p_i},\qquad m_i=\E[X_i\mid X_i>0].
+\]
+For stream rate $\gamma=\nu((0,\infty))$, the probability of no
+ordinary success is $q=e^{-\gamma}\prod_i(1-p_i)$. Thus
+$\lambda=-\log q=\gamma+\sum_i k_i$. In the next lemma, $d$
+can be any nonnegative comparison level at or below every positive
+ordinary amount.
+
+\begin{lemma}[The rule that takes the first positive offer]\label{lem:first}
+Remove $D$. Let $S$ be the set of pending ordinary labels and $s>0$
+the time left. Write $v_S(s)$ for the online value of this remaining game, and
+$w_{\rm first}(S,s)$ for the value of taking its first positive offer.
+Lemma~\ref{lem:slope} applies to this game as well.
+To keep track of the probability of reaching each time, put
+\[
+ G_{S,s}(z)=e^{s\gamma z}\prod_{i\in S}(1+K_i z),\qquad
+ q(S,s)=1/G_{S,s}(1).
+\]
+Here $q(S,s)$ is the probability of no further ordinary success
+given $S$ and $s$. At a fixed remaining time, we abbreviate these
+quantities by $G_S(z)$ and $q_S$. The set subscript distinguishes
+this product from the trial objective $G_i$ in \eqref{at:G}.
+Define the following function of the pending set and the time left.
+\begin{align*}
+ B(S,s)&=\left(1+\int (y-d)\nu(dy)\right)s\int_0^1G_S(z)\,dz\\
+ &\qquad+\sum_{i\in S}K_i(m_i-d)\int_0^1G_{S\setminus\{i\}}(z)\,dz .
+\end{align*}
+Then
+\[
+ w_{\rm first}(S,s)-d=q_S(B(S,s)-d),\qquad
+ (d-v_S(s))_+=(d-w_{\rm first}(S,s))_+ .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $z$ be the fraction of the remaining horizon still to run.
+Label $i$ has given no success in the first fraction $1-z$ with
+probability $1-p_i(1-z)=(1-p_i)(1+K_i z)$. Multiplying over $S$
+and including the stream factor $e^{-s\gamma(1-z)}$ gives
+$q_S G_S(z)$ for the probability of reaching this time without
+a success.
+
+Integrating this probability against $s\,dz$ gives the expected running
+reward. Weighting the same integral by $\int(y-d)\nu(dy)$ gives
+the expected excess over $d$ from stream selections. For label $i$,
+condition on its clock. We need the probability of reaching that
+time with $i$ omitted, namely $q_S G_{S\setminus\{i\}}(z)/(1-p_i)$.
+Multiplication by $p_i(m_i-d)$ gives the coefficient
+$q_S K_i(m_i-d)$ of $G_{S\setminus\{i\}}(z)$. Here we integrate
+against $dz$ since the clock is uniform over the remaining horizon.
+The running reward and the excesses sum in expectation to $q_S B(S,s)$.
+Expiry incurs a deficit $d$ with probability $q_S$, proving the
+first identity.
+
+Factoring out $q_S$ lets us decide the sign by comparing $B(S,s)$
+with $d$. For $0\le z\le1$ the factor $e^{s\gamma z}$ is
+nondecreasing in $s$, and adding a label multiplies the product
+by $1+K_i z\ge1$. All coefficients in $B$ are nonnegative.
+Thus if $B(S,s)\le d$, the inequality persists as time runs out
+and labels leave the pending set. The first identity then gives
+$w_{\rm first}\le d$ in every future state. Against this continuation
+value, every positive offer is worth taking and a zero can be rejected.
+
+For finitely many labels, let $N$ count all observations and let
+$L$ bound all payoffs. We claim that $v_S(s)\le w_{\rm first}(S,s)
++L\PP(N>j)$ for every integer $j\ge0$. For $j=0$ this follows
+since both rules earn the full running reward if $N=0$.
+For the induction step, condition on the first observation. After
+rejection the induction hypothesis bounds the difference of the
+two continuation values by $L$ times the conditional probability
+that more than $j$ observations remain. Taking the maximum with
+the observed amount cannot increase this difference, and the
+first-positive rule attains that maximum against its own continuation.
+Averaging proves the claim for $j+1$. Since the stream has finite
+rate, $\PP(N>j)\to0$, proving optimality.
+
+For countably many labels, each finite prefix $T\subset S$ has
+$B(T,s)\le B(S,s)\le d$ and $q_T\ge q_S$. Both factors in the
+deficit $q_T(d-B(T,s))$ are therefore at least as large as for
+$S$, so $w_{\rm first}(T,s)\le w_{\rm first}(S,s)$. Thus
+$v_T(s)\le w_{\rm first}(S,s)$, and the same holds for $v_S(s)$
+by \eqref{at:cut}.
+
+Finally, if $B>d$, then $v_S(s)\ge w_{\rm first}(S,s)>d$,
+so both positive parts vanish.
+\end{proof}
+
+The sign of $B(S,s)-d$ therefore determines the decision. When
+rejecting $d$ is better, the first-positive rule gives a lower
+bound on the improvement. When taking $d$ is better, the lemma
+gives the entire advantage over optimal continuation.
+
+For example, consider the decision at $d=0.85$ in
+Figure~\ref{fig:jump}. Just before the failure, there is one pending
+label, with $K_i=1$ and $m_i=1.4$. At $s=0.55$, we get
+\[
+ B=0.55(1+1/2)+(1.4-0.85)=1.375 .
+\]
+Rejecting is better by at least $(1.375-0.85)/2=0.2625$. Just after
+the failure, $B=0.55$ and $q_S=1$, so taking the offer is better by
+exactly $0.30$. We need to average these advantages over the clocks.
+
+\subsection{The time available to accept the minimum}
+
+On the schedule of ordinary arrivals, let $S_s$ be the set of
+ordinary labels still pending when $s$ units of time remain,
+whether or not play has stopped. If $D$ arrives then, its rejection
+price is $v_s=v_{S_s}(s)$, the value of continuing without $D$.
+Calibration requires the player to take a trial at $d$ with
+probability $cq$. Since the clock of $D$ is independent and
+uniform, even a player who always reached that clock would find
+$d$ eligible only with probability $\E\int_0^1\ind_{\{v_s<d\}}\,ds$.
+Waiting to expiry gives $v_s\ge s$, so this probability is at most
+$d$ and $d\ge cq$. A sharper lower bound on $d$ follows by
+estimating how much the pending ordinary offers shorten the time
+available for acceptance.
+
+\begin{lemma}[Time available for accepting the minimum]\label{lem:cutoff}
+Let $F_O(y)=\PP(O\le y)$. Denote the integral of the negative
+logarithm of $F_O$ by $K_O$ and the duration with rejection price
+below $d$ by $T_d$. Thus
+\[
+ K_O=\int_0^V-\log F_O(y)\,dy,\qquad
+ T_d=\int_0^1\ind_{\{v_s<d\}}\,ds .
+\]
+For $d\le1$ and $0\le\delta\le\min(d,1/2)$ such that
+$\delta+\lambda(d+\delta)/2\le K_O$, we have
+\begin{equation}\label{ran:13}
+ cq\le\E T_d\le d(1-\delta)+\max(d,1/2)\delta^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $U_i=1-t_i$ for the independent uniform reverse clocks, so
+$S_s=\{i:U_i<s\}$. By Lemma~\ref{lem:first}, $v_s<d$ implies
+$B(S_s,s)<d$. To bound $B$ from below for $s\ge d-\delta$,
+keep the constant and linear terms of $G_{S_s}$ in the running
+reward and just the constant terms in the offer gains. This gives
+$B(S_s,s)\ge s+s\,b_0+\sum_{U_i<s} b_i$, where
+\[
+ b_i=K_i\left(m_i-d+\frac{d-\delta}{2}\right),\qquad
+ b_0=\int (y-d)\nu(dy)+\gamma\frac{d-\delta}{2}.
+\]
+Indeed, the linear coefficient of $G_{S_s}$ is
+$s\gamma+\sum_{U_i<s}K_i$. Integration multiplies it by
+$s/2\ge(d-\delta)/2$, and all omitted terms are nonnegative.
+
+The total weight $b_0+\sum_i b_i$ is at least
+$K_O-\lambda(d+\delta)/2\ge\delta$. To see this, integrate
+\[
+ -\log F_O(y)=\nu((y,\infty))-\sum_i\log(1-\PP(X_i>y))
+ \le \nu((y,\infty))+\sum_i\frac{\PP(X_i>y)}{1-p_i}
+\]
+from $d$ to $V$. The integral on the left is $K_O-\lambda d$,
+since $-\log F_O=\lambda$ below $d$. The right side integrates
+to the excess terms $\int(y-d)\nu(dy)+\sum_iK_i(m_i-d)$ in the
+weights. The remaining terms add $(d-\delta)(\gamma+\sum_i K_i)/2$,
+at least $(d-\delta)\lambda/2$. The weights are summable since
+$K_i=e^{k_i}-1\le e^\lambda k_i$ and the amounts are bounded.
+
+We need a reduction in the eligible time that never exceeds
+$\delta$, since our estimate for $B$ starts at $d-\delta$.
+Keep the stream weight and a finite list of label weights, scaling
+them down proportionally if their sum exceeds $\delta$. Write
+$\omega_0,\omega_i$ for the resulting weights, set the other
+weights to zero, and let $\theta=\omega_0+\sum_i\omega_i\le\delta$. Put
+\[
+ L(s)=s\omega_0+\sum_{U_i<s}\omega_i,\qquad
+ t_{-i}=d-d\omega_0-\sum_{j\ne i,\,U_j<d}\omega_j .
+\]
+Here $L(s)$ counts the weight still pending at remaining time $s$.
+We cannot simply subtract $L(d)$ from $d$, since some of the
+labels pending at $d$ may arrive before $d$ becomes eligible.
+For each $i$, $t_{-i}$ subtracts from $d$ all the weight pending
+at $d$ except that of $i$, so it is independent of $U_i$. We
+count at most the time from $t_{-i}$ until $i$ arrives. More
+precisely, we claim that $T_d\le d-\Delta s$, where
+\[
+ \Delta s=\omega_0(d-L(d))+\sum_i g_i,\qquad
+ g_i=\min\{\omega_i,(t_{-i}-U_i)_+\}.
+\]
+We have $0\le\Delta s\le L(d)\le\theta$, since $g_i$ vanishes for
+$U_i\ge d$. We show that every eligible $s$ satisfies $s\le d-\Delta s$.
+This holds already for $s\le d-L(d)$. Otherwise $s\ge d-\delta$,
+so eligibility implies $s+L(s)\le B(S_s,s)<d$.
+
+If every $i$ with $g_i>0$ is pending at $s$, then
+$\Delta s\le L(s)$, since also $\omega_0(d-L(d))\le\omega_0s$.
+If some such label has already arrived, then $s\le U_i<t_{-i}$.
+All terms in $\Delta s$ other than $g_i$ sum to at most $d-t_{-i}$.
+The truncation $g_i\le t_{-i}-U_i$ now gives
+$\Delta s\le d-t_{-i}+g_i\le d-U_i\le d-s$ in this case too.
+This proves the claim.
+
+Conditional on the other clocks, $\omega_i\le t_{-i}\le1$ since
+$\theta\le d\le1$. As $U_i$ runs from $0$ to $t_{-i}$, the
+integrand $g_i$ equals $\omega_i$ until $t_{-i}-\omega_i$ and
+then decreases linearly to zero. Its conditional mean is therefore
+$\omega_i t_{-i}-\omega_i^2/2$. Since $\E t_{-i}=d-d(\theta-\omega_i)$,
+\[
+ \E g_i=\omega_i\bigl[d-d(\theta-\omega_i)-\omega_i/2\bigr]
+       \ge\omega_i\bigl[d-\max(d,1/2)\theta\bigr],
+\]
+because $0\le\omega_i\le\theta$. The stream contributes
+$\omega_0(d-d\theta)$ in expectation since $\E L(d)=d\theta$.
+Summing gives $\E\Delta s\ge d\theta-\max(d,1/2)\theta^2$.
+As the lists increase to all labels, $\theta\to\delta$ since the
+original weights sum to at least $\delta$. The duration $T_d$
+refers to the full game throughout, so $\E T_d\le d-\E\Delta s$
+gives the claimed upper bound in the limit.
+
+For the lower bound, calibration at $d$ gives
+\[
+ cq=\E\int_0^1 H_D(1-s)\ind_{\{v_s<d\}}\,ds\le\E T_d ,
+\]
+where we replaced the indicator of reaching the distinguished clock
+by one.
+\end{proof}
+
+\subsection{Probability of the distinguished minimum}
+\input{contact}
+
+The lemma makes $R_i(a)$ and $A_i(a)$ small when $p$ is small.
+For lower bounds we use only trials after $D$ has arrived. At
+those times the player can still earn the remaining running
+reward, but only ordinary offers can raise the rejection price
+above it.
+
+\begin{lemma}[Mass at the distinguished minimum]\label{lem:mass}
+If $0.25\le q\le 0.52205$, then $p=\PP(D=d)\ge 0.45q$.
+\end{lemma}
+
+\begin{proof}
+We first derive estimates valid for every $q\in(0,1)$.
+Take the sources $i$ of Lemma~\ref{lem:contact}, using a constant
+sequence for an atom at $a$. Omitting $i$ raises the probability
+of no ordinary success from $q$ to $q_i$ for a label and leaves
+$q_i=q$ for a stream trial. Withholding $i$ in the experiment
+of Lemma~\ref{lem:survival} gives an expiry probability
+$\alpha_i$. The contribution to $R_i(a)$ from trials after the
+distinguished arrival at $t_D$ is
+\[
+ R_i^{\rm after}(a)
+ =\E\int_0^1 H_i(t)\ind_{\{W_i(t)<a\}}\ind_{\{t_D<t\}}\,dt .
+\]
+Pass to a common subsequence of these bounded quantities along which
+\[
+ q_i\to\bar q\in[q,1],\qquad
+ \alpha_i\to\alpha_{\rm exp},\qquad R_i^{\rm after}(a)\to R_{\rm after} .
+\]
+Here $\alpha_{\rm exp}$ is the limiting probability of virtual
+expiry. Put $R_a=cp\bar q$. Lemma~\ref{lem:contact} gives
+\[
+ R_i(a)\to R_a,\qquad A_i(a)\to R_a\Delta_a .
+\]
+
+\paragraph{The relation between survival and eligibility.}
+Omitting a label with a high success probability can make $\bar q$
+much larger than $q$, increasing the selection probability $R_a$
+allowed by calibration. Withholding that same label can also
+increase the probability of expiry. We bound the increase from
+below using selections after $D$, and the probability of selection
+before $D$ from above using $\Delta_a$. We claim
+\begin{equation}\label{cap:trial}
+ \alpha_{\rm exp}\ge\eta+(\bar q-q)R_{\rm after},\qquad
+ R_{\rm after}\ge R_a-2p^2\Delta_a^2 .
+\end{equation}
+Actual expiry implies virtual expiry. To exhibit paths on which
+only the virtual rule expires, withhold an individual label $i$.
+Mark the times after $D$ when the virtual rule is still active
+and the rejection price for $i$ is below $a$. The independent
+clock of $i$ falls in this set with probability $R_i^{\rm after}(a)$.
+
+Keep all label clocks and the distinguished amount fixed, and
+resample the ordinary amounts and the stream independently. With
+probability $p_i q_i$ the only ordinary success is then $i$.
+Suppose also that its clock fell in the marked set. The virtual
+rule had rejected $D$ in the first sample. It still rejects $D$
+in the new sample because the price depends only on the clocks
+and no earlier positive offer intervenes. Both rules now reach
+the clock of $i$. The actual rule selects $i$ since its price is
+unchanged and its amount is at least $a$. The virtual rule expires.
+The resampled game has the original law, so
+\[
+ \alpha_i\ge\eta+q_i p_i R_i^{\rm after}(a)
+             =\eta+(q_i-q)R_i^{\rm after}(a).
+\]
+For a stream trial $q_i=q$ and the extra term vanishes. The first
+inequality in \eqref{cap:trial} follows on taking limits.
+
+For the second inequality, suppose $D$ is still pending. Waiting
+for it and taking it gives a rejection price of at least $\E D+s/2$,
+since the remaining wait is uniform on $[0,s]$. As $D\ge a$
+outside $\{D=d\}$, this price is at least
+$a-p\Delta_a+s/2$. Thus $a$ can be eligible before $D$ only if
+$s<2p\Delta_a$. At remaining time $s$, the probability that $D$ is
+pending is $s$, so
+\[
+ R_i(a)-R_i^{\rm after}(a)\le
+ \int_0^{\min(1,2p\Delta_a)}s\,ds\le 2p^2\Delta_a^2 .
+\]
+Taking limits proves the second inequality.
+
+We now bound eligibility and gain after $D$. A bound on the
+price for \emph{every} pending set gives an interval on which $a$
+is certainly eligible. For the gain we can use a bound on the
+\emph{mean} price, which tends to zero at expiry. We give both
+estimates for any $\bar V\ge V$, so that we can use $V$ itself
+when a sharper bound is needed.
+
+For $x\in[q,1]$, write $\Gamma_x=1+\bar V\log(1/x)$. Let
+$u=\min(1,(a-\bar V(1-\bar q))_+)$ and set
+\[
+ B_a=\int_0^u(1-s)\,ds=u-u^2/2,\qquad
+ I_a=\int_0^1(1-s)(a-\Gamma_{\bar q}s)_+\,ds .
+\]
+Then
+\begin{equation}\label{cap:trial2}
+ R_{\rm after}\ge\alpha_{\rm exp} B_a,\qquad
+ R_a\Delta_a\ge\alpha_{\rm exp} I_a .
+\end{equation}
+At fixed $s$, condition on the other pending indicators. These
+determine both the price and whether $D$ has arrived. By
+Lemma~\ref{lem:survival}, the conditional probability of reaching
+the trial is at least $\alpha_i$. Thus we may multiply either the
+eligibility indicator or the nonnegative surplus by $\alpha_i$
+before averaging over the clocks.
+
+Once $D$ has arrived, the player can earn at most $s$ in running
+reward. The remaining ordinary sources are a subset of those
+counted in $q_i$, with only $s$ units of stream time left. Hence
+the chance of a future success is at most $1-q_i$, and the
+rejection price is at most $s+\bar V(1-q_i)$. A trial at $a$ is
+therefore eligible whenever $0<s<u_i:=\min(1,(a-\bar V(1-q_i))_+)$.
+The probability that $D$ has arrived is $1-s$, giving
+$R_i^{\rm after}(a)\ge\alpha_i\int_0^{u_i}(1-s)\,ds$.
+
+For the gain, fix $0<s<1$ and suppose $D$ has arrived.
+For $z>0$, let $N_z$ count the remaining ordinary offers above $z$,
+omitting label $i$ for a label trial. The player can earn at most
+$s+z+\bar V N_z$. Each other ordinary label is pending with
+probability $s$, so
+\[
+ \E[N_z\mid t_D<1-s]
+ =s\Bigl(\nu((z,\infty))+\sum_{j\ne i}\PP(X_j>z)\Bigr)
+ \le s\log(1/q_i).
+\]
+The sum includes all ordinary labels for a stream trial. The
+inequality uses $\PP(X_j>z)\le p_j\le-\log(1-p_j)$.
+Thus the mean rejection price given $t_D<1-s$ is at most
+$\Gamma_{q_i}s+z$ for every $z>0$. Letting $z$ decrease to zero
+gives a mean surplus of at least $a-\Gamma_{q_i}s$. Since the
+surplus is nonnegative, the lower bound improves to
+$(a-\Gamma_{q_i}s)_+$. Including the factors for survival and
+the arrival of $D$ gives
+\[
+ A_i(a)\ge\alpha_i\int_0^1(1-s)(a-\Gamma_{q_i}s)_+\,ds .
+\]
+Since $\bar q\ge q>0$ and the surplus integrand is bounded by $a$,
+we may take limits in both bounds to obtain \eqref{cap:trial2}.
+
+\paragraph{Contradiction for a small mass.}
+We now restrict $q$ to $[0.25,0.52205]$. By \eqref{cap:wait}
+and $c<0.723$ from Lemma~\ref{lem:half}, we may take
+$\bar V=0.723(2-q)/(2\cdot 0.277)$. Theorem~\ref{thm:attain}
+gives $a\le V\le\bar V$. Under $p\le0.45q$, calibration bounds $R_a$ and
+$R_a\Delta_a$. To compare these with \eqref{cap:trial2}, we
+sharpen the bound on $\Delta_a$ using Lemma~\ref{lem:cutoff}.
+For $d\le1$, take $0\le\delta\le\min(d,0.5,\lambda a/(2+\lambda))$.
+Since $F_O=q$ on $[0,a)$,
+\[
+ \delta+\lambda(d+\delta)/2
+ \le\lambda a/2+\lambda d/2\le\lambda a\le K_O.
+\]
+Lemma~\ref{lem:cutoff} and the bound $c\ge0.72$ from
+Theorem~\ref{thm:windows} therefore give
+\begin{equation}\label{cap:improved}
+ d\ge 0.72q +d\delta-\max(d,0.5)\delta^2 .
+\end{equation}
+For fixed $\delta$, the right side is nondecreasing in $d$.
+Its slopes $\delta$ and $\delta-\delta^2$ are both nonnegative.
+Thus each lower bound on $d$ lets us choose an admissible $\delta$
+and substitute that bound for $d$ on the right. Capping the result
+at one extends the new lower bound to $d>1$.
+
+Appendix~\ref{cap:atomnum} verifies that no parameters satisfy
+\eqref{cap:trial}, \eqref{cap:trial2}, and \eqref{cap:improved}
+with $0\le\alpha_{\rm exp}\le1$, $0\le R_{\rm after}\le R_a=cp\bar q$,
+$\eta=1-c$, and
+\[
+ 0.25\le q\le 0.52205,\quad q\le\bar q\le1,\quad
+ 0.72q\le d<a\le \bar V,\quad 0\le p\le 0.45q,\quad 0.72\le c\le0.723 .
+\]
+Here \eqref{cap:improved} is required only when $d\le1$. The
+test subdivides only the ranges of $q,\bar q,a$ into products
+of intervals, called boxes. Starting at $d^{(0)}=0.72q_-$,
+where $q_-$ is the lower endpoint for $q$, it computes successive
+lower bounds through $d^{(4)}$. If $d^{(4)}\ge a_+$, the upper
+endpoint for $a$, the box contradicts $d<a$. Otherwise
+$\Delta_a\le a_+-d^{(4)}$ bounds both the gain $R_a\Delta_a$
+and the contribution from trials before $D$ in \eqref{cap:trial}.
+The resulting comparisons exclude every box, ruling out $p\le0.45q$.
+\end{proof}
+
+\begin{corollary}[The remaining rates]\label{cap:remaining}
+Every normalized extremal game satisfies $q>0.52205$ and
+$0<\lambda<0.65$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:attain}, $q\in(0,1)$, so $\lambda>0$.
+If $q\le 0.52205$, Lemma~\ref{lem:mass} supplies the additional
+hypothesis of Theorem~\ref{thm:windows} when needed. We would obtain
+$c\ge 0.72263539>C$ by Proposition~\ref{thm:restricted}, contradicting
+$c\le C$. Thus $q>0.52205$. Since
+$0.52205\sum_{j=0}^{10}0.65^j/j!>1$, we have
+$q e^{0.65}>1$ and hence $\lambda<0.65$.
+\end{proof}
+
+\subsection{A lower bound on the ordinary log rate}
+
+To bound $\lambda$ away from zero, we need a lower bound on $V$
+to compare with \eqref{cap:wait}. If $M$ were often small, the
+prophet could gain substantially from a stream trial at an
+intermediate amount $h$. The inequality $G_0(h)\ge0$ requires the
+player to gain at least $c$ times as much. We bound that gain
+by following the squared shortfall below $h$ as observations arrive.
+This yields a lower bound on the contribution to $\E M$ from any
+event of prescribed probability. Later we use the event that the
+ordinary maximum is at most the largest distinguished amount.
+
+\begin{lemma}[Truncated first moment of the maximum]\label{lem:moment}
+In the normalized extremal game of Theorem~\ref{thm:attain}, every
+event $\mathcal E$ of probability $\beta>0$ satisfies
+\begin{equation}\label{cap:conditional}
+       \E[M\ind_{\mathcal E}]=\beta\,\E[M\mid \mathcal E]\ge\sqrt{1+c\beta^2/(1-c)}-1 .
+\end{equation}
+Together with Theorem~\ref{thm:windows} and Corollary~\ref{cap:remaining},
+this gives
+\[
+ V\ge c/\sqrt{1-c}>1.3606,\qquad
+ V<1.93,\qquad 0.04<\lambda<0.65 .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $h\ge0$. Write $\psi(u)=\E(u-M)_+$ for the expected shortfall
+of the maximum below $u$.
+Let $Y$ be the amount selected by the optimal rule, zero at expiry.
+We claim that
+\begin{equation}\label{cap:variance}
+       \E(h-Y)_+^2\ \ge\ 2 A_0(h)+c\Var((h-M)_+).
+\end{equation}
+The first term comes from the passage of time and the second from
+the observations. The variance term will cancel the second moment
+of the prophet's shortfall when we use calibration to express the
+law of $Y$ in terms of the law of $M$.
+
+\emph{The squared shortfall up to the first arrival.}
+Write $b(u)=(h-u)_+$ and $L(u)=h^2-b(u)^2$. Start with finitely
+many labels. With $S$ pending and $s$ time left, put $u=v_S(s)$.
+At an arrival let $x$ be the offer, $v$ its rejection price and
+$w=\max(x,v)$ the value after seeing the offer. Then
+\[
+ L(w)-L(u)+(b(w)-b(u))^2
+       =2b(u)(b(u)-b(w))\le2b(u)(w-u).
+\]
+If $b(u)=0$ both sides vanish. Otherwise $b(u)=h-u$ and
+$b(w)\ge h-w$. Keeping the squared change on the left will let us
+use the variation in the observed amounts.
+
+As in Lemma~\ref{lift:restore}, integrate over arrivals at their
+rates $d\rho_{S,s}$, using $1/s$ times each pending label's law
+and the stream measure $\nu$. Since $L'(u)=2b(u)$ and
+$u'=1+\int(w-u)\,d\rho_{S,s}$ by \eqref{at:flow}, we get
+\[
+ \frac{d}{ds}L(u)+(\gamma+|S|/s)L(u)
+ \ge 2b(u)+\int\big[L(w)+(b(w)-b(u))^2\big]\,d\rho_{S,s}.
+\]
+Here $\gamma$ is the stream rate. For a label $i$ we can bound
+the mean squared change from below by
+\[
+ J_i(v)=\Var\big(b(\max(X_i,v))\big),
+\]
+since centering at the mean minimizes squared error and $b(u)$
+is fixed before the draw. A stream arrival leaves all labels
+pending, so $v=u$ and the squared change integrated over marks
+is exactly
+\[
+ J_0(v)=\int(\min(x,h)-v)_+^2\,\nu(dx).
+\]
+
+On rejection $L(w)=L(v)$ gives the initial value for the next
+comparison. On acceptance $L(w)=L(x)$. To pass to the limit over
+finite approximations, bound the acceptance contribution from
+below by the continuous function
+\[
+            L_n(x,v)=\min\{1,n(x-v)_+\}\,L(x),
+\]
+which vanishes on rejection. As in Lemma~\ref{lift:restore},
+multiply the differential inequality by the no-arrival probability
+$e^{-\gamma(s_0-s)}(s/s_0)^{|S|}$ and integrate from $0$ to $s_0$,
+where $s_0$ is the initial time left. At zero the factor vanishes
+if labels remain, and otherwise $L(0)=0$.
+
+Let $Q_S(s)$ be the expected integral of $2b(u)$ until stopping
+plus the expected sum of the following terms at all arrivals
+reached, including the selected one. At each arrival count
+$L_n(x,v)$, together with $J_i(v)$ for a label or
+$(\min(x,h)-v)_+^2$ for a stream point. These terms are bounded,
+and the expected number of arrivals is at most $|S|+\gamma$.
+Conditioning on the first arrival gives the same recursion with
+equality for $Q$, with $Q_T$ in place of $L(v)$ after rejection
+when $T$ remains pending. As in Lemma~\ref{lift:restore}, this
+implies $Q_S(s)\le L(v_S(s))$ by induction on $|S|$. A label
+arrival leaves a smaller set, so the induction hypothesis bounds
+the difference after its rejection by zero. A stream arrival comes
+first with probability at most $1-e^{-\gamma}$. The supremum of
+$(Q_S(s)-L(v_S(s)))_+$ over $0<s\le1$ is therefore at most
+$1-e^{-\gamma}$ times itself.
+
+The integral of $b(u)$ until stopping has mean $A_0(h)$ by
+\eqref{at:A}. Averaging each label
+contribution over its uniform clock and using Poisson insertion for
+the stream yields
+\[
+ 2A_0(h)+\sum_j\E\int_0^1 H_j(t)
+ \left[J_j(W_j(t))+\int L_n(x,W_j(t))\,\mu_j(dx)\right]dt
+ \le L(V)\le h^2 ,
+\]
+where $\mu_0=\nu$ and $\mu_j=\mathcal L(X_j)$ for a label.
+All contributions are nonnegative, so we may retain just a finite
+list of sources including the stream.
+
+For each fixed list and $n$, pass from finite approximations to
+the extremal game as in the proof of Lemma~\ref{at:variation}.
+Prices and indicators of reaching the trials converge almost
+everywhere, and the functions of prices and marks are bounded
+and continuous. For the variance use half the mean squared
+difference of two independent draws and approximate both draws.
+Stream marks rounded to zero contribute nothing.
+
+For each fixed list let $n\to\infty$. Since $0\le L_n(x,v)\le h^2$,
+dominated convergence replaces $L_n(x,v)$ by $L(x)\ind_{\{x>v\}}$.
+Now increase the lists to all sources. By monotone convergence the
+acceptance terms sum to $\E L(Y)$ since exactly one offer is selected
+unless the game expires, when $L(Y)=0$. Subtracting from $h^2$
+leaves $\E b(Y)^2$. To prove \eqref{cap:variance} it remains to
+show that the $J_j$ terms contribute at least $c\Var((h-M)_+)$.
+
+\emph{The contribution of each source.}
+For a label $i$, let $X_i,X'_i$ be two independent draws. By symmetry,
+half the mean squared difference of the shortfalls is the mean
+square of the positive part of their difference. Thus
+\[
+ \begin{aligned}
+ J_i(v)&=\E\bigl(\min(X_i,h)-\max(X'_i,v)\bigr)_+^2\\
+       &=2\int_0^h\PP(X_i>u)\,\E(u-\max(X'_i,v))_+\,du .
+ \end{aligned}
+\]
+For the second equality integrate $2(u-\max(X'_i,v))_+$ from
+zero to $\min(X_i,h)$, then average over $X_i$ first.
+
+Fix $X'_i=y$ and average over the clock and histories reaching
+the trial. Writing $\psi_i(u)=\E(u-M_{-i})_+$, we have
+\[
+ \begin{aligned}
+ \E\int_0^1 H_i(t)(u-\max(y,W_i(t)))_+\,dt
+ &= A_i(u)-A_i(\min(y,u))\\
+ &\ge c\bigl[\psi_i(u)-\psi_i(\min(y,u))\bigr].
+ \end{aligned}
+\]
+If $y\ge u$, both differences vanish. If $y<u$, the inequality
+holds for almost every draw $y$ because $A_i-c\psi_i$ is minimized
+on the support by Lemma~\ref{lem:cal}. Averaging over $X'_i$ now gives
+\[
+ \E[\psi_i(u)-\psi_i(\min(X'_i,u))]
+      =\E(u-\max(X'_i,M_{-i}))_+=\psi(u).
+\]
+Thus label $i$ contributes at least $2c\int_0^h\PP(X_i>u)\psi(u)\,du$.
+
+For the stream, the integral of $J_0$ over reached trials is
+\[
+ \int\nu(dy)\,\E\int_0^1 H_0(t)(\min(y,h)-W_0(t))_+^2dt
+ =2\int_0^h\nu((u,\infty))A_0(u)\,du .
+\]
+For the equality, write the square as the integral of $2(u-W_0(t))_+$
+from $0$ to $\min(y,h)$ and reverse the order of integration.
+Using $A_0\ge c\psi$ now gives the same integrand as for a label,
+with the stream tail in place of its success probability above $u$.
+Summing these tails gives the expected number of offers above $u$,
+at least $\PP(M>u)$. Thus the $J_j$ terms contribute at least
+\[
+             2c\int_0^h \psi(u)\PP(M>u)\,du=c\Var((h-M)_+).
+\]
+For the last equality, use an independent copy $M'$ of $M$.
+Integrating $2(u-M')_+$ from zero to $\min(h,M)$ gives
+$\big((h-M')_+-(h-M)_+\big)_+^2$. By symmetry, its expectation is
+half the mean squared difference of the two independent shortfalls,
+which equals their common variance. This proves
+\eqref{cap:variance}.
+
+\emph{Consequence for the maximum.}
+By Lemma~\ref{lem:cal}, the player selects a positive amount with
+probability $c$. Conditional on selection, its distribution is the unconditional
+distribution of $M$. At expiry, $Y=0$. Thus the left side of
+\eqref{cap:variance} is
+\[
+ \E(h-Y)_+^2=(1-c)h^2+c\,\E(h-M)_+^2 .
+\]
+Expanding the variance on the right of \eqref{cap:variance}
+cancels $c\,\E(h-M)_+^2$. Using $A_0(h)\ge c\psi(h)$ gives
+\[
+             (1-c)h^2+c\psi(h)^2\ge 2c\psi(h).
+\]
+Set $r=c/(1-c)$, so $h^2+r(1-\psi(h))^2\ge r$.
+Write $z=\sqrt{1+r\beta^2}$ and take $h=r\beta/z$.
+This choice gives $h^2+r/z^2=r$, hence $h^2<r$.
+Since $\psi(0)=0$ and $\psi$ is continuous, $\psi(h)<1$.
+Otherwise at some $u\in[0,h]$ we would have $\psi(u)=1$ and
+$u^2\ge r$. It follows that $1-\psi(h)\ge 1/z$.
+Restricting the shortfall to $\mathcal E$ gives
+\[
+ \E[M\ind_{\mathcal E}]\ge\beta h-\psi(h)
+ \ge\beta h-1+1/z=z-1,
+\]
+as asserted in \eqref{cap:conditional}.
+
+Take $\beta=1$. Since $V=c(1+\E M)$ and Theorem~\ref{thm:windows}
+gives $c\ge0.72$, we get $V\ge c/\sqrt{1-c}\ge0.72/\sqrt{0.28}>1.3606$.
+Lemma~\ref{lem:half} and Proposition~\ref{thm:restricted} give
+$c\le C<0.72263539$.
+If $\lambda\le0.04$, then $1-q\le-\log q\le0.04$ and
+\eqref{cap:wait} gives $V<0.72263539(1.04)/(2(1-0.72263539))<1.3606$,
+a contradiction. Corollary~\ref{cap:remaining} gives $\lambda<0.65$
+and $q>0.52205$. Substituting this last bound in \eqref{cap:wait}
+gives $V<1.93$.
+\end{proof}
+
+\paragraph{What remains to prove.}
+In the remaining range the distinguished label wins outright
+whenever all ordinary offers fail, an event of probability greater
+than $1/2$. If this label can also pay $b>a$, we can offer $d$
+or $b$ at its clock on the same history. Calibration specifies
+how often the change must turn rejection into acceptance.
+
+Section~\ref{ran:setting} uses this comparison to bound
+$\Delta_a=a-d$ from above. The opposing bound comes from
+Lemma~\ref{lem:contact}. On accepted ordinary trials approaching
+$a$, the mean rejection price tends to $d$, so the mean gain tends
+to $\Delta_a$. We can bound that gain from below using trials
+after $D$. Once the two bounds force $D$ to be constant, the
+remaining issue is the value of knowing which ordinary labels
+have already arrived.

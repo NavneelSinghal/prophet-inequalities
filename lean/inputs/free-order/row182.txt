@@ -1,0 +1,9 @@
+Single-row check only. Coverage is omitted.
+Line 182 (d0,d1,v0,v1,B,c) in 10^-6 units (73000, 77000, 4148, 4579, 171992, 987844)
+Grid cells 137 endpoint pairs 9453
+Using units of 10^-12 for the following bounds
+Lower bound on tau 255627493340
+Upper bound on K_1 1784204885
+Upper bound on D_m 1002582010653
+Upper bound on (31) -4001549
+PASS  selected rectangle

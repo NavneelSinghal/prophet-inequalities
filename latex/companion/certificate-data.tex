@@ -1,0 +1,57 @@
+\section{Data for the upper-bound instance}\label{app:data}
+The constant offer and the limiting rate in Section~\ref{sec:instance} are $d=82195942055079696\cdot10^{-17}$ and $\lambda=40714698330848896\cdot10^{-17}$. The intermediate stream has rate $\lambda_{\rm int}=\lambda$, so a jackpot of size $J>Q(1)$ brings the total rate to $\lambda_J=\lambda_{\rm int}+1/J$. The same integers and the three columns below specify the instance in \texttt{IID/UpperData.lean}.
+
+Column $i$ gives the right endpoint and coefficients of piece $i$. Put $e_0=0$, $e_{i+1}=E_i/2^{40}$, and $p_i(z)=10^{-17}\sum_{k=0}^{22}\gamma_{i,k}\mathcal T_k(2z-1)$.
+With $z=(u-e_i)/(e_{i+1}-e_i)$, the correction joining each of the first two pieces to its successor gives $Q(u)=p_i(z)+(p_{i+1}(0)-p_i(1))z$ for $i=0,1$. On piece $i=2$, $Q(u)=p_2(z)$.
+\begin{center}\small
+\renewcommand{\arraystretch}{0.87}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+ & $i=0$ & $i=1$ & $i=2$\\
+\midrule
+$E_i$ & $234549440524$ & $947984945417$ & $1099511627776$\\
+\midrule
+$\gamma_{i,0}$ & $124458974293645680$ & $133550061618896928$ & $142418796520246784$\\
+$\gamma_{i,1}$ & $2082188586049930$ & $7105917689935262$ & $1644865148745070$\\
+$\gamma_{i,2}$ & $23943497696517$ & $122296994796331$ & $6763934499028$\\
+$\gamma_{i,3}$ & $-18635955996$ & $1879918613425$ & $58071647288$\\
+$\gamma_{i,4}$ & $10268946649$ & $506139822998$ & $931437721$\\
+$\gamma_{i,5}$ & $-225048854$ & $-27172655725$ & $-1266751$\\
+$\gamma_{i,6}$ & $9390515$ & $3205067339$ & $168456$\\
+$\gamma_{i,7}$ & $-318043$ & $-247661786$ & $-1703$\\
+$\gamma_{i,8}$ & $11834$ & $22085206$ & $17$\\
+$\gamma_{i,9}$ & $-434$ & $-1813244$ & $1$\\
+$\gamma_{i,10}$ & $-2$ & $153122$ & $-11$\\
+$\gamma_{i,11}$ & $-2$ & $-12698$ & $6$\\
+$\gamma_{i,12}$ & $19$ & $1078$ & $14$\\
+$\gamma_{i,13}$ & $-28$ & $-111$ & $-28$\\
+$\gamma_{i,14}$ & $4$ & $11$ & $12$\\
+$\gamma_{i,15}$ & $-5$ & $12$ & $10$\\
+$\gamma_{i,16}$ & $0$ & $-1$ & $1$\\
+$\gamma_{i,17}$ & $-8$ & $3$ & $1$\\
+$\gamma_{i,18}$ & $7$ & $7$ & $6$\\
+$\gamma_{i,19}$ & $-11$ & $-4$ & $-10$\\
+$\gamma_{i,20}$ & $8$ & $11$ & $3$\\
+$\gamma_{i,21}$ & $11$ & $8$ & $19$\\
+$\gamma_{i,22}$ & $5$ & $4$ & $3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\section{Data for the critical schedule}\label{app:critical-schedule}
+The last $\delta$ units of rank become eligible after rejection according to \eqref{eq:postshape}, with admission time $S(v)$ measured from the start of the game. The latest such time is $\tau$. The schedule uses $\Pi(r)=r+r(1-r)\psi(2r-1)$ with $\psi(z)=\sum_{j=0}^7\psi_jz^j$.
+The exact parameters, as in \texttt{IID/MiddleShape.lean}, are
+\[
+ \delta=0.086853194394216737,\qquad \tau=0.040255414859911021,
+\]
+and the polynomial coefficients are
+\[
+ \begin{aligned}
+ \psi_0&=0.053302213869335827, &\psi_4&=0.0000002479146480528759,\\
+ \psi_1&=-0.000009994709330567861, &\psi_5&=0.000000017693642101018596,\\
+ \psi_2&=0.000064824151979805465, &\psi_6&=0.000000001314362819344151,\\
+ \psi_3&=0.0000032325519286954419, &\psi_7&=0.0000000001008844259671639.
+ \end{aligned}
+\]
+

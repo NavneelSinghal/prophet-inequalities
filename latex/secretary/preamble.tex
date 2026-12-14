@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsfonts,amssymb,amsthm,mathtools,microtype,booktabs,array,xcolor,graphicx,geometry,fancyhdr}
+\geometry{letterpaper,hmargin=1.1in,top=1in,bottom=1in,headheight=15pt}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\pos}[1]{(#1)_+}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\usepackage{tikz}
+\definecolor{blueink}{HTML}{153D59}
+\definecolor{tealink}{HTML}{006862}
+\definecolor{rustink}{HTML}{9F4621}
+\colorlet{navy}{blueink}\colorlet{sea}{tealink}\colorlet{rust}{rustink}
+\hypersetup{colorlinks=true,linkcolor=tealink,citecolor=tealink,urlcolor=tealink,
+pdftitle={The sharp prophet secretary inequality},pdfauthor={},pdfsubject={Optimal stopping in random order},bookmarksopen=false}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.75pt plus .6pt minus .4pt}
+\widowpenalty=7000
+\clubpenalty=7000
+\setcounter{tocdepth}{2}
+\fancypagestyle{opening}{\fancyhf{}\fancyfoot[C]{\thepage}\fancyfoot[R]{\small\hyperref[index]{Contents and notation}}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\fancyhead[L]{\small\color{blueink}\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\fancyfoot[R]{\small\hyperref[index]{Contents and notation}}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{transition}{\fancyhead[L]{\small\color{blueink}\ref*{sec:finitegames}\quad Returning to finite games\hfill Numerical appendices}}

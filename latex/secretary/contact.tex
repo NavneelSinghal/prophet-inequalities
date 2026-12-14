@@ -1,0 +1,63 @@
+The lower bound on $d$ gives an upper bound on the gap
+$\Delta_a=a-d$. An ordinary trial at $a$ beats all its rivals exactly when
+$D=d$ and no other ordinary offer is positive. Its margin on that
+event is $\Delta_a$. Thus both the probability of winning and the
+expected positive margin are proportional to $p=\PP(D=d)$.
+Calibration applies at support points. If no source pays $a$ with
+positive probability, we approach $a$ through such points, possibly
+on different sources.
+
+\begin{lemma}[Trials at the lower endpoint of ordinary amounts]\label{lem:contact}
+If an ordinary source has an atom at $a$, use $y=a$ and keep that
+source $i$ fixed. Otherwise, take positive support points $y$ decreasing
+to $a$, allowing their ordinary sources $i$ to vary. Let $q_i$ denote
+the probability of no ordinary success with label $i$ omitted.
+Use $q_i=q$ for a stream trial, which leaves the original stream
+present. Then
+\[
+ R_i(a)=cpq_i+o(1),\qquad A_i(a)=\Delta_a cpq_i+o(1),
+ \qquad p=\PP(D=d).
+\]
+Both errors are zero for an atom at $a$. Conditional on reaching
+and accepting the trial at $y$, the mean rejection price tends to $d$.
+\end{lemma}
+\begin{proof}
+By independence, the event $\{D=d,\ \text{no other ordinary success}\}$
+has probability $p q_i$. On it the trial wins by $y-d$. Any other
+strict win requires an offer in $(d,y)$, which is impossible at
+$y=a$.
+
+In the absence of an atom at $a$, consider the full sample before
+omitting any label. Almost surely it has only finitely many positive
+offers, and each one above $d$ strictly exceeds $a$. Hence for all
+sufficiently late terms of the sequence there is no offer in
+$(d,y)$, whichever source we omit. By bounded convergence the
+probability of any other strict win tends to zero. Thus
+\[
+ \PP(M_{-i}<y)=p q_i+o(1).
+\]
+Lemma~\ref{lem:cal} gives $R_i(y)=c\PP(M_{-i}<y)$, and
+$G_i(y)=0$ on the ordinary support by Theorem~\ref{thm:attain}.
+Hence $A_i(y)=c\E(y-M_{-i})_+$ by \eqref{at:G}. The event of
+probability $p q_i$ already gives a margin of at least $\Delta_a$,
+and no win has margin greater than $y-d$. Consequently
+\[
+ cp q_i\le R_i(y),\qquad
+ \Delta_a cp q_i\le A_i(y)\le(y-d)R_i(y).
+\]
+Thus $R_i(y)=cp q_i+o(1)$ and $A_i(y)=\Delta_a cp q_i+o(1)$.
+When $y=a$ both formulas are exact, since there are no other strict wins.
+
+To replace $y$ by $a$ we need estimates uniform in $i$. Since
+$A_i'=R_i\in[0,1]$ on $(0,\infty)$, $A_i$ changes by at most $y-a$.
+The change in $R_i$ is at most the expected time for which the
+rejection price lies between $a$ and $y$. Since
+$\mu((0,\infty))<\infty$ by Theorem~\ref{thm:attain}, the slope
+bound of Lemma~\ref{lem:slope} holds up to expiry. As time passes,
+labels can only leave the pending set, so the price spends at
+most $(y-a)/\kappa$ in this interval.
+
+On selection the gain is the trial amount minus the rejection
+price. Since $p q_i\ge pq>0$, the conditional mean rejection price is
+$y-A_i(y)/R_i(y)=a-\Delta_a+o(1)=d+o(1)$.
+\end{proof}

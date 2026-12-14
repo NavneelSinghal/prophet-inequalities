@@ -1,0 +1,62 @@
+\section{Returning to finite games}\label{sec:finitegames}
+\label{sec:conclude}
+The extremal game in Section~\ref{sec:assembly} has one constant
+offer, a stream of ordinary offers and a running reward. To obtain
+finite instances with ratios approaching $c$, we replace the running
+reward by rare prizes and divide the combined stream among $m$
+independent draws. Larger prizes improve the first approximation
+but increase the cost of the second. For prize size $H_m$, the two
+errors are of orders $1/H_m$ and $H_m/\sqrt m$, respectively.
+Choosing $H_m=m^{1/4}$ balances them.
+
+\begin{corollary}[A limiting game and its finite approximations]\label{cor:finiteapprox}
+There exist $d>0$ and a finite measure $\nu$ on bounded positive
+amounts, with total mass $\lambda\in(0.04,0.65)$, such that the
+game with a constant offer of $d$, a stream of intensity $dt\,\nu(dx)$
+and a running reward at rate $J=1$ attains the ratio $c$.
+Fix any pair $(d,\nu)$ satisfying these conditions, including
+$0.04<\nu((0,\infty))<0.65$. For each integer $m\ge1$, put
+$H_m=m^{1/4}$. Give each of $m$ ordinary labels an independent
+draw of the maximum of a Poisson sample with intensity measure
+\[
+             \frac1m\left(\nu+\frac1{H_m}\delta_{H_m}\right),
+\]
+with value zero for an empty sample. Here $\delta_{H_m}$ is a
+unit point mass at $H_m$. Give all $m$ draws and the constant
+offer of $d$ independent uniform clocks. With no running reward,
+the ratios of these finite games tend to $c$.
+\end{corollary}
+\begin{proof}
+In the normalized extremal game, every ordinary label pays zero
+almost surely. Removing these labels preserves $P$ and cannot
+increase $V$, since the player could ignore them. The remaining
+game is a restricted stream game, so Proposition~\ref{thm:restricted}
+gives the reverse bound $V\ge CP=cP$. This supplies the required
+pair, with the entire ordinary rate coming from the stream.
+
+Now fix any such pair.
+In \eqref{eq:jackpot}, take prize size $H_{\rm prize}=H_m$ and
+arrival rate $J/H_m=1/H_m$. For large $m$, $H_m$ exceeds a fixed
+upper bound $B$ on the regular amounts, including $d$. The combined
+stream has rate $\lambda+1/H_m$. Replacing it by $m$ slots while
+retaining the distinguished offer preserves the benchmark exactly.
+In the slot estimate we must bound every prize, including the
+rare one, so the bound on amounts is now $H_m$. By
+Lemma~\ref{lem:slots} the online value increases by at most
+\[
+ E_m=H_m\left(\frac{\pi(\lambda+1/H_m)}{2\sqrt m}
+                  +\frac{(\lambda+1/H_m)^2}{2m}\right).
+\]
+Since these are finite games, the definition of $c$ and
+\eqref{eq:prizebounds} give
+\[
+ c\le\frac{V_{m+1}}{P_{m+1}}
+   \le\frac{V+E_m}{e^{-1/H_m}P}\longrightarrow\frac VP=c ,
+\]
+where $E_m=O(m^{-1/4})$ and $P>0$.
+\end{proof}
+
+In any sequence of finite games whose ratios tend to $c$, the number of offers
+must tend to infinity. Otherwise, one fixed number of offers would
+occur infinitely often, contradicting the strict gap at that
+horizon in Theorem~\ref{thm:main}.

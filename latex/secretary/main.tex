@@ -1,0 +1,96 @@
+\input{preamble}
+\begin{document}
+\input{intro}
+\input{at}
+\input{lift}
+\input{win}
+\input{cap}
+\input{ran}
+\input{fix}
+\input{conclusion}
+\clearpage
+\appendix
+\markboth{Numerical appendices}{}
+\pdfbookmark[0]{Numerical appendices}{appendices}
+\thispagestyle{plain}
+\noindent{\LARGE\bfseries Numerical appendices}\par\medskip
+\phantomsection\label{app:guide}
+\noindent The following table lists the estimates used in the proof
+and the arguments that depend on them.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}c >{\raggedright\arraybackslash}p{.50\linewidth} >{\raggedright\arraybackslash}p{.35\linewidth}@{}}
+\toprule
+App. & Estimate & Use in the proof\\
+\midrule
+\ref{win:num} & Bounds on the two window recursions
+ & Lemma~\ref{win:finite}\\
+\ref{cap:num} & Mass at the distinguished minimum for
+$0.25\le q\le0.52205$ & Lemma~\ref{lem:mass}\\
+\ref{ran:num} & Incompatibility of the price bounds for two
+distinguished amounts & Lemma~\ref{ran:finite}\\
+\ref{sec:fixnum} & Cutoffs, parameters and the two comparisons
+for a fixed distinguished offer & Lemmas~\ref{fix:cutnum},
+\ref{fix:params}, \ref{fix:centralcheck} and~\ref{fix:directcheck}\\
+\ref{app:witness} & A finite example with ratio below $0.72263539$
+ & Proposition~\ref{thm:restricted}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each test on a box must hold throughout that box. When an
+estimate is inconclusive, we subdivide and test both children,
+including the common boundary in each. The accompanying Lean
+proofs certify the bounds by exact arithmetic.
+In the accompanying archive, paths to proof files start in
+\texttt{lean/ProphetSecretary/Proofs/} and paths to generators
+start in \texttt{lean/}.
+\input{win-num}
+\input{cap-num}
+\input{ran-num}
+\input{fix-num}
+\input{finite}
+
+\clearpage
+\markboth{References}{}
+\phantomsection\label{refs}\pdfbookmark[0]{References}{references}
+\begin{thebibliography}{9}
+\bibitem{original}
+H.~Esfandiari, M.~Hajiaghayi, V.~Liaghat and M.~Monemizadeh.
+\href{https://arxiv.org/abs/1507.01155}{Prophet secretary}.
+ESA 2015, arXiv:1507.01155.
+\bibitem{azar}
+Y.~Azar, A.~Chiplunkar and H.~Kaplan.
+\href{https://arxiv.org/abs/1711.01834}{Prophet secretary: Surpassing the $1-1/e$ barrier}.
+arXiv:1711.01834, 2017.
+\bibitem{blind}
+J. Correa, R. Saona and B. Ziliotto.
+\href{https://www.dii.uchile.cl/~jcorrea/papers/Journals/2021CSZ.pdf}{Prophet secretary through blind strategies}.
+Mathematical Programming 190 (2021), 483--521.
+\bibitem{harb}
+E.~Harb.
+\href{https://arxiv.org/abs/2307.00971}{New prophet inequalities via Poissonization and sharding}.
+arXiv:2307.00971, 2023.
+\bibitem{chen}
+Z.~Chen, Z.~Huang, D.~Li and Z.~G.~Tang.
+\href{https://doi.org/10.1137/1.9781611978322.42}{Prophet secretary and matching: The significance of the largest item}.
+SODA 2025.
+\bibitem{feng}
+Y.~Feng, Y.~Jin, X.~Wu and X.~Xiang.
+\href{https://arxiv.org/abs/2610.24711}{Mean-only prophet inequalities}.
+Preprint, arXiv:2610.24711, 2026.
+\bibitem{li}
+D.~Li.
+\href{https://arxiv.org/abs/2611.40741}{Breaking 0.70 in prophet secretary using only the mean: A simple two-stage running-max algorithm and precommitted limits}.
+Preprint, arXiv:2611.40741, 2026.
+\bibitem{separation}
+G. Giambartolomei, F. Mallmann-Trenn and R. Saona.
+\href{https://arxiv.org/abs/2304.04024}{Prophet inequalities: Separating random order from order selection}.
+arXiv:2304.04024, 2023.
+\bibitem{iid}
+\emph{The prophet secretary ratio with one deterministic offer and IID random offers}.
+Companion manuscript.
+\end{thebibliography}
+\end{document}

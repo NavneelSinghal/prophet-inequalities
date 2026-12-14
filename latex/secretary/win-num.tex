@@ -1,0 +1,757 @@
+\section{Verification of the window inequalities}\label{win:num}
+
+Suppose $T>1$, as in Lemma~\ref{win:finite}. The number of ordinary
+labels in \eqref{win:sum} is unbounded, so even a small positive
+allowance for each could spoil the estimate. We choose a piecewise
+linear adjustment $\ell$ so that $Z=H+\ell$ is nondecreasing and
+every ordinary residual is nonpositive. Replacing $H$ by $Z$
+subtracts $J_i(\ell)$ from the residual of label $i$. Although
+these quantities can have either sign, \eqref{win:rankid} gives
+their sum exactly. We add back $\int_0^1(-\log r)\ell(r)\,dr$
+and bound the four terms left in \eqref{win:sum} together by a
+constant strictly below one.
+
+Each test makes one choice of $\ell$ for a whole region of profiles
+and an interval of $q$ values. We first bound $F$ on a coarse grid
+by Lemma~\ref{win:order}. The comparisons defining each region then
+give finer bounds by piecewise linear functions $L\le F\le U$,
+valid also between nodes. With these bounds we can apply
+Lemma~\ref{win:grid} uniformly over the region. The $196$ tests
+use $150$ pairs of bounding polygons.
+
+In each row of the table, the intervals for $q$ start at $q_*$
+and run consecutively to the listed right endpoints. We use the
+same cutoff $q_*$ for the constant part of the distinguished tail
+throughout the row. When $q_*>0$, we verify the bound
+$-\log q\le\lambda_*$ by checking $e^{-\lambda_*}\le q_0$ at the
+left endpoint $q_0$ of each test.
+\begin{center}
+\begin{tabular}{@{}rrlrr@{}}
+\toprule
+$g$ & $q_*$ & Right endpoints & $\lambda_*$ & Tests\\
+\midrule
+$0.72$ & $0$   & $0.130,0.250,0.355,0.400$ & --- & 4\\
+ & $0.400$ & $0.450$ & $0.917$ & 1\\
+ & $0.450$ & $0.500,0.550$ & $0.799$ & 2\\
+ & $0.550$ & $0.600$ & $0.598$ & 1\\
+ & $0.600$ & $0.650$ & $0.511$ & 1\\
+ & $0.650$ & $0.700,0.750$ & $0.431$ & 2\\
+ & $0.750$ & $0.800,0.850,0.900,1$ & $0.288$ & 4\\
+\midrule
+$0.72263539$ & $0$ & $0.130,0.250,0.355,0.400$ & --- & 38\\
+ & $0.400$ & $0.425,0.450$ & $0.917$ & 16\\
+ & $0.450$ & $0.47237$ & $0.799$ & 13\\
+ & $0.47225$ & $0.510$ & $0.751$ & 35\\
+ & $0.510$ & $0.52205$ & $0.674$ & 79\\
+\bottomrule
+\end{tabular}
+\end{center}
+The outer intervals include zero and one, and the ranges
+$[0.450,0.47237]$ and $[0.47225,0.510]$ deliberately overlap.
+The subdivision can depend on the profile. In the first row for
+the larger $g$, seven of the eight regions use the four intervals
+shown. In the second region we divide each of the last two intervals
+into quarters at
+\[
+ 0.27625,\ 0.30250,\ 0.32875
+ \quad\text{and}\quad 0.36625,\ 0.37750,\ 0.38875 .
+\]
+Hence this row needs $7\cdot4+(2+2\cdot4)=38$ tests.
+
+\paragraph{Arithmetic.}
+We check the proposed bounds by rational comparisons, independently
+of the accuracy of the search that produced them. We round lower
+bounds down and upper bounds up, including for negative quantities.
+The ordinates of the initial polygons are multiples of $10^{-8}$
+and those of $L,U$ are multiples of $10^{-9}$.
+
+For the exponential on $[-1,1]$ we use the Taylor polynomial of
+degree $36$. For logarithms we reduce the argument to $x\in[3/5,1]$
+by taking reciprocals and multiplying by powers of $3/5$, keeping
+track of the sign and the multiples of $\log(3/5)$. This ensures
+$|w|\le1/4$ in the expansion
+\[
+  \log x=2\sum_{j=0}^{33}\frac{w^{2j+1}}{2j+1}+\text{remainder},
+  \qquad w=\frac{x-1}{x+1}.
+\]
+We enclose the reduced arguments in intervals with endpoints
+on the $10^{-40}$ grid, evaluate the polynomials exactly at those
+endpoints and round outwards on the same grid. One extra unit on
+each side covers the remainders. For the exponential this follows
+from $3/37!<10^{-40}$. For the logarithm, expanding
+$\log(1+w)-\log(1-w)$ through degree $67$ cancels the even powers.
+The sum of the two absolute tail bounds is at most
+$2(1/4)^{68}/(1-1/4)<10^{-40}$.
+
+\subsection{The initial upper polygon}\label{win:initial}
+
+We divide the common score interval $[0,1]$ into $100$ equal cells,
+round the upper bound in \eqref{win:profile} up at each node and
+improve it in six rounds. In each round $U$ interpolates the
+current ordinates linearly, so $F\le U$ by convexity. Capping the
+ordinates at $2.4$ before interpolation gives the nonincreasing
+$U_c$ used in $E_y$. Trapezoids integrate both polygons exactly,
+even on partial cells. We use the exact value of
+$\epsilon=\int_0^1 U-1$ and lower bounds on $b_y$ and $E_y$.
+
+Fix an interior score node $y$. Write $b$ for a positive lower bound
+on $b_y$ and $e_j$ for nonnegative lower bounds on $E_y$ at the
+$25$ midpoints of equal subintervals of $[0,y]$. Take
+\[
+ 0<M\le\min\left\{by,\frac1{25}\sum_{j=1}^{25}e_j\right\},
+ \qquad c=by-M .
+\]
+The midpoint rule underestimates the mean of the convex function
+$E_y$, so the mean is at least $M$. The other restriction on $M$
+ensures $c\ge0$.
+
+\paragraph{A bound that telescopes.}
+In Lemma~\ref{win:order} a step of size $z$ reduces the remaining
+mass from $r$ to $r-z$ and contributes $v=z\delta$ to the upper
+bound on $\Delta(y)$. We seek a nonnegative, nondecreasing $P$ with
+\[
+                  v\le P(r)-P(r-z).
+\]
+Summing then gives $\Delta(y)\le P(1)$ for any number of steps.
+Only $r>y$ can give $\delta>0$ by \eqref{win:edge}, so we set
+$P=0$ below $y$. As $z$ tends to zero, \eqref{win:edge} gives
+the limiting bound $1-y/r$ on $\delta$. We take this as the
+derivative of $P$ above a point $k$ and match a quadratic to it
+below $k$. For $y<k\le1$, put $p=1-y/k$ and take
+\[
+ P(r)=\begin{cases}
+ h+p(r-k)+a(r-k)^2/2,& y\le r\le k,\\
+ h+r-k-y\log(r/k),& k\le r\le1 .
+ \end{cases}
+\]
+We check $P(y)\ge0$ and $0\le a\le y/k^2$. The two pieces agree
+in value and slope at $k$, and $P$ is convex on $[y,1]$ with
+$0\le P'\le1$. It remains to check steps with $\delta>0$.
+
+\paragraph{Steps with $r-z\ge y$.}
+Replacing $b_y$ by $b$ weakens \eqref{win:edge}. Jensen's
+inequality for the reciprocal, followed by the lower bound $M$
+on the mean of $E_y$, gives
+\[
+ r\ge e^{bv}\left(Mz+\frac{y}{1-\delta}\right)
+   \ge Mz+(1+bv)\frac{y}{1-\delta},
+ \qquad \delta\le\frac{r-y-Mz}{r+cz}.
+\]
+We need the last fraction to lie below the secant slope of $P$
+on $[r-z,r]$. For $r\le k$ this slope is $p+a(r-k-z/2)$,
+affine in $z$, whereas the fraction is convex in $z$. At $z=0$
+the limiting slope is at least the tangent to $1-y/r$ at $k$
+since $a\le y/k^2$ and $r\le k$. Concavity puts $1-y/r$ below
+that tangent. At the other endpoint $z=r-y$ we check
+\[
+ [p+a((r+y)/2-k)] [r+c(r-y)]-(1-M)(r-y)\ge0
+\]
+at $y,k$ and at any interior minimum of this quadratic in $r$.
+
+For $r>k$, put $d=\max\{a,y/(rk)\}$. On $[y,r]$ we have
+$P'(t)\ge1-y/r-d(r-t)$, by the formula for $P'$ above $k$ and
+the slope $a$ of $P'$ below it. The secant slope is therefore at
+least $1-y/r-dz/2$. Subtracting the fraction above from $1-y/r$
+gives $yz(br-c)/(r(r+cz))$. Since $z\le r-y$, it suffices to check
+\[
+              2y(br-c)\ge r[r+c(r-y)]d .
+\]
+With either choice of $d$ the left side minus the right side is
+concave in $r$, so it suffices to check $k$ and $1$.
+
+\paragraph{Steps with $r-z<y$.}
+Here $P(r-z)=0$, so we must rule out $v>P(r)$. Suppose this
+strict inequality holds and put $Q(r)=r e^{-bP(r)}$ and $x=z/Q(r)$.
+Then $Q(r)\ge r e^{-b_y v}$. Enlarging the denominators in
+\eqref{win:edge} accordingly and multiplying by $z$ gives
+\[
+ P(r)+J(x)<xQ(r),\qquad
+ J(x)=\int_0^y\frac{x}{1-xE_y(t)}\,dt,\qquad
+ 0\le x\le e^{bP(r)} .
+\]
+The upper bound on $x$ uses $z\le r$. Convexity in $t$ of the
+integrand follows from that of $E_y$, so the midpoint rule gives
+$J(x)\ge(y/25)\sum_j x/(1-xe_j)$. This sum is convex in $x$.
+Its tangents $\alpha x-d$ therefore bound $J$ from below whenever
+the contact point is nonnegative and all midpoint denominators
+there are positive.
+
+We partition $[y,1]$ into intervals and prove $P(r)+J(x)\ge xQ(r)$
+on each by one of three comparisons.
+\begin{itemize}
+\item If $Q\le y$, use $J(x)\ge yx$.
+\item If $\alpha\le Q$, then $\alpha x-d-xQ$ is smallest at
+$x=e^{bP(r)}$, where $xQ=r$. We check $P(r)+\alpha e^{bP(r)}-d-r\ge0$.
+\item For two lines with slopes bracketing $Q$, let $x_0\ge0$ be
+the abscissa of their intersection. The maximum of the lines minus $xQ$
+is minimized at $x_0$. We check $P(r)+\alpha x_0-d-x_0Q(r)\ge0$
+using the first line. If its intercept is zero, we may omit the
+check $\alpha\le Q$, since for $Q<\alpha$ the first line alone
+gives $J(x)\ge\alpha x\ge xQ$.
+\end{itemize}
+Since $Q'=e^{-bP}(1-brP')$ and $0\le brP'\le1$, both factors are
+nonnegative and nonincreasing. Thus $Q$ is nondecreasing and
+concave. We need only the interval endpoints to compare $Q$ with
+the slopes. For the other comparisons, tangents at a specified
+point of the interval bound $P$ and $e^{bP}$ from below and $Q$
+from above. It suffices to check the resulting affine lower bound
+at the two ends.
+
+\paragraph{Updating the polygon.}
+At each interior node a verified bound $P(1)\le D\le1$ gives
+$F(y)\le g/(1-gD)$ by \eqref{win:profile}. We round up, using
+the same old polygon for all nodes. We then pass from left to right,
+taking the minimum of the estimate, the old ordinate and the new
+ordinate immediately to the left. The last is an upper bound since
+$F$ is nonincreasing. The endpoints stay fixed.
+
+\subsection{Covering the possible profiles}\label{win:regions}
+
+The three trees in \texttt{Windows/StripSaved} cover $[0,1]$ at
+$g=0.72$ and $[0,0.25]$, $[0.25,0.52205]$ at $g=0.72263539$.
+At $q=0.25$ we use the third tree for the larger target. Each
+branch splits a closed interval of $q$ values at a specified point
+or compares $F(i/100)$ with a specified height. In the latter case
+the children impose opposite weak inequalities, so together they
+cover all profiles at the parent. At each leaf we check that the
+test contains the current interval, uses the required $g,\beta$
+and records exactly the comparisons on its path. Coverage follows
+by induction up the tree.
+
+Combining the coarse upper polygon with the bounds on the path,
+take any two upper ordinates $u,v$. By concavity, $1/F$ lies
+above the chord from $1/u$ to $1/v$. Thus at relative position
+$t$ we can bound $F$ from above by
+\[
+                C_{u,v}(t)=\frac{uv}{(1-t)v+tu}.
+\]
+We verify each improvement of a coarse upper ordinate using one
+such pair. We then join the improved ordinates by straight segments
+and round up at the fine nodes $x_i=i/m$, $m=4000$, to obtain $U$.
+Convexity of $F$ justifies both linear interpolations.
+
+\paragraph{An extra lower bound near zero.}
+Since $F(y)=g/S(s(y))$, we can bound $F$ from below by limiting
+how fast $S$ grows from $1-g$. For $q_*>0$, independence gives
+$q=\prod_{i\ne D}(1-p_i)$ and hence
+$\sum_{i\ne D}p_i\le-\log q\le\lambda_*$.
+At almost every $s$, $B_i'(s)=\PP(d_i(Q_i)>s)$. An ordinary
+failure has score zero, so $B_i'\le p_i$ for ordinary $i$.
+Including $B_D'\le1$ gives $\sum_i B_i'\le1+\lambda_*$.
+In $S'/S$ we split $B_i'/B_i$ as $B_i'+B_i'(1/B_i-1)$.
+The product $1/S=\prod_i 1/B_i$ is at least
+$1+\sum_i(1/B_i-1)$ since all higher terms are nonnegative.
+Together with $0\le B_i'\le1$ this gives
+\[
+ S'=S\sum_i B_i'/B_i
+ \le S\left(1+\lambda_*+\sum_i(1/B_i-1)\right)\le 1+\lambda_* S .
+\]
+Put $S_*(y)=S(s(y))$. For $x,y$ consecutive fine nodes,
+$\int_{s(x)}^{s(y)}S=g/m$ by definition of the common score.
+Since $S$ is nondecreasing, $1\le S(s)/S_*(x)$ on this interval.
+Integrating the bound for $S'$ therefore gives
+\[
+ S_*(y)-S_*(x)\le \frac g m\left(\lambda_*+\frac1{S_*(x)}\right).
+\]
+Starting from $S_*(0)=1-g$, we iterate
+\[
+ S_*\longmapsto\min\left(1,S_*+\frac g m(\lambda_*+1/S_*)\right)
+\]
+with upward rounding. Since $g/(m(1-g)^2)<1$, the map is
+nondecreasing for $S_*\ge1-g$. An upper bound at one fine node
+therefore gives an upper bound at the next, hence a lower bound on
+$F=g/S_*$ there.
+
+\paragraph{Lower polygon.}
+Convexity alone does not let us interpolate lower bounds. Instead
+we start with $L(1)=F(1)=g$ and work from right to left, verifying
+each proposed ordinate $L(x_{i-1})=v$ as a lower bound at the
+\emph{right} endpoint $x_i$. This can follow from $L(x_i)$,
+a coarse comparison or the survival bound above. Otherwise we
+suppose $F(x_i)\le v$ and derive a contradiction. This upper
+bound may conflict with a lower bound at $x_i$ itself, or a
+reciprocal chord joining $v$ to a coarse upper ordinate may
+violate a lower bound at an intervening node.
+
+In the remaining cases we show that $F(x_i)\le v$ would force
+$T\le1$. We choose coarse nodes on either side of $x_i$ and join
+their upper ordinates to $v$ by two reciprocal chords. Outside
+this interval we use reciprocal chords between successive coarse
+upper ordinates. Each contributes its interval length times a
+mean bounded by
+\[
+  \int_0^1 C_{u,v}(t)\,dt
+   \le \frac{2uv}{u+v}
+   \left(\sum_{j=0}^4\frac{z^j}{2j+1}+\frac{z^5}{11(1-z)}\right),
+ \qquad z=\left(\frac{u-v}{u+v}\right)^2 .
+\]
+Indeed, averaging the values at $t$ and $1-t$ leaves the factor
+$1/(1-z(2t-1)^2)$ after extracting $2uv/(u+v)$. We integrate
+the first five terms of its geometric series and bound the
+remaining denominator below by $1-z$. The sum of the resulting
+upper bounds on the areas is at most one in each such test,
+contradicting $T>1$.
+
+Now both endpoint values of $L$ on each fine cell are at most
+the minimum of $F$ there, namely its value at the right endpoint.
+This proves $L\le F$ throughout the cell. We also check
+$g\le L\le U$ and that both polygons are nonincreasing.
+
+\subsection{Choosing the weights and computing the base term}
+
+Increasing $\chi$ tightens the bound $W\le(1-\chi)LU$, but
+reducing $W$ can lower the kernel in \eqref{win:kernel} that
+must dominate $\chi$. As a reference weight $W_0$ on $[x_i,x_{i+1})$
+we take the infimum $L(x_{i+1})U(x_{i+1})$ of $LU$, rounded down.
+Let $H_0$ be its primitive vanishing at zero. For $q_*=0$ we
+simply take $W=W_0$ and $\chi=0$.
+
+For $q_*>0$ we need a bound valid for every $G$ along the
+interpolation from $L$ to $F$. The endpoint $Y=Y(G)$ of the
+constant tail decreases as $G$ increases, so we seek grid points
+\[
+              Y_0\le Y(U)\le Y(G)\le Y(L)\le Y_1 .
+\]
+The defining integral $\int_0^Y (1-\int_y^Y U)^{-1}dy$ increases
+with $Y$ while its integrand decreases with $y$. Thus a left
+endpoint sum rounded up to at most $q_*$ certifies $Y_0\le Y(U)$.
+For $Y(L)\le Y_1$ we use a right endpoint sum for $L$ rounded down
+to at least $q_*$. A nonpositive denominator would already put the
+trial endpoint beyond the solution. We check positivity even for
+$U$ at the chosen $Y_1$, so the left sum for
+$(1-\int_y^{Y_1} U)^{-2}$ bounds $A$ from above. We also have
+$G(Y)\le U(Y_0)$.
+
+For each cell $j$ with $x_{j+1}\le Y_0$, use
+\[
+             e_j=\left(1-\int_{x_{j+1}}^{Y_0} L\right)^{-2}
+\]
+rounded down as a lower bound on $\zeta(y)^{-2}$ there. For $v$
+in cell $i$ with $x_{i+1}\le Y_0$, both differences of $H_0$ in
+\eqref{win:kernel} are nonnegative. Thus we can omit cell $i$
+entirely, integrating in $y$ over cells $j<i$ and in $z$ over
+cells $j>i$ with $x_{j+1}\le Y_0$. We lower the terminal value
+to $H_0(Y_0)$, the multiplier $G(Y)$ to $L(Y_1)$ and the inverse
+squares to the corresponding $e_j$. The resulting bound is uniform
+in $v$ and uses only sums of $e_j/m$ and
+$e_j\int_{x_j}^{x_{j+1}}H_0$ on either side of cell $i$.
+Trapezoids give the latter integrals exactly.
+
+Dividing by the upper bound on $1+G(Y)A$ gives a lower bound
+$\chi_i^0$ for the kernel with weight $W_0$. We use zero beyond
+$Y_0$. For the actual weights we verify that a common factor
+$c_\chi\ge0$ satisfies
+\[
+ 0\le\chi_i\le c_\chi\chi_i^0,\qquad
+ c_\chi W_{0,i}\le W_i\le(1-\chi_i)L(x_{i+1})U(x_{i+1}).
+\]
+Each difference of $H$ in \eqref{win:kernel} is then at least
+$c_\chi$ times the corresponding difference of $H_0$. The other
+factors are unchanged. Thus $k_G(v)\ge\chi_i$ for the actual
+weights throughout the interpolation in $G$, and
+$W\le(1-\chi)LU$ as required in \eqref{win:sum}.
+
+On each fine cell, $1/U$ and $\mathcal D(y)$ are convex, $U$ and
+$L$ are linear, and the weights are constant. Since $W\ge0$, the
+integrand of $\mathcal B$ is convex there. The trapezoidal rule
+therefore gives an upper bound, using limits from inside each
+cell at both ends because $W$ and $\chi$ can jump. The modified
+$W$ need not be decreasing. Only nonnegativity is used below.
+
+\paragraph{The contribution of the constant tail.}
+For $q_*>0$ we bound $\mathcal M_L(q_*)$ in \eqref{win:sum}
+using a separate pair of grid points $y\le Y(L)\le u$. In the
+integral $\int_0^y(1-\int_v^y L)^{-1}dv$ the denominator is
+concave in $v$, so its reciprocal is convex wherever the denominator
+is positive. We require the upper trapezoid estimate at $y$ to be
+at most $q_*$ and the lower midpoint estimate for the analogous
+integral at $u$ to be at least $q_*$. A nonpositive denominator at
+$u$ already implies $Y(L)\le u$.
+
+The measure defining $\mathcal M_L(q_*)$ has mass $q_*$.
+Bounding $H$ by $H(u)$ and then estimating the difference gives
+\[
+ \mathcal M_L(q_*)\le q_*H(u)-
+       \int_0^y\frac{H(u)-H(v)}{1-\int_v^y L}\,dv .
+\]
+Indeed, equality holds with $Y(L)$ in place of $y$. Restricting
+the integral to $[0,y]$ and increasing the denominator by replacing
+$Y(L)$ by $y$ can only decrease the amount subtracted. The integrand
+is convex on each cell, being a product of two nonnegative,
+nonincreasing convex functions. We therefore bound the subtracted
+integral from below by the midpoint rule.
+Write $s_L(x)=\int_0^x L$. Since $L$ is linear on the cell,
+\[
+ s_L\left(\frac{x_i+x_{i+1}}2\right)
+ =\frac{s_L(x_i)+s_L(x_{i+1})}2+\frac{L(x_i)-L(x_{i+1})}{8m}.
+\]
+This identity gives upper bounds on the midpoint denominators.
+
+\subsection{Uniform bounds for the unknown endpoint}
+
+For a score cell $I$ ending at $t_+$ and a positive probability
+node $j/n$, where $n=1000$, Lemma~\ref{win:grid} requires bounds
+valid for every feasible $Y$ and every $\pi\ge\pi_-=(j-1)/n$.
+We can fix $\pi$ at the lower endpoint $\pi_-$ of the probability
+cell. Indeed, before normalization the average $K_L(\pi,Y)$ in
+\eqref{win:average} gives $Y$ weight one and has density
+\[
+ \frac{\pi L(Y)}{[1-\pi(s_L(Y)-s_L(y))]^2}.
+\]
+For $\pi_->0$, the ratio of the weights at $\pi$ to those at
+$\pi_-$ is nonincreasing in $y$ and equals one at the atom.
+Thus increasing $\pi$ puts relatively more mass at smaller $y$.
+As in Lemma~\ref{win:single}, the average of the nondecreasing
+function $H$ can only decrease. For $\pi_-=0$ the upper bound
+is simply $H(Y)$. Decreasing $\pi$ also enlarges the feasible
+range in \eqref{win:feas}. Put
+\[
+ \Theta(Y)=\int_0^Y\frac{dy}{1-\pi_-(s_L(Y)-s_L(y))}.
+\]
+It suffices to consider $Y$ with $\pi_-s_L(Y)\le g$ and
+$\Theta(Y)\le t_+$. In particular $Y\le\Theta(Y)\le t_+$.
+In this subsection $A(Y)$ and $A_H(Y)$ refer to \eqref{win:average}
+with $G=L$, $\pi=\pi_-$.
+
+Over these endpoints let $K_{I,j}$ be the supremum of $K_L(\pi_-,Y)$
+and $l_{I,j}$ the infimum of $L(Y)$. The set contains zero, and
+$0\le K_L\le H(1)$. Thus both types of label use the same tables,
+even when we obtain different estimates for their entries.
+We bound the two expressions needed in the recursion,
+\begin{equation}\label{win:cell}
+                 u K_{I,j},\qquad u(1-u)l_{I,j},
+                 \qquad u=j/n ,
+\end{equation}
+from above and below, respectively.
+
+\paragraph{Moments at grid points.}
+We need lower bounds on $\Theta$ and $A$ and upper bounds on
+$A_H$. Their power series in $\pi_-$ use the same moments at
+every probability. For a mesh point $Y$, write
+$\theta(y)=s_L(Y)-s_L(y)$ on $[0,Y]$. We bound
+$I_k=\int_0^Y\theta^k$ from below and $I_k^H=\int_0^Y H\theta^k$
+from above for $0\le k\le24$, adding one cell at a time.
+
+For $Y>0$ the normalized distance $\theta/s_L(Y)$ lies in $[0,1]$.
+If $Y'$ is the next point and $\alpha=s_L(Y)/s_L(Y')$, the new
+normalized distance on the old interval is
+$\alpha\theta/s_L(Y)+1-\alpha$. Its $k$th power averages the old
+powers of orders $k-j$ with weights
+$\binom{k}{j}\alpha^{k-j}(1-\alpha)^j$.
+We keep the weights for $j\le4$, rounded down. For a lower bound
+we discard the missing weight. For an upper bound we assign it to
+the old zeroth moment with weight $H$, since all normalized powers
+are at most one. At the first step the old integrals vanish.
+
+On the new cell the normalized distance to $Y'$ is nonnegative,
+decreasing and convex. The midpoint rule bounds the integral of
+its $k$th power from below. Since $H$ and the power are oppositely
+ordered, the mean of their product is at most the product of their
+means. Thus for an upper bound on the weighted integral we multiply
+the trapezoid estimate for the power by the mean of $H$, which is
+affine on the cell. Multiplying by $s_L(Y')^k$ restores the
+original scale.
+
+At both endpoints of each interval used below we check
+$\pi_-s_L(Y)\le4/5$. Expanding the reciprocal powers gives the terms
+\[
+       \pi_-^k I_k,\qquad
+       (k+1)\pi_-^k I_k,\qquad
+       (k+1)\pi_-^k I_k^H
+\]
+for $\Theta,A,A_H$, respectively. Summing through order $24$
+gives lower bounds for the first two since all terms are
+nonnegative. For the third we multiply the last term by six
+to include the tail, since $\pi_-\theta\le4/5$ and
+$\sum_{j\ge0}(1+j/25)(4/5)^j<6$.
+
+\paragraph{Bounds between two mesh points.}
+We check a rectangle of the tables at once, taking consecutive
+score cells and a range of positive grid probabilities. Write
+$t_0,t_1$ for the first and last \emph{right} endpoints of the
+score cells. For the whole rectangle we choose mesh points $a<b$
+with $\pi_-s_L(b)\le4/5$ and either $b=1$ or $\Theta(b)>t_1$.
+The latter inequality need only hold at the smallest $\pi_-$,
+since $\Theta$ is nondecreasing in $\pi_-$. As $\Theta$ increases
+with $Y$, every feasible $Y$ is at most $b$.
+
+We first treat $a\le Y\le b$, writing $z=(Y-a)/(b-a)$.
+Bars denote affine upper bounds in $z$ and underlines affine
+lower bounds. For $R=1/L$ and $H$ we use nondecreasing upper
+lines, and for $L$ a nonincreasing lower line. Since $H,L$ are
+affine on each cell and $1/L$ is convex there, it suffices to
+check the two endpoints and all intervening mesh points.
+
+For $\Theta$ and $A$ we must bound how far the chord through the
+endpoint estimates can lie above the function. Put
+$\zeta(y)=1-\pi_-\int_y^Y L$ and $J_k(Y)=\int_0^Y\zeta^{-k}$,
+so $\Theta=J_1$, $A=J_2$ and $J_k'=1+k\pi_-LJ_{k+1}$.
+Choose common bounds $r\ge\pi_- L(a)$ and
+$v\ge(1-\pi_-s_L(b))^{-1}$. Concavity puts $\zeta$ above its
+chord in $y$, so integrating inverse powers of this chord gives
+\[
+ J_3\le b(v+v^2)/2=:B_3,\qquad
+ J_4\le b(v+v^2+v^3)/3=:B_4 .
+\]
+For $k=1,2$ and $a\le x\le Y\le b$, monotonicity of $L$ gives
+\[
+ \begin{aligned}
+ J_k'(Y)-J_k'(x)
+ &\le kr\big(J_{k+1}(Y)-J_{k+1}(x)\big)\\
+ &\le kr\big(1+(k+1)rB_{k+2}\big)(Y-x).
+ \end{aligned}
+\]
+The second inequality integrates the formula for $J_{k+1}'$.
+Writing $c_k=kr(1+(k+1)rB_{k+2})$, we see that
+$J_k(Y)-c_kY^2/2$ is concave on $[a,b]$. Thus the chord of $J_k$
+exceeds $J_k(Y)$ by at most $c_k(Y-a)(b-Y)/2$.
+We obtain $\underline\Theta$ and $\underline A$ by lowering
+the chords through the respective lower estimates at $a,b$
+by $c_k(b-a)^2/8$.
+
+For the upper bound on $A_H$ we can use convexity after a
+change of variable. Its derivative with respect to $s_L(Y)$ is
+$H(Y)/L(Y)+2\pi_-\int_0^Y H\zeta^{-3}$, which is nondecreasing.
+Thus the chord in this coordinate through upper estimates
+$C_0\le C_1$ at $a,b$ bounds $A_H$ from above. The relative
+position in this coordinate exceeds $z$ by at most
+\[
+       z(1-z)\frac{(b-a)(L(a)-L(b))}{s_L(b)-s_L(a)}
+\]
+since $L\le L(a)$ to the left of $Y$ and $L\ge L(b)$ to the
+right within $[a,b]$. We obtain $\overline C\ge A_H$ by raising
+the chord in $z$ by $(C_1-C_0)$ times this bound with $z(1-z)$
+replaced by $1/4$.
+
+\paragraph{Checking the two bounds in \eqref{win:cell}.}
+After division by $L(Y)$ in \eqref{win:average}, $R$ is the
+weight of $H(Y)$, the largest value being averaged. Increasing
+$R$ to $\overline R$ in both numerator and denominator can
+therefore only raise $K_L$. We bound the new denominator below
+by $D=\overline R+\pi_-\underline A$ and check $D>0$ at both ends.
+Let $N$ be the chord through the endpoint values of
+$u(\overline R\,\overline H+\pi_-\overline C)$. The product of
+the two nondecreasing affine factors is convex, so
+$D\,uK_L(\pi_-,Y)\le N$. For proposed $k,s\ge0$ we check
+\[
+             N\le D\,[k+s(\underline\Theta-t_0)] .
+\]
+For feasible $Y$, $\underline\Theta\le\Theta(Y)\le t_+$.
+Thus $uK_L(\pi_-,Y)\le k+s(t_+-t_0)$, an upper bound affine
+in the score cell index.
+
+For the second bound we check that $\underline\Theta$ is strictly
+increasing with $\underline\Theta(0)\le t_1$. On the extended
+line let $\underline\Theta(z_1)=t_1$. Feasibility gives $z\le z_1$.
+Since $\underline L$ is nonincreasing, $u(1-u)\underline L(z_1)$
+is a lower bound even if $z_1>1$. It also covers $Y<a$ since
+$L(Y)\ge L(a)$ there and $z_1\ge0$.
+
+For the upper bound we cannot assume that $K_L$ increases with
+$Y$. Instead we prove inductively that $uK_L(\pi_-,Y)\le k$
+for all $Y\le a$ with positive denominators. This holds at $a=0$.
+For the next rectangle with the same probability interval we
+check that its left endpoint lies in $[a,b]$ and that
+$\underline\Theta$ there is at most $t_1$. Since $\underline\Theta$
+is increasing, the displayed comparison bounds $uK_L$ up to that
+endpoint by $k+s(t_1-t_0)$ even without the feasibility constraint.
+We check that the next initial bound is at least this large.
+
+\paragraph{Polynomial comparisons.}
+To check the whole probability interval, write $u$ as a
+nondecreasing affine function of $\xi\in[0,1]$. Then
+$\pi_-=u-1/n$, and the moment sums have nonnegative coefficients
+in $\xi$. Since $0\le\xi^j\le\xi^6$ for $j>6$, we can discard
+higher powers in the lower estimates and replace them by $\xi^6$
+in the upper estimate. We use quadratics in $\xi$ for $k,s$ and
+for the proposed lower bound on $u(1-u)l_{I,j}$.
+
+Clearing positive denominators gives polynomial inequalities.
+For example, $D[k+s(\underline\Theta-t_0)]-N$ is quadratic in
+$z$. We check that its coefficients in the quadratic Bernstein
+basis $(1-z)^2,2z(1-z),z^2$ are nonnegative. This suffices since
+each basis function is nonnegative on $[0,1]$. For the resulting
+polynomials in $\xi$ we multiply by powers of $\xi+(1-\xi)$ to
+bring all terms to a common degree $d$ and compare coefficients
+of $\xi^j(1-\xi)^{d-j}$. The checks in \texttt{StripKernelTable}
+include the comparisons between successive rectangles.
+
+\subsection{Integrating the adjustment and computing the residuals}\label{win:residuals}
+
+For $x$ in a score cell $I=[x_i,x_{i+1})$, Lemma~\ref{win:single}
+requires $\omega(x)\le yW(y)$ for $(1-g)x\le y\le x$ away from
+step boundaries. The cells $\lfloor(1-g)i\rfloor\le j\le i$
+cover $[(1-g)x_i,x_{i+1})$, so the minimum of $x_jW_j$ over
+these cells, rounded down, suffices. We group consecutive cells
+into blocks, splitting at $q_*$ and at the grid points obtained
+by rounding $q_0$ down and $q_1$ up. Both recursions take $\omega$
+on each block to be the least of its cell bounds. This makes
+$\Omega_I$ affine in the cell index within the block.
+
+Each test supplies $23$ signed ordinates of $\ell$ at $j/22$ in units
+of $10^{-9}$, including a constant shift specific to the test.
+We check that each slope plus $W_i$ is nonnegative on every
+overlapping fine cell, so $Z=H+\ell$ is nondecreasing. To compute
+the subtraction in $\mathcal C_I(u)$ for $t_I>0$ we set $r=t_Iv$,
+giving
+\[
+ \int_{1-u}^1 Z(t_Iv)\,dv=\frac{1}{t_I}\int_{t_I(1-u)}^{t_I}Z(r)\,dr.
+\]
+We integrate $H$ and $\ell$ by trapezoids on whole cells and by
+their quadratic primitives on partial cells, rounding down to
+bound $\mathcal C_I(u)$ from above. At $t_I=0$ the integral is
+simply $uZ(0)$.
+
+The adjustment added back in \eqref{win:sum} requires an upper
+bound. We use the primitives of
+$-\log r$ and $-r\log r$ that vanish at zero,
+\[
+                 r(1-\log r),\qquad r^2(1-2\log r)/4 .
+\]
+On each piece we multiply a nonnegative intercept or slope by
+the upper bound on its moment, and a negative one by the lower
+bound. For these evaluations
+and for $\mathcal D(y)$, the series bounds above verify intervals
+of width $120/10^9$ for $-\log(i/n')$ at $1\le i\le n'$,
+$n'\in\{22,4000\}$.
+
+\paragraph{Bounding the subtracted integral on a block.}
+Write $P(t,u)=\int_{1-u}^1 Z(tv)\,dv$. For fixed $u$ we need a
+lower bound affine in $t$ throughout a block. We join lower
+estimates at the first and last left endpoints $b,h$ of the
+block and subtract an upper bound on the excess of the chord
+over $P$. If $b=h$ no correction is needed.
+
+Only changes in slope contribute to the excess. Write $Z$ as an
+affine function plus terms $d(r-z)_+$ for its slope jumps $d$
+at knots $z$. For a unit positive jump the chord error of
+$(tv-z)_+$ vanishes unless $bv\le z\le hv$. Within this range
+it is nonnegative and largest at $z=tv$, where it equals
+$v(t-b)(h-t)/(h-b)$. Integrating this bound over $1-u\le v\le1$
+gives an upper bound if we retain only positive jumps with
+$(1-u)b<z<h$.
+
+For $b>0$ we can also integrate the actual error over the full
+interval $z/h\le v\le z/b$, obtaining
+\[
+              \frac{(t-b)(h-t)z^2}{2bth}.
+\]
+For $(1-u)h\le z\le b$ this interval lies in $[1-u,1]$, so the
+formula is exact and we can include negative jumps at these knots.
+We sum the signed numerators before bounding the common factor
+from above, replacing a negative sum by zero. At $b=0$ the first
+bound implies the second with $bth$ replaced by $m^{-3}$, since
+every positive knot and $h$ are at least $1/m$. Both estimates use
+$(t-b)(h-t)\le\lfloor m^2(h-b)^2/4\rfloor/m^2$ on the grid.
+
+We also interpolate in probability. For $u=(1-\xi)u_0+\xi u_1$,
+let $\mu\ge0$ bound the slopes of $Z$ from below on
+$[b(1-u_1),h(1-u_0)]$. The derivative
+$\partial_u P=Z(t(1-u))$ has slope at most $-\mu t\le-\mu b$
+between knots. Thus $P(t,u)+\mu b u^2/2$ is concave in $u$,
+and we may add
+$\mu b\,\xi(1-\xi)(u_1-u_0)^2/2$ to the linear interpolation of
+the two lower lines. Subtracting the result from the upper line
+for $uK_{I,j}$ gives a bound for $\mathcal C_I(u)$ affine in the
+cell index and quadratic in $\xi$.
+
+\paragraph{Caps and recursion.}
+We use $\mathcal A_I$ with $h_I=h(t_I)$ and $p_{\min}=\beta q_0$.
+Since $h$ is increasing, a common probability cap that includes
+all allowed choices at the start of a block suffices throughout.
+In the forced prefix of the distinguished label every probability
+is one, so the loss in \eqref{win:disc} vanishes. We sum these
+charges separately, omitting the kernel term up to $q_*$ but
+retaining the subtraction of $P(t_I,1)$. The prefix still
+contributes to $\Omega_I$ in every later cell.
+
+For the remaining cells we bound the recursion from above by
+\[
+ V_i(u,r)=A_i(u)-(r-u)\Omega_i f_i(u),\qquad u\le r\le1,
+\]
+where $i$ indexes the cell $I$ and $\Omega_i=\Omega_I$. The
+auxiliary tables $A_i,f_i$ vanish after the last cell and at
+probability zero. For consecutive probabilities $u<v$ we check
+$V_i(u,r)\le V_i(v,r)$ at $r=v,1$. Affinity gives the comparison
+throughout $[v,1]$ and transitivity extends it to all $u<v$.
+Above a cap we extend the value at the cap with $r$ fixed.
+
+Thus it suffices to bound the return from a choice $u$ by
+$V_i(u,r)$ even when the preceding probability is larger.
+Substituting $V_{i+1}(u,r')$ into the recursion and using
+$(r'-u)\Omega_{i+1}=(r-u)\Omega_i$ leaves an affine inequality
+in $r-u$. Its two endpoint tests at $r=u,1$ amount to
+\[
+ A_i(u)-A_{i+1}(u)\ \ge\ \mathcal C_I(u)
+ +\max\{0,\ \Omega_i(1-u)[f_i(u)-f_{i+1}(u)-u l_I(u)]\}.
+\]
+At $u=1$ the endpoints coincide and the second term vanishes.
+Backward induction now gives the claimed bounds.
+
+\paragraph{Checking whole blocks.}
+For a block of $s$ cells ending just before index $e$, put
+$\tau=(e-i)/s$. We interpolate $f_i$ linearly between boundary
+values and add $c\tau(1-\tau)$ to the linear interpolant of $A_i$
+for a supplied coefficient $c$. Thus $s(A_i-A_{i+1})$ is affine
+in $i$ and $s(f_i-f_{i+1})$ is constant. We use the affine upper
+bound on $\mathcal C_I$ and a common lower bound on $u(1-u)l_I(u)$
+from \eqref{win:cell}. Each of the two inequalities is then affine
+in $i$ and $\Omega_i$. We check the first and last cells with
+$\Omega_i$ replaced in turn by zero and its maximum on the block.
+
+The probability partition uses single grid steps and longer
+intervals. On a longer interval we interpolate $A_i$ and
+$(1-u)f_i$ by quadratic Bernstein polynomials in $\xi$. We index
+the coefficients by the left endpoint, midpoint and right endpoint.
+The middle coefficient is a free parameter. Both inequalities
+are linear in the interpolated quantities and the bounds on the
+charge and loss, so we can check them coefficient by coefficient.
+
+For the comparisons between columns fix $i$ and write $A=A_i$,
+$B=\Omega_i f_i$. Denote the coefficients of $A$ and $(1-u)B$
+at position $x$ by $A_x$ and $(1-x)B_x$. For successive positions
+$x<y$ we check
+\[
+ A_x-(y-x)B_x\le A_y,\qquad
+ A_x-(1-x)B_x\le A_y-(1-y)B_y .
+\]
+On a quadratic interval we also check $A_x\le A_y+(y-x)B_y$.
+All these differences are quadratic in $\tau$, so the three
+Bernstein coefficients suffice. The second comparison orders
+the coefficients of $V_i(u,1)$, making it nondecreasing in $u$.
+For $r=v$ and $u<v$ in the interval, multiplying
+$V_i(u,v)\le V_i(v,v)$ by $(1-u)/(v-u)$ gives
+\[
+ (1-u)\frac{A(v)-A(u)}{v-u}+(1-u)B(u)\ge0 .
+\]
+Since $A$ is quadratic, the divided difference is affine in $v$.
+It suffices to take the limit $v\to u$, giving $A'(u)$, and
+the secant to the right endpoint. In each case the left side is
+quadratic in $u$. Its Bernstein coefficients are nonnegative by
+the three comparisons above, as detailed in \texttt{StripHorizontal}.
+At a common block boundary the tables must agree, including the
+extension above a cap.
+
+\paragraph{Final comparison.}
+For each test let $B_0,M_0,E_0$ be the computed upper bounds
+for $\mathcal B$, $\mathcal M_L(q_*)$ and the logarithmically
+weighted integral of $\ell$. Write $C_g$ for $0.999598300$ at
+$g=0.72$ and $0.999999115$ at $g=0.72263539$. Set
+\[
+                    d_*=C_g-B_0-M_0-E_0 .
+\]
+This is the amount left for the distinguished residual.
+The checks in \texttt{StripKernelLedger} use the charges and loss
+bounds for the same cells and probability intervals as the two
+recursions. Both start with preceding probability and mean equal
+to one, so only the $A_i$ term of $V_i$ remains. Restoring the
+factor $1/m$ and the forced prefix of length $k$, we check for
+ordinary and distinguished labels, respectively,
+\[
+  \frac{A_0(1)}{m}\le0,\qquad
+  \frac{A_k(1)+\sum_{i<k}\mathcal C_{I_i}(1)}m\le d_* ,
+\]
+where $I_i=[x_i,x_{i+1})$ and each check uses its own tables.
+The proof in \texttt{FeeChecks/All} combines these checks in the
+leaf order of the three trees. Thus all $196$ tests meet the bounds
+of Lemma~\ref{win:finite}.
