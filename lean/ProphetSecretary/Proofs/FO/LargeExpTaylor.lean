@@ -7,7 +7,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
-/-! The consecutive Taylor sums used in free-order/supplement/large.py:50–64.
+/-! The consecutive Taylor sums used in inputs/free-order/large.py.
 The error at zero vanishes, and the derivative of each error is the
 negative of the preceding error. This gives opposite signs at odd
 and even degrees on the whole nonnegative half-line. -/

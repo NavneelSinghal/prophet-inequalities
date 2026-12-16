@@ -3,12 +3,12 @@ module
 public import ProphetSecretary.Proofs.Fixed.Boundary
 import Mathlib.Tactic.Linarith
 
-/-! The auxiliary inequality at cutoff 0.5 in fix-num.tex:202–204.
+/-! The auxiliary inequality at cutoff 0.5 in fix-num.tex.
 The four columns in each check are the rate endpoints, the pending
 duration and a lower bound for the spent duration. Each row verifies
 the full interval by the monotonicity arguments of Boundary.lean.
 These checks concern only the reference parameters, so they do not
-certify the separate tangent estimates of fix-num.tex:239–284. -/
+certify the separate tangent estimates of fix-num.tex. -/
 
 open Real Set Sharp.Fixed.Cutoff
 namespace Sharp.Fixed.Param

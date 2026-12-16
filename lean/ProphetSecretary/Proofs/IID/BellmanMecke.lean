@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.Proofs.IID.BellmanMeckeInsert
 
-/-! The stream term in the two-state Bellman equations (iid/preliminaries.tex).
+/-! The stream term in the two-state Bellman equations (ps/recursions.tex).
 Condition on the seed and on the clock of the deterministic offer. Integrating
 the positive part of the excess until the stopping time gives an upper bound
 for every policy, with equality at the threshold. -/

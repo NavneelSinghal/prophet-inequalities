@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.FO.LargeCoverRects
 
 /-! The 182 consecutive groups with identical horizontal endpoints in
-free-order/supplement/boxes.txt. Coverage follows by kernel computation on
+inputs/free-order/boxes.txt. Coverage follows by kernel computation on
 the integer coordinates, independently of the score checks. -/
 
 @[expose] public section

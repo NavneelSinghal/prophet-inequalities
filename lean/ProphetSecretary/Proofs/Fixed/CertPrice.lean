@@ -10,10 +10,10 @@ open IID.Middle DirectCheck CheckMoment
 variable {l a x s r h : ℤ}
 
 
-/-! Enclose the explicit thresholds at the times suggested by
-fixed/prelude.hpp, lines 51–56 and 103–106. The same formulas from
-fix-num.tex 167–173 can be evaluated from the exponential using
-40 fixed-point decimals. At time zero use the exact pending value,
+/-! Enclose the explicit thresholds at the proposed
+times. The same formulas from fix-num.tex can be
+evaluated from the exponential using 40 fixed-point
+decimals. At time zero use the exact pending value,
 and at the cutoff use the exact spent value. -/
 
 def expArg (l s : ℤ) := (Q.exact l).neg.mul (Q.exact s)

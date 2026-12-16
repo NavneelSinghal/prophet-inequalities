@@ -7,7 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
-/-! The two terms of the raised-stream adjustment, fix.tex:1131–1139.
+/-! The two terms of the raised-stream adjustment, fix.tex.
 The tails coincide off the interval from d to d+Gz. At the upper
 endpoint the raised tail may jump, so we use the open interval when
 substituting the constant raised tail. -/

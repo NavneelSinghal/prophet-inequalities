@@ -19,7 +19,7 @@ open Loss Parameter
 variable {l a A x y z s m p q ρ : ℝ} {f g : Fn}
 
 
-/-! Combining the cutoff estimates of fix-num.tex 413–425. Since
+/-! Combining the cutoff estimates of fix-num.tex. Since
 l ≤ 0.65, exp(-l a) ≥ 1-l a ≥ 0.35 implies l exp(l a) ≤ 2.
 Consequently 2(1-cplus)+1+8l is less than seven. -/
 

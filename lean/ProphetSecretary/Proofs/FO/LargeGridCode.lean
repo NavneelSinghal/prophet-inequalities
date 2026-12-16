@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.FO.LargeCover
 public import ProphetSecretary.Proofs.FO.LargePolygonCode
 
 /-! Increasing grid coordinates, nonincreasing slopes, and supporting lines
-for the polygon in free-order/supplement/large.py. All comparisons are made
+for the polygon in inputs/free-order/large.py. All comparisons are made
 before division by the grid scale. -/
 
 @[expose] public section

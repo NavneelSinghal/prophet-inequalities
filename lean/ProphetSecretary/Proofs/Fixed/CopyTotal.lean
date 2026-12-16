@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.Fixed.LossBasic
 public import ProphetSecretary.Proofs.Games.Rate
 
-/-! The finite sum of logarithmic tail measures in fix.tex:372–378. -/
+/-! The finite sum of logarithmic tail measures in fix.tex. -/
 
 @[expose] public section
 noncomputable section

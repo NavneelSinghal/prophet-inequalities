@@ -14,7 +14,7 @@ namespace Sharp.FO.Extreme
 open Quad IID.Finite
 variable {g u v : ℝ} {n : ℕ}
 
-/- free-order.tex:1835–1858. Integrate the difference between the
+/- free-order.tex. Integrate the difference between the
 limiting and finite tails before multiplying by the bounded density
 squared. This gives an explicit uniform estimate. -/
 

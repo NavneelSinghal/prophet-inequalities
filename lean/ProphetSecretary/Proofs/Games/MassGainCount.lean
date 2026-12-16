@@ -17,7 +17,7 @@ namespace Sharp.PS.Mass
 open Game
 variable {E : Normal} {G : Game} {V x z q s t : ℝ} {j : ℕ}
 
-/-! cap.tex:355–379. The no-hit probability bounds the count of
+/-! cap.tex. The no-hit probability bounds the count of
 offers above any positive threshold. We use positive thresholds
 throughout, adding the threshold to the running reward and then
 letting it decrease to zero. -/

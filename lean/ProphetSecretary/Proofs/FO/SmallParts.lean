@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.FO.SmallSlope
 
 /-! Stieltjes integration by parts for the aggregate and the limiting curve
-(free-order.tex:826–838). Writing the increments of P as integrals of P²
+(free-order.tex). Writing the increments of P as integrals of P²
 and changing the integration order gives the boundary term g and the tail
 integral directly, including any intervals where T is constant. -/
 @[expose] public section

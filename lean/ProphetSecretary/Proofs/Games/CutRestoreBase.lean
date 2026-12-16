@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.Games.Truncate
 
 /-! Private randomness used to restore the labels and bands of the
-original game from a truncated sample, ps/at.tex lines 220–239. -/
+original game from a truncated sample, ps/at.tex. -/
 
 @[expose] public section
 noncomputable section

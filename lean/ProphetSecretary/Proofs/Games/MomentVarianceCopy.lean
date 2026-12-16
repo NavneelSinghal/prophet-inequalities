@@ -5,7 +5,7 @@ public import ProphetSecretary.Proofs.Games.MomentLabelSquare
 import Mathlib.Tactic.Linarith
 
 /-! The variance of the prophet's shortfall as an integral over two
-independent copies of the game, cap.tex:546–553. -/
+independent copies of the game, cap.tex. -/
 
 @[expose] public section
 noncomputable section

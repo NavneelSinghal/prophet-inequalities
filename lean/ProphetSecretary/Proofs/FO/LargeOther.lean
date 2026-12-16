@@ -8,7 +8,7 @@ public import ProphetSecretary.Proofs.FO.DistinguishedCode
 namespace Sharp.FO.Large
 
 /-- All checks on one rectangle except the pairwise block recurrence.
-The zero node uses the initialized threshold in large.py, line 155.
+The zero node uses the initialized threshold in large.py.
 Only positive coordinates need the rational threshold formula. -/
 def otherCheck (r : Rect) (B c : ℕ) (p : Params) (m : ℕ) (N : ℕ → Node)
     (f : ℕ → Face) : Bool :=

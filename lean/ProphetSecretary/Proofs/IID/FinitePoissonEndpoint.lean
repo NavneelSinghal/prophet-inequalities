@@ -5,7 +5,7 @@ public import ProphetSecretary.Proofs.IID.LPList
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
-/-! iid/finite-poisson-comparison.tex, the case p=1. Keep each ordinary
+/-! ps/finite-poisson-comparison.tex, the case p=1. Keep each ordinary
 offer independently with probability r = 1-ε and replace it by zero
 otherwise. The Bellman comparison and a one-sided layer-cake bound suffice
 to pass to the limit r ↑ 1. -/

@@ -44,7 +44,7 @@ theorem weighted_excess (I : Ranked) {w : ℝ → ℝ} (hw : Measurable w)
       integral_mul_const]
 
 /-- At each reward level the ordinary ranks above it form the initial interval
-used in the cumulative comparison of lower-bound.tex:20. -/
+used in the cumulative comparison of lower-bound.tex. -/
 theorem excess_tail (hr : I.legal r)
     (h : ∀ v ∈ Icc 0 I.rate, g*(1-exp (-v)) ≤ I.L r v) (z : ℝ) :
     g*(I.weighted win).real {v | z < I.excess v} ≤

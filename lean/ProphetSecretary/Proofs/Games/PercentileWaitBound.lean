@@ -5,8 +5,8 @@ public import ProphetSecretary.Proofs.Games.MomentWait
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! The second waiting rule and the mean of the triangular weight in lift.tex,
-lines 353–376. -/
+/-! The second waiting rule and the mean
+of the triangular weight in lift.tex. -/
 @[expose] public section
 noncomputable section
 open MeasureTheory Set Real Filter

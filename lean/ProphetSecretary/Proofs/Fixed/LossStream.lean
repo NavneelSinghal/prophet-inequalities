@@ -14,7 +14,7 @@ open scoped ENNReal Classical
 namespace Sharp.Fixed.Loss
 
 
-/-! Stream prices in fix.tex:178–193. The same proof as for the affine
+/-! Stream prices in fix.tex. The same proof as for the affine
 plan applies once the first-arrival Bellman equations and elementary
 value comparisons for the restricted game are available. -/
 

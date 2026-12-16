@@ -1,392 +1,470 @@
 {
   "fo/arrival": [
-    "fo/free-order.tex:378",
+    "fo/free-order.tex",
     "lemma",
-    "8b44e4386c7a3b1e45c2c71812d98b3e037bf4fa2ec6d0278fea90b25f74a70c"
+    "8b44e4386c7a3b1e45c2c71812d98b3e037bf4fa2ec6d0278fea90b25f74a70c",
+    "Sharp.FO.arrival"
   ],
   "fo/bigclockprop": [
-    "fo/free-order.tex:597",
+    "fo/free-order.tex",
     "prop",
-    "3fef25dc81a4fbc5c06344d554be62354d36edb3e20528d36b61b0c4dc96ad3d"
+    "3fef25dc81a4fbc5c06344d554be62354d36edb3e20528d36b61b0c4dc96ad3d",
+    "Sharp.FO.distinguished"
   ],
   "fo/fp": [
-    "fo/free-order.tex:478",
+    "fo/free-order.tex",
     "lemma",
-    "91ad6a3ac211a66a60204cd42321129925f56ff1712312782f3123765240181b"
+    "91ad6a3ac211a66a60204cd42321129925f56ff1712312782f3123765240181b",
+    "Sharp.FO.speeds"
   ],
   "fo/loss": [
-    "fo/free-order.tex:907",
+    "fo/free-order.tex",
     "lemma",
-    "5a235711a6166032b659471f908da21ef1d38815197356c46b0fac839a130758"
+    "5a235711a6166032b659471f908da21ef1d38815197356c46b0fac839a130758",
+    "Sharp.FO.prefix_loss"
   ],
   "fo/main": [
-    "fo/free-order.tex:113",
+    "fo/free-order.tex",
     "theorem",
-    "4aba67cd8ca6e8d60560f81a338806b14c1d46b4771d23267cce81643ce11853"
+    "4aba67cd8ca6e8d60560f81a338806b14c1d46b4771d23267cce81643ce11853",
+    "Sharp.FO.sharp_free_order"
   ],
   "fo/partitionbound": [
-    "fo/free-order.tex:1617",
+    "fo/free-order.tex",
     "lemma",
-    "9fa728549d27ac5242af9e8b40fbe5f1ee1f20b98596f5b6cd4f8c817853f5ff"
+    "9fa728549d27ac5242af9e8b40fbe5f1ee1f20b98596f5b6cd4f8c817853f5ff",
+    "Sharp.FO.partition_bound"
   ],
   "fo/smallclockprop": [
-    "fo/free-order.tex:586",
+    "fo/free-order.tex",
     "prop",
-    "9fdd08e36274630c46365007c6c33fe3aad56eaabf3b8cfb18a091564f15e68a"
-  ],
-  "iid/cor:equal": [
-    "iid/finite-poisson-comparison.tex:132",
-    "corollary",
-    "1ef7b9c9fabc012e0f847b36b7867eb575d99d9209353d37af6717e16fe336fa"
-  ],
-  "iid/cor:horizon": [
-    "iid/finite-horizons.tex:7",
-    "corollary",
-    "c0fd7c0d65a152a135b286c6d4f5730be88a668dab3de53ccb83784d0b4c6eff"
-  ],
-  "iid/lem:insert": [
-    "iid/preliminaries.tex:106",
-    "lemma",
-    "88dd89d8d78f01d2be438b3ab45a054da78005dc7c7f2b87b78aaeaf597682f3"
-  ],
-  "iid/lem:mass": [
-    "iid/lower-bound.tex:29",
-    "lemma",
-    "65fbd2965920bc18b417a8070a2af075d16097c961c8def51736ff00e0c7b1fc"
-  ],
-  "iid/lem:poissonbellman": [
-    "iid/preliminaries.tex:148",
-    "lemma",
-    "5faa9dd144eb7a1d528df896df98423a98b2848a2d7b2e5c7ee21b9647755c82"
-  ],
-  "iid/lem:rank": [
-    "iid/lower-bound.tex:8",
-    "lemma",
-    "f5993ed1c43f852a7823c633053d0b3bc002f41964221032ad6513df5ae0ddd9"
-  ],
-  "iid/lem:reduce": [
-    "iid/preliminaries.tex:53",
-    "lemma",
-    "f9222e807ee7e2fdf14ea1ad9156cdc981d302962a1a6818d7c6db4417f498ea"
-  ],
-  "iid/prop:all-rates": [
-    "iid/lower-bound.tex:75",
-    "proposition",
-    "ecc18f9c82935755c0764d2aa085ebc08e01f0b27d1132e2509999e10da0fda1"
-  ],
-  "iid/prop:finite": [
-    "iid/finite-poisson-comparison.tex:7",
-    "proposition",
-    "38d92d7b6cf545eac1c2408a740aa375b124beee3eda656c7a15d24038ae9f1e"
-  ],
-  "iid/prop:localize": [
-    "iid/lower-bound.tex:343",
-    "proposition",
-    "d5661daacba8145020531d056e6c0026bf610a82b5f64d6481317a5a9f7196c2"
-  ],
-  "iid/prop:lp": [
-    "iid/finite-horizons.tex:53",
-    "proposition",
-    "4092aea6c175ffebe4b27be3839f911742a76fea0f9717a5186170328d42642a"
-  ],
-  "iid/prop:one": [
-    "iid/preliminaries.tex:14",
-    "proposition",
-    "d22e22b7372b7c6422b5a08ac1e3be4e1cd6dde27ec37fb418964ed2358e8bb9"
-  ],
-  "iid/prop:reverse": [
-    "iid/finite-poisson-comparison.tex:95",
-    "proposition",
-    "c8ba5684866e54f6b3a6b639dff340687f211f5c125a8ad9ad68f445e59338cf"
-  ],
-  "iid/prop:three": [
-    "iid/finite-horizons.tex:149",
-    "proposition",
-    "faa64f892865179bb6320be0216d7f86908a5b2455296b61cdc20f64e2b635f9"
-  ],
-  "iid/prop:two": [
-    "iid/finite-horizons.tex:103",
-    "proposition",
-    "238c95e54d043618ba926a1377d3eb308dfe94fd644d90c99c4b0e29e971875e"
-  ],
-  "iid/prop:upper": [
-    "iid/upper-bound.tex:2",
-    "proposition",
-    "a2e9bd38cd44bdbfcfd7dd85de93921b7d59952406cfe5cbb2bcf22344756692"
-  ],
-  "iid/thm:finite": [
-    "iid/prophet-secretary-with-one-deterministic-offer-and-iid-random-offers.tex:80",
-    "theorem",
-    "d25164731f7e7d4917857f1a7f74b8be65f7aa1617b2c531a0b74db5e73bbd8b"
-  ],
-  "iid/thm:main": [
-    "iid/prophet-secretary-with-one-deterministic-offer-and-iid-random-offers.tex:71",
-    "theorem",
-    "3c50c507918340c327610ea660f3379ffd3cc0ea07a0fd6d053236798cc208bf"
+    "9fdd08e36274630c46365007c6c33fe3aad56eaabf3b8cfb18a091564f15e68a",
+    "Sharp.FO.dispersed"
   ],
   "ps/at:clip": [
-    "ps/at.tex:262",
+    "ps/at.tex",
     "lemma",
-    "3df15abe6068311f60966cf7a02fa3886979df03f43af6523cc1f8d4a94d9778"
+    "3df15abe6068311f60966cf7a02fa3886979df03f43af6523cc1f8d4a94d9778",
+    "Sharp.PS.clip"
   ],
   "ps/at:compactprop": [
-    "ps/at.tex:397",
+    "ps/at.tex",
     "proposition",
-    "3e8d349609ef3b5d012d2314d8bb9a452fda1ddca7c9ca628c669406b9d8d2d6"
+    "3e8d349609ef3b5d012d2314d8bb9a452fda1ddca7c9ca628c669406b9d8d2d6",
+    "Sharp.PS.compactness"
   ],
   "ps/at:counts": [
-    "ps/at.tex:329",
+    "ps/at.tex",
     "lemma",
-    "7481321107c784877cfff9d0684d69bccdd49fa44f45e2ce0c13d2dea1c81dbe"
+    "7481321107c784877cfff9d0684d69bccdd49fa44f45e2ce0c13d2dea1c81dbe",
+    "Sharp.PS.counts"
   ],
   "ps/at:delete": [
-    "ps/at.tex:932",
+    "ps/at.tex",
     "lemma",
-    "bba76e3710430c2a8617cdfecd79ae5a332f09a628854a8bd6740f8c36be8960"
+    "bba76e3710430c2a8617cdfecd79ae5a332f09a628854a8bd6740f8c36be8960",
+    "Sharp.PS.selection"
   ],
   "ps/at:floor": [
-    "ps/at.tex:1152",
+    "ps/at.tex",
     "proposition",
-    "be6a19efad820207cdc5e4cf12e63ff36b720992af323d6c26cdbf2270464103"
+    "be6a19efad820207cdc5e4cf12e63ff36b720992af323d6c26cdbf2270464103",
+    "Sharp.PS.positive_floor"
   ],
   "ps/at:small": [
-    "ps/at.tex:1042",
+    "ps/at.tex",
     "lemma",
-    "f542ce8f2a7644f2ac65af4490220840f45accba35327f59cc0f78654661c9fc"
+    "f542ce8f2a7644f2ac65af4490220840f45accba35327f59cc0f78654661c9fc",
+    "Sharp.PS.small_amounts"
   ],
   "ps/at:universal": [
-    "ps/at.tex:201",
+    "ps/limits.tex",
     "proposition",
-    "2080d56d7328e7cd52130228d59f84e2b4f530c85824eb8b53672b36c4621c9f"
+    "2080d56d7328e7cd52130228d59f84e2b4f530c85824eb8b53672b36c4621c9f",
+    "Sharp.PS.universal"
   ],
   "ps/at:variation": [
-    "ps/at.tex:744",
+    "ps/at.tex",
     "lemma",
-    "ff04fd652666406304eb57331808c3fa1580d7f6bdadaa9bb4ad3b801efbb323"
+    "ff04fd652666406304eb57331808c3fa1580d7f6bdadaa9bb4ad3b801efbb323",
+    "Sharp.PS.first_variations"
   ],
   "ps/cap:remaining": [
-    "ps/cap.tex:412",
+    "ps/cap.tex",
     "corollary",
-    "0562b497cd2361e9d69643072eba5e56e9bf1ca9785f5f9c320e4162a04749e0"
+    "0562b497cd2361e9d69643072eba5e56e9bf1ca9785f5f9c320e4162a04749e0",
+    "Sharp.PS.remaining_rates"
+  ],
+  "ps/cor:equal": [
+    "ps/finite-poisson-comparison.tex",
+    "corollary",
+    "eba8d1f69046f904c491e5fff1a6dd66f01c7085fb2ed75984507be77c441d47",
+    "Sharp.IID.equivalent"
   ],
   "ps/cor:finiteapprox": [
-    "ps/conclusion.tex:10",
+    "ps/conclusion.tex",
     "corollary",
-    "7461e3d2eb568a9a9993dccd7d61dd62b48374d0b9d084b9c89b0c0323aaa152"
+    "7461e3d2eb568a9a9993dccd7d61dd62b48374d0b9d084b9c89b0c0323aaa152",
+    "Sharp.PS.finite_approximations"
+  ],
+  "ps/cor:horizon": [
+    "ps/finite-horizons.tex",
+    "corollary",
+    "c0fd7c0d65a152a135b286c6d4f5730be88a668dab3de53ccb83784d0b4c6eff",
+    "Sharp.IID.horizon"
   ],
   "ps/fix:centralcheck": [
-    "ps/fix.tex:1233",
+    "ps/fix.tex",
     "lemma",
-    "b78546c2218bc8885fbce68bfd87f541b0a9c237f7e946610138bc440dd28869"
+    "b78546c2218bc8885fbce68bfd87f541b0a9c237f7e946610138bc440dd28869",
+    "Sharp.Fixed.central_comparison"
   ],
   "ps/fix:cutnum": [
-    "ps/fix.tex:926",
+    "ps/fix.tex",
     "lemma",
-    "1ddf94b794067b80297b98524c016c956a9439c891628aeab13fa5495ba59aa2"
+    "1ddf94b794067b80297b98524c016c956a9439c891628aeab13fa5495ba59aa2",
+    "Sharp.Fixed.endpoints"
   ],
   "ps/fix:directcheck": [
-    "ps/fix.tex:1391",
+    "ps/fix.tex",
     "lemma",
-    "edcb1b19a84cbb75ba160165ae0e555c8a95e0cb7a7c871477d5255f0a6350c9"
+    "edcb1b19a84cbb75ba160165ae0e555c8a95e0cb7a7c871477d5255f0a6350c9",
+    "Sharp.Fixed.direct_integral"
   ],
   "ps/fix:logloss": [
-    "ps/fix.tex:785",
+    "ps/fix.tex",
     "lemma",
-    "23c9b724a2d3cb31865bd7885e0754d634d561377cb3b18a0009e78c88279849"
+    "23c9b724a2d3cb31865bd7885e0754d634d561377cb3b18a0009e78c88279849",
+    "Sharp.Fixed.log_loss"
   ],
   "ps/fix:minloss": [
-    "ps/fix.tex:733",
+    "ps/fix.tex",
     "lemma",
-    "bd3afb3834304c34f4e59fd83476745ae541139e6848ceaf257d5a862cc45a87"
+    "bd3afb3834304c34f4e59fd83476745ae541139e6848ceaf257d5a862cc45a87",
+    "Sharp.Fixed.pair_loss"
   ],
   "ps/fix:params": [
-    "ps/fix.tex:1079",
+    "ps/fix.tex",
     "lemma",
-    "c89d7cd482781c049cf4a0fa3504cc02e8bb4be1b45e46550a9775e7d9c7105c"
+    "c89d7cd482781c049cf4a0fa3504cc02e8bb4be1b45e46550a9775e7d9c7105c",
+    "Sharp.Fixed.parameters"
   ],
   "ps/fix:tel": [
-    "ps/fix.tex:324",
+    "ps/fix.tex",
     "lemma",
-    "43e7b9b4021c969a38b12d2a3b155541ac9f0a002fe993c9e0434887fbb7b4ab"
+    "43e7b9b4021c969a38b12d2a3b155541ac9f0a002fe993c9e0434887fbb7b4ab",
+    "Sharp.Fixed.copy_value"
   ],
   "ps/fix:variance": [
-    "ps/fix.tex:484",
+    "ps/fix.tex",
     "lemma",
-    "f62320a8d902d2b64e8a1484bc03df7392820619c02874b79b526da022835ad6"
+    "f62320a8d902d2b64e8a1484bc03df7392820619c02874b79b526da022835ad6",
+    "Sharp.Fixed.variation_gain"
   ],
   "ps/lem:cal": [
-    "ps/at.tex:838",
+    "ps/at.tex",
     "lemma",
-    "5e1c5bc98c32871fa0499ba2aae2e55e49f16c5eff0c431da71ad9ba9ebe4f47"
+    "5e1c5bc98c32871fa0499ba2aae2e55e49f16c5eff0c431da71ad9ba9ebe4f47",
+    "Sharp.PS.calibration"
   ],
   "ps/lem:contact": [
-    "ps/contact.tex:9",
+    "ps/contact.tex",
     "lemma",
-    "d89aa3612ef498a85434f13ab265a09e323b656f5108eae6f0193811bcb782aa"
+    "d89aa3612ef498a85434f13ab265a09e323b656f5108eae6f0193811bcb782aa",
+    "Sharp.PS.contact"
   ],
   "ps/lem:cutoff": [
-    "ps/cap.tex:163",
+    "ps/cap.tex",
     "lemma",
-    "c59f8fee706075edfd7e6814e4dd362f4705a8c0132bc452ae7430e9205190ac"
+    "c59f8fee706075edfd7e6814e4dd362f4705a8c0132bc452ae7430e9205190ac",
+    "Sharp.PS.cutoff"
   ],
   "ps/lem:first": [
-    "ps/cap.tex:59",
+    "ps/cap.tex",
     "lemma",
-    "d9fdb0646f37423e162b7bc66d325c09cbd1fd571c13d69f69a106709a652bec"
+    "d9fdb0646f37423e162b7bc66d325c09cbd1fd571c13d69f69a106709a652bec",
+    "Sharp.PS.first_offer"
   ],
   "ps/lem:half": [
-    "ps/intro.tex:161",
+    "ps/limits.tex",
     "lemma",
-    "6c8f3ebbde34e6544878ecb19415caeb10b473f710e10c0dbda0f8b3cb6ca24f"
+    "6c8f3ebbde34e6544878ecb19415caeb10b473f710e10c0dbda0f8b3cb6ca24f",
+    "Sharp.PS.first_bound"
+  ],
+  "ps/lem:insert": [
+    "ps/recursions.tex",
+    "lemma",
+    "e3fa1dabc3107ef775fe2557ae619766810e39819b4ee6cf5a24b0fe11a314ad",
+    "Sharp.IID.insertion"
   ],
   "ps/lem:mass": [
-    "ps/cap.tex:270",
+    "ps/cap.tex",
     "lemma",
-    "d9147b845283b8e0d4176f905736767ee32889981d29852a130c5803dcdd01d9"
+    "d9147b845283b8e0d4176f905736767ee32889981d29852a130c5803dcdd01d9",
+    "Sharp.PS.minimum_mass"
   ],
   "ps/lem:moment": [
-    "ps/cap.tex:436",
+    "ps/cap.tex",
     "lemma",
-    "313590a2bfa740ae9167b58b1ea29625eb633aa3565ab084680beb94d36e5136"
+    "313590a2bfa740ae9167b58b1ea29625eb633aa3565ab084680beb94d36e5136",
+    "Sharp.PS.truncated_moment"
+  ],
+  "ps/lem:poissonbellman": [
+    "ps/recursions.tex",
+    "lemma",
+    "2ea83113ab98c90b3034fcaf203e7e0b7f7ba42d3415f41a8b1451eb7140596d",
+    "Sharp.IID.poisson_bellman"
   ],
   "ps/lem:ranbase": [
-    "ps/ran.tex:8",
+    "ps/ran.tex",
     "lemma",
-    "962eee9bfb1d93c463e9f4be3ed48d9a75ead8c975f7d99bfdb53698f49f59df"
+    "962eee9bfb1d93c463e9f4be3ed48d9a75ead8c975f7d99bfdb53698f49f59df",
+    "Sharp.PS.constant_distinguished"
   ],
   "ps/lem:rank": [
-    "ps/lift.tex:16",
+    "ps/lift.tex",
     "lemma",
-    "60eb38379f298b7ba0f06c6b7f89cc89e9f8e5bb8a8a082665ed610d2284ea79"
+    "60eb38379f298b7ba0f06c6b7f89cc89e9f8e5bb8a8a082665ed610d2284ea79",
+    "Sharp.PS.percentile"
+  ],
+  "ps/lem:rank-mass": [
+    "ps/lower-bound.tex",
+    "lemma",
+    "2698e0f96ee9f1322efdc85209242e59dd11a3c88a36f0b6fc9845486a8514af",
+    "Sharp.IID.mass"
+  ],
+  "ps/lem:rank-selection": [
+    "ps/lower-bound.tex",
+    "lemma",
+    "e67fafd5a88d0f94d8c337877357aed7a73c25dedf70787872a9a0a05f3942e4",
+    "Sharp.IID.rank_criterion"
+  ],
+  "ps/lem:reduce": [
+    "ps/recursions.tex",
+    "lemma",
+    "d380aa451aa4d6a65c9b6488f30c70f9b9f8839497b8f1d77ae74d32ae7276cc",
+    "Sharp.IID.reduction"
   ],
   "ps/lem:slope": [
-    "ps/at.tex:568",
+    "ps/at.tex",
     "lemma",
-    "588ea8b5a457dc64102a08950ef38e1ad68ce6f0afa8cb70cdcfd57e6e79ea31"
+    "588ea8b5a457dc64102a08950ef38e1ad68ce6f0afa8cb70cdcfd57e6e79ea31",
+    "Sharp.PS.time_and_stopping"
   ],
   "ps/lem:slots": [
-    "ps/at.tex:47",
+    "ps/limits.tex",
     "lemma",
-    "4044105663ca438e6165df6d298927c30a6368ab2e6ea990933771e82aafe1b8"
+    "4044105663ca438e6165df6d298927c30a6368ab2e6ea990933771e82aafe1b8",
+    "Sharp.PS.slots"
   ],
   "ps/lem:survival": [
-    "ps/lift.tex:51",
+    "ps/lift.tex",
     "lemma",
-    "2dbe2e5fd353caedabf7346df70fe5d8497ef60019557851337c099c421fe57e"
+    "2dbe2e5fd353caedabf7346df70fe5d8497ef60019557851337c099c421fe57e",
+    "Sharp.PS.conditional_survival"
   ],
   "ps/lift:restore": [
-    "ps/lift.tex:134",
+    "ps/lift.tex",
     "lemma",
-    "b45920726ae2a258ce6b4faa51ea464706b764cc79f41083e406bee8749ecb0a"
+    "b45920726ae2a258ce6b4faa51ea464706b764cc79f41083e406bee8749ecb0a",
+    "Sharp.PS.restore"
   ],
   "ps/lift:two": [
-    "ps/lift.tex:291",
+    "ps/lift.tex",
     "lemma",
-    "0f293b427e7ed480cfafb69acf14fc5b453c7db00f2ff404f03be3db1aa4162b"
+    "0f293b427e7ed480cfafb69acf14fc5b453c7db00f2ff404f03be3db1aa4162b",
+    "Sharp.PS.raise_bounds"
+  ],
+  "ps/prop:all-rates": [
+    "ps/lower-bound.tex",
+    "proposition",
+    "ecc18f9c82935755c0764d2aa085ebc08e01f0b27d1132e2509999e10da0fda1",
+    "Sharp.IID.all_rates"
   ],
   "ps/prop:direct": [
-    "ps/fix.tex:1328",
+    "ps/fix.tex",
     "proposition",
-    "d91b3e3558069aba5dca75e1ee8b002c35c9608dd3d08807b75223a8a418196e"
+    "d91b3e3558069aba5dca75e1ee8b002c35c9608dd3d08807b75223a8a418196e",
+    "Sharp.Fixed.by_rank"
+  ],
+  "ps/prop:finite": [
+    "ps/finite-poisson-comparison.tex",
+    "proposition",
+    "d5ff6f1315c3977023d05a59d1f245128777e39e9f7bbf41323371623be830cf",
+    "Sharp.IID.finite_to_poisson"
+  ],
+  "ps/prop:localize": [
+    "ps/lower-bound.tex",
+    "proposition",
+    "d5661daacba8145020531d056e6c0026bf610a82b5f64d6481317a5a9f7196c2",
+    "Sharp.IID.localize"
+  ],
+  "ps/prop:lp": [
+    "ps/finite-horizons.tex",
+    "proposition",
+    "4092aea6c175ffebe4b27be3839f911742a76fea0f9717a5186170328d42642a",
+    "Sharp.IID.finite_dimensional"
+  ],
+  "ps/prop:one": [
+    "ps/recursions.tex",
+    "proposition",
+    "d22e22b7372b7c6422b5a08ac1e3be4e1cd6dde27ec37fb418964ed2358e8bb9",
+    "Sharp.IID.one"
+  ],
+  "ps/prop:reverse": [
+    "ps/finite-poisson-comparison.tex",
+    "proposition",
+    "f10c692e5b8e2495186bee0d186070bbf88f4722b244714f0e1fd7c5e5ba3d78",
+    "Sharp.IID.poisson_to_finite"
+  ],
+  "ps/prop:three": [
+    "ps/finite-horizons.tex",
+    "proposition",
+    "faa64f892865179bb6320be0216d7f86908a5b2455296b61cdc20f64e2b635f9",
+    "Sharp.IID.three"
+  ],
+  "ps/prop:two": [
+    "ps/finite-horizons.tex",
+    "proposition",
+    "238c95e54d043618ba926a1377d3eb308dfe94fd644d90c99c4b0e29e971875e",
+    "Sharp.IID.two"
+  ],
+  "ps/prop:upper": [
+    "ps/upper-bound.tex",
+    "proposition",
+    "da37e451222762d0c301c3e1082d0a31767e3a904a4fc7e5479ac65f259453c0",
+    "Sharp.IID.upper_bound"
   ],
   "ps/ran:area": [
-    "ps/ran.tex:118",
+    "ps/ran.tex",
     "lemma",
-    "53c595f46fcfe7c5a06eb6a82883eb8794557a8363e7f0f0545a1df2bc1a1128"
+    "53c595f46fcfe7c5a06eb6a82883eb8794557a8363e7f0f0545a1df2bc1a1128",
+    "Sharp.Prices.area"
   ],
   "ps/ran:combined": [
-    "ps/ran.tex:642",
+    "ps/ran.tex",
     "lemma",
-    "d53e3e8e4109a579664341ea3726c964cc61776a28e81dd1fa0211d157f98514"
+    "d53e3e8e4109a579664341ea3726c964cc61776a28e81dd1fa0211d157f98514",
+    "Sharp.Prices.ordinary_density"
   ],
   "ps/ran:compare": [
-    "ps/ran.tex:1025",
+    "ps/ran.tex",
     "lemma",
-    "a762727483191e531e9c6798bb70b0da4439fb44d453ef373894e75a984a92db"
+    "a762727483191e531e9c6798bb70b0da4439fb44d453ef373894e75a984a92db",
+    "Sharp.Prices.early_selection"
   ],
   "ps/ran:density": [
-    "ps/ran.tex:427",
+    "ps/ran.tex",
     "lemma",
-    "1a05a0a47a093c476d712eb8ccaf3df83e9e31c71b47369ea3bea50bae755e06"
+    "1a05a0a47a093c476d712eb8ccaf3df83e9e31c71b47369ea3bea50bae755e06",
+    "Sharp.Prices.crossings"
   ],
   "ps/ran:finite": [
-    "ps/ran.tex:1198",
+    "ps/ran.tex",
     "lemma",
-    "7b98d178dc97f9229bee7f5676ff4da217adda9f90550b61a415679333cdcb7a"
+    "7b98d178dc97f9229bee7f5676ff4da217adda9f90550b61a415679333cdcb7a",
+    "Sharp.Prices.incompatible"
   ],
   "ps/ran:movement": [
-    "ps/ran.tex:541",
+    "ps/ran.tex",
     "lemma",
-    "b2e2d71930f0339f22d33f4687ca1dd85d2b7a5c411dd1a607aca874cb679a8f"
+    "b2e2d71930f0339f22d33f4687ca1dd85d2b7a5c411dd1a607aca874cb679a8f",
+    "Sharp.Prices.movement"
   ],
   "ps/ran:ratio": [
-    "ps/ran.tex:849",
+    "ps/ran.tex",
     "lemma",
-    "1ebe4dc3c88e2a03f4210fdc2d1c720232861d96d0e64ea3c8718500dee55746"
+    "1ebe4dc3c88e2a03f4210fdc2d1c720232861d96d0e64ea3c8718500dee55746",
+    "Sharp.Prices.conditional_ratio"
   ],
   "ps/ran:slots": [
-    "ps/ran.tex:350",
+    "ps/ran.tex",
     "lemma",
-    "9174bc6fbfba4371c3cd2a6ac9cf0f5516fd984e61279d97f4b870a3b25d0a7b"
+    "9174bc6fbfba4371c3cd2a6ac9cf0f5516fd984e61279d97f4b870a3b25d0a7b",
+    "Sharp.Prices.price_approximation"
   ],
   "ps/thm:attain": [
-    "ps/at.tex:1321",
+    "ps/at.tex",
     "theorem",
-    "c679e97d5b90605180f24d96acd9492933df7c5f7b2c9c0a2259b15d37990fc6"
+    "c679e97d5b90605180f24d96acd9492933df7c5f7b2c9c0a2259b15d37990fc6",
+    "Sharp.PS.normalized"
+  ],
+  "ps/thm:finite": [
+    "ps/finite-horizons.tex",
+    "theorem",
+    "1e2371642c989aff4941dd120a97845a19ffbd236dae5d44ec3a1d98a974622f",
+    "Sharp.IID.finite_horizons"
   ],
   "ps/thm:fixed": [
-    "ps/fix.tex:8",
+    "ps/fix.tex",
     "theorem",
-    "8f46c92698b7d08d08d0230c815e66e1a252efde2caccab6f970147ed52afc8a"
+    "8f46c92698b7d08d08d0230c815e66e1a252efde2caccab6f970147ed52afc8a",
+    "Sharp.PS.ordinary_excess"
   ],
   "ps/thm:main": [
-    "ps/intro.tex:23",
+    "ps/intro.tex",
     "theorem",
-    "d402d5257afe194876446165ef5da232121dad85d2407a6b0672ffef60146a21"
+    "d402d5257afe194876446165ef5da232121dad85d2407a6b0672ffef60146a21",
+    "Sharp.PS.sharp_secretary"
+  ],
+  "ps/thm:ratio": [
+    "ps/recursions.tex",
+    "theorem",
+    "b1297fd1d01692f09206a393270f1db2275768b62d0889f7e4e839a8ea96971c",
+    "Sharp.IID.sharp_ratio"
   ],
   "ps/thm:restricted": [
-    "ps/intro.tex:123",
+    "ps/limits.tex",
     "proposition",
-    "fff34528450c5b2c6436043bd6b20290b2192acca0dfeb61f232092e8d8f9eb2"
+    "fff34528450c5b2c6436043bd6b20290b2192acca0dfeb61f232092e8d8f9eb2",
+    "Sharp.PS.restricted_stream"
   ],
   "ps/thm:windows": [
-    "ps/win.tex:16",
+    "ps/win.tex",
     "theorem",
-    "42bc218faa8cd32abe35cec95611a00733a72ffa08af3530ac15ad894b6330c8"
+    "42bc218faa8cd32abe35cec95611a00733a72ffa08af3530ac15ad894b6330c8",
+    "Sharp.PS.window_guarantees"
   ],
   "ps/win:exist": [
-    "ps/win.tex:141",
+    "ps/win.tex",
     "lemma",
-    "c6fbac2fbe5e2b4363e0328a71053b1daa7a9e2605ab440b208ca84ddf0ccc97"
+    "c6fbac2fbe5e2b4363e0328a71053b1daa7a9e2605ab440b208ca84ddf0ccc97",
+    "Sharp.Windows.window_lengths"
   ],
   "ps/win:finite": [
-    "ps/win.tex:1115",
+    "ps/win.tex",
     "lemma",
-    "1cd23e5ac5d902f188356e417208f9c02aac2df10d8bd5c6185223ffffc149fb"
+    "1cd23e5ac5d902f188356e417208f9c02aac2df10d8bd5c6185223ffffc149fb",
+    "Sharp.Windows.finite_windows"
   ],
   "ps/win:grid": [
-    "ps/win.tex:1020",
+    "ps/win.tex",
     "lemma",
-    "0f60bee2b64de837114b40340441b8f7b1c4f357e3ab4cc4c2073874e14982eb"
+    "0f60bee2b64de837114b40340441b8f7b1c4f357e3ab4cc4c2073874e14982eb",
+    "Sharp.Windows.decreasing_tail"
   ],
   "ps/win:order": [
-    "ps/win.tex:407",
+    "ps/win.tex",
     "lemma",
-    "0763d747fbbd8e9247d8a387f85a872fd27e90ee6fb895068c49a3c3705c2641"
+    "0763d747fbbd8e9247d8a387f85a872fd27e90ee6fb895068c49a3c3705c2641",
+    "Sharp.Windows.order_masses"
   ],
   "ps/win:rank": [
-    "ps/win.tex:582",
+    "ps/win.tex",
     "lemma",
-    "ebce0b51055ee73da18c2039e67a6e914dd4aee0f8947d172c87921e405501e0"
+    "ebce0b51055ee73da18c2039e67a6e914dd4aee0f8947d172c87921e405501e0",
+    "Sharp.Windows.winning_key"
   ],
   "ps/win:single": [
-    "ps/win.tex:806",
+    "ps/win.tex",
     "lemma",
-    "7679b3da3b59b811ecb0adb7653ff6957763de0941e17ce9c7ca79301e74de30"
+    "7679b3da3b59b811ecb0adb7653ff6957763de0941e17ce9c7ca79301e74de30",
+    "Sharp.Windows.constant_tail"
   ],
   "ps/win:variation": [
-    "ps/win.tex:684",
+    "ps/win.tex",
     "lemma",
-    "c994a0ceb56f1443cb27db272b1db90bdf4171347de74e3d35180b16dc9b27f4"
+    "c994a0ceb56f1443cb27db272b1db90bdf4171347de74e3d35180b16dc9b27f4",
+    "Sharp.Windows.variation"
   ]
 }

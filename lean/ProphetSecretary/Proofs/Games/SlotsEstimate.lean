@@ -13,7 +13,7 @@ open scoped ENNReal NNReal Classical Topology Sharp.Cloud
 namespace Sharp.PS.Slots
 open Game
 
-/-- The change of variable u = sin² z in ps/at.tex:173. Both endpoints
+/-- The change of variable u = sin² z in ps/limits.tex. Both endpoints
 are excluded when cancelling the cosine in the transformed integrand. -/
 theorem integral_sqrt_odds :
     (∫ u in (0:ℝ)..1, √(u/(1-u))) = π/2 := by
@@ -87,7 +87,7 @@ theorem extraMean_le (N : ℕ) {β θ u : ℝ} (hβ : 0 ≤ β) (hb : β ≤ θ)
   ring
 
 /-- Integrating the additional arrival rate costs at most πβ√N/2.
-The expectation is unconditional, as in ps/at.tex:163–175. -/
+The expectation is unconditional, as in ps/limits.tex. -/
 theorem extra_integral_le (N : ℕ) {β θ : ℝ} (hβ : 0 ≤ β) (hb : β ≤ θ) :
     (∫ u in (0:ℝ)..1, extraMean N β θ u) ≤ π * β * √N / 2 := by
   have hi := intervalIntegral.intervalIntegrable_of_integral_ne_zero
@@ -150,7 +150,7 @@ theorem any_collision (N : ℕ) (r : ℝ≥0) :
   simp [mul_div_assoc]
 
 /-- At the end of the two simulations both contributions have the scale
-in the statement of ps/at.tex:47. -/
+in the statement of Lemma lem:slots in ps/limits.tex. -/
 theorem total_error_le {m N : ℕ} (hm : 1 ≤ m) (hN : N ≤ m) {γ : ℝ} (hγ : 0 ≤ γ) :
     let θ := γ/m
     let β := 1 - exp (-θ)

@@ -15,7 +15,7 @@ namespace Sharp.Fixed.LogPlan
 open PS IID.Finite Game.Prize PS.Approximation
 
 
-/- The pending and spent prices of fix.tex:178–193. Times zero and one
+/- The pending and spent prices of fix.tex. Times zero and one
 are included in the comparison by taking limits of the same finite
 recursions used on the open interval. -/
 

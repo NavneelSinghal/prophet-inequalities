@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.Proofs.FO.SmallDual
 
-/-! The individual terms Ξᵢ in free-order.tex:699–760. Substitution with respect
+/-! The individual terms Ξᵢ in free-order.tex. Substitution with respect
 to the atomless measure dηᵢ implements the inverse rᵢ(u) without any assumption
 of strict increase. -/
 @[expose] public section

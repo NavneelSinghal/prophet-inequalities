@@ -5,7 +5,7 @@ public import ProphetSecretary.Proofs.Games.TrialContactLaw
 public import ProphetSecretary.Proofs.Finite.Clocks
 import Mathlib.Tactic.Linarith
 
-/-! The two deterministic continuations used in ran.tex:153–165. -/
+/-! The two deterministic continuations used in ran.tex. -/
 @[expose] public section
 noncomputable section
 open MeasureTheory Set Real Filter

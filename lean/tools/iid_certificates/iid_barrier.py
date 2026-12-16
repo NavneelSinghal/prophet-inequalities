@@ -11,7 +11,7 @@ from fractions import Fraction
 from itertools import zip_longest
 from math import factorial
 from time import perf_counter
-from companion.iid_upper_work import certificate_program
+from iid_certificates.iid_upper_work import certificate_program
 
 S=10**48*2**40*factorial(68)
 ONE=[S]
@@ -72,7 +72,7 @@ def compose(p,z,sign,order):
 def coefficients():
     program,q=certificate_program()
     env={'quantile':q}
-    # Keep the inverse proposals from the companion verifier's series computation.
+    # Keep the inverse proposals from the IID verifier's series computation.
     program=program.replace('    return (V_star, U_star)\n',
                             '    return V_star,U_star,gv,gu\n')
     exec(program,env)

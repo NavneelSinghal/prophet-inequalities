@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.Proofs.Fixed.LossStream
 
-/-! Three terms for the value calculation in fix.tex:324–390. -/
+/-! Three terms for the value calculation in fix.tex. -/
 @[expose] public section
 noncomputable section
 open MeasureTheory Set Real Filter

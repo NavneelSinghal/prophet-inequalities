@@ -67,7 +67,7 @@ theorem clockCount_mean (m : ℕ) (hs : s ∈ Icc 0 1) :
   rw [integral_finsetSum _ (fun i _ => hi i)]
   simp [he]
 
-/-- ps/at.tex:163–168. The count of pending labels is a sum of independent
+/-- ps/limits.tex. The count of pending labels is a sum of independent
 indicators. The clocks are sampled for the entire game, even after stopping. -/
 theorem clockCount_variance (m : ℕ) (hs : s ∈ Icc 0 1) :
     (∫ t, ((clockCount m s t : ℝ) - m * s)^2 ∂clocksLaw m) = m * (s * (1-s)) := by
@@ -132,7 +132,7 @@ theorem no_success_le {γ : ℝ} (hγ : 0 ≤ γ) (hs : 0 ≤ s) (N m : ℕ) :
   rw [← he]
   exact abs_sub_le_iff.mpr ⟨exp_sub_le hx, (exp_sub_le hy).trans_eq (abs_sub_comm _ _)⟩
 
-/-- Last part of ps/at.tex:47, for the no-success term alone. -/
+/-- Last part of Lemma lem:slots in ps/limits.tex, for the no-success term alone. -/
 theorem no_success_mean {γ : ℝ} (hγ : 0 ≤ γ) (hs : s ∈ Icc 0 1) (m : ℕ) (hm : 1 ≤ m) :
     (∫ t, |exp (-(clockCount m s t : ℝ)*γ/m) - exp (-s*γ)| ∂clocksLaw m) ≤ γ / √m := by
   have hi := (clockCount_fraction_integrable m s).const_mul γ

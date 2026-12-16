@@ -6,7 +6,7 @@ public import ProphetSecretary.Proofs.Fixed.CopyPay
 public import ProphetSecretary.Proofs.Fixed.CopyAdjustment
 import Mathlib.Tactic.Ring
 
-/-! The value of the copied policy, fix.tex:324–390. -/
+/-! The value of the copied policy, fix.tex. -/
 @[expose] public section
 noncomputable section
 open MeasureTheory Set Real Filter

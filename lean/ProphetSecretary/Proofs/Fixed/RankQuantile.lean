@@ -6,7 +6,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
-/-! The descending quantile of the logarithmic measure, fix.tex:1290–1309.
+/-! The descending quantile of the logarithmic measure, fix.tex.
 The strict tail is the left endpoint of the rank interval for an atom.
 The endpoint convention at rank zero is immaterial for integration. -/
 

@@ -85,7 +85,7 @@ lemma J_strict : StrictMonoOn J (Ioo (0:ℝ) 1) := by
       integral_sub (f_int hy) (f_int hx)] at hh
   exact sub_pos.mp (lt_of_lt_of_le (sub_pos.mpr h) hh)
 
-/-- Continuity and strict increase give the unique root, as in free-order.tex:102–111. -/
+/-- Continuity and strict increase give the unique root, as in free-order.tex. -/
 theorem root_of_signs (J_lowerEndpoint : J 0.74544032 < 1)
     (J_upperEndpoint : 1 < J 0.74544034) : root ∈ Ioo (0.74544032:ℝ) 0.74544034 ∧ J root = 1 ∧
     ∀ g ∈ Ioo (0:ℝ) 1, J g = 1 → g = root := by

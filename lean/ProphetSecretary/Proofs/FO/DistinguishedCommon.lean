@@ -11,7 +11,7 @@ open scoped Classical Topology
 
 namespace Sharp.FO.Big
 
-/-- Two-coordinate mass transfer from free-order.tex:1292–1304. The
+/-- Two-coordinate mass transfer from free-order.tex. The
 new pair l,r has the old sum but pushes one coordinate to an endpoint. -/
 lemma move_pair {f : ℝ → ℝ} {D l r u v : ℝ} (hf : ConvexOn ℝ (Icc 0 D) f)
     (hl : 0 ≤ l) (hr : r ≤ D) (hlu : l ≤ u) (hur : u ≤ r) (hs : u+v = l+r) :

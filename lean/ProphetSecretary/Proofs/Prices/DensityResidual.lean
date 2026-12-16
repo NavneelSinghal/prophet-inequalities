@@ -9,7 +9,7 @@ import Mathlib.Tactic.Ring
 
 /-! Use the movement estimate as the displacement of each label, capped
 at one. Summing the single-label inequalities gives the loss term in
-ran.tex:642–660. -/
+ran.tex. -/
 
 @[expose] public section
 noncomputable section

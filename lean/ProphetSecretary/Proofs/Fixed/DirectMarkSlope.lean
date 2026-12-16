@@ -17,7 +17,7 @@ open Loss
 variable {l a x y z s m : ℝ} {f w : Fn}
 
 
-/-! The inverse slope estimates in fix-num.tex 359–368.
+/-! The inverse slope estimates in fix-num.tex.
 Both slopes can be rounded down while retaining the sum of inverse
 slopes at most seven. We use 1/4 for U' and 1/3 for v'. -/
 

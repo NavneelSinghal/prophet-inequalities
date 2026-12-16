@@ -4,8 +4,8 @@ public import ProphetSecretary.Proofs.FO.Lower
 public import ProphetSecretary.Proofs.FO.Smoothing
 public import ProphetSecretary.Proofs.FO.Sharpness
 
-/-! Free-order theorem from the two clock estimates, free-order.tex:113,
-586–666 and 1762–1878. The estimates are hypotheses so that the reduction
+/-! Free-order theorem from the two clock estimates,
+free-order.tex. The estimates are hypotheses so that the reduction
 can be checked independently of their numerical certificates. -/
 @[expose] public section
 noncomputable section

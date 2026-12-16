@@ -18,7 +18,7 @@ open Loss Reduction Game
 
 variable {F : Reduction} {A S : Finset ℕ} {s t B : ℝ} {i : ℕ}
 
-/-- The first positive offer formula (ps/cap.tex:59). -/
+/-- The first positive offer formula (ps/cap.tex). -/
 def FirstOffer : Prop :=
   ∀ E : Normal, E.G.finiteUnit → ∀ S ⊆ E.G.active, ∀ s ∈ Ioc (0:ℝ) 1,
     0 ≤ E.d → (∀ᵐ y ∂E.G.ν, E.d ≤ y) →

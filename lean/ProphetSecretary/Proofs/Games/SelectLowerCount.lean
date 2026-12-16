@@ -15,7 +15,7 @@ open Game
 
 
 /- The unconditional count above a positive threshold in the continuation
-game of at.tex:932. Each original label is still pending with probability
+game of at.tex. Each original label is still pending with probability
 1-t. The stream intensity is scaled by the same factor. -/
 
 variable {G : Game} {B z t : ℝ}

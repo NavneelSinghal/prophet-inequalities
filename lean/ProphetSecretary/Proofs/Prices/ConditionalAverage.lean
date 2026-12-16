@@ -6,9 +6,9 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-! Independent thinning, ran.tex:883–894, and the negative covariance
+/-! Independent thinning, ran.tex, and the negative covariance
 of an increasing and a decreasing function of the pending set,
-ran.tex:928–938. At each step we condition on one Bernoulli indicator.
+ran.tex. At each step we condition on one Bernoulli indicator.
 The covariance estimate follows by multiplying the two differences
 of conditional means, which have opposite signs. -/
 

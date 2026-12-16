@@ -9,7 +9,7 @@ import all ProphetSecretary.Proofs.Prices.OrdinaryK
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! The cutoff of the original log measure, fix.tex:909–1004. If the
+/-! The cutoff of the original log measure, fix.tex. If the
 bound on the first-offer expression lay strictly below d up to b, the
 probability of accepting d would already exceed its calibrated value. -/
 @[expose] public section

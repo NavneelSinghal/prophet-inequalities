@@ -10,7 +10,7 @@ public import ProphetSecretary.Proofs.FO.RootData6
 public import ProphetSecretary.Proofs.FO.RootData7
 
 /-!
-Numerical witnesses for free-order/supplement/root.py. The independent
+Numerical witnesses for inputs/free-order/root.py. The independent
 pairs below give the sum at left endpoints and the sum at midpoints on
 successive batches of 256 cells. Each pair is checked by Lean's kernel.
 Batch.trap_sum supplies the correction for the two outer endpoints.

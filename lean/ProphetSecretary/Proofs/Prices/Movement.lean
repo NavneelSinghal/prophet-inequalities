@@ -7,7 +7,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
-/-! Movement of the crossing time, ran.tex:541–640. The comparisons are
+/-! Movement of the crossing time, ran.tex. The comparisons are
 made just inside the interval between cutoffs. The interval length then
 obeys the same estimate, even when either cutoff is an endpoint. -/
 
@@ -85,7 +85,7 @@ private theorem upper_gap (h : G.finiteUnit) (hν : G.ν = 0) (ha : 0 < a)
 end Movement
 open Movement
 
-/-- ps/ran.tex:541 · lemma ran:movement -/
+/-- ps/ran.tex · lemma ran:movement -/
 theorem movement_verified (G : Game) (h : G.finiteUnit) (hfin : G.active.Finite) (hν : G.ν = 0)
     (a : ℝ) (ha : 0 < a) (hl : ∀ j ∈ G.active, success G j < 1 ∧
       ∀ᵐ y ∂G.law j, y = 0 ∨ a ≤ y)

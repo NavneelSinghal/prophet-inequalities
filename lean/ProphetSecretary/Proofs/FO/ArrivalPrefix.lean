@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.FO.DistinguishedReciprocal
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
-/-! The prefix bound in free-order.tex lines 1022–1035. Differentiate
+/-! The prefix bound in free-order.tex. Differentiate
 x C(1/x) away from zero and use the winner probability bound at zero. -/
 
 @[expose] public section

@@ -5,7 +5,7 @@ public import ProphetSecretary.Proofs.Fixed.Regular
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! Conditional means and the variance inequality in fix.tex:641–655.
+/-! Conditional means and the variance inequality in fix.tex.
 We compute the projection onto the centered indicators under the finite
 product law directly. Subtracting d instead of the mean has no effect
 on the projection, so the resulting bound uses the second moment at d. -/
@@ -123,7 +123,7 @@ theorem variance_bound (d : ℝ) {D : ℕ → ℝ} (hp : ∀ i ∈ S, p i ∈ Ic
   rw [proj_expect p _ hx, proj_expect p _ hy, two_mul, add_sub_cancel_right] at hh
   exact hh
 
-/-- After bounding both slopes by Lavg, fix.tex:641–655. -/
+/-- After bounding both slopes by Lavg, fix.tex. -/
 theorem of_triangle_bound (F : Reduction) (h : F.base) (hp : F.standard)
     (H : ℝ) (he : ∀ i ∈ F.labels, F.e i ∈ Icc 0 H)
     (ht : F.E.q / (2*F.Lavg H) * expect F.z (finite h).toFinset

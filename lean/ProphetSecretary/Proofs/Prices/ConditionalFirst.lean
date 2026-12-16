@@ -8,7 +8,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-! The inverse probability of no success and the first-offer comparison
-at the ordinary lower endpoint, ran.tex:869–875. -/
+at the ordinary lower endpoint, ran.tex. -/
 
 @[expose] public section
 noncomputable section

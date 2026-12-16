@@ -16,7 +16,7 @@ namespace Sharp.PS.Flow
 
 /-- Integrate the bound for the expected charge over the remaining time.
 The change of variables u = 1 - s puts the square root in the form of
-the odds integral in ps/at.tex:173. -/
+the odds integral in ps/limits.tex. -/
 theorem integrate_charge {f : ℝ → ℝ} {m N : ℕ} {B γ : ℝ}
     (hf : ContinuousOn f (Icc 0 1)) (hB : 0 ≤ B) (hγ : 0 ≤ γ) (hm : 1 ≤ m) (hN : N ≤ m)
     (hd : ∀ s ∈ Ioo (0:ℝ) 1, ∃ d, HasDerivWithinAt f d (Ici s) s ∧

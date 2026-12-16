@@ -18,7 +18,7 @@ open Loss Reduction Game
 
 variable {F : Reduction} {A S : Finset ℕ} {s t B : ℝ} {i : ℕ}
 
-/-! The gain integral in fix.tex:395–445. Condition first on the sure
+/-! The gain integral in fix.tex. Condition first on the sure
 offer's clock, then on the subset of ordinary labels still pending.
 For each such subset the earlier offers only contribute their failure
 probabilities. The first positive offer formula bounds the advantage

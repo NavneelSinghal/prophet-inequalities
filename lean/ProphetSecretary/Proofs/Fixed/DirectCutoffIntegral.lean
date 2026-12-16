@@ -19,7 +19,7 @@ variable {l a A x y z s m p q ρ : ℝ} {f g : Fn}
 
 
 /-! Each moving endpoint costs the inverse slope of its threshold.
-The pending weight cancels the 1/s bound of fix-num.tex 380–409. -/
+The pending weight cancels the 1/s bound of fix-num.tex. -/
 
 def weight (ρ s : ℝ) := exp (-ρ*(1-s))
 def before (ρ s : ℝ) := weight ρ s * s

@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.Prices.ConditionalBridge
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! The two clocks in ran.tex:857–867. The only possible equality at
+/-! The two clocks in ran.tex. The only possible equality at
 the cutoff for a strictly stretched clock is at u = 1. This endpoint
 has zero measure and can be dropped from both integrals. -/
 

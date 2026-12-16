@@ -11,7 +11,7 @@ import Mathlib.Tactic.Ring
 open Real Set
 namespace Sharp.FO.Large
 
-/-! free-order.tex:2256–2285. We test the two partial-cell corrections
+/-! free-order.tex. We test the two partial-cell corrections
 separately. The right-hand side of each comparison uses the proposed
 integer suffix bounds, and the denominator of its ratio is positive. -/
 

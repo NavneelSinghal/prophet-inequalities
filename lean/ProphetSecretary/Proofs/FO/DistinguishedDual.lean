@@ -86,7 +86,7 @@ lemma per_label (hX : Regular X) (ha : Speeds a) (hc : compactY p)
   linarith only [eq,part_bound p hX ha i hb]
 
 /-- The dual estimate before bounding the tangent intercepts uniformly,
-free-order.tex:1120–1184. -/
+free-order.tex. -/
 theorem dual_big (hX : Regular X) (ha : Speeds a) (hc : compactY p) (β : Fin n → ℝ)
     (hb : ∀ i, β i ∈ Icc 0 p.B) :
     (∑ i, (1+β i)*a i*(load X p.a a i-1)) ≤

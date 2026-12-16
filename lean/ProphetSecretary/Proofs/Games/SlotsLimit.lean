@@ -27,7 +27,7 @@ theorem error_tendsto (K γ : ℝ) : Tendsto (error K γ) atTop (𝓝 0) := by
   unfold error
   simpa using (ha.add hb).const_mul K
 
-/-- Two comparisons used at the end of the proof of ps/at.tex:47. The first
+/-- Two comparisons used at the end of the proof of Lemma lem:slots in ps/limits.tex. The first
 concerns observable failures. The second concerns rates of streams alone. -/
 def online_bound (F : Game) (ν : Law) (K : ℝ) :=
   ∀ (m N : ℕ), 1 ≤ m → N ≤ m →
@@ -66,7 +66,7 @@ theorem slotError_le (hs : s ∈ Icc 0 1) (hK : 0 ≤ K) (ho : online_bound F ν
     exact add_le_add le_rfl ((mul_le_mul_of_nonneg_left (clockCount_fraction m hm hs)
       (mul_nonneg (add_nonneg hK zero_le_one) hγ)).trans_eq (by rw [mul_one_div]))
 
-/-- Mean convergence over the unconditional pending set in ps/at.tex:180–199.
+/-- Mean convergence over the unconditional pending set in ps/limits.tex.
 No conditioning on a stopping event is used. -/
 theorem slotError_tendsto (hs : s ∈ Icc 0 1) (hK : 0 ≤ K) (ho : online_bound F ν K)
     (hr : stream_bound F ν s K) : Tendsto (F.slotError ν s) atTop (𝓝 0) := by

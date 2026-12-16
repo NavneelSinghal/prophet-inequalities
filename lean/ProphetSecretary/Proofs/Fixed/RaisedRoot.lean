@@ -5,7 +5,7 @@ public import ProphetSecretary.Proofs.Fixed.LossAffine
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! Continuity of the reference mark in fix.tex 1088–1099. Work in
+/-! Continuity of the reference mark in fix.tex. Work in
 the pending duration r. The cost is strictly decreasing in r, so signs
 at fixed durations on either side of the root persist for nearby cutoffs.
 At the boundary r = a, the constraint r ≥ a gives the lower estimate. -/

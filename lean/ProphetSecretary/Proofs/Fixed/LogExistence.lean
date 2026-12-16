@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.FixedOffer
 public import Mathlib.MeasureTheory.Measure.Stieltjes
 
-/-! The ordinary log measures in fix.tex, lines 69–82. We use the
+/-! The ordinary log measures in fix.tex. We use the
 Stieltjes measure of log F, extended constantly to the left of zero.
 Right continuity assigns each jump to its original amount, so the
 open upper tails have the prescribed values even at atoms. -/

@@ -3,9 +3,9 @@ module
 public import ProphetSecretary.Proofs.Games.SlotsSuperpose
 import Mathlib.Tactic.Ring
 
-/-! Independent thinning in the time dilation argument, ps/at.tex lines
-581–586. For a fixed batch size, pair each point with its own uniform
-draw. Avoiding A means all pairs miss A × [0,p] almost surely. -/
+/-! Independent thinning in the time dilation argument, ps/at.tex.
+For a fixed batch size, pair each point with its own uniform draw.
+Avoiding A means all pairs miss A × [0,p] almost surely. -/
 
 @[expose] public section
 noncomputable section

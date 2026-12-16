@@ -144,7 +144,7 @@ theorem bounds (hf : ∀ x k, 0 ≤ f x k)
       _ ≤ log ((61/x)^(levels x)) := log_le_log (by positivity) (by linarith)
       _ ≤ _ := by rw [log_pow]; exact levels_bound hx h1
 
-/-- ps/at.tex:329–389. The waiting inequality and boundedness are needed
+/-- ps/at.tex. The waiting inequality and boundedness are needed
 only for the tail of the sequence where the secretary value is at most one. -/
 theorem counts (n : ℕ → ℕ) (X : (k : ℕ) → Family (n k))
     (hX : ∀ k, Valid (X k) ∧ prophet (X k) = 1)

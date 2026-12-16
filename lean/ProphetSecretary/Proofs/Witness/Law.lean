@@ -11,7 +11,7 @@ open scoped Classical ENNReal BigOperators
 
 namespace Sharp.PS.Witness
 
-/- Appendix E (finite.tex). Measure all prizes in units of 10⁻¹⁸.
+/- Appendix A (finite.tex). Measure all prizes in units of 10⁻¹⁸.
 The common change of units cancels in the ratio. Index j starts at zero,
 so its midpoint is (2j+1)/2000. -/
 def m : ℕ := 1000

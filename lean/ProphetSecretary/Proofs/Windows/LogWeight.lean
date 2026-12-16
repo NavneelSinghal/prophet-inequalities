@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.Proofs.Windows.Slices
 
-/-! The logarithmic weight in win.tex:610–612, with absolute integrability
+/-! The logarithmic weight in win.tex, with absolute integrability
 of the triangular integral verified before changing the order. -/
 
 @[expose] public section

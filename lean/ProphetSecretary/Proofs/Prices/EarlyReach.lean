@@ -8,7 +8,7 @@ import all ProphetSecretary.Proofs.Games.TrialFee
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! ran.tex:1069–1085, 1119–1121. Refreshing the distinguished
+/-! ran.tex. Refreshing the distinguished
 clock leaves all previous decisions unchanged. Thus the complement
 of an early selection is exactly the event of reaching this clock. -/
 @[expose] public section

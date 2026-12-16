@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.Games.MomentVarianceData
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! Regularity of the trial contributions in cap.tex, lines 497–548.
+/-! Regularity of the trial contributions in cap.tex.
 At finite resolution the continuous weight min(1,n(x−v)₊) approximates
 acceptance from below. Both this reward and the jump vanish for a zero mark
 at a nonnegative price, so rounding and removal agree for stream marks. -/

@@ -15,7 +15,7 @@ open scoped ENNReal Classical
 namespace Sharp.Fixed.Loss
 
 
-/-! Section fix.tex:706–722 and 791–819. We use increasing percentiles
+/-! The rank comparison in fix.tex. We use increasing percentiles
 u = 1 - ρ/k. This includes all the ranks in the interval of an atom. -/
 
 open Sharp.Windows.Percentile

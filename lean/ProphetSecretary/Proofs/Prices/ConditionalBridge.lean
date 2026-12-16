@@ -5,7 +5,7 @@ public import ProphetSecretary.Proofs.Prices.ConditionalClock
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! Stretching time, ran.tex:857–881. At relative time u the stream has
+/-! Stretching time, ran.tex. At relative time u the stream has
 mass proportional to ξu. Stretching the clock changes just the running
 reward, from ξu to ρu. Thus the generating function does not change. -/
 

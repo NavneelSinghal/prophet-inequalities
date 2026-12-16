@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.FO.ArrivalSelection
 public import ProphetSecretary.Proofs.Finite.Bellman
 public import Mathlib.Data.Fin.Tuple.Sort
 
-/-! The free-order arrival rule, free-order.tex lines 378–406.
+/-! The free-order arrival rule, free-order.tex.
 For fixed arrival times, sort the labels by time and use an ordinary deterministic
 rule. A time of −1 means the label is always rejected. Moving these labels to
 the beginning does not change any decision. We count a contribution only from

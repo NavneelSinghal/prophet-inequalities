@@ -3,7 +3,7 @@ module
 import all ProphetSecretary.Proofs.Games.TrialCutoffTotal
 public import ProphetSecretary.Proofs.Fixed.CopyAdjustmentTail
 
-/-! The finite replacement in fix.tex 69–103 preserves the law of the
+/-! The finite replacement in fix.tex preserves the law of the
 ordinary maximum. Consequently its log measure has the original tail
 −log F and the same excess integral, including when there are atoms. -/
 @[expose] public section

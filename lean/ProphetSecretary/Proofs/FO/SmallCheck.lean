@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.FO.SmallCheckBlock3
 public import ProphetSecretary.Proofs.FO.SmallCheckLoss
 public import ProphetSecretary.Proofs.FO.SmallColumn
 
-/-! Final prefix-loss certificates of free-order.tex:2003–2024.
+/-! Final prefix-loss certificates of free-order.tex.
 Each packed column either has the trivial upper bound one or supplies
 a row strictly exceeding the bin's upper threshold. -/
 @[expose] public section

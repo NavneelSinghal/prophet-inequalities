@@ -15,7 +15,7 @@ namespace Sharp.FO.Extreme
 open Quad
 variable {g u v : ℝ} {n : ℕ}
 
-/- free-order.tex:1762–1799. Use u = exp(-r), as in Quad.J_eq.
+/- free-order.tex. Use u = exp(-r), as in Quad.J_eq.
 Then density g u is P⋆(r), B g u is x(r), and time g u is Φ(x(r)). -/
 
 def B (g u : ℝ) := ∫ s in (0:ℝ)..u, (density g s)^2

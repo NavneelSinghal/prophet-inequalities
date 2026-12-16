@@ -1,6 +1,6 @@
 """Emit Lean certificates from candidate local polynomial barriers."""
 from pathlib import Path
-from companion.iid_barrier import S
+from iid_certificates.iid_barrier import S
 
 prefix="ProphetSecretary.Proofs.IID"
 ns="Sharp.IID.Upper.Barrier"

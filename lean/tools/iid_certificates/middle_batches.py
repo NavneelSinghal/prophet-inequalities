@@ -1,7 +1,7 @@
 """Encode the two rank intervals and the cover of the middle-rate range."""
 import json
 from pathlib import Path
-from companion.middle_check import S, Q, anchor, eta, anchors, vector
+from iid_certificates.middle_check import S, Q, anchor, eta, anchors, vector
 
 work=Path('.lake/window-work')
 root=Path('ProphetSecretary/Proofs/IID/MiddleChecks')

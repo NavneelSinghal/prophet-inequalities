@@ -6,7 +6,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
-/-! Marginal value of a label, ran.tex:585–606.
+/-! Marginal value of a label, ran.tex.
 Use the chord θ v of min(a,v) at the terminal price throughout
 the shorter horizons and smaller pending sets. The first-arrival
 equation accounts for the simulated label's gain once. At the other

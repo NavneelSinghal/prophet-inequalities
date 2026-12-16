@@ -18,7 +18,7 @@ open Loss Reduction Game
 
 variable {F : Reduction} {A S : Finset ℕ} {s t B : ℝ} {i : ℕ}
 
-/-! fix.tex:395–416. On a given pending set, the remaining clocks
+/-! fix.tex. On a given pending set, the remaining clocks
 are independent rescaled uniforms. The clocks and marks of the
 other labels enter only through the probabilities of failing the
 earlier price tests. -/

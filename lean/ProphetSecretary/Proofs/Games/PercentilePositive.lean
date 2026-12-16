@@ -10,7 +10,7 @@ public import ProphetSecretary.Proofs.Games.TrialContactLaw
 public import ProphetSecretary.Proofs.Games.CalPrior
 
 /-! Positivity of the gain integrated against the erased mass,
-lift.tex lines 278–290. The expected sum of the pending offers is
+lift.tex. The expected sum of the pending offers is
 proportional to the remaining time, so a positive trial mark has
 positive expected gain for a nonempty interval of times. -/
 

@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.Proofs.Windows.Covariance
 
-/-! Upper and lower area comparisons of win.tex:352–374. -/
+/-! Upper and lower area comparisons of win.tex. -/
 
 @[expose] public section
 noncomputable section

@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.Fixed.GainVariance
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! The finite product coupling of fix.tex:512–521. The two probabilities
+/-! The finite product coupling of fix.tex. The two probabilities
 for each coordinate specify its conditional law when the indicator
 at the cutoff is absent or present. Averaging over that indicator
 recovers its marginal, even for an arbitrary test function. -/

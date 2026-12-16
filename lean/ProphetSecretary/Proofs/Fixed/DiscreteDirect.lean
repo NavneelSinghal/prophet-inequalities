@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.Fixed.DirectStatement
 public import ProphetSecretary.Proofs.Trials
 import Mathlib.Tactic.Linarith
 
-/-! The finite direct case of fix.tex:1391–1418. The direct integral
+/-! The finite direct case of fix.tex. The direct integral
 certificate is an explicit hypothesis. Its margin is uniform over the
 finite reductions, since the total log mass is at most 0.65. -/
 

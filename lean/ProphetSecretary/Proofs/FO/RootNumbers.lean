@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.FreeOrder
 
 /-!
-Integer arithmetic in free-order/supplement/root.py, lines 12–58. All nodes
+Integer arithmetic in inputs/free-order/root.py. All nodes
 are multiples of 1 / S. Each side is summed over cells, so an interior
 trapezoid node contributes twice.
 -/

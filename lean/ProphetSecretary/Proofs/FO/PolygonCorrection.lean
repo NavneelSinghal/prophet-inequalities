@@ -9,7 +9,7 @@ open scoped Classical Topology
 
 namespace Sharp.FO.Polygon
 
-/-- free-order.tex:1674–1710. At fixed fraction c, the height is a
+/-- free-order.tex. At fixed fraction c, the height is a
 length-weighted average. Convexity at this height gives the interpolation
 error c(1-z) times the signed correction, where z weights the full block. -/
 lemma correct_interpolation {w b c t u v L R : ℝ} (hw : 0 < w) (hb : 0 < b)

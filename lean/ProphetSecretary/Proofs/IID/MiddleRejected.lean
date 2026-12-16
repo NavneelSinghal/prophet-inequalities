@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.IID.MiddlePath
 import all ProphetSecretary.Proofs.IID.MiddleResidual
 
 /-! Agreement of the auxiliary rejection probability with the actual one,
-iid/lower-bound.tex:217–232. Multiplying their difference by the integrating
+ps/lower-bound.tex. Multiplying their difference by the integrating
 factor evaluated at S(v) gives a function with derivative zero. -/
 
 @[expose] public section

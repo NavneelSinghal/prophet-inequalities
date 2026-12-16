@@ -5,7 +5,7 @@ public import ProphetSecretary.Proofs.Fixed.RawChord
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
-/-! The second bound in fix:Bcap, fix.tex 953–958. Omitting label i
+/-! The second bound in fix:Bcap, fix.tex. Omitting label i
 removes its factor 1/(1-pᵢ) at z=1. The factor 1-pᵢ cancels the
 denominator in the odds and leaves the unconditional excess. -/
 @[expose] public section

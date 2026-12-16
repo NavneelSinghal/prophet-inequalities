@@ -7,7 +7,7 @@ public import ProphetSecretary.Proofs.Prices.DensityValue
 public import ProphetSecretary.Proofs.Prices.Crossings
 
 /-! The density bound for arbitrary measurable lower times,
-ran.tex:642–730. The approximation preserves the law of the maximum,
+ran.tex. The approximation preserves the law of the maximum,
 so its logarithmic tail determines the very same loss bound for every n. -/
 
 @[expose] public section
@@ -48,7 +48,7 @@ theorem finite_density {E : Normal} (h : E.valid) (hb : E.d < top E)
 
 end Density
 
-/-- ps/ran.tex:642 · lemma ran:combined -/
+/-- ps/ran.tex · lemma ran:combined -/
 theorem ordinary_density_verified (E : Normal) (h : E.valid) (hb : E.d < top E)
     (s : ℝ → ℝ) (hs : (data E).lowerTime s) :
     ∀ᵐ x ∂volume.restrict (Ioo E.d (top E)), (data E).density s x ≤ deriv (E.G.R 1) x := by

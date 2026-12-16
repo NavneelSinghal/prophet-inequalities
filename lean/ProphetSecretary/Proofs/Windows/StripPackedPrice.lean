@@ -6,7 +6,7 @@ public import ProphetSecretary.Proofs.Windows.StripRow
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! The probability correction in tools/window_price_pack.py.
+/-! The probability correction for the packed price test.
 
 For an actual row, check cellOK once at each of the 4000 indices. It
 compares a cached lower slope with the signed charge ordinates directly,

@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.Proofs.FO.LargeScale
 
-/-! Integer implementation of free-order/supplement/large.py:50–69.
+/-! Integer implementation of inputs/free-order/large.py.
 Each round processes one odd and the following even term. We keep
 positive and negative sums separately so subtraction in ℕ occurs
 only at the end. The lower sum adds each even term one round later,

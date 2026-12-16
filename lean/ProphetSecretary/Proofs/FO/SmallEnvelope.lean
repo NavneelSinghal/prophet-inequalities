@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.FO.SmallEnvelopeTrap
 public import ProphetSecretary.Proofs.FO.SmallEnvelopeTests
 
-/-! The finite envelope assertion in free-order.tex:1990–2042.
+/-! The finite envelope assertion in free-order.tex.
 The only input still required here is the validity of the column bounds,
 which follows separately from the row and prefix-loss calculations. -/
 @[expose] public section

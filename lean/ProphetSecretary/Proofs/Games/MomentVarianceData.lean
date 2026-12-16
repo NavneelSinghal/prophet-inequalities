@@ -13,7 +13,7 @@ namespace Sharp.PS.Moment
 open Game
 variable {G : Game} {E : Normal} {B h u v : ℝ} {μ : Law}
 
-/-! cap.tex:462–558. Trial contributions to the second moment
+/-! cap.tex. Trial contributions to the second moment
 of the shortfall below h. The label variance uses two independent
 draws, retaining only the positive part of their difference. -/
 

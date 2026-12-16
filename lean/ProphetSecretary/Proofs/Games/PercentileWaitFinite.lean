@@ -7,7 +7,7 @@ public import ProphetSecretary.Proofs.Games.FlowDeriv
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Choose
 
-/-! The waiting inequality of lift.tex:336. For finite pending sets,
+/-! The waiting inequality of lift.tex. For finite pending sets,
 the derivative of the weights in the average accounts for label arrivals.
 After removing those terms the continuation earns at least one per unit
 time, which makes the normalized expected shortfall decrease. -/

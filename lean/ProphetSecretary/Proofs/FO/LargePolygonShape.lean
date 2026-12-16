@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.FO.LargeNode
 public import ProphetSecretary.Proofs.FO.DistinguishedPolygon
 
 /-!
-Appendix A.4 of free-order.tex and large.py, lines 66–118. The integer
+Appendix A.4 of free-order.tex and large.py. The integer
 certificate gives an upper square-root endpoint w. Using that endpoint in
 the shape itself only increases the squared mass allowed by Shape.cap.
 All coordinates and values use units of 1/scale.

@@ -1,9 +1,25 @@
-\section{Finitely many offers}\label{sec:finiten}
+\section{The ratio at a fixed number of IID draws}\label{sec:finiten}
 We now know that the worst Poisson ratios can be approached
 at bounded rates. This gives us a way of approximating $C$
 using only finite problems. Indeed, the error in replacing a
 Poisson process by $n$ draws depended on the rate, but was
 uniform in the rewards.
+
+At a fixed horizon we cap the rewards and account separately for
+their mean excess. Moving the capped rewards to decision thresholds
+and endpoints proves algebraicity for $c_n$. Using equally likely
+rewards instead gives rational approximations to $C$.
+\begin{theorem}\label{thm:finite}
+For one constant and $n\ge1$ IID draws, the following statements hold.
+\begin{enumerate}
+\item[(a)] $c_1=c_2=3/4$.
+\item[(b)] For each $n$, $c_n$ is a real algebraic number (a root of a nonzero polynomial with rational coefficients).
+\item[(c)] $0\le c_n-C\le1.41/(n+1)$ for every $n\ge2$.
+\item[(d)] For $N\ge2$, consider the $N^2+1$ linear programs with rational coefficients in Appendix~\ref{sec:lp}. Each maximizes an upper bound on the prophet's expected reward subject to the online value being at most one. The programs model $N$ independent draws from a list of $N^2$ equally likely capped rewards and allow a separate mean excess above the cap. Rare jackpots realize the bound in the limit. Let $R_N$ be the reciprocal of the largest of these optima. Then $R_N$ is rational and $0\le R_N-C\le1.41/(N+1)+1/N$.
+\end{enumerate}
+\end{theorem}
+In fact $c_3<3/4$ (Proposition~\ref{prop:three}), so the first
+strict drop occurs at three draws.
 
 \subsection{The horizon error}
 The comparison by cells in \eqref{eq:reverse} loses a factor
@@ -28,11 +44,11 @@ $f(z)^2\ge2f(z)-1\ge1-z$. The loss from the two factors
 of $f$ together is therefore at most $0.410/(n+1)$ on the
 range of rates we need. By \eqref{eq:reverse},
 \[
- \frac{\VP}{\PP}\ge\Big(1-\frac1{n+1}\Big)\Big(1-\frac{0.410}{n+1}\Big)c_n\ge\Big(1-\frac{1.41}{n+1}\Big)c_n .
+ \frac{\Upois}{\Ppois}\ge\Big(1-\frac1{n+1}\Big)\Big(1-\frac{0.410}{n+1}\Big)c_n\ge\Big(1-\frac{1.41}{n+1}\Big)c_n .
 \]
 This is a uniform error bound for the finite approximation over
 the rates needed to approach the infimum. Taking the infimum
-on the left gives $C=\CP$, so by definition of $C$ we have
+on the left gives $C=\Cpois$, so by definition of $C$ we have
 $0\le c_n-C\le1.41c_n/(n+1)\le1.41/(n+1)$.
 \end{proof}
 
@@ -44,10 +60,10 @@ draws may have arbitrarily long tails. We seek the largest
 possible prophet value, in the sense of a supremum, under
 this normalization. It is $1/c_n$.
 
-The observer, however, will take any amount above one.
-Indeed, by ignoring some offers the observer can play any
+The player, however, will take any amount above one.
+Indeed, by ignoring some offers the player can play any
 smaller game, so that $0\le U_j,V_j\le1$ for $0\le j\le n$.
-Thus the entire effect of the upper tail on the observer is
+Thus the entire effect of the upper tail on the player is
 captured by its mean excess $a=\E(X-1)_+$. With $Y=\min(X,1)$,
 \[
  \max(X,z)=\max(Y,z)+(X-1)_+\qquad(0\le z\le1).
@@ -56,7 +72,7 @@ captured by its mean excess $a=\E(X-1)_+$. With $Y=\min(X,1)$,
 The prophet can distinguish two laws with the same $Y$ and
 $a$, since when several draws exceed one only the largest
 excess counts. If we credit the prophet with \emph{all}
-these excesses, we obtain the upper bound $P_n(Y,d)+na$.
+these excesses, we obtain the upper bound $P_{n+1}(Y,d)+na$.
 
 We allow the capped law and $a$ to vary independently. This
 relaxation is exact in the limit because the excess can be
@@ -77,7 +93,7 @@ the two states.
 \paragraph{The linear programs.}
 Take $Y$ uniform on a list
 $0\le y_1\le\cdots\le y_K\le1$, allowing repetitions. Take
-$d,a\in[0,1]$. To impose the constraint on the observer, a
+$d,a\in[0,1]$. To impose the constraint on the player, a
 table of \emph{upper bounds} on continuation values suffices.
 Indeed, with the update
 \[
@@ -95,13 +111,13 @@ Since $\mathcal M$ and the maximum are nondecreasing, induction shows that each 
 
 Each occurrence of $\max(y_i,z)$ or $\max(d,V_j)$ can now be replaced by a variable with two linear lower bounds, one for each argument. The variable enters the right-hand side with a nonnegative coefficient, so decreasing it to the actual maximum preserves the inequalities. This gives an equivalent system of linear constraints.
 
-The prophet's objective $P_n(Y,d)+na$ is also linear once we
+The prophet's objective $P_{n+1}(Y,d)+na$ is also linear once we
 specify where $d$ falls in the ordered list. For each
 $k_d\in\{0,\ldots,K\}$ impose $y_{k_d}\le d\le y_{{k_d}+1}$,
 omitting the left inequality if $k_d=0$ and the right one if
 $k_d=K$. To see the coefficients, sample $n$ independent uniform
 indices from $\{1,\ldots,K\}$ and let $\iota$ be their maximum.
-Then $\Pr(\iota\le i)=(i/K)^n$. On these draws the prophet takes
+Then $\PP(\iota\le i)=(i/K)^n$. On these draws the prophet takes
 $d$ if $\iota\le k_d$ and $y_\iota$ otherwise. Either choice at
 a tie pays the same. At each level the tail of the maximum is
 the sum of the probabilities of the indices for which this
@@ -155,21 +171,21 @@ feasible solution for $k_d=K$, so $\Omega_{n,K}\ge1$.
 For all $n,K\ge1$, $\Omega_{n,K}\le c_n^{-1}\le \Omega_{n,K}+n/K$. Moreover, $c_n$ is a real algebraic number.
 \end{proposition}
 \begin{proof}
-\step{Every feasible objective is bounded by $1/c_n$.} The argument works for any law of $Y$ on $[0,1]$. Fix $d,a\in[0,1]$ for which the equality recursion with $\mathcal M(z)=a+\E\max(Y,z)$ gives $U_n\le1$. For $a>0$, replace each draw independently by a jackpot of size $J=a/\eta$ with probability $\eta$. The resulting reward $X_\eta$ satisfies, for every $z\ge0$,
+\step{Every feasible objective is bounded by $1/c_n$.} The argument works for any law of $Y$ on $[0,1]$. Fix $d,a\in[0,1]$ for which the equality recursion with $\mathcal M(z)=a+\E\max(Y,z)$ gives $U_n\le1$. For $a>0$, replace each draw independently by a jackpot of size $H=a/\eta$ with probability $\eta$. The resulting reward $X_\eta$ satisfies, for every $z\ge0$,
 \[
  \mathcal M_{X_\eta}(z)=(1-\eta)\E\max(Y,z)+\eta\max(a/\eta,z)
  \le \E\max(Y,z)+a,
 \]
-since $\E\max(Y,z)\ge z$. Monotonicity in \eqref{eq:finitebellman} gives $U_n(X_\eta,d)\le U_n\le1$. For $\eta<a$, any jackpot beats both $d$ and every possible draw of $Y$. Below $J$ the tail probability of the new maximum is the probability $1-(1-\eta)^n$ of a jackpot plus $(1-\eta)^n$ times the old tail probability. At or above $J$ both tails vanish. Integration gives
+since $\E\max(Y,z)\ge z$. Monotonicity in \eqref{eq:finitebellman} gives $U_n(X_\eta,d)\le U_n\le1$. For $\eta<a$, any jackpot beats both $d$ and every possible draw of $Y$. Below $H$ the tail probability of the new maximum is the probability $1-(1-\eta)^n$ of a jackpot plus $(1-\eta)^n$ times the old tail probability. At or above $H$ both tails vanish. Integration gives
 \[
- P_n(X_\eta,d)=(1-\eta)^nP_n(Y,d)+a\sum_{j=0}^{n-1}(1-\eta)^j
- \longrightarrow P_n(Y,d)+na .
+ P_{n+1}(X_\eta,d)=(1-\eta)^nP_{n+1}(Y,d)+a\sum_{j=0}^{n-1}(1-\eta)^j
+ \longrightarrow P_{n+1}(Y,d)+na .
 \]
-Taking the limit in $c_n P_n(X_\eta,d)\le1$ yields $c_n(P_n(Y,d)+na)\le1$. When $a=0$ the same inequality holds directly for $Y$, including when $P_n(Y,d)=0$. Applying it to each feasible list proves $\Omega_{n,K}\le c_n^{-1}$.
+Taking the limit in $c_n P_{n+1}(X_\eta,d)\le1$ yields $c_n(P_{n+1}(Y,d)+na)\le1$. When $a=0$ the same inequality holds directly for $Y$, including when $P_{n+1}(Y,d)=0$. Applying it to each feasible list proves $\Omega_{n,K}\le c_n^{-1}$.
 
 \step{The cost of using equal masses.}
 Now start from an arbitrary instance and write $m=U_n$.
-We can suppose $m>0$, since otherwise $P_n=0$ by the
+We can suppose $m>0$, since otherwise $P_{n+1}=0$ by the
 first-offer bound. The list must avoid two kinds of error.
 An overestimate of the reward may invalidate the table of
 continuation values, whereas an underestimate costs the
@@ -195,24 +211,24 @@ zero for the first reward. Thus $Y'$ is uniform on the list
 \]
 For $0<z<m$ outside the finite list of rewards, the indices
 with $y_i>z$ are exactly those with
-$(i-1)/K>\Pr(X\le z)$. Counting these grid points gives
+$(i-1)/K>\PP(X\le z)$. Counting these grid points gives
 \[
- 0\le \Pr(X>z)-\Pr(Y'>z)\le 1/K.
+ 0\le \PP(X>z)-\PP(Y'>z)\le 1/K.
 \]
 Above the cap $Y'$ has zero tail. Thus for $0\le u\le m$,
 \[
  b+\E\max(Y',u)
- =\int_m^\infty\Pr(X>z)\,\mathrm{d}z+u+\int_u^m\Pr(Y'>z)\,\mathrm{d}z
+ =\int_m^\infty\PP(X>z)\,\mathrm{d}z+u+\int_u^m\PP(Y'>z)\,\mathrm{d}z
  \le\mathcal M_X(u).
 \]
 Dividing the list, $d$, $b$ and every continuation value by $m$ therefore gives a feasible solution with $a=b/m$ and $k_d=\#\{i:y_i\le d\}$.
 
-For $z\ge d$ the prophet beats $z$ with probability $1-(1-u)^n$ at $u=\Pr(X>z)$. This function vanishes at zero and is $n$-Lipschitz on $[0,1]$. Replacing $X$ by $Y'$ thus costs at most $n/K$ in tail probability on $[d,m)$ and at most $n\Pr(X>z)$ at $z\ge m$. Below $d$ the tails agree. Integration gives
+For $z\ge d$ the prophet beats $z$ with probability $1-(1-u)^n$ at $u=\PP(X>z)$. This function vanishes at zero and is $n$-Lipschitz on $[0,1]$. Replacing $X$ by $Y'$ thus costs at most $n/K$ in tail probability on $[d,m)$ and at most $n\PP(X>z)$ at $z\ge m$. Below $d$ the tails agree. Integration gives
 \[
- P_n(X,d)\le P_n(Y',d)+nb+\frac{nm}{K}
+ P_{n+1}(X,d)\le P_{n+1}(Y',d)+nb+\frac{nm}{K}
  \le m\left(\Omega_{n,K}+\frac nK\right),
 \]
-where the second inequality uses the objective of the scaled solution. Taking the supremum of $P_n(X,d)/U_n$ gives $c_n^{-1}\le\Omega_{n,K}+n/K$.
+where the second inequality uses the objective of the scaled solution. Taking the supremum of $P_{n+1}(X,d)/U_n$ gives $c_n^{-1}\le\Omega_{n,K}+n/K$.
 
 \step{An exact finite-dimensional problem.}
 Letting $K$ grow does not by itself give an algebraic
@@ -221,7 +237,7 @@ of $K$. Consider a draw between two consecutive decision
 thresholds. In any given state the same decision
 applies to all draws in this interval. Thus we can spread
 the mass between the two endpoints without hurting the
-observer's bound, provided we preserve its mean. For the
+player's bound, provided we preserve its mean. For the
 prophet such a spread can only help.
 
 Fix a feasible list and its table of upper bounds. Use as
@@ -249,7 +265,7 @@ We now need only $2n+1$ locations in $[0,1]$, their nonnegative
 masses summing to one, and $d,a\in[0,1]$. Allowing repeated
 locations and zero masses, take the supremum of
 \[
- P_n(Y,d)+na\quad\text{subject to}\quad
+ P_{n+1}(Y,d)+na\quad\text{subject to}\quad
  U_n\le1\quad\text{in the equality recursion with }
  \mathcal M(z)=a+\E\max(Y,z).
 \]
@@ -259,7 +275,7 @@ least $1/c_n$, and the jackpot argument gives the reverse
 inequality.
 
 The parameters range over a compact set and $U_n$ depends
-continuously on them. So does $P_n(Y,d)$, since for each tuple
+continuously on them. So does $P_{n+1}(Y,d)$, since for each tuple
 of draws we multiply the maximum of their rewards and $d$ by
 the product of their masses. Thus $1/c_n$ is attained in the
 enlarged space. The jackpot construction gives a limiting
@@ -278,7 +294,7 @@ Include the objective $t=1/c_n$ among the coordinates of the
 maximizer just obtained. Fix each comparison made in evaluating
 a maximum, recording ties as equalities. The conditions on the
 masses and rewards, the recursion, $U_n\le1$ and the identity
-$t=P_n(Y,d)+na$ are now polynomial sign conditions over
+$t=P_{n+1}(Y,d)+na$ are now polynomial sign conditions over
 $\mathbb Q$.
 
 Suppose $t$ is transcendental. We shall show that every
@@ -360,7 +376,7 @@ second possible nonzero reward changes the answer.
 $c_2=3/4$.
 \end{proposition}
 \begin{proof}
-Put $p=\Pr(X>d)$. If $p=0$, taking $d$ gives the maximum.
+Put $p=\PP(X>d)$. If $p=0$, taking $d$ gives the maximum.
 Otherwise give the draws independent uniform ranks as in
 \eqref{eq:randomrank}, with the smallest ranks paying most.
 On the last draw we take any reward above $d$,
@@ -385,10 +401,10 @@ $v_0,r_1,r_2$ by balancing these requirements.
 
 For $0\le k\le1$ let
 \[
- A_k=\int_0^\infty \min(k,\Pr(X>y))\,\mathrm{d}y.
+ A_k=\int_0^\infty \min(k,\PP(X>y))\,\mathrm{d}y.
 \]
 The ranks up to $k$ and those paying more than $y$ form
-initial intervals of lengths $k$ and $\Pr(X>y)$. Thus $A_k$
+initial intervals of lengths $k$ and $\PP(X>y)$. Thus $A_k$
 is the expected reward from a single draw, counting zero if
 its rank exceeds $k$. The two comparisons with optimal play are,
 for $z\ge0$ and $0\le r\le1$,
@@ -410,9 +426,9 @@ to expected reward from one offer given the position of $d$.
 \bottomrule
 \end{array}
 \]
-For example, when the constant arrives second, the observer reaches the last draw only if the first rank exceeds $v_0$ and the constant is then rejected. This has probability $(1-v_0)r_1$.
+For example, when the constant arrives second, the player reaches the last draw only if the first rank exceeds $v_0$ and the constant is then rejected. This has probability $(1-v_0)r_1$.
 
-For $y\ge d$ put $v=\Pr(X>y)\le p$. Replacing $A_k$ by
+For $y\ge d$ put $v=\PP(X>y)\le p$. Replacing $A_k$ by
 $\min(v,k)$ and $d$ by zero gives the probability of beating
 $y$. Averaging over the three positions and writing
 $w_2=(1-v_0)(r_2+r_1)$, we obtain
@@ -445,14 +461,14 @@ The interval $v_0<v\le p$ can occur only when $v_0=1/2$. Then $w_2=1$ and the sl
  =\tfrac34[1-(1-v)^2].
 \]
 Indeed $(v-1/2)_+\le v^2/2$ by $(1-v)^2\ge0$.
-Integrating the two tail bounds gives $U_2\ge3P_2/4$.
+Integrating the two tail bounds gives $U_2\ge3P_3/4$.
 The two-draw jackpot family in the proof of
 Corollary~\ref{cor:equal} gives the reverse bound $c_2\le3/4$.
 \end{proof}
 
 To choose an example for three draws, take $d=1$.
 As in the proof of Proposition~\ref{prop:lp},
-a jackpot $J=\eta/p$ of probability $p$ adds $\eta$ to
+a jackpot $H=\eta/p$ of probability $p$ adds $\eta$ to
 each continuation value update in the limit $p\downarrow0$.
 With zero otherwise, consider the constant arriving second
 in this three-draw game, while two draws remain. Rejection is
@@ -461,18 +477,18 @@ indifference here and a limiting ratio of $3/4$.
 
 Now transfer a probability $\alpha$ from zero to an
 intermediate prize $x_1>1$, as in~\cite{separation}.
-We can keep the observer indifferent at the constant
+We can keep the player indifferent at the constant
 by lowering $\eta$. We are also free to place $x_1$
 right at the threshold for taking the first draw when
 the constant is still to come. A prize at this threshold
 can raise the prophet's maximum without giving the
-observer any gain over continuation at that decision.
+player any gain over continuation at that decision.
 
-For an upper bound, credit the observer with the full mean
+For an upper bound, credit the player with the full mean
 $\eta$ of the jackpot contribution at every update. Thus for
 $z\ge0$,
 \[
- \mathcal M_X(z)=z+\alpha(x_1-z)_++p(J-z)_+
+ \mathcal M_X(z)=z+\alpha(x_1-z)_++p(H-z)_+
  \le z+\alpha(x_1-z)_++\eta=:\mathcal M(z).
 \]
 Write $U_k,V_k$ for the values computed with $\mathcal M$.
@@ -494,8 +510,8 @@ To see the effect of the intermediate prize, keep these two
 indifferences as $\alpha$ varies near zero. Since $1<U_1<x_1$
 at zero, the affine formulas remain valid. Also
 $V_3=1+m-\alpha>1$ and $\mathcal M(x_1)=x_1+\eta$.
-For the prophet, separate the three possible maxima $J$, $x_1$
-and $1$ for $p$ small enough that $J>x_1$. The jackpot contributes
+For the prophet, separate the three possible maxima $H$, $x_1$
+and $1$ for $p$ small enough that $H>x_1$. The jackpot contributes
 $3\eta$ in the limit, and the chance of seeing $x_1$ but no jackpot
 tends to $1-(1-\alpha)^3$. Thus the online bound and the limiting
 prophet value are
@@ -516,25 +532,25 @@ $c_3\le1714857508/2289148885<3/4$.
 \end{proposition}
 \begin{proof}
 Take $d=1$. Let each draw pay $x_1=63289/43120$ with probability
-$\alpha=1/28$, a jackpot $J=\eta/p$ with probability $p$, and
+$\alpha=1/28$, a jackpot $H=\eta/p$ with probability $p$, and
 zero otherwise, where $\eta=551367/1207360$ and $0<p<1/4$.
-Then $J>x_1$. Since $\mathcal M_X\le\mathcal M$ on nonnegative
+Then $H>x_1$. Since $\mathcal M_X\le\mathcal M$ on nonnegative
 values and both updates are nondecreasing, induction in
 \eqref{eq:finitebellman} bounds the actual spent and pending
 values by $V_k$ and $U_k$, respectively. Substitution gives $V_2=1$,
-$1<U_1<U_2=x_1$ and $V_3>1$, so the observer's value satisfies
+$1<U_1<U_2=x_1$ and $V_3>1$, so the player's value satisfies
 \[
- U_{3,J}\le U_3=\frac{3({x_1}+\eta)+V_3}4=\frac{8749273}{4829440}.
+ U_{3,H}\le U_3=\frac{3({x_1}+\eta)+V_3}4=\frac{8749273}{4829440}.
 \]
-For the prophet's expected reward $P_{3,J}$ we obtain
+For the prophet's expected reward $P_{4,H}$ we obtain
 \begin{align*}
- P_{3,J}
+ P_{4,H}
  &=\eta(3-3p+p^2)+(1-p)^3x_1-(1-\alpha-p)^3(x_1-1)\\
  &\longrightarrow 3\eta+1+(x_1-1)\big(1-(1-\alpha)^3\big)
  =\frac{457829777}{189314048}
  \qquad(p\downarrow0).
 \end{align*}
-Passing to the limit in $c_3P_{3,J}\le U_3$ gives $c_3\le1714857508/2289148885<3/4$.
+Passing to the limit in $c_3P_{4,H}\le U_3$ gives $c_3\le1714857508/2289148885<3/4$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:finite}]

@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.FO.SmoothingOrder
 import Mathlib.Tactic.Linarith
 
-/-! The two continuity bounds of free-order.tex lines 669–679.
+/-! The two continuity bounds of free-order.tex.
 It suffices to control the error in the expectation of max(x,b) uniformly
 in b. The errors add for both the online optimum and the prophet. -/
 

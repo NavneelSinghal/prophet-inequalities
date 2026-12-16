@@ -7,7 +7,7 @@ public import ProphetSecretary.Prices
 
 /-! A trial earns its surplus and pays Z for acceptance after the
 distinguished clock. The sign of this expected net payment is the
-first inequality of ran.tex:987. -/
+first inequality of ran.tex. -/
 
 @[expose] public section
 noncomputable section

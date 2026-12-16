@@ -6,7 +6,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 
-/-! The comparison at an ordinary observation, ran.tex 1035–1067.
+/-! The comparison at an ordinary observation, ran.tex.
 We condition on the next arrival by the trial equations. The remaining
 probability of a pending distinguished clock contributes the factor s.
 The benchmark waits s/2 in expectation, so its scaled value is s(b+s/2).

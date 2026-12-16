@@ -13,7 +13,7 @@ open scoped ENNReal Classical
 namespace Sharp.Fixed.Loss
 
 
-/-! After rejection (fix.tex:891–905) the duration difference is at
+/-! After rejection (fix.tex) the duration difference is at
 most 1 − min(h(y), z), and always at most 1 − r(y). -/
 
 attribute [local instance] uniform_prob

@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.Fixed.NumericalEndpoints
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! Locating the original cutoff in fix.tex:909–1004. The tangent line
+/-! Locating the original cutoff in fix.tex. The tangent line
 to exp is enough at the lower endpoint. At the upper endpoint we compare
 the two bounds on the excess at their common intersection. -/
 

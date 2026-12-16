@@ -8,7 +8,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
-/-! The affine gain estimate of fix.tex:657–694. The log draw has
+/-! The affine gain estimate of fix.tex. The log draw has
 smaller mean by the two-rank comparison, applied to the difference
 of the two draws. We decrease the coefficient of the square before
 taking the tangent. -/

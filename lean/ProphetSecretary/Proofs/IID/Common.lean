@@ -5,7 +5,7 @@ public import ProphetSecretary.Proofs.IID.AdmissionTruncate
 import ProphetSecretary.Proofs.IID.MiddleDensity
 import Mathlib.Tactic.Linarith
 
-/-! The common cutoff on the two exterior ranges, iid/lower-bound.tex:80–137.
+/-! The common cutoff on the two exterior ranges, ps/lower-bound.tex.
 Feasibility and the two scalar probability bounds are supplied separately. -/
 
 @[expose] public section

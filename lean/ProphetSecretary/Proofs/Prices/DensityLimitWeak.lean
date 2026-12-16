@@ -7,7 +7,7 @@ public import ProphetSecretary.Proofs.Prices.AreaLip
 import Mathlib.Tactic.Linarith
 
 /-! Pass interval bounds to the original law via continuous upper
-and lower approximations to the cutoff indicators, ran.tex:717–730. -/
+and lower approximations to the cutoff indicators, ran.tex. -/
 @[expose] public section
 noncomputable section
 open MeasureTheory Set Real Filter

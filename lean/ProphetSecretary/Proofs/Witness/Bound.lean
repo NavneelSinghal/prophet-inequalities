@@ -20,8 +20,8 @@ theorem online_num : U μ d n ≤ 1440685047000000000 := by
   unfold n
   linarith
 
-/-- The finite example of Appendix E, independent of the companion's
-high-precision calculation. -/
+/-- The finite example of Appendix A, independent of the
+high-precision calculation in Part II. -/
 theorem bound : C < 0.72263539 := by
   have hc : C ≤ cn n := by
     refine csInf_le ⟨0, ?_⟩ ⟨n, by decide, rfl⟩

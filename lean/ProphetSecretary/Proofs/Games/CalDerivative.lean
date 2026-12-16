@@ -17,7 +17,7 @@ namespace Sharp.PS.Cal
 open Game
 
 
-/- The derivative of the trial gain in at.tex:712–744. For each fixed
+/- The derivative of the trial gain in at.tex. For each fixed
 sample, the trial price crosses a given amount at most once. The pointwise
 difference quotients are bounded by one. -/
 

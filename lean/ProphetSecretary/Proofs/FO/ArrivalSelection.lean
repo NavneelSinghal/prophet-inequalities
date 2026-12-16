@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.FO.ArrivalSurvival
 import Mathlib.Tactic.Ring
 
-/-! Conditional selection probabilities in free-order.tex lines 378–401.
+/-! Conditional selection probabilities in free-order.tex.
 We use time −1 to denote a skipped label. The joint sample pairs each time
 with its independent offer. A contribution counted below requires all rival
 qualifying arrivals to be strictly later. -/

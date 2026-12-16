@@ -3,8 +3,8 @@ module
 public import ProphetSecretary.Proofs.IID.LPSigns
 public import ProphetSecretary.Proofs.IID.Algebraic
 
-/-! iid/finite-horizons.tex, “Rational linear programs and algebraicity”.
-Algebraicity and the complete conclusion of Proposition lp. -/
+/-! ps/finite-horizons.tex, “Rational linear programs and algebraicity”.
+Algebraicity and the complete conclusion of Proposition prop:lp. -/
 
 @[expose] public section
 noncomputable section

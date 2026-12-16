@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.FO.SmallParts
 public import ProphetSecretary.Proofs.FO.PrefixLoss
 
-/-! Equation (identityloss) and the bin test in free-order.tex:892–923, 969–976. -/
+/-! Equation (identityloss) and the bin test in free-order.tex. -/
 @[expose] public section
 noncomputable section
 open Real Set MeasureTheory Filter

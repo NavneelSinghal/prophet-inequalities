@@ -18,7 +18,7 @@ open Game
 /- The expiry paths reach every trial time. At each such time multiply
 their indicator by x. This is bounded by x times the acceptance indicator
 plus the continuation price. Integrating gives the Markov estimate in
-at.tex:932–970. -/
+at.tex. -/
 
 variable {G : Game} {B x z t : ℝ}
 

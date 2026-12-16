@@ -43,7 +43,7 @@ end Game
 namespace PS.Slots
 open Game
 
-/-- All conclusions of ps/at.tex:47 from the fixed-m online comparison.
+/-- All conclusions of Lemma lem:slots in ps/limits.tex from the fixed-m online comparison.
 In particular, convergence uses the same background in both games and
 averages over the unconditional law of the pending clocks. -/
 theorem of_online_bound (G : Game) (ν : Law) (B : ℝ) (hν : positiveMarks ν B)

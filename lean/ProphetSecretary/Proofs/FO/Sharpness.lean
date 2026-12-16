@@ -45,7 +45,7 @@ theorem iid_infimum {μ : Law} (hn : 0 < n) (hμ : Offer μ) (hp : 0 < P μ 0 n)
   · rw [iid_freeOrder hμ]
     rfl
 
-/-- free-order.tex:1762–1878. The bounded component is the transform
+/-- free-order.tex. The bounded component is the transform
 B(U^n), and the independent large prize is chosen as H(n) = n + b + 1. -/
 theorem iid_upper (hg : g ∈ Ioo (0:ℝ) 1) (hJ : J g = 1) : iidConstant ≤ g := by
   have hp := prophet_limit hg

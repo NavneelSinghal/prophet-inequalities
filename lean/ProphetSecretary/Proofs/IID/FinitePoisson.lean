@@ -19,7 +19,7 @@ theorem Ranked.CP_le_ratio (I : Ranked) : CP ≤ I.ratio := by
   rintro _ ⟨J,_,rfl⟩
   exact J.ratio_nonneg
 
-/-- iid/finite-poisson-comparison.tex, Proposition finite. The rank
+/-- ps/finite-poisson-comparison.tex, Proposition prop:finite. The rank
 transformation preserves the prophet's value. The comparison with a
 finite online rule follows from the two Bellman equations applied to
 the polynomials for the remaining ordinary labels. -/

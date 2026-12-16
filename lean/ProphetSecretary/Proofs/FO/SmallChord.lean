@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.FO.SmallCorrection
 import ProphetSecretary.Proofs.FO.Quadrature
 
-/-! Convexity of B₀ and reduction to its two endpoint values, free-order.tex:762–778. -/
+/-! Convexity of B₀ and reduction to its two endpoint values, free-order.tex. -/
 @[expose] public section
 noncomputable section
 open Real Set MeasureTheory Filter

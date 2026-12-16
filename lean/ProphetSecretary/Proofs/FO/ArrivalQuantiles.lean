@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.FreeOrder
 import Mathlib.Tactic.Linarith
 
-/-! Winning probabilities at upper quantiles, free-order.tex lines 222–244. -/
+/-! Winning probabilities at upper quantiles, free-order.tex. -/
 
 @[expose] public section
 noncomputable section

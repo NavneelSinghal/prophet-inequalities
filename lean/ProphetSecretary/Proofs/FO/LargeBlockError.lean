@@ -12,7 +12,7 @@ import Mathlib.Tactic.Ring
 open Real Set
 namespace Sharp.FO.Large
 
-/-! free-order.tex:2225–2255. The calculations of R and the score
+/-! free-order.tex. The calculations of R and the score
 are exact once the clipped arguments and logarithms are rounded.
 Each difference has two rounded inputs. -/
 

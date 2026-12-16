@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.Windows.Grid
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! Backward recursion, win.tex 1079–1111. A feasible sequence follows one
+/-! Backward recursion, win.tex. A feasible sequence follows one
 branch of the recurrence at every cell. Its prefix charge plus the bound
 for the remaining cells never increases. We keep the weighted sum identity
 even at zero total weight, when the next mean equals the chosen value. -/

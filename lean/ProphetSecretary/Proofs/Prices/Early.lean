@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.Prices.EarlyProposal
 public import ProphetSecretary.Proofs.Prices.EarlyCost
 
 /-! The two bounds on the probability and the loss of an early selection,
-ran.tex 1025–1131. -/
+ran.tex. -/
 @[expose] public section
 noncomputable section
 open MeasureTheory Set Real Filter

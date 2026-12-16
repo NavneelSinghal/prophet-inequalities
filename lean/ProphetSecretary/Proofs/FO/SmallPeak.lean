@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.FO.SmallTaylor
 
 /-! Scale the upper bound for R₀ in the cells and the unbounded column,
-free-order.tex:1964–1967 and 1985–1988. -/
+free-order.tex. -/
 @[expose] public section
 noncomputable section
 open Real Set

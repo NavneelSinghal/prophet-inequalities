@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.FO.ArrivalMonotone
 public import ProphetSecretary.Proofs.FO.PrefixGrid
 
-/-! The largest speed case and the final increase of g (free-order.tex:552–578, 653–661). -/
+/-! The largest speed case and the final increase of g (free-order.tex). -/
 
 @[expose] public section
 noncomputable section

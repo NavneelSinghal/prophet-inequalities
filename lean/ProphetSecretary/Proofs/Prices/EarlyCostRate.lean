@@ -11,7 +11,7 @@ import Mathlib.Tactic.Ring
 /-! The intensity of ordinary offers is dominated on intervals by the
 increment of log F. The difference consists of one nonnegative correction
 for each labelled offer. This allows us to integrate the two affine
-bounds in ran.tex 1094–1117 directly by their level sets. -/
+bounds in ran.tex directly by their level sets. -/
 
 @[expose] public section
 noncomputable section

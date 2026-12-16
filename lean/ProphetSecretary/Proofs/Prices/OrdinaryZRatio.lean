@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.Prices.OrdinaryZClock
 public import ProphetSecretary.Proofs.Prices.Conditional
 import Mathlib.Tactic.Ring
 
-/-! Identification of the conditional contributions in ran.tex:969–973.
+/-! Identification of the conditional contributions in ran.tex.
 Each pending label cancels once in the quotient of the two probabilities
 of no success. The remaining factors refer precisely to labels that
 arrived after the interval started. -/

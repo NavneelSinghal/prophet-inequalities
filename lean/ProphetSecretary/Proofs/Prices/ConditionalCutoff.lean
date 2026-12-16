@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.Prices.ConditionalData
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! The cutoff at the ordinary lower endpoint, ran.tex:202–242.
+/-! The cutoff at the ordinary lower endpoint, ran.tex.
 The chord bound on the generating function follows from finite products.
 The same running reward applies when some of the labels are missing. -/
 

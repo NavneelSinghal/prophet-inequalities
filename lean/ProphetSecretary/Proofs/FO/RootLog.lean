@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.FO.RootNumbers
 
 /-!
-Error analysis for the integer logarithm bounds in free-order.tex:1924–1941.
+Error analysis for the integer logarithm bounds in free-order.tex.
 The elementary logarithm series in Mathlib already bounds the remainder by
 x^97/(1−x) for 0 ≤ x ≤ 1/2. Even this coarser estimate is less than 1/S.
 -/

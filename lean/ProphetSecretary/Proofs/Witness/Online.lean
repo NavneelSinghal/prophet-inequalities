@@ -36,7 +36,7 @@ theorem prefix_sum (r : ℕ) :
     push_cast
     ring
 
-/-- Appendix E's upper bound for the value of one more IID offer.
+/-- Appendix A's upper bound for the value of one more IID offer.
 We write the expected gains as max y x - x. -/
 def T (x : ℝ) :=
   x + 10000000000 + a * ∑ j ∈ Finset.range m, (max (y j:ℝ) x - x)

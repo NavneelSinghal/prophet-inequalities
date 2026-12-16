@@ -6,7 +6,7 @@ public import ProphetSecretary.Proofs.Games.TrialSurvival
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! Eligibility after the distinguished arrival, cap.tex:345–355.
+/-! Eligibility after the distinguished arrival, cap.tex.
 Removing the distinguished label and the trial source, the probability
 of no remaining success is at least the no-success probability for
 those same sources on a full horizon. -/

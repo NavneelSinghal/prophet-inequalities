@@ -19,7 +19,7 @@ def discount (l : ℕ) := Real.exp (-mass l size)
 def part (l r : ℕ) (f : Coeffs) :=
   mass l r * discount l * weighted (len l r) f
 
-/-- iid/upper-bound.tex, equation (upperprophet), with the integral
+/-- ps/upper-bound.tex, equation eq:upperprophet, with the integral
 split at the joins and each piece parameterized by z in [0,1]. -/
 def Pstar := 1 + d * discount 0 + part 0 e₁ q0 + part e₁ e₂ q1 + part e₂ size q2
 

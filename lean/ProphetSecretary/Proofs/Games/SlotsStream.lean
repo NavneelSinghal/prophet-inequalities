@@ -245,7 +245,7 @@ theorem value_addStream (h : G.bounded B) (hν : positiveMarks ν B) (hb : G.bon
 
 /-- A finite extra stream can change the online value by at most the
 payoff bound times its total rate. This suffices for the rate change at
-the end of ps/at.tex:47, including a zero starting rate. -/
+the end of Lemma lem:slots in ps/limits.tex, including a zero starting rate. -/
 theorem V_addStream (h : G.bounded B) (hν : positiveMarks ν B) (hb : G.bonus = 0) :
     |(G.addStream ν).V - G.V| ≤ (B+G.J) * ν.real univ := by
   let H := G.addStream ν

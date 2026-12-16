@@ -169,7 +169,7 @@ theorem total_ℓ (hr : I.legal r) :
   rw [← probReal_compl_eq_one_sub (measurable_miss hr),
     measureReal_congr (I.partition r), measureReal_union hd (measurable_selected hr (box_meas _))]
 
-/-- Selection-density identity of preliminaries.tex:130–137. -/
+/-- Selection-density identity of recursions.tex. -/
 theorem earn_eq (hr : I.legal r) :
     I.earn r = I.β r * I.d + ∫ v, I.ℓ r v * I.x v ∂I.ranks := by
   have hA := measurable_selected hr (box_meas I.rate)

@@ -14,7 +14,7 @@ namespace Sharp.PS.Mass
 open Game
 variable {E : Normal} {G : Game} {V x z q s t : ℝ} {j : ℕ}
 
-/-! cap.tex:355–379. The coupled path from conditional survival
+/-! cap.tex. The coupled path from conditional survival
 gives the same pending set as a fresh sample. On the event of virtual
 expiry of the original path, the coupled path reaches the trial.
 Multiply this event by the gain of the fresh sample. -/

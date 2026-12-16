@@ -9,7 +9,7 @@ open Real Set
 
 namespace Sharp.IID.Upper
 
-/-- iid/certificates/upper/quantile.json. -/
+/-- inputs/secretary/iid/upper/quantile.json. -/
 def base : ℕ := 100000000000000000
 def size : ℕ := 1099511627776
 def rate : ℕ := 40714698330848896

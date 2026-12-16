@@ -12,7 +12,7 @@ namespace Sharp.PS.Survival
 open Game
 variable {G : Game} {B t : ℝ}
 
-/-! lift.tex:51–94. With positive running rewards and a nonnegative
+/-! lift.tex. With positive running rewards and a nonnegative
 expiry bonus, only positive offers can be eligible. Their finiteness
 ensures that any nonempty set of eligible offers has a first member
 almost surely. Removing a label can only increase rejection prices. -/

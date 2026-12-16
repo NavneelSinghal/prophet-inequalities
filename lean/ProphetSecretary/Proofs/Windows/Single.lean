@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.Proofs.Windows.SingleExcess
 
-/-! **win:single** (win.tex, lines 806–866).
+/-! **win:single** (win.tex).
 
 Keep the first-order linearized equations in score coordinates, before
 the change of variables to φ in win:variation. This provides the absolute

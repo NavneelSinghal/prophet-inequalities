@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.IID.Recursion
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! The threshold proof of the first bound, intro.tex lines 161–180.
+/-! The threshold proof of Lemma lem:half in ps/limits.tex.
 For each fixed permutation we separate the value at selection into the
 threshold and each reached label's excess over the threshold. -/
 

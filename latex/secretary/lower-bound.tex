@@ -1,18 +1,18 @@
-\section{A lower bound from the probability of accepting nothing}\label{sec:rank}
+\section{A lower bound from the probability of accepting nothing}\label{sec:lower}
 For fixed rate $\lambda>0$, every reduced instance has the
 same Poisson process of times and ranks. Only $d$ and the
 decreasing function $x$ assigning rewards to ranks vary.
 The optimal rule compares each ordinary reward with $U(s)$
 or $V(s)$ of Lemma~\ref{lem:poissonbellman}. Both depend on the reward law. Following the
 quantile approach of~\cite{correa}, we instead prescribe
-the observer's selection probabilities in rank coordinates.
+the player's selection probabilities in rank coordinates.
 One way to obtain a uniform guarantee is to match a fraction $g$
 of the prophet's selection probability for $d$ and of the
 prophet's density at each rank, as in
 \eqref{eq:prophet-rank-value} and \eqref{eq:online-rank-value}.
 This is analogous to the use of inspection times in free
 order~\cite{freeorder} and of acceptance windows
-in~\cite{unrestricted}.
+in Section~\ref{win:sec}.
 
 There is some latitude here. Every rank pays at least $d$, and
 a better rank can always replace a worse one. Thus it suffices
@@ -20,12 +20,12 @@ to compare the probabilities of taking \emph{anything} and of
 taking a rank in each initial interval. We use this freedom at
 high rates to discard the worst ranks altogether.
 
-\begin{lemma}[Rank selection criterion]\label{lem:rank}
+\begin{lemma}[Rank selection criterion]\label{lem:rank-selection}
 Fix a reduced Poisson instance of rate $\lambda$ and a rule. For $0\le v\le\lambda$, let $D(v)=1-e^{-v}$ be the probability that some ordinary offer has rank in $[0,v]$. Write $L(v)$ for the probability that the rule selects such an offer and $B$ for the probability that it selects any offer. If $0\le g\le1$ and
 \begin{equation}\label{eq:ranksufficient}
  B\ge g,\qquad L(v)\ge gD(v)\quad(0\le v\le\lambda),
 \end{equation}
-then the rule's expected reward is at least $g\PP$. In particular, it suffices that the probability $\beta$ of selecting the constant offer and the density $\ell$ of the selected ordinary rank satisfy
+then the rule's expected reward is at least $g\Ppois$. In particular, it suffices that the probability $\beta$ of selecting the constant offer and the density $\ell$ of the selected ordinary rank satisfy
 \begin{equation}\label{eq:densitysufficient}
  \beta\ge ge^{-\lambda},\qquad \ell(v)\ge ge^{-v}\quad\text{for almost every }v\in[0,\lambda].
 \end{equation}
@@ -46,10 +46,10 @@ prophet. If $Z$ is the reward of the rule (zero on a miss),
 the tail integral formula gives
 \[
  \E Z=dB+\int_0^\infty L(a_y)\,\mathrm{d}y,\qquad
- \PP=d+\int_0^\infty D(a_y)\,\mathrm{d}y .
+ \Ppois=d+\int_0^\infty D(a_y)\,\mathrm{d}y .
 \]
 Integrating the bounds in \eqref{eq:ranksufficient} over levels
-thus gives the same fraction in expectation, $\E Z\ge g\PP$.
+thus gives the same fraction in expectation, $\E Z\ge g\Ppois$.
 For a rule using only times, ranks and the arrival of the constant,
 $B$ and $L$ are the same for every reduced law at this rate. Once
 we verify \eqref{eq:ranksufficient}, a single such rule works
@@ -63,8 +63,8 @@ $B=\beta+L(\lambda)\ge ge^{-\lambda}+g(1-e^{-\lambda})=g$.
 \end{proof}
 
 \subsection{A rule for every reward law at a fixed rate}\label{sec:strategy}
-Call the observer \emph{active} until acceptance or expiry.
-While active, the observer is in the \emph{pending} or
+Call the player \emph{active} until acceptance or expiry.
+While active, the player is in the \emph{pending} or
 \emph{rejected} state according as the constant is still to
 come or has been declined.
 
@@ -92,7 +92,7 @@ the constant, choosing the starting time to make its selection
 probability $ge^{-\lambda}$. This still leaves the absolute
 level of $\ell$ undetermined.
 
-\begin{lemma}\label{lem:mass}
+\begin{lemma}\label{lem:rank-mass}
 Let $0<g<1$. Suppose the ordinary selection density has a continuous version $\ell$ on $[0,\lambda]$. Let $\beta$ be the probability of selecting the constant offer. Assume that
 \begin{equation}
  \beta=ge^{-\lambda},\qquad \ell(0)-\ell(v)=g(1-e^{-v})\quad(0\le v\le\lambda).
@@ -100,7 +100,7 @@ Let $0<g<1$. Suppose the ordinary selection density has a continuous version $\e
 \end{equation}
 Let $p_{\rm miss}$ be the probability that the rule accepts nothing, and put $\Delta=1-g-p_{\rm miss}$. Then the rule's expected reward is
 \[
- g\PP+\frac{\Delta}{\lambda}\int_0^\lambda x(v)\,\mathrm{d}v .
+ g\Ppois+\frac{\Delta}{\lambda}\int_0^\lambda x(v)\,\mathrm{d}v .
 \]
 In particular, $p_{\rm miss}\le1-g$ suffices for a factor $g$.
 \end{lemma}
@@ -119,7 +119,7 @@ and $\beta=ge^{-\lambda}$ in \eqref{eq:online-rank-value}
 gives the claimed identity by \eqref{eq:prophet-rank-value}.
 \end{proof}
 
-At $R=0$ the rule earns exactly $g\PP$ for every reduced law
+At $R=0$ the rule earns exactly $g\Ppois$ for every reduced law
 at that rate.
 
 For each state, call the time from which a rank is eligible its
@@ -154,10 +154,10 @@ eligible by $T=\theta(\lambda)$. We start taking $d$ at some
 $h\ge T$.
 
 For the moment ignore $d$. At time $t\le T$ let $b(t)$ be
-the largest admitted rank. To reach $t$ the observer must
+the largest admitted rank. To reach $t$ the player must
 have seen no point under the graph of $b$. This is still
 the exact condition if we restore $d$, since before $T$
-the observer declines it and continues with the same cutoff.
+the player declines it and continues with the same cutoff.
 The probability of reaching $t$ is therefore
 \[
  \Phi(t)=\exp\Big(-\int_0^t b(\sigma)\,\mathrm{d}\sigma\Big).
@@ -177,7 +177,7 @@ For the desired density difference the integral must be
 $g(e^{-u}-e^{-v})$. This determines the probability of still
 being active at each admission, even before we know the
 admission times. Indeed, as the cutoff passes rank $v$,
-the observer, if still active, faces acceptable arrivals
+the player, if still active, faces acceptable arrivals
 at rate $v$. With $k(v)=\Phi(\theta(v))$, we have
 \[
  \underbrace{k(v)\theta'(v)}_{\text{from the density difference}}
@@ -197,9 +197,9 @@ It remains to fit the constant into the time after $T$.
 There the probability of no
 eligible ordinary arrival before $t$ is
 $\Phi(t)=k(\lambda)e^{-\lambda(t-T)}$. This need not be the
-probability of still playing, for the observer might already
+probability of still playing, for the player might already
 have accepted the constant. But \emph{given} that the constant
-arrives at $t\ge h$, the observer takes it exactly when this
+arrives at $t\ge h$, the player takes it exactly when this
 region is empty. Thus $\beta=\int_h^1\Phi(t)\,\mathrm{d}t$.
 With $A=\Phi(1)$ and $\kappa=ge^{-\lambda}/A$, solving
 $\beta=ge^{-\lambda}$ gives
@@ -277,9 +277,9 @@ At rate four there is enough slack for the probability
 of an \emph{ordinary} selection alone to exceed or equal
 $g=g_{\rm out}$. Indeed, the additional check
 $hA+ge^{-4}\le1-g$ gives $L(4)=1-hA-ge^{-4}\ge g$.
-Beyond rate four we use the cumulative test of Lemma~\ref{lem:rank}.
+Beyond rate four we use the cumulative test of Lemma~\ref{lem:rank-selection}.
 The mass already selected from $[0,4]$ suffices for every larger
-initial interval, even if the observer ignores all worse ranks.
+initial interval, even if the player ignores all worse ranks.
 
 More precisely, at rate $\lambda>4$ the points with
 ranks at most four still form the rate-four process,
@@ -294,7 +294,7 @@ the nonnegative excess density at rate four,
  \end{cases}
  \quad\text{for almost every }v .
 \]
-Since $ge^{-4}+R_4>0$, the density has no continuous version across rank four. Lemma~\ref{lem:mass} applies only to the retained process.
+Since $ge^{-4}+R_4>0$, the density has no continuous version across rank four. Lemma~\ref{lem:rank-mass} applies only to the retained process.
 
 \begin{samepage}
 Integrating up to four and using the extra estimate thereafter gives
@@ -304,7 +304,7 @@ Integrating up to four and using the extra estimate thereafter gives
  L(v)&=L(4)\ge g\ge g(1-e^{-v}) && (4<v\le\lambda).
  \end{aligned}
 \]
-The total probability of taking an offer is at least $L(4)\ge g$. Thus both cumulative bounds in Lemma~\ref{lem:rank} hold.
+The total probability of taking an offer is at least $L(4)\ge g$. Thus both cumulative bounds in Lemma~\ref{lem:rank-selection} hold.
 \end{samepage}
 
 \subsection{Different cutoffs on the middle interval}\label{sec:critical}
@@ -314,14 +314,14 @@ There is ample time to fit in the constant ($T\simeq0.2453$
 and $h\simeq0.3955$). The problem is how often we end up
 empty-handed. The probability $hA$ exceeds $1-g$ by about
 $0.0001772$ (Appendix~\ref{app:ode}). By
-Lemma~\ref{lem:mass} this is an actual shortfall in reward
+Lemma~\ref{lem:rank-mass} this is an actual shortfall in reward
 for every reduced law at this rate.
 
 On every path where the rule misses all offers, it has
 rejected $d$. Once $d$ is gone we can afford to be less
 selective. But admitting a rank earlier after rejection
 reduces the advantage of rank zero over it. To preserve
-the density difference in Lemma~\ref{lem:mass}, we may
+the density difference in Lemma~\ref{lem:rank-mass}, we may
 then have to make the same rank wait longer while $d$
 is still to come.
 
@@ -336,9 +336,9 @@ The rule takes the first eligible offer. The constant offer is eligible from tim
 Assume for now that $\theta$ and $S$ are continuous, piecewise continuously differentiable, and zero at rank zero. We also assume that $\theta$ is strictly increasing, $S$ is nondecreasing, and $S(\lambda)<\theta(\lambda)<h<1$. We will verify these conditions for the constructed rule.
 
 \paragraph{The two ways an ordinary offer can be selected.}
-As before, $\Phi(t)=\exp(-\int_0^t b(u)\,\mathrm{d}u)$ is the probability that the region prescribed by the pending cutoff is empty before $t$. To be active \emph{and pending} at $t$, the observer must also be waiting for the constant offer. Independence of its arrival time gives probability $(1-t)\Phi(t)$ for this state.
+As before, $\Phi(t)=\exp(-\int_0^t b(u)\,\mathrm{d}u)$ is the probability that the region prescribed by the pending cutoff is empty before $t$. To be active \emph{and pending} at $t$, the player must also be waiting for the constant offer. Independence of its arrival time gives probability $(1-t)\Phi(t)$ for this state.
 
-Now suppose the constant arrived at $\sigma$. For the observer
+Now suppose the constant arrived at $\sigma$. For the player
 to be active at $t$ after rejecting it, we need
 $\sigma<\min(t,h)$ and no eligible ordinary arrival before
 $t$. Up to $\sigma$ the forbidden region lies under $b$,
@@ -384,7 +384,7 @@ on each smooth piece gives
 Thus, once $S$ is prescribed, the pending state must account
 for the part of $ge^{-v}$ left over after subtracting
 $p_{\rm r}(S)S'$. Since $k'=-vk\theta'$ as in
-Section~\ref{sec:common}, this gives
+Appendix~\ref{sec:common}, this gives
 \begin{equation}
  \omega(v)=\frac{ge^{-v}-p_{\rm r}(S(v))S'(v)}{1-\theta(v)},\qquad
  \theta'=\omega/k,\quad k'=-v\omega,\qquad
@@ -403,7 +403,7 @@ taking nothing from about $1.77\cdot10^{-4}$ to between
 $6.69\cdot10^{-8}$ and $6.70\cdot10^{-8}$
 (Appendix~\ref{app:ode}). The sign is still wrong.
 
-In the example of Section~\ref{sec:prizelimit} we can see
+In the example of Appendix~\ref{sec:prizelimit} we can see
 exactly which decisions to reconsider. Just after an early
 rejection, waiting is worth more than the lowest intermediate
 reward, even for large finite jackpots. The rule $S\equiv0$
@@ -424,7 +424,7 @@ equations use \emph{remaining} time, we would have
  x(v)\ge V(1),& S(v)=0,\\
  x(v)=V(1-S(v)),& 0<S(v)<1,
  \end{cases}
- \qquad d=V(1-h),
+ \quad d=V(1-h),
 \]
 where $0<h<1$. The condition $x(v)=U(1-\theta(v))$ suggests
 a reward profile for an upper example given a pending schedule.
@@ -505,7 +505,7 @@ Thus $\theta$ increases strictly on the second interval as well. Take $b$ to be 
 \paragraph{When to take the constant.}
 Only the terminal values $T=\theta(\lambda)$ and $k_f=k(\lambda)$
 of the pending schedule are needed. Given that the constant
-arrives at $t\ge T$, the observer reaches it with probability
+arrives at $t\ge T$, the player reaches it with probability
 $\Phi(t)=k_f e^{-\lambda(t-T)}$, since all ordinary ranks are
 eligible after $T$. Put $m=e^{-\lambda(1-T)}$. For $h\ge T$,
 the condition $\beta=ge^{-\lambda}$ becomes
@@ -531,10 +531,10 @@ other equality in \eqref{eq:match}.
 \paragraph{The probability of taking nothing.}
 It remains to check $p_{\rm r}(1)\le1-g$. We can do this
 without following the rejected state all the way to time
-one. Classify the paths on which the observer takes nothing
+one. Classify the paths on which the player takes nothing
 by the \emph{last} arrival. If it is the constant at time $t$, then
-$t<h$ and the observer has reached it. If it is an ordinary
-offer, then the observer is already in the rejected state
+$t<h$ and the player has reached it. If it is an ordinary
+offer, then the player is already in the rejected state
 and its rank must exceed $a(t)$. The latter is possible
 only until time $\tau$.
 
@@ -561,7 +561,7 @@ We obtain
 \begin{equation}\label{eq:short-residual}
  \begin{aligned}
  p_{\rm r}(1)&=e^{-\lambda}Z_f+k_fm(h-T),\\
- H(\lambda)&:=\lambda(1-g-p_{\rm r}(1))=\lambda(1-g-e^{-\lambda}Z_f)+k_fm\log\chi.
+ \mathcal{H}(\lambda)&:=\lambda(1-g-p_{\rm r}(1))=\lambda(1-g-e^{-\lambda}Z_f)+k_fm\log\chi.
  \end{aligned}
 \end{equation}
 Both integrals can be accumulated as we admit ranks, without
@@ -582,92 +582,92 @@ interval to $[0,1]$.
 
 \paragraph{Verified bounds for the probability of taking nothing.}
 
-To prove $H>0$ over a continuum of rates we need bounds on its rate derivatives. Put $v=(\lambda-\delta)r$ on the first rank interval and $v=\lambda-\delta+\delta r$ on the second. Both now have fixed limits $0\le r\le1$. Each system is smooth in $(r,\lambda)$ and the state wherever $1-\theta$ and $k$ are positive. As the second system inherits the terminal values of $\theta,k,Z$ from the first, it also inherits their rate derivatives.
+To prove $\mathcal{H}>0$ over a continuum of rates we need bounds on its rate derivatives. Put $v=(\lambda-\delta)r$ on the first rank interval and $v=\lambda-\delta+\delta r$ on the second. Both now have fixed limits $0\le r\le1$. Each system is smooth in $(r,\lambda)$ and the state wherever $1-\theta$ and $k$ are positive. As the second system inherits the terminal values of $\theta,k,Z$ from the first, it also inherits their rate derivatives.
 
 Near $0.407$ the test is much closer than the failed trials
 might suggest. At a single rate we will
-have a positive lower bound on $H$ of order $10^{-31}$. To extend this to a whole
+have a positive lower bound on $\mathcal{H}$ of order $10^{-31}$. To extend this to a whole
 neighborhood, a lower bound on curvature is particularly
-useful. It limits how far $H$ can fall below the value at a
+useful. It limits how far $\mathcal{H}$ can fall below the value at a
 point where its slope is nearly zero. Farther away the
 ordinary first derivative estimate suffices. The Taylor
 enclosures of Appendix~\ref{app:ode} with the data of
 Appendix~\ref{app:critical-schedule} give
 \begin{align*}
- H(\lambda)&>10^{-8}\lambda && (\lambda\in[0.30,0.405]\cup[0.410,0.55]),\\
- H''(\lambda)&\ge0.00799 &&(0.405\le \lambda\le0.410).
+ \mathcal{H}(\lambda)&>10^{-8}\lambda && (\lambda\in[0.30,0.405]\cup[0.410,0.55]),\\
+ \mathcal{H}''(\lambda)&\ge0.00799 &&(0.405\le \lambda\le0.410).
 \end{align*}
-The verified closed rate intervals cover $[0.30,0.55]$. For the first inequality we enclose $H$ at each midpoint and use a bound on $H'$ to control its variation throughout the interval. For the second we differentiate both systems twice in $\lambda$. Slightly enlarging each interval for the derivative bounds includes shared endpoints in the interior. By uniqueness, computations on overlapping intervals describe the same function $H$.
+The verified closed rate intervals cover $[0.30,0.55]$. For the first inequality we enclose $\mathcal{H}$ at each midpoint and use a bound on $\mathcal{H}'$ to control its variation throughout the interval. For the second we differentiate both systems twice in $\lambda$. Slightly enlarging each interval for the derivative bounds includes shared endpoints in the interior. By uniqueness, computations on overlapping intervals describe the same function $\mathcal{H}$.
 
 To control the possible loss from a nonzero slope we use a
-center $\lambda_a=0.4071469833084699873$ near the minimum of
-$H$, smaller than $\lambda_{\rm int}$ of Section~\ref{sec:instance}
+center $\lambda_a=\qanchor$ near the minimum of
+$\mathcal{H}$, smaller than $\lambda_{\rm int}$ of Appendix~\ref{sec:instance}
 by $1.89727\cdot10^{-14}$. Put $\mu=0.00799$. On
-$[0.405,0.410]$, the function $H(\lambda)-\mu(\lambda-\lambda_a)^2/2$
+$[0.405,0.410]$, the function $\mathcal{H}(\lambda)-\mu(\lambda-\lambda_a)^2/2$
 is convex. Its tangent at $\lambda_a$ gives, for
 $z=\lambda-\lambda_a$,
 \[
- H(\lambda)\ge H(\lambda_a)+zH'(\lambda_a)+\mu z^2/2.
+ \mathcal{H}(\lambda)\ge \mathcal{H}(\lambda_a)+z\mathcal{H}'(\lambda_a)+\mu z^2/2.
 \]
 Thus the most we can lose from the value at $\lambda_a$ is
-$H'(\lambda_a)^2/(2\mu)$. To bound this loss we can use the
+$\mathcal{H}'(\lambda_a)^2/(2\mu)$. To bound this loss we can use the
 same inequality twice, at $z=\pm\eta$ with $\eta=10^{-16}$.
 We need a lower bound at the center and \emph{upper} bounds at
 its neighbors. Three evaluations with smaller integration steps
 give
 \[
  \begin{aligned}
- 10^{36}H(\lambda_a)&\ge196793,\\
- 10^{36}H(\lambda_a-\eta)&\le196966,\qquad
- 10^{36}H(\lambda_a+\eta)\le196969 .
+ 10^{36}\mathcal{H}(\lambda_a)&\ge196793,\\
+ 10^{36}\mathcal{H}(\lambda_a-\eta)&\le196966,\qquad
+ 10^{36}\mathcal{H}(\lambda_a+\eta)\le196969 .
  \end{aligned}
 \]
 At $z=\pm\eta$, the quadratic term contributes $39.95$ in units of $10^{-36}$. The upper bound on the right neighbor thus bounds the slope from above. On the left the sign of $z$ reverses the inequality, giving a lower bound. Together these yield
 \[
- -(196966-196793-39.95)\le10^{20}H'(\lambda_a)
+ -(196966-196793-39.95)\le10^{20}\mathcal{H}'(\lambda_a)
  \le196969-196793-39.95 .
 \]
-In particular, $|H'(\lambda_a)|\le1.4\cdot10^{-18}$.
+In particular, $|\mathcal{H}'(\lambda_a)|\le1.4\cdot10^{-18}$.
 Substituting in the bound for the maximum loss gives
 \[
- 10^{36}H(\lambda)\ge196793-\frac{1.4^2}{2\cdot0.00799}>0 .
+ 10^{36}\mathcal{H}(\lambda)\ge196793-\frac{1.4^2}{2\cdot0.00799}>0 .
 \]
 Since $\lambda>0$, \eqref{eq:short-residual} bounds the probability
 of taking nothing by $p_{\rm r}(1)\le1-g$. The common difference
-in Lemma~\ref{lem:mass} is therefore nonnegative at every rate
+in Lemma~\ref{lem:rank-mass} is therefore nonnegative at every rate
 in $[0.30,0.55]$. Together with the common cutoff and its extension
 to $\lambda>4$, this proves Proposition~\ref{prop:all-rates}.
 
 \subsection{The sharp ratio and the rates that approach it}
 
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
-Lemma~\ref{lem:reduce} allows us to take the infimum defining $\CP$ over reduced instances of positive rate. Proposition~\ref{prop:all-rates} gives the lower bound for every such instance, while Proposition~\ref{prop:upper} bounds the infimum from above. Corollary~\ref{cor:equal} identifies $C$ and $\lim_n c_n$ with $\CP$. Both endpoints round to $\certrounded$ at 28 decimal places.
+\begin{proof}[Proof of Theorem~\ref{thm:ratio}]
+Lemma~\ref{lem:reduce} allows us to take the infimum defining $\Cpois$ over reduced instances of positive rate. Proposition~\ref{prop:all-rates} gives the lower bound for every such instance, while Proposition~\ref{prop:upper} bounds the infimum from above. Corollary~\ref{cor:equal} identifies $C$ and $\lim_n c_n$ with $\Cpois$. Both endpoints round to $\certrounded$ at 28 decimal places.
 \end{proof}
 
 \paragraph{How much the rank rule loses on the upper example.}
-The stopping boundaries in Section~\ref{sec:prizelimit} suggested
+The stopping boundaries in Appendix~\ref{sec:prizelimit} suggested
 the shape of $S$. To compare the two rules on that example we
-use the finite jackpot $J$, keeping $W$ for the solution of
-the limiting equations. For all sufficiently large $J$, the total
-rate $\lambda_J=\lambda_{\rm int}+1/J$ lies in the middle
+use the finite jackpot $H$, keeping $W$ for the solution of
+the limiting equations. For all sufficiently large $H$, the total
+rate $\lambda_H=\lambda_{\rm int}+1/H$ lies in the middle
 interval and the strict gap $W(1)<\bar c P$ gives
-$U_J(1)<\bar c P_J$.
-Write $A_J$ for the expected reward of the rank rule at
+$U_H(1)<\bar c P_H$.
+Write $A_H$ for the expected reward of the rank rule at
 this total rate. Since $p_{\rm miss}\le1-\cstar$,
-Lemma~\ref{lem:mass} gives $A_J\ge\cstar P_J$.
-Since the observer may generate and remember ranks, Lemma~\ref{lem:poissonbellman}
-gives $A_J\le U_J(1)$. Hence
+Lemma~\ref{lem:rank-mass} gives $A_H\ge\cstar P_H$.
+Since the player may generate and remember ranks, Lemma~\ref{lem:poissonbellman}
+gives $A_H\le U_H(1)$. Hence
 \[
- 0\le \frac{U_J(1)-A_J}{P_J}
- \le \frac{U_J(1)}{P_J}-\cstar<\bar c-\cstar .
+ 0\le \frac{U_H(1)-A_H}{P_H}
+ \le \frac{U_H(1)}{P_H}-\cstar<\bar c-\cstar .
 \]
-The upper bound is independent of $J$, so the limit superior of the normalized payoff gap as $J\to\infty$ is at most $\bar c-\cstar<1.4\cdot10^{-29}$. This comparison of
+The upper bound is independent of $H$, so the limit superior of the normalized payoff gap as $H\to\infty$ is at most $\bar c-\cstar<1.4\cdot10^{-29}$. This comparison of
 expected rewards leaves the question of identical limiting stopping
 boundaries undecided.
 
 \paragraph{Localization of the rate.}
 Outside $[0.30,0.55]$ the guarantee already exceeds the upper
-bound on $\CP$. Inside, the surplus $H(\lambda)$ gives a
+bound on $\Cpois$. Inside, the surplus $\mathcal{H}(\lambda)$ gives a
 quantitative improvement in the ratio away from $\lambda_a$.
 
 \begin{proposition}\label{prop:localize}
@@ -681,25 +681,25 @@ a uniform ordinary draw is worth at least the prophet's
 expected reward. For $\lambda\le1$, using $x(v)\ge d$
 almost everywhere and $\lambda e^{-v}\le1$ gives
 \[
- \lambda\PP=\lambda d+\lambda\int_0^\lambda e^{-v}(x(v)-d)\,\mathrm{d}v\le\int_0^\lambda x(v)\,\mathrm{d}v .
+ \lambda\Ppois=\lambda d+\lambda\int_0^\lambda e^{-v}(x(v)-d)\,\mathrm{d}v\le\int_0^\lambda x(v)\,\mathrm{d}v .
 \]
-On the middle interval, $\Delta=H/\lambda\ge0$. By Lemma~\ref{lem:mass}, the ratio of the rule's expected reward to $\PP>0$ is
+On the middle interval, $\Delta=\mathcal{H}/\lambda\ge0$. By Lemma~\ref{lem:rank-mass}, the ratio of the rule's expected reward to $\Ppois>0$ is
 \[
- g+\Delta\frac{\int_0^\lambda x(v)\,\mathrm{d}v}{\lambda\PP}.
+ g+\Delta\frac{\int_0^\lambda x(v)\,\mathrm{d}v}{\lambda\Ppois}.
 \]
-The factor multiplying $\Delta$ is at least one, so the ratio is at least $g+\Delta=g+H/\lambda$. On the part of the middle interval outside $[0.405,0.410]$, the bound $H>10^{-8}\lambda$ gives a ratio exceeding $\cstar+10^{-8}>g_{\rm out}$. Together with Proposition~\ref{prop:all-rates}, this gives the uniform lower bound $g_{\rm out}$ outside $[0.405,0.410]$, strictly above the upper endpoint of Theorem~\ref{thm:main}.
+The factor multiplying $\Delta$ is at least one, so the ratio is at least $g+\Delta=g+\mathcal{H}/\lambda$. On the part of the middle interval outside $[0.405,0.410]$, the bound $\mathcal{H}>10^{-8}\lambda$ gives a ratio exceeding $\cstar+10^{-8}>g_{\rm out}$. Together with Proposition~\ref{prop:all-rates}, this gives the uniform lower bound $g_{\rm out}$ outside $[0.405,0.410]$, strictly above the upper endpoint of Theorem~\ref{thm:ratio}.
 
-Within $[0.405,0.410]$, suppose $z=|\lambda-\lambda_a|\ge10^{-13}$. Dropping the positive term $H(\lambda_a)$ from the quadratic lower bound and using the slope estimate gives $H(\lambda)\ge0.00799z^2/2-1.4\cdot10^{-18}z$. Expanding the right side about $10^{-13}$ gives a positive linear coefficient and a nonnegative square. The constant term alone exceeds $3.97\cdot10^{-29}$. Thus $\cstar+H(\lambda)/\lambda$ is at least $\cstar+3.97\cdot10^{-29}/0.410$, again uniformly above the upper endpoint.
+Within $[0.405,0.410]$, suppose $z=|\lambda-\lambda_a|\ge10^{-13}$. Dropping the positive term $\mathcal{H}(\lambda_a)$ from the quadratic lower bound and using the slope estimate gives $\mathcal{H}(\lambda)\ge0.00799z^2/2-1.4\cdot10^{-18}z$. Expanding the right side about $10^{-13}$ gives a positive linear coefficient and a nonnegative square. The constant term alone exceeds $3.97\cdot10^{-29}$. Thus $\cstar+\mathcal{H}(\lambda)/\lambda$ is at least $\cstar+3.97\cdot10^{-29}/0.410$, again uniformly above the upper endpoint.
 
-Since $\CP<\bar c$, some reduced instance has ratio below $\bar c$. Every such instance satisfies $|\lambda-\lambda_a|<10^{-13}$ by the preceding estimates. Discarding all other rates therefore preserves the infimum, as does restricting to the larger set $\lambda\le0.410$.
+Since $\Cpois<\bar c$, some reduced instance has ratio below $\bar c$. Every such instance satisfies $|\lambda-\lambda_a|<10^{-13}$ by the preceding estimates. Discarding all other rates therefore preserves the infimum, as does restricting to the larger set $\lambda\le0.410$.
 \end{proof}
 
 Along any sequence of reduced instances whose ratios tend to
-$\CP$, the ratios eventually fall below $\bar c$ and the rates
+$\Cpois$, the ratios eventually fall below $\bar c$ and the rates
 then satisfy
 \[
                     |\lambda-\qanchor|<10^{-13}.
 \]
 This localizes the rates to a fixed interval, without asserting
-a unique limiting rate or optimizing law. Section~\ref{sec:finiten}
+a unique limiting rate or optimizing law. Appendix~\ref{sec:finiten}
 uses the weaker bound $\lambda\le0.410$ to estimate $c_n-C$.

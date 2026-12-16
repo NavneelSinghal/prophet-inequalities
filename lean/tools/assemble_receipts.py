@@ -1,4 +1,4 @@
-"""Join the numerical bounds for the companion paper."""
+"""Join the numerical bounds for the one-constant IID model."""
 from pathlib import Path
 import re
 
@@ -10,7 +10,7 @@ def save(p,lines):
     else:
         with p.open('x') as f:f.write(src)
 
-def companion():
+def iid_bounds():
     folder=root/'IID/MiddleChecks'
     tree=(folder/'Coverage.lean').read_text().split('def Conditions : Prop :=',1)[1].split('theorem of_conditions',1)[0].strip()
     done={f'Cell{i:03}' for i in [*range(35),*range(49,71),103]}

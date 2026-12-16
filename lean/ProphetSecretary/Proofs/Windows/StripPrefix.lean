@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.Windows.StripStar
 public import ProphetSecretary.Proofs.Windows.GridCells
 import all ProphetSecretary.Proofs.Windows.DeductCut
 
-/-! The distinguished constant tail in verify.cpp, lines 183–213.
+/-! The distinguished constant tail in verify.cpp.
 The upper bracket gives a common height. The lower bracket suffices
 for estimating the amount by which the integral falls below it. -/
 @[expose] public section

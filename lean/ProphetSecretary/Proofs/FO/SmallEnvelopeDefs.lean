@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.FO.SmallCheckDefs
 public import ProphetSecretary.Proofs.FO.Small
 
-/-! Groups of slack bins in the numerical proof of free-order.tex:1990–2042.
+/-! Groups of slack bins in the numerical proof of free-order.tex.
 For a group [a,b] the subtracted slack is rounded down to e_a and the
 columns use e_(b+1). Both changes only increase the final upper bound. -/
 

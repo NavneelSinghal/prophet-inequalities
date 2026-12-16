@@ -5,7 +5,7 @@ public import ProphetSecretary.Proofs.Finite.Half
 public import ProphetSecretary.Proofs.Games.SlotsRate
 import Mathlib.Tactic.Linarith
 
-/-! The finite games in ps/intro.tex (restricted comparison) and
+/-! The finite games in ps/limits.tex (restricted comparison) and
 ps/conclusion.tex (finite approximations) have the same slots. -/
 
 @[expose] public section

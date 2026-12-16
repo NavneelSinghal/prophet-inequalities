@@ -146,7 +146,7 @@ theorem cloud_update (n : ℕ) (w : Tape) (p : Point) :
       exact ⟨k,show k < n+1 by omega,Function.update_of_ne (ne_of_lt hk) _ _⟩
 
 
-/-- Conditional exchangeability, preliminaries.tex:116–120. The n+1 possible
+/-- Conditional exchangeability, recursions.tex. The n+1 possible
 designated points contribute equally. Resampling the last point makes its
 position independent of the first n points. -/
 theorem conditional_sum (f : Set Point → Point → ℝ≥0∞)
@@ -202,7 +202,7 @@ theorem measurable_sum (f : Set Point → Point → ℝ≥0∞)
 
 /-- The nonnegative Mecke identity for the finite Poisson sampler. The two
 measurability hypotheses only use the sampler, so the set of configurations
-does not require a separate measurable space. See preliminaries.tex:115–127. -/
+does not require a separate measurable space. See recursions.tex. -/
 theorem mecke (ν : Law) [IsFiniteMeasure ν] (f : Set Point → Point → ℝ≥0∞)
     (hf : Measurable fun z : Batch × Point => f (cloud z.1) z.2)
     (hi : Measurable fun z : Batch × Point => f (insert z.2 (cloud z.1)) z.2) :

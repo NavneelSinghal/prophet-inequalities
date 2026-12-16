@@ -6,8 +6,8 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 
-/-! iid/finite-horizons.tex, “Rational linear programs and algebraicity”.
-First step of Proposition lp. A finite jackpot already gives a one-sided Bellman bound. -/
+/-! ps/finite-horizons.tex, “Rational linear programs and algebraicity”.
+First step of Proposition prop:lp. A finite jackpot already gives a one-sided Bellman bound. -/
 
 @[expose] public section
 noncomputable section

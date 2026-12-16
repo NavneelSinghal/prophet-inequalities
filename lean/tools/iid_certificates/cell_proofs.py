@@ -1,8 +1,8 @@
 """Generate and assemble the certificates for the middle-rate cells."""
 import io, re
 from contextlib import redirect_stdout
-from companion.anchor_proofs import base, names, root, write
-from companion.middle_verified_cells import emit
+from iid_certificates.anchor_proofs import base, names, root, write
+from iid_certificates.middle_verified_cells import emit
 
 dest=root/'CellChecks'
 original=root/'MiddleChecks'

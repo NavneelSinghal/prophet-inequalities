@@ -16,7 +16,7 @@ open scoped ENNReal Classical Topology
 namespace Sharp.PS.First
 
 
-/- The countable case of cap.tex:115–130. At B ≤ d the deficit in each
+/- The countable case of cap.tex. At B ≤ d the deficit in each
 finite prefix is at least the deficit in the full game. The cut of the
 full game is also a cut of that prefix, so its value is bounded by the
 prefix's first-positive payoff. -/

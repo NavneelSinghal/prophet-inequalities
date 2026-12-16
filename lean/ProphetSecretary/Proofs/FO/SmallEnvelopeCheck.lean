@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.Proofs.FO.SmallEnvelopeDefs
 
-/-! Integer checks for the last two functions of free-order/supplement/small.py.
+/-! Integer checks for the last two functions of inputs/free-order/small.py.
 A candidate stores the maximizing column indices. At node i we need to
 compare against columns between the two neighboring maximizing indices.
 The proof that these comparisons suffice uses the increasing line slopes. -/

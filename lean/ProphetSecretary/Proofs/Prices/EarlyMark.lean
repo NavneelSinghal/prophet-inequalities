@@ -5,9 +5,9 @@ public import ProphetSecretary.Proofs.Prices.EarlyData
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! The loss conditional on the distinguished clock being pending, ran.tex
-1051–1059, 1087–1094. A label with remaining horizon s can always be held
-to its own clock, which has mean delay s/2. If an ordinary arrival is
+/-! The loss conditional on the distinguished clock being pending,
+ran.tex. A label with remaining horizon s can always be held to
+its own clock, which has mean delay s/2. If an ordinary arrival is
 accepted, subtract its reward and charge its positive loss. -/
 @[expose] public section
 noncomputable section

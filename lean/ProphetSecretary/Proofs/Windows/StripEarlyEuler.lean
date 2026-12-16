@@ -9,7 +9,7 @@ import Mathlib.Tactic.Ring
 
 /-! The survival estimate on the fine grid in win-num.tex. Integrating
 against the common clock allows one Euler step to use only the survival
-value at the left endpoint. The updates follow windows/verify.cpp. -/
+value at the left endpoint. The updates follow inputs/secretary/windows/verify.cpp. -/
 
 @[expose] public section
 open Real MeasureTheory Set

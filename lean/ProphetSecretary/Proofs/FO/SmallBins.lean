@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.FO.SmallTrap
 
 /-! The envelope and finite assertions for the dispersed-speed estimate,
-free-order.tex:1990–2042. A column bound can use any prefix whose certified
+free-order.tex. A column bound can use any prefix whose certified
 loss exceeds the top endpoint of the bin. -/
 @[expose] public section
 noncomputable section

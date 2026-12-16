@@ -5,7 +5,7 @@ public import ProphetSecretary.Proofs.Prices.ConditionalStretch
 public import ProphetSecretary.Proofs.Prices.ConditionalLimit
 public import ProphetSecretary.Proofs.Games.PercentileWaitLaw
 
-/-! Conditional ratio, ran.tex:849–957. Substitute u = s/ξ and integrate
+/-! Conditional ratio, ran.tex. Substitute u = s/ξ and integrate
 over the independent pending labels at relative time u. For infinitely
 many labels, use the prefix limit and the one-sided estimate for
 strict eligibility. -/

@@ -13,7 +13,7 @@ open scoped ENNReal Classical Topology
 namespace Sharp.Fixed.CheckMoment
 open Loss
 
-/-! Scalar forms of the moments used by Prices in fixed/prelude.hpp.
+/-! Scalar forms of the moments in the price estimates.
 The exponential moments satisfy the integration-by-parts recurrence.
 The three forms of integ correspond to its type indices 0,1,2. -/
 

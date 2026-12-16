@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.Prices.AreaData
 public import ProphetSecretary.Proofs.Games.TrialFinite
 
-/-! The two costs in ran.tex, lines 1051–1124. The coefficients p and q
+/-! The two costs in ran.tex. The coefficients p and q
 allow the same comparison to count selections (1,0) or losses (0,1).
 A smooth upper bound f is used first, before taking its limit. -/
 @[expose] public section

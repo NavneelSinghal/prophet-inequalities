@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.Proofs.Games.ThinBatch
 
-/-! Independent thinning in every mark band, ps/at.tex lines 581–586.
+/-! Independent thinning in every mark band, ps/at.tex.
 The coupling uses the same clocks and marks for all labels in both games. -/
 
 @[expose] public section

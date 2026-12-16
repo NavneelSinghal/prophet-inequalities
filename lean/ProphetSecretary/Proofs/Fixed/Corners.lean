@@ -5,7 +5,7 @@ public import ProphetSecretary.Proofs.Fixed.CheckedBounds
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
-/-! The corner comparisons for C₁ from fix-num.tex:194–206. Instead of
+/-! The corner comparisons for C₁ from fix-num.tex. Instead of
 bisecting marks and then inverting prices numerically, the certificate
 specifies the pending duration. The mark is U of that duration, which
 has exactly the specified pending duration by `pending_duration`.

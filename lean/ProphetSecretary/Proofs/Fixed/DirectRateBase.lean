@@ -6,7 +6,7 @@ import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! The two elementary rate-dependent terms in fix-num.tex:418–421.
+/-! The two elementary rate-dependent terms in fix-num.tex.
 For u, integrating the curvature bound 3t² suffices on the direct range.
 The mark contribution from ordinary success is concave in the rate. -/
 

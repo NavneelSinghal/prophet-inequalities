@@ -6,7 +6,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-! Conversion from the integer tests to the real inequalities on the
-corners in fix-num.tex:23–28. The lower endpoint for q is evaluated
+corners in fix-num.tex. The lower endpoint for q is evaluated
 at the larger rate, and the upper endpoint at the smaller rate. -/
 
 open Real Set

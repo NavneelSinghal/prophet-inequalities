@@ -14,7 +14,7 @@ open scoped ENNReal Classical
 namespace Sharp.Fixed.Loss
 
 
-/-! Explicit pending and spent prices, fix.tex:213–265. -/
+/-! Explicit pending and spent prices, fix.tex. -/
 
 namespace Linear
 open Param

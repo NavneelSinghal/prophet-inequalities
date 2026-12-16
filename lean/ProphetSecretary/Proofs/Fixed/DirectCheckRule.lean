@@ -15,7 +15,7 @@ open Loss Rank
 open intervalIntegral
 variable {f : Fn} {a b x y M q : ℝ}
 
-/-- The upper second derivative bound of fix-num.tex:329, including
+/-- The upper second derivative bound of fix-num.tex, including
 functions with jumps in the first derivative. -/
 def Upper (M : ℝ) (s : Set ℝ) (f : Fn) :=
   ConcaveOn ℝ s (fun t => f t - M*t^2/2)

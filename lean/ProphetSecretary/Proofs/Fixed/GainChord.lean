@@ -7,7 +7,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-! The estimates for the chord and the running contribution in
-fix.tex:591–602. We prove the chord inequality for the generating
+fix.tex. We prove the chord inequality for the generating
 polynomial by multiplying its linear factors one at a time. -/
 
 @[expose] public section

@@ -103,3 +103,26 @@ Conversely, every sequence of finite games with ratios tending
 to $c$ must have horizons tending to infinity. Otherwise one
 horizon would recur infinitely often, contrary to the strict
 gap in Theorem~\ref{thm:main}.
+
+\subsection{The value of the sharp constant}\label{sec:value}
+
+It remains to take the infimum over the number of IID draws,
+their common law and the constant. Part~\ref{part:ratio}
+evaluates this infimum by comparing the draws with a Poisson
+stream. The upper bound comes from a stream with a rare large
+prize and a continuous range of intermediate rewards. The lower
+bound comes from a rule that uses only arrival times and ranks
+once the rate of offers above the constant is fixed.
+
+Combining Theorems~\ref{thm:main} and~\ref{thm:ratio} gives
+\[
+ \begin{aligned}
+ c&\ge\certlow,\\
+ c&<\certhigh.
+ \end{aligned}
+\]
+Both endpoints round to $\certrounded$ at 28 decimal places.
+
+At a fixed number $n$ of IID draws, the sharp ratio $c_n$ is
+algebraic. Theorems~\ref{thm:main} and~\ref{thm:finite} give
+$0<c_n-c\le 1.41/(n+1)$ for $n\ge2$.

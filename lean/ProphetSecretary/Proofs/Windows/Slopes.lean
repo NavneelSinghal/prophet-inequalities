@@ -34,7 +34,7 @@ lemma factor_low (hk : safe E k) (hz : z ≤ P y b E z k) :
     linarith only [hz,h.J_lower hk,mul_le_mul_of_nonneg_left hpk h.height.1.le]
   exact le_trans (by linarith only [hv]) (add_one_le_exp _)
 
-/-- The estimate after win.tex:503. Using E(0) ≤ 2.4 y and b ≤ 1
+/-- The estimate after win.tex. Using E(0) ≤ 2.4 y and b ≤ 1
 together gives the same estimate throughout the interval. -/
 lemma slope_bound (hk : safe E k) (hz : z ≤ P y b E z k) (hp : P y b E z k ≤ 1) :
     (1-P y b E z k)*2.4*D y E k ≤ 2*b*D y E k + factor y b E z k := by

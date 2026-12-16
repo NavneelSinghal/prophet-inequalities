@@ -6,7 +6,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
-/-! The reweighting in fix.tex:399–463. Integrating the bounds on the
+/-! The reweighting in fix.tex. Integrating the bounds on the
 derivative of h over adjacent intervals gives its two secant estimates.
 We apply them to z(s) = s(1-p)/h(s) to obtain the tangent bound on
 the left of α and the chord bound on the right, including at atoms. -/

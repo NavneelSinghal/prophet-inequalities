@@ -11,7 +11,7 @@ variable {l a x s r h : ℤ}
 
 
 /-! Validate inversion witnesses from the lower and upper price tests
-in fixed/prelude.hpp, lines 103–106. A saturated time of one always
+in fix-num.tex. A saturated time of one always
 bounds a duration from above. -/
 
 def pendingLo (l a x s : ℤ) := uOK l a s && decide ((uBox l a s).hi ≤ x)

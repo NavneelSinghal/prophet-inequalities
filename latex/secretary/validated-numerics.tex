@@ -6,13 +6,19 @@ on each time step, provided we bound this deficit over
 the \emph{whole} step. For the lower bound the probability
 of taking nothing has to be small enough for every rate.
 Near $\lambda_a$ we also need the curvature of the function
-$H$ in \eqref{eq:short-residual}. We therefore enclose the
+$\mathcal{H}$ in \eqref{eq:short-residual}. We therefore enclose the
 solution and its rate derivatives together.
+The generator \texttt{repro/iid.py} proposes polynomials, interval
+endpoints and subdivisions. Lean checks the inequalities by integer
+arithmetic and proves that the steps cover the required intervals.
+For example, each step in the online upper bound starts with
+bounds at least as large as those carried forward from the
+preceding step.
 
 \subsection{Interval and polynomial bounds}\label{app:interval}
 For the lower bound we use closed intervals with endpoints given by integers divided by a fixed scale. At each operation we round the lower endpoint down and the upper endpoint up. For sums we add the corresponding endpoints. For products we take the extremes of the four endpoint products. Before division we check that the denominator interval is strictly positive, so we can take the extremes of the endpoint quotients. Induction over the operations shows that the resulting interval contains every value of the expression on the input intervals.
 
-For the online upper bound in Section~\ref{sec:upper}, write $p$ for a polynomial in the local time $x\in[0,1]$. Successively separating off the constant term gives the recursive upper bound
+For the online upper bound in Appendix~\ref{sec:upper}, write $p$ for a polynomial in the local time $x\in[0,1]$. Successively separating off the constant term gives the recursive upper bound
 \[
  B(0)=0,\qquad B(a+xq)=a+\max(0,B(q)).
 \]
@@ -28,7 +34,7 @@ For the common cutoff we reduce $0\le y\le4$ to $0\le y/4\le1$. The degree-$14$ 
 \]
 since $1/j\le1/49$ in the tail of the series for $-\log(1-z)$.
 
-For the two cutoffs in Section~\ref{sec:critical}, we check $|y|\le1$ and use the degree-$36$ Taylor polynomial for $e^y$ with error at most $3/37!<10^{-40}$. For $\log y$ we check $3/5\le y\le1$ and put $z=(y-1)/(y+1)$. Then $|z|\le1/4$ and $\log y=\log(1+z)-\log(1-z)$. Writing $L(z)=\sum_{j=1}^{67} z^j/j$, we obtain
+For the two cutoffs in Appendix~\ref{sec:critical}, we check $|y|\le1$ and use the degree-$36$ Taylor polynomial for $e^y$ with error at most $3/37!<10^{-40}$. For $\log y$ we check $3/5\le y\le1$ and put $z=(y-1)/(y+1)$. Then $|z|\le1/4$ and $\log y=\log(1+z)-\log(1-z)$. Writing $L(z)=\sum_{j=1}^{67} z^j/j$, we obtain
 \[
  \left|\log y-\big(L(z)-L(-z)\big)\right|
  \le\frac{2(1/4)^{68}}{1-1/4}<10^{-40}
@@ -47,7 +53,7 @@ as one sees by expanding $z^i(z+(1-z))^{m-i}$.
 Since the basis functions are nonnegative on $[0,1]$ and
 sum to one, $\min_j b_j\le p\le\max_j b_j$ there.
 
-For the quantile in Section~\ref{sec:instance}, $p$ is
+For the quantile in Appendix~\ref{sec:instance}, $p$ is
 the derivative on one piece. We need only the signs of
 the $b_j$, so we may clear denominators. The constant
 term is $b_0$. After subtracting $b_0(1-z)^m$ and
@@ -90,7 +96,7 @@ Thus we can compute the coefficients in order, using products and quotients of s
 
 For each component, Taylor's theorem gives the endpoint value as the polynomial of degree $p-1$ at $s_0$ evaluated at $s_0+\Delta$, plus $\Delta^p$ times the degree-$p$ coefficient at an intermediate point. We enclose coefficients of degrees $0$ through $p-1$ at $s_0$ using $Y_0$. For degree $p$ we use all of $[s_0,s_0+\Delta]\times Y$, since the intermediate point can differ from one component to the next.
 
-\emph{Parameter derivatives.} In Section~\ref{sec:critical}
+\emph{Parameter derivatives.} In Appendix~\ref{sec:critical}
 the independent variable is a rescaled rank $r$. We include
 the rate $\lambda$ in the state, with derivative zero in $r$.
 A change of rate now affects only the initial data, where the
@@ -116,7 +122,7 @@ We enclose all coordinates by the same box and Taylor tests
 and apply the chain rule to \eqref{eq:short-residual}.
 
 \paragraph{The middle interval in rank coordinates.}
-For Section~\ref{sec:critical} write $v(r)=(\lambda-\delta)r$ on the first rank segment $[0,\lambda-\delta]$ and $v(r)=\lambda-\delta+\delta r$ on the second, $[\lambda-\delta,\lambda]$. Both now have $0\le r\le1$. A prime denotes differentiation in $r$ at fixed $\lambda$, while rate derivatives hold $r$ fixed. At rank $v(r)$ we need the pending admission time $\theta$ and the probability of being active after rejection at the generally different time $\sigma=S(v(r))$. Incorporating the change of variable in \eqref{eq:mid}, put
+For Appendix~\ref{sec:critical} write $v(r)=(\lambda-\delta)r$ on the first rank segment $[0,\lambda-\delta]$ and $v(r)=\lambda-\delta+\delta r$ on the second, $[\lambda-\delta,\lambda]$. Both now have $0\le r\le1$. A prime denotes differentiation in $r$ at fixed $\lambda$, while rate derivatives hold $r$ fixed. At rank $v(r)$ we need the pending admission time $\theta$ and the probability of being active after rejection at the generally different time $\sigma=S(v(r))$. Incorporating the change of variable in \eqref{eq:mid}, put
 \[
  \Omega=\frac{g e^{-v}v'-p_{\rm r}(\sigma)\sigma'}{1-\theta}.
 \]
@@ -140,10 +146,10 @@ for $b,\Phi,p_{\rm r}$ at $\sigma(r)$ therefore read
  b'=\sigma'(1-\sigma)\Phi e^b/g,\qquad \Phi'=-\sigma'b\Phi,\qquad
  p_{\rm r}'=\sigma'(\Phi-vp_{\rm r}).
 \]
-Although these equations run on the second rank segment, $\sigma\le\tau<\theta(\lambda-\delta)$ ensures that $b(\sigma)$ uses only the first segment of the pending schedule. As in Section~\ref{sec:critical}, we compute $\widetilde p_{\rm r}$ provisionally. The check $h>\tau$ then identifies it with $p_{\rm r}$ at every required time.
+Although these equations run on the second rank segment, $\sigma\le\tau<\theta(\lambda-\delta)$ ensures that $b(\sigma)$ uses only the first segment of the pending schedule. As in Appendix~\ref{sec:critical}, we compute $\widetilde p_{\rm r}$ provisionally. The check $h>\tau$ then identifies it with $p_{\rm r}$ at every required time.
 
 \paragraph{Two trial rules at rate $0.407$.}
-The illustrative comparisons in Section~\ref{sec:critical}
+The illustrative comparisons in Appendix~\ref{sec:critical}
 can be reproduced with the same Taylor estimate. Write
 $u=1-\theta$, $q=g e^{-v}$ and $y=e^{\lambda\theta}$.
 With $g=\cstar$, start $(u,k,q,y,Z)$ at $(1,1,g,1,0)$
@@ -179,19 +185,8 @@ For $F$ continuously differentiable on an interval $I$ with midpoint $m_I$, the 
 \emph{Middle interval.} The scale is $10^{40}$. We start with rate intervals of width $0.005$ and bisect as in Appendix~\ref{app:mvt}. We enlarge each final rate interval by $10^{-14}$ at both ends for the derivative bounds. On each of the two rescaled rank intervals we take four equal steps with a degree-$6$ Taylor polynomial and a degree-$7$ remainder. This step size and degree also apply to the midpoint evaluations.
 
 \emph{The three evaluations near the minimum.}
-For $H(\lambda_a)$ and $H(\lambda_a\pm10^{-16})$ we need
+For $\mathcal{H}(\lambda_a)$ and $\mathcal{H}(\lambda_a\pm10^{-16})$ we need
 to distinguish differences of order $10^{-34}$. Keeping the
 scale of $10^{40}$, we take $32$ equal steps on each rescaled
 rank interval with a degree-$19$ polynomial and a degree-$20$
 remainder.
-
-\subsection{Checking the certificates}\label{app:trust}
-Paths to proof files in Appendices~\ref{app:data} and~\ref{app:critical-schedule}
-start in \texttt{lean/ProphetSecretary/Proofs/} in the accompanying archive.
-The generator \texttt{lean/repro/iid.py} proposes polynomials, interval
-endpoints and subdivisions. Lean checks the inequalities by integer
-arithmetic and proves that the steps cover the required intervals.
-For example, each step in the online upper bound must start with
-bounds at least as large as those carried forward from the preceding
-step. The proof uses only the verified inequalities and interval
-coverage.

@@ -6,7 +6,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
-/-! iid/lower-bound.tex:110–115. The ordinary cutoff is the same in
+/-! ps/lower-bound.tex. The ordinary cutoff is the same in
 both states. The offer is accepted only after the last admission time. -/
 @[expose] public section
 noncomputable section

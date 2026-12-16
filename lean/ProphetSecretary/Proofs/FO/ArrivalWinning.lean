@@ -4,9 +4,9 @@ public import ProphetSecretary.Proofs.FO.ArrivalDrops
 public import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Tactic.Linarith
 
-/-! Winning probabilities and the normalization in free-order.tex lines 222–259 and
-lines 340–355. The same product-measure calculation applies later to the random
-arrival times paired with the offers. -/
+/-! Winning probabilities and the normalization in
+free-order.tex. The same product-measure calculation applies
+later to the random arrival times paired with the offers. -/
 
 @[expose] public section
 noncomputable section

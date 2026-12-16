@@ -5,7 +5,7 @@ public import ProphetSecretary.Proofs.Games.TrialCutoffUpper
 public import ProphetSecretary.Proofs.Games.TrialCutoffTotal
 import Mathlib.Tactic.Linarith
 
-/-! The cutoff inequality, cap.tex:163–263. We truncate only the weights
+/-! The cutoff inequality, cap.tex. We truncate only the weights
 used in the inequality, leaving the sample law and continuation prices fixed. -/
 
 @[expose] public section

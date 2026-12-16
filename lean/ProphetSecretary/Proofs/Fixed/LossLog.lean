@@ -13,7 +13,7 @@ open scoped ENNReal Classical
 namespace Sharp.Fixed.Loss
 
 
-/-! Symmetrization in fix.tex:794–819. The only remaining integrand
+/-! Symmetrization in fix.tex. The only remaining integrand
 depends on the differences in the durations and in the positive parts. -/
 
 attribute [local instance] uniform_prob
@@ -79,7 +79,7 @@ theorem ordered (h : F.base) (hr : Regular F) (hi : i ∈ F.labels)
   · linarith only [h1,h2,mul_nonneg hw (mul_nonneg (sub_nonneg.mpr ht) (sub_nonneg.mpr hu))]
 
 /-- The remaining two deterministic estimates are the pending-clock
-and rejected-clock calculations starting at line 820. -/
+and rejected-clock calculations in Lemma fix:logloss of ps/fix.tex. -/
 def PairEstimate (F : Reduction) (i : ℕ) (H : ℝ) : Prop :=
   ∀ x ∈ Ioc (0:ℝ) H, ∀ y ∈ Ioc (0:ℝ) H, y ≤ x →
     (∫ a, error F i x y a ∂timeLaw) ≤ F.plan.pair F.l H y

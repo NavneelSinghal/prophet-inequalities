@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.FreeOrder
 
-/-! Integer representations used in free-order/supplement/small.py.
+/-! Integer representations used in inputs/free-order/small.py.
 The offset makes the signed cell heights natural numbers. -/
 @[expose] public section
 open Real Set

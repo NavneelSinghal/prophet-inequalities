@@ -14,7 +14,7 @@ namespace Sharp.PS.Prophet
 open Game Slots
 
 
-/- The benchmark derivative in at.tex:744. Work on one bounded interval
+/- The benchmark derivative in at.tex. Work on one bounded interval
 containing all marks. Nothing here requires finite total mass of the
 original stream. -/
 

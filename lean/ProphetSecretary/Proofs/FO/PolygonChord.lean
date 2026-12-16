@@ -38,7 +38,7 @@ lemma hit_box {u v d f : ℝ} (hu : u ∈ unitI) (hv : v ∈ unitI) (hne : d ≠
   · exact ⟨s,hs,hr' _ ⟨hs,h⟩,hs' _ (right_mem_Icc.mpr hs),.inr hb⟩
 
 /-- At fixed chord slope, the constraint and score are affine on the
-rectangle of endpoint fractions (free-order.tex:1642). Move along the
+rectangle of endpoint fractions (free-order.tex). Move along the
 constraint line in the direction in which the score excess increases. -/
 lemma rectangle (a b c d P Q R S : ℝ)
     (side : ∀ u ∈ unitI, ∀ v ∈ unitI, ((u=0 ∨ u=1) ∨ (v=0 ∨ v=1)) →
@@ -128,7 +128,7 @@ lemma beyond {s e t : ℝ} (hs : 0 ≤ s) (h : s < e) (he : g.x g.m ≤ e) (ht :
   rw [← mul_assoc, show (e-s)*t = 1-g.F s by linarith only [mass]]
   exact g.budget_tail_point p D hD hs
 
-/-- Every block satisfies the interpolated recurrence (free-order.tex:1624). -/
+/-- Every block satisfies the interpolated recurrence (free-order.tex). -/
 theorem arbitrary_block (s e t : ℝ) (hs : 0 ≤ s) (h : s < e) (ht : t ∈ unitI) :
     g.OK p D s e t := by
   rcases le_total (g.x g.m) e with he|he

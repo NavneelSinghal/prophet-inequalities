@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.IID.Recursion
 import Mathlib.Tactic.Linarith
 
-/-! Free-order.tex lines 672–679. Backward evaluation for a fixed permutation.
+/-! free-order.tex. Backward evaluation for a fixed permutation.
 The prefix independence lemma for the secretary problem also applies here. -/
 
 @[expose] public section

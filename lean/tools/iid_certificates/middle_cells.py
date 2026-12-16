@@ -1,7 +1,7 @@
 """Candidate intervals for the Lean derivative and curvature comparisons."""
 import json
 from pathlib import Path
-from companion.middle_check import Q,S,zero,one,pt,target,tau,integrate
+from iid_certificates.middle_check import Q,S,zero,one,pt,target,tau,integrate
 from typing import NamedTuple
 from time import perf_counter
 

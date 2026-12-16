@@ -13,7 +13,7 @@ open scoped ENNReal Classical
 namespace Sharp.Fixed.Loss
 
 
-/-! The two-draw comparison in fix.tex:733-765, including integrability
+/-! The two-draw comparison in fix.tex, including integrability
 for the exchanges of signed integrals. -/
 
 attribute [local instance] uniform_prob
@@ -165,7 +165,7 @@ theorem pair_regular (F : Reduction) (h : F.base) (hr : Regular F)
   exact integral_mono (cost_integrable h hr hi)
     ((kernel_integrable h hr hi).integral_prod_left.const_mul _) (compare_at h hr hi)
 
-/-- ps/fix.tex:733 · lemma fix:minloss -/
+/-- ps/fix.tex · lemma fix:minloss -/
 theorem pair_loss (hc : PriceContinuity) (F : Reduction) (h : F.base) (hp : F.standard)
     (i : ℕ) (hi : i ∈ F.labels) :
     F.loss i / (F.G * F.E.pᵢ i * F.E.kᵢ i) ≤ F.pairBound i :=

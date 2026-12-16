@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.Windows.SumRank
 public import ProphetSecretary.Proofs.Windows.DP
 
-/-! The sum in win.tex:954 and the application of the finite recurrence.
+/-! The sum in win.tex and the application of the finite recurrence.
 All ordinary labels have nonpositive net contribution. Only the
 distinguished label pays the correction for its initial constant tail. -/
 @[expose] public section

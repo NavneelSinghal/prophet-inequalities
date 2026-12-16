@@ -6,7 +6,7 @@ import ProphetSecretary.Proofs.IID.RestrictedValue
 import Mathlib.Tactic.Linarith
 
 /-! For rates exceeding four, the common cutoff ignores all higher ranks.
-As in iid/lower-bound.tex:53–72, compare cumulative selection probabilities
+As in ps/lower-bound.tex, compare cumulative selection probabilities
 with the prophet on the *full* rank interval. -/
 
 @[expose] public section

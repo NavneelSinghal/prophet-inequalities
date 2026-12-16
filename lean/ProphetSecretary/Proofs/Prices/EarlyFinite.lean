@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.Prices.EarlyRate
 import Mathlib.Tactic.Linarith
 
 /-! Integrate the conditional comparison with the same decision threshold
-for all proposals. This is the finite restriction of ran.tex 1035–1067. -/
+for all proposals. This is the finite restriction of ran.tex. -/
 @[expose] public section
 noncomputable section
 open MeasureTheory Set Real Filter

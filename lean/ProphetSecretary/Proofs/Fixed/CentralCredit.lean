@@ -5,7 +5,7 @@ public import ProphetSecretary.Proofs.Fixed.LossRanks
 import Mathlib.Tactic.Ring
 
 /-! Distribute the linear part of the adjustment among the labels,
-fix.tex:1161–1167. The log draw of each label contributes on the
+fix.tex. The log draw of each label contributes on the
 part of the interval above that draw. Using a closed comparison in
 the draw variable includes the mass of atoms in δ. -/
 

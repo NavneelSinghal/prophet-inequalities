@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.Fixed.Durations
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! The two eligibility moments and root bracketing in fix-num.tex:184–206.
+/-! The two eligibility moments and root bracketing in fix-num.tex.
 The branch a ≤ r ≤ h is used throughout the certified root interval.
 The four pieces of the integral correspond to the distinguished clock
 arriving with remaining time in [0,a], [a,r], [r,h] or [h,1]. -/

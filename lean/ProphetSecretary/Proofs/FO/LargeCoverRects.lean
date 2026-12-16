@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.Proofs.FO.LargeCover
 
-/-! The first four columns of free-order/supplement/boxes.txt.
+/-! The first four columns of inputs/free-order/boxes.txt.
 Each entry is multiplied by 10^20, converting units of 10^-6 to 10^-26.
 The suffix on each name is its one-based line number in the archive. -/
 

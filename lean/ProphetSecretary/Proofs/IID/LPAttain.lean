@@ -5,7 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 
-/-! iid/finite-horizons.tex, “Rational linear programs and algebraicity”.
+/-! ps/finite-horizons.tex, “Rational linear programs and algebraicity”.
 Attainment in the family of uniform-list programs and elimination of auxiliary maxima. -/
 
 @[expose] public section
@@ -99,10 +99,10 @@ end Sharp.IID.Finite
 
 namespace Sharp.IID.Finite
 
-/-- Auxiliary variables in the linear programs of iid/finite-horizons.tex,
-lines 24–38. For each of the n rows, A bounds the ordinary maxima in
-state V, B those in state U, and D the maximum at the constant offer.
-The index k is held fixed in each program. -/
+/-- Auxiliary variables in the linear programs of
+ps/finite-horizons.tex. For each of the n rows, A bounds the
+ordinary maxima in state V, B those in state U, and D the maximum at
+the constant offer. The index k is held fixed in each program. -/
 def linearConstraints {K n : ℕ} (p : LP K) (A B : Fin n → Fin K → ℝ) (D : Fin n → ℝ) :=
   p.k ≤ K ∧ p.a ∈ Icc 0 1 ∧ p.d ∈ Icc 0 1 ∧ Monotone p.y ∧
   (∀ i, p.y i ∈ Icc 0 1 ∧ (i.val < p.k → p.y i ≤ p.d) ∧ (p.k ≤ i.val → p.d ≤ p.y i)) ∧

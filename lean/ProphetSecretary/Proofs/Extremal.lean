@@ -40,7 +40,7 @@ open scoped Classical Topology ENNReal BigOperators
 
 namespace Sharp.PS
 
-/-- ps/at.tex:47 · lemma lem:slots -/
+/-- ps/limits.tex · lemma lem:slots -/
 theorem slots (G : Game) (ν : Law) (B : ℝ) (hν : positiveMarks ν B)
     (hG : G.bounded B) (h0 : G.bonus = 0) (s : ℝ) (hs : s ∈ Ioc 0 1) :
     let F := G.subset G.active s
@@ -73,7 +73,7 @@ theorem zero_running_comparison {d B : ℝ} {ν : Law} (hd : d ∈ Icc 0 B)
     (hν : positiveMarks ν B) : C * (restricted d ν 0).P ≤ (restricted d ν 0).V :=
   Restricted.stream_comparison hd hν (slot_estimate d B ν hd hν)
 
-/-- ps/intro.tex:123 · proposition thm:restricted -/
+/-- ps/limits.tex · proposition thm:restricted -/
 theorem restricted_stream : C < 0.72263539 ∧
     ∀ d ≥ 0, ∀ (ν : Law) (J : ℝ), 0 ≤ J → ν univ < ⊤ →
       (∃ B, ∀ᵐ x ∂ν, x ∈ Icc 0 B) → C * (restricted d ν J).P ≤ (restricted d ν J).V := by
@@ -82,11 +82,11 @@ theorem restricted_stream : C < 0.72263539 ∧
   have hC : 0 ≤ C := le_trans (by norm_num : (0:ℝ) ≤ 1/2) (Finite.half_c.trans Finite.c_le_C)
   exact Game.Prize.restricted_comparison hd hJ hC hν hB zero_running_comparison
 
-/-- ps/intro.tex:161 · lemma lem:half -/
+/-- ps/limits.tex · lemma lem:half -/
 theorem first_bound : 1/2 ≤ c ∧ c ≤ C ∧ C < 0.723 := by
   exact ⟨Finite.half_c, Finite.c_le_C, Witness.bound.trans (by norm_num)⟩
 
-/-- ps/at.tex:201 · proposition at:universal -/
+/-- ps/limits.tex · proposition at:universal -/
 theorem universal (G : Game) (hG : G.Enlarged) : c * G.P ≤ G.V := by
   obtain ⟨⟨B,h⟩,hb,_⟩ := hG
   refine Cut.universal ?_ h hb
@@ -96,7 +96,7 @@ theorem universal (G : Game) (hG : G.Enlarged) : c * G.P ≤ G.V := by
   rw [hs] at he
   simpa only [hj,add_zero,Slots.error] using he
 
-/-- ps/at.tex:568 · lemma lem:slope -/
+/-- ps/at.tex · lemma lem:slope -/
 theorem time_and_stopping (G : Game) (hG : G.Enlarged) (hJ : 0 < G.J) :
     let slope := fun s₀ : ℝ => ∃ κ > (0:ℝ), ∀ S ⊆ G.active, ∀ s ∈ Ioc (0:ℝ) 1,
       s₀ ≤ s → ∀ t ∈ Ioc s 1, κ*(t-s) ≤ G.v S t-G.v S s
@@ -109,7 +109,7 @@ theorem time_and_stopping (G : Game) (hG : G.Enlarged) (hJ : 0 < G.J) :
     fun S _ => (Cut.continuous_v h hb S).mono Ioc_subset_Icc_self,
     Cut.legal_opt h hb hJ,Next.optimal h hb hJ,Time.no_ties h hJ hb⟩
 
-/-- ps/at.tex:262 · lemma at:clip -/
+/-- ps/at.tex · lemma at:clip -/
 theorem clip (n : ℕ) (X : Family n) (hX : ∀ i, Offer (X i)) :
     let G := clipped X
     c*G.P ≤ G.V ∧ G.V ≤ secretary X ∧ prophet X ≤ G.P ∧ G.J ≤ G.V := by
@@ -119,7 +119,7 @@ theorem clip (n : ℕ) (X : Family n) (hX : ∀ i, Offer (X i)) :
   have ho := time_and_stopping _ (Clip.enlarged hX) hj
   exact ⟨ho.2.2.2.1,ho.2.2.2.2.1⟩
 
-/-- ps/at.tex:329 · lemma at:counts -/
+/-- ps/at.tex · lemma at:counts -/
 theorem counts (n : ℕ → ℕ) (X : (k : ℕ) → Family (n k))
     (hX : ∀ k, Valid (X k) ∧ prophet (X k) = 1)
     (hc : Tendsto (fun k => secretary (X k)) atTop (𝓝 c)) :
@@ -134,7 +134,7 @@ theorem counts (n : ℕ → ℕ) (X : (k : ℕ) → Family (n k))
   intro k h x y u hx hxy hu
   exact Late.wait_bound universal h (finite_Iio _) rfl rfl hx hxy hu
 
-/-- ps/at.tex:397 · proposition at:compactprop -/
+/-- ps/at.tex · proposition at:compactprop -/
 theorem compactness : (∃ G : Game, G.CompactGame) ∧
     ∀ n, approaching n → ∃ G : Game, G.CompactGame ∧ G.underCount n := by
   have hc := (by norm_num : (0:ℝ) < 1/2).trans_le first_bound.1
@@ -159,17 +159,17 @@ theorem compactness : (∃ G : Game, G.CompactGame) ∧
     obtain ⟨G,h,hg⟩ := main (some n) (by rintro _ he; cases he; exact hn)
     exact ⟨G,h,hg n rfl⟩
 
-/-- ps/at.tex:744 · lemma at:variation -/
+/-- ps/at.tex · lemma at:variation -/
 theorem first_variations (G : Game) (hG : G.Enlarged) (hJ : 0 < G.J) :
     variation G Game.V G.A ∧ variation G Game.P G.excess :=
   ⟨Trial.online hG (Trial.first hG hJ), Prophet.label hG, Prophet.stream hG⟩
 
-/-- ps/at.tex:838 · lemma lem:cal -/
+/-- ps/at.tex · lemma lem:cal -/
 theorem calibration (G : Game) (hG : G.Extremal) : G.calibrated :=
   Cal.calibration ⟨hG,universal,first_variations G hG.1 hG.2.1⟩
     ((by norm_num : (0:ℝ) < 1/2).trans_le first_bound.1)
 
-/-- ps/at.tex:932 · lemma at:delete -/
+/-- ps/at.tex · lemma at:delete -/
 theorem selection (G : Game) (hG : G.Extremal) :
     (∀ j ∈ G.indices, ∀ x > 0, 0 < G.R 0 x ∧ G.R 0 x ≤ G.R j x) ∧ G.strictSupport ∧
     (G.CompactGame → Summable (fun i : G.active => ∫ x, x ∂G.law i) ∧
@@ -189,7 +189,7 @@ theorem selection (G : Game) (hG : G.Extremal) :
   obtain ⟨hs,hν,ht⟩ := Select.mean_identity h.2.2.2.2.1 hi
   exact ⟨hs,hν,hi,ht⟩
 
-/-- ps/at.tex:1042 · lemma at:small -/
+/-- ps/at.tex · lemma at:small -/
 theorem small_amounts (G : Game) (hG : G.CompactGame) (ω : ℝ → ℝ)
     (hω : Tendsto ω (𝓝[>] 0) (𝓝 0)) :
     ∀ ε > (0:ℝ), ∀ᶠ b in 𝓝[>] (0:ℝ), ∀ F, G.lowChange b (ω b) F →
@@ -198,7 +198,7 @@ theorem small_amounts (G : Game) (hG : G.CompactGame) (ω : ℝ → ℝ)
   obtain ⟨hl,hs,_⟩ := (selection G hG.1).2.2 hG
   exact Small.estimates hG.1 ⟨hl,hs⟩ hω
 
-/-- ps/at.tex:1152 · proposition at:floor -/
+/-- ps/at.tex · proposition at:floor -/
 theorem positive_floor (G : Game) (hG : G.CompactGame) :
     ∃ b > (0:ℝ), ∀ᵐ ω ∂G.sample, b ≤ G.M ω := by
   have hc := first_bound.2.1.trans_lt first_bound.2.2
@@ -208,7 +208,7 @@ theorem positive_floor (G : Game) (hG : G.CompactGame) :
   obtain ⟨hl,hs,_⟩ := (selection F hF.1).2.2 hF
   exact ⟨hl,hs⟩
 
-/-- ps/at.tex:1321 · theorem thm:attain -/
+/-- ps/at.tex · theorem thm:attain -/
 theorem normalized : (∃ E : Normal, E.valid) ∧
     ∀ n, approaching n → ∃ E : Normal, E.valid ∧ E.G.underCount n := by
   have hc := (by norm_num : (0:ℝ) < 1/2).trans_le first_bound.1

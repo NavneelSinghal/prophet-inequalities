@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.Prices.DensityLimitWeak
 public import ProphetSecretary.Proofs.Prices.DensityDom
 
-/-! The density bound for the original price law, ran.tex:717–730. -/
+/-! The density bound for the original price law, ran.tex. -/
 @[expose] public section
 noncomputable section
 open MeasureTheory Set Filter

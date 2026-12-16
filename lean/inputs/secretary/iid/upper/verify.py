@@ -11,7 +11,7 @@ from core.checks import check
 from core.interval48 import Interval, SCALE, ZERO, ONE, interval
 
 
-# Proposition 4.1: exact input data and numerical integration settings.
+# Proposition H.1: exact input data and numerical integration settings.
 QUANTILE_COEFFICIENT_SCALE = 10 ** 17
 INITIAL_BRANCH_TIME = Fraction(1, 4)
 COARSE_TIME_DENOMINATOR = 64
@@ -80,7 +80,7 @@ for j, a in enumerate(poly):
     f = a[:]
     if j + 1 < len(poly):
         f[1] += poly[j + 1][0] - sum(f)
-    check(bernstein_min(derivative(f)) > 0, 'Proposition 4.1: each quantile piece derivative is positive')
+    check(bernstein_min(derivative(f)) > 0, 'Proposition H.1: each quantile piece derivative is positive')
     quantile_pieces.append(f)
 interval_quantile_pieces = [[interval(x) for x in a] for a in quantile_pieces]
 quantile_derivative = [[interval(x) for x in derivative(a)] for a in quantile_pieces]
@@ -96,9 +96,9 @@ for i in reversed(range(len(interval_quantile_pieces))):
     mean_reward += (edges[i + 1] - edges[i]) * sum(integral(quantile_pieces[i]))
     tails[i] = interval(mean_reward)
 b_star = interval(1 + rate_exact * mean_reward)
-check(0 < rate_exact < 1 and 0 < d_exact < quantile_pieces[0][0], 'Proposition 4.1: 0<lambda_*<1 and 0<d<Q_*(0)')
-check(edges[-1] == 1 and all((x < y for x, y in zip(edges, edges[1:]))), 'Proposition 4.1: increasing quantile piece endpoints ending at 1')
-check(b_star.lo > (lambda_star * d).hi, 'Proposition 4.1: b_*>lambda_* d')
+check(0 < rate_exact < 1 and 0 < d_exact < quantile_pieces[0][0], 'Proposition H.1: 0<lambda_*<1 and 0<d<Q_*(0)')
+check(edges[-1] == 1 and all((x < y for x, y in zip(edges, edges[1:]))), 'Proposition H.1: increasing quantile piece endpoints ending at 1')
+check(b_star.lo > (lambda_star * d).hi, 'Proposition H.1: b_*>lambda_* d')
 derivative_lower_ticks = [math.floor(bernstein_min(derivative(f)) * SCALE) for f in quantile_pieces]
 normalized_derivatives = []
 for a in quantile_pieces:
@@ -208,7 +208,7 @@ def solution_coefficients(time, V_star_initial, U_star_initial, n):
     return (V_star, U_star)
 
 def step(t0, t1, V_star, U_star, deg=TAYLOR_DEGREE):
-    """Prop. 4.1: check |V_*'|,|U_*'|<BOX_SPEED_LIMIT on the widened box.
+    """Prop. H.1: check |V_*'|,|U_*'|<BOX_SPEED_LIMIT on the widened box.
 
     Given t0,t1 and starting value enclosures, return terminal enclosures.
     Use a Taylor remainder on one analytic branch or bisect/fall back.
@@ -222,7 +222,7 @@ def step(t0, t1, V_star, U_star, deg=TAYLOR_DEGREE):
     gv = stop_loss_range(vv)
     gu = stop_loss_range(uu)
     ue = gu + (interval_max(d, vv) - uu) / time
-    check(max(abs(gv.lo), abs(gv.hi), abs(ue.lo), abs(ue.hi)) < BOX_SPEED_LIMIT * SCALE, 'Proposition 4.1: step derivative magnitudes below box padding speed')
+    check(max(abs(gv.lo), abs(gv.hi), abs(ue.lo), abs(ue.hi)) < BOX_SPEED_LIMIT * SCALE, 'Proposition H.1: step derivative magnitudes below box padding speed')
     try:
         a, b = solution_coefficients(time, vv, uu, deg + 1)
         aa = a[-1]
@@ -242,7 +242,7 @@ def step(t0, t1, V_star, U_star, deg=TAYLOR_DEGREE):
         return step(tm, t1, a, b, deg)
 
 def verify(claimed_upper=STRICT_RATIO_UPPER):
-    """Prop. 4.1: certify U_*(1)<=ONLINE_UPPER, P_*>=PROPHET_LOWER,
+    """Prop. H.1: certify U_*(1)<=ONLINE_UPPER, P_*>=PROPHET_LOWER,
     and U_*(1)/P_*<claimed_upper. Return their three interval enclosures.
     """
     s = INITIAL_BRANCH_TIME
@@ -250,7 +250,7 @@ def verify(claimed_upper=STRICT_RATIO_UPPER):
     e = (-lambda_star * time).exp()
     V_star = b_star * (1 - e) / lambda_star
     U_star = (b_star * (time / lambda_star - (1 - e) / (lambda_star * lambda_star)) + d * (1 - e) / lambda_star) / time
-    check(V_star.hi < d.lo and U_star.hi < edge_rewards[0].lo, 'Proposition 4.1: initial linear branch valid at s=1/4')
+    check(V_star.hi < d.lo and U_star.hi < edge_rewards[0].lo, 'Proposition H.1: initial linear branch valid at s=1/4')
     for i in range(int(INITIAL_BRANCH_TIME * COARSE_TIME_DENOMINATOR), COARSE_TIME_DENOMINATOR):
         V_star, U_star = step(Fraction(i, COARSE_TIME_DENOMINATOR), Fraction(i + 1, COARSE_TIME_DENOMINATOR), V_star, U_star)
     P_star = 1 + d * (-lambda_star).exp()
@@ -270,11 +270,11 @@ def verify(claimed_upper=STRICT_RATIO_UPPER):
     print('Prophet interval:', P_star)
     print('Ratio interval:', ratio)
     check(Fraction(U_star.hi, SCALE) <= ONLINE_UPPER,
-          "Proposition 4.1: U_*(1) <= stated online upper", U_star)
+          "Proposition H.1: U_*(1) <= stated online upper", U_star)
     check(Fraction(P_star.lo, SCALE) >= PROPHET_LOWER,
-          "Proposition 4.1: P_* >= stated positive prophet lower", P_star)
+          "Proposition H.1: P_* >= stated positive prophet lower", P_star)
     check(Fraction(ratio.hi, SCALE) < claimed_upper,
-          "Proposition 4.1: U_*(1)/P_* < claimed strict upper", ratio, claimed_upper)
+          "Proposition H.1: U_*(1)/P_* < claimed strict upper", ratio, claimed_upper)
     return U_star, P_star, ratio
 
 

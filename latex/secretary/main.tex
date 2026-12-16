@@ -1,6 +1,8 @@
 \input{preamble}
 \begin{document}
 \input{intro}
+
+\input{limits}
 \input{at}
 \input{lift}
 \input{win}
@@ -8,126 +10,32 @@
 \input{ran}
 \input{fix}
 \input{conclusion}
-\clearpage
-\markboth{Notation}{}
-\phantomsection\label{notation}\pdfbookmark[0]{Notation}{notation}
-\noindent{\Large\bfseries Notation}\hfill
-\begingroup\small
-\hyperref[win:solve]{Scores and windows in Section~\ref*{win:solve} on page~\pageref*{win:solve}}\par\smallskip
-\begingroup\renewcommand{\arraystretch}{1.07}
-\noindent\begin{tabular}{@{}p{5.5em}@{\hspace{.6em}}l@{}}
-$c,\ C$ & Sharp ratios for all finite games and for one constant plus IID draws\\
-$\tau,\ Y$ & Stopping time and amount taken, with $(\tau,Y)=(1,0)$ on expiry\\
-$J,\ M$ & Running reward per unit time and largest regular amount\\
-$V,\ P$ & Online value $\sup\E(Y+J\tau)$ and prophet's benchmark $J+\E M$
-\end{tabular}\par
-\smallskip
-\noindent With $n$ labels, no stream and $J=0$, we have $(V,P)=(V_n,P_n)$.
-For one constant and $n$ IID draws, $(V_{n+1},P_{n+1})$ corresponds to $(U_n,P_n)$ in
-the companion paper~\cite{iid}, where $C=\inf_{n\ge1}c_n$.
-In the \hyperref[thm:attain]{normalized extremal game}, $J=1$, $D$ is the distinguished amount and $O$ is the largest ordinary amount (zero if none is positive).\par
-\smallskip
-\noindent\begin{tabular}{@{}p{5.5em}@{\hspace{.6em}}l@{}}
-$d,\ p$ & Minimum of $D$ and its probability $\PP(D=d)$\\
-$a$ & Infimum of the positive points of the ordinary supports\\
-$q,\ \lambda$ & Probability $\PP(O=0)$ and its negative logarithm\\
-$p_i,\ k_i$ & Probability $\PP(X_i>0)$ for ordinary label $i$ and $-\log(1-p_i)$\\
-$H_i(t)$ & Indicator that the player reaches a trial at $i$ at time $t$\\
-$W_i(t)$ & Continuation value after rejecting that trial\\
-$M_{-i}$ & Maximum of the other offers, with $M_{-0}=M$ for a stream trial\\
-$A_i(x),\ R_i(x)$ & Expected gain and selection probability for a trial at $x$ in \eqref{at:A}--\eqref{at:R}\\
-$G_i(x)$ & Difference of gains $A_i(x)-c\,\E(x-M_{-i})_+$ in \eqref{at:G}
-\end{tabular}
-\endgroup
-\par\smallskip
-\noindent In the normalized extremal game, at every positive support point $x$
-of source $i$, \hyperref[lem:cal]{calibration} gives
-$R_i(x)=c\,\PP(M_{-i}<x)$. This holds even when the source has no atom at $x$.
-The mean gain on acceptance equals the mean winning margin
-when $G_i(x)=0$ and the chance of winning is positive.
-See the discussion following Lemma~\ref{lem:cal}.
-\endgroup
-\clearpage
-\appendix
-\markboth{Numerical appendices}{}
-\pdfbookmark[0]{Numerical appendices}{appendices}
-\thispagestyle{opening}
-\noindent{\LARGE\bfseries Numerical appendices}\par\medskip
-\phantomsection\label{app:guide}
-\noindent The following table lists the estimates used in the proof
-and the arguments that depend on them.
 
-\begin{center}
-\small
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}c >{\raggedright\arraybackslash}p{.50\linewidth} >{\raggedright\arraybackslash}p{.35\linewidth}@{}}
-\toprule
-App. & Estimate & Use in the proof\\
-\midrule
-\ref{app:witness} & A finite example with ratio below $0.72263539$
- & Proposition~\ref{thm:restricted}\\
-\ref{win:num} & Bounds on the two window recursions
- & Lemma~\ref{win:finite}\\
-\ref{cap:num} & Mass at the distinguished minimum for
-$0.25\le q\le0.52205$ & Lemma~\ref{lem:mass}\\
-\ref{ran:num} & Incompatibility of the price bounds for two
-distinguished amounts & Lemma~\ref{ran:finite}\\
-\ref{sec:fixnum} & Cutoffs, parameters and the two comparisons
-for a fixed distinguished offer & Lemmas~\ref{fix:cutnum},
-\ref{fix:directcheck}, \ref{fix:params} and~\ref{fix:centralcheck}\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-A test on a box covers the entire box. If it is inconclusive,
-we subdivide, including the common boundary in both children.
-The Lean proofs use exact arithmetic. Paths to proofs, including
-generated proofs, are relative to \texttt{lean/ProphetSecretary/Proofs/}.
-Paths to generators are relative to \texttt{lean/}.
+\input{notation}
+\input{appendices}
 \input{finite}
 \input{win-num}
 \input{cap-num}
 \input{ran-num}
 \input{fix-num}
 
-\clearpage
-\markboth{References}{}
-\phantomsection\label{refs}\pdfbookmark[0]{References}{references}
-\small\raggedright\begin{thebibliography}{9}
-\bibitem{original}
-H.~Esfandiari, M.~Hajiaghayi, V.~Liaghat, and M.~Monemizadeh.
-\href{https://arxiv.org/abs/1507.01155}{Prophet secretary}.
-\emph{ESA} 2015, 496--508, arXiv:1507.01155.
-\bibitem{azar}
-Y.~Azar, A.~Chiplunkar, and H.~Kaplan.
-\href{https://doi.org/10.1145/3219166.3219182}{Prophet secretary: Surpassing the $1-1/e$ barrier}.
-\emph{EC} 2018, 303--318.
-\bibitem{blind}
-J.~Correa, R.~Saona, and B.~Ziliotto.
-\href{https://doi.org/10.1007/s10107-020-01544-8}{Prophet secretary through blind strategies}.
-\emph{Mathematical Programming} \textbf{190} (2021), 483--521.
-\bibitem{harb}
-E.~Harb.
-\href{https://doi.org/10.1137/1.9781611978322.37}{New prophet inequalities via Poissonization and sharding}.
-\emph{SODA} 2025, 1222--1269.
-\bibitem{chen}
-Z.~Chen, Z.~Huang, D.~Li, and Z.~G.~Tang.
-\href{https://doi.org/10.1137/1.9781611978322.42}{Prophet secretary and matching: The significance of the largest item}.
-\emph{SODA} 2025, 1371--1401.
-\bibitem{feng}
-Y.~Feng, Y.~Jin, X.~Wu, and X.~Xiang.
-\href{https://arxiv.org/abs/2610.24711}{Mean-only prophet inequalities}.
-arXiv:2610.24711, 2026.
-\bibitem{li}
-D.~Li.
-\href{https://arxiv.org/abs/2611.40741}{Breaking 0.70 in prophet secretary using only the mean: A simple two-stage running-max algorithm and precommitted limits}.
-arXiv:2611.40741, 2026.
-\bibitem{separation}
-G.~Giambartolomei, F.~Mallmann-Trenn, and R.~Saona.
-\href{https://arxiv.org/abs/2304.04024}{Prophet inequalities: Separating random order from order selection}.
-arXiv:2304.04024, 2023.
-\bibitem{iid}
-\emph{The prophet secretary ratio with one deterministic offer and IID random offers}.
-Companion manuscript in the supplementary archive.
-\end{thebibliography}
+\paperpart{Evaluation of the sharp ratio}{part:ratio}
+\input{recursions}
+\input{finite-poisson-comparison}
+\input{upper-bound}
+\input{lower-bound}
+\input{finite-horizons}
+\input{validated-numerics}
+\input{certificate-data}
+
+\phantomsection\pdfbookmark[0]{AI usage disclosure}{ai-disclosure}
+\section*{AI usage disclosure}
+The author developed the main approach, and discussed mathematical ideas
+with large language models to help rule out some alternative approaches.
+The author used AI assistance in proving mathematical results and
+formalizing the proofs in Lean. The author also used large language models
+to help write the manuscript. The author takes full responsibility for
+the correctness of the mathematical results and their formalization.
+
+\input{references}
 \end{document}

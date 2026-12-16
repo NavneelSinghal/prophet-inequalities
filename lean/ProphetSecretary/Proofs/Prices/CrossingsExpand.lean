@@ -7,7 +7,7 @@ import Mathlib.Tactic.Ring
 
 /-! The monomial indexed by I uses all crossings at which every label in I
 is still pending. Its probability is bounded by the covering argument
-applied to the remaining labels (ran.tex 464–529). -/
+applied to the remaining labels (ran.tex). -/
 
 @[expose] public section
 noncomputable section

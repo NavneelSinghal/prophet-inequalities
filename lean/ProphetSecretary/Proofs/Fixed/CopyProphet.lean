@@ -5,7 +5,7 @@ public import ProphetSecretary.Proofs.Games.Restricted
 public import ProphetSecretary.Proofs.IID.Ranks
 import Mathlib.Tactic.Ring
 
-/-! The prophet difference in fix.tex:382–383. The distinguished offer
+/-! The prophet difference in fix.tex. The distinguished offer
 sets the common lower endpoint d. Above it the two maximum distribution
 functions are exponentials of the negative tails. -/
 

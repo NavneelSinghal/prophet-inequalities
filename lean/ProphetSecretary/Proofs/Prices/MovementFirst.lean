@@ -7,7 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
-/-! The first-positive offer used below the floor in ran.tex:611–633.
+/-! The first-positive offer used below the floor in ran.tex.
 Write its value as running reward times expected duration, plus
 each label's mean times the probability it is reached. The latter
 is the expected duration with that label omitted. -/

@@ -6,7 +6,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-! Generating polynomial and thinning identity of ran.tex:869–895.
+/-! Generating polynomial and thinning identity of ran.tex.
 Use relative time u=s/ξ. The stream mass l and running contribution r
 already include the initial horizon. The coefficients k and c are
 the odds and the odds times the conditional mean excess. -/

@@ -5,7 +5,7 @@ public import ProphetSecretary.Proofs.FO.RootAnalysis
 
 /-!
 The small-speed product estimate and the pointwise comparison of slopes
-in free-order.tex:839–886. Taylor's inequality for exp through degree three,
+in free-order.tex. Taylor's inequality for exp through degree three,
 multiplied by 1−w, gives the polynomial used there.
 -/
 @[expose] public section

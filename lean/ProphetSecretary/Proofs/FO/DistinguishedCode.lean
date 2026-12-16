@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.FO.LargeNode
 public import ProphetSecretary.Proofs.FO.LargeLogDefs
 
 /-! Integer checks for the tangent intercepts and the uniform moment.
-These use the units and rounding directions of large.py:155–185.
+These use the units and rounding directions of large.py.
 We move the negative terms to the right in the final integer inequality. -/
 
 @[expose] public section

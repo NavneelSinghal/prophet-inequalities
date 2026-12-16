@@ -18,9 +18,9 @@ open Loss Parameter
 variable {l a A x y z s m p q ρ : ℝ} {f g : Fn}
 
 
-/-! Bounds on derivatives with respect to the cutoff, fix-num.tex
-380–409. Writing the derivative with the positive part keeps the
-join at s = a inside the same estimate. -/
+/-! Bounds on derivatives with respect to the cutoff,
+fix-num.tex. Writing the derivative with the positive
+part keeps the join at s = a inside the same estimate. -/
 
 private def tail (l u : ℝ) := I l u - u*exp (-l*u)
 

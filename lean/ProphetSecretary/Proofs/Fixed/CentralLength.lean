@@ -14,7 +14,7 @@ open Loss
 variable {F : Reduction} {ν : Law} {z t x : ℝ} {i : ℕ}
 attribute [local instance] uniform_prob
 
-/-! fix.tex:1131–1144. Each monotone price gives one initial
+/-! fix.tex. Each monotone price gives one initial
 interval of eligibility in remaining time. Before and after the
 distinguished clock we use the appropriate portions of these two
 intervals. -/

@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.Proofs.Windows.GridPermit
 
-/-! **win:grid** (win.tex, lines 1020–1075).
+/-! **win:grid** (win.tex).
 Choose score representatives by backward induction, then apply one
 common shift to round every selected probability. Only affine functions
 of the rounded probabilities need to be integrated. -/

@@ -7,7 +7,7 @@ public import ProphetSecretary.Proofs.Games.TrialCutoffData
 public import ProphetSecretary.Proofs.Prices.AreaBounds
 import Mathlib.Tactic.Linarith
 
-/-! For the second estimate of fix.tex 953–958, integrate ordinary
+/-! For the second estimate of fix.tex, integrate ordinary
 success tails above d, first for an arbitrary finite collection of
 pending labels. The ordinary intensity is bounded by the negative log
 of the distribution function, which is constant below d. -/

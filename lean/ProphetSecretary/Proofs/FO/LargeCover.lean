@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.FO.LargeScale
 public import ProphetSecretary.Proofs.FO.DistinguishedRectangle
 
 /-!
-The strip cover in free-order/supplement/large.py, check_cover.
+The strip cover in inputs/free-order/large.py, check_cover.
 The records in boxes.txt are already grouped by horizontal interval.
 Within each group the vertical intervals run from top to bottom, so
 the checker can descend through them in that order.

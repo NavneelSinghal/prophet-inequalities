@@ -1,12 +1,12 @@
 module
 public import ProphetSecretary.Thresholds
 
-/-! Exact rational check of the 610 rate cells from fix-num.tex:12–34
-and verification/fixed/endpoints.py. At degree n, both recurrences use
-the common denominator d^n n!. For expNum the sum ends at n−1, while
-logNum includes the term at degree n. Integer cross multiplication
-checks each strict comparison, including positivity of both denominators.
-The links to the real polynomials are proved separately. -/
+/-! Exact rational check of the 610 rate cells from fix-num.tex.
+At degree n, both recurrences use the common denominator d^n n!.
+For expNum the sum ends at n−1, while logNum includes the term
+at degree n. Integer cross multiplication checks each strict
+comparison, including positivity of both denominators. The links
+to the real polynomials are proved separately. -/
 
 @[expose] public section
 

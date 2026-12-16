@@ -8,7 +8,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
-/-! The shorter-horizon simulation from ran.tex:563–583, expressed
+/-! The shorter-horizon simulation from ran.tex, expressed
 through the finite first-arrival equations. The infinitesimal cost
 of shortening time and independently deleting each pending label
 is t v'(t) + ∑ⱼ (v(t)-v₋ⱼ(t)). We prove that it is at most v(t).

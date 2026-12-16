@@ -5,7 +5,7 @@ public import ProphetSecretary.Proofs.FO.SpeedsBounds
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic.Ring
 
-/-! The two survival identities of free-order.tex lines 353–396. The factors
+/-! The two survival identities of free-order.tex. The factors
 Sᵢ are evaluated by substitution with respect to the hazard measure. To evaluate
 their product we make the same substitution with respect to the measure dT. -/
 

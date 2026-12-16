@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.Windows.DeductDeriv
 public import ProphetSecretary.Proofs.Windows.DeductKernel
 
-/-! The correction to the distinguished tail in win.tex:872–923.
+/-! The correction to the distinguished tail in win.tex.
 Choose a cut at each interpolation parameter, with the specified cuts
 at both endpoints. The derivative estimate is then integrated by the
 mean value theorem. -/

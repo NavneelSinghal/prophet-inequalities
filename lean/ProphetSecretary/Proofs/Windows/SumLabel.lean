@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.Windows.Grid
 public import ProphetSecretary.Proofs.Windows.LogWeight
 
-/-! Integrating the single-label estimate in win.tex:926–953.
+/-! Integrating the single-label estimate in win.tex.
 The endpoint of the varying cut is Lipschitz. At the full score its
 profile agrees with the original individual window. -/
 

@@ -7,7 +7,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
-/-! The individual tangent contributions in fix.tex:600–618, including
+/-! The individual tangent contributions in fix.tex, including
 the reductions for label-specific mean excesses. The estimates hold
 for every subset of the other indicators. -/
 

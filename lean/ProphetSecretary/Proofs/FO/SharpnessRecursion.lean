@@ -14,7 +14,7 @@ namespace Sharp.FO.Extreme
 open Quad IID.Finite
 variable {g u v : ℝ} {n : ℕ}
 
-/- free-order.tex:1859–1878. Sample the limiting continuation at times
+/- free-order.tex. Sample the limiting continuation at times
 k/n. The variation of the rate between consecutive times telescopes,
 so we can compare the finite recursion directly with the limiting one. -/
 

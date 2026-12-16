@@ -19,7 +19,7 @@ namespace Sharp.PS.Moment
 open Game
 variable {G : Game} {E : Normal} {B h u v : ℝ} {μ : Law}
 
-/-! cap.tex:462–558. For any finite family of sources containing
+/-! cap.tex. For any finite family of sources containing
 the stream, the squared shortfall comparison bounds the sum of
 the expected squared jumps and the savings on selection. Calibration
 bounds each jump term below. Summing the resulting tail integrals

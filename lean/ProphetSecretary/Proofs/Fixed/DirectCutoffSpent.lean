@@ -19,7 +19,7 @@ variable {l a x y z s m : ℝ} {f w : Fn}
 
 /-! Continue the spent price by its tangent below zero. This removes
 the negative part with large derivatives from the moving endpoint
-argument of fix-num.tex 380–405 without changing any positive excess. -/
+argument of fix-num.tex without changing any positive excess. -/
 
 def spentExt (l a s : ℝ) := if s < a then s-a else (affine l a).v s
 

@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.FO.SmallCheckDefs
 public import Mathlib.Tactic.Linarith
 
 /-! Discrete slopes used to certify maxima of the integer entries from
-free-order/supplement/small.py. Multiplication by the positive denominator
+inputs/free-order/small.py. Multiplication by the positive denominator
 of a column leaves only an affine term and the sequence F or F₂. -/
 @[expose] public section
 namespace Sharp.FO.Small

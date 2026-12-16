@@ -5,7 +5,7 @@ public import ProphetSecretary.Proofs.Fixed.LossAverage
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! The correction at a single mark (fix.tex 1337–1359). When the
+/-! The correction at a single mark (fix.tex). When the
 threshold exceeds this mark, all prior qualifying observations had
 to exceed it too. We first multiply the per-label survival bounds,
 then integrate over the distinguished clock. -/

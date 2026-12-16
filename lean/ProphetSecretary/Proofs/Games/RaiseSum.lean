@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.Games.RaiseData
 public import ProphetSecretary.Proofs.Games.TrialRestorePay
 import all ProphetSecretary.Proofs.Games.TrialRestoreLimit
 
-/-! Integrability and summability in the two estimates of lift.tex:291.
+/-! Integrability and summability in the two estimates of lift.tex.
 Every erased offer is between zero and y, so both gains are bounded by y
 times the mass of its source. The sum of those masses is finite by the
 finite positive intensity assumption. -/

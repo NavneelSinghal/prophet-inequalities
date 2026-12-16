@@ -7,7 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 
-/-! iid/finite-horizons.tex, “Rational linear programs and algebraicity”.
+/-! ps/finite-horizons.tex, “Rational linear programs and algebraicity”.
 Encoding the attained optimum by rational polynomial equalities and inequalities. -/
 
 @[expose] public section

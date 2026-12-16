@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.Proofs.Windows.Profile
 
-/-! Winning masses and the independent union bound in win.tex:373–434. -/
+/-! Winning masses and the independent union bound in win.tex. -/
 
 @[expose] public section
 noncomputable section

@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.Proofs.FO.Fast
 
-/-! The auxiliary supremum W and its integral, free-order.tex:747–760. -/
+/-! The auxiliary supremum W and its integral, free-order.tex. -/
 @[expose] public section
 noncomputable section
 open Real Set MeasureTheory Filter

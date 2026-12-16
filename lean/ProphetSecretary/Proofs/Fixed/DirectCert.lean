@@ -14,7 +14,7 @@ namespace Sharp.Fixed.Cert.Direct
 open IID.Middle DirectCheck
 
 
-/-! Verifier for the direct integral in fix-num.tex 428–476.
+/-! Verifier for the direct integral in fix-num.tex.
 A leaf contains one loss grid for all four corners, the time and rank
 subdivisions, a common lower bound at the corners, and the rate bins.
 No choice made by the search for these witnesses enters the proof. -/

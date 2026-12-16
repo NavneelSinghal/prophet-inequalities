@@ -5,8 +5,8 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 
-/-! iid/finite-horizons.tex, “Rational linear programs and algebraicity”.
-Second step of Proposition lp. The lower quantile approximation is expressed with tails. -/
+/-! ps/finite-horizons.tex, “Rational linear programs and algebraicity”.
+Second step of Proposition prop:lp. The lower quantile approximation is expressed with tails. -/
 
 @[expose] public section
 noncomputable section

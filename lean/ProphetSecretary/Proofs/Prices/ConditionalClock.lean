@@ -5,7 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-! Average over relative time, ran.tex:915–957. We apply the covariance
+/-! Average over relative time, ran.tex. We apply the covariance
 inequality to the eligibility probability and the decreasing polynomial
 of mean zero. Subtracting the eligibility probability at a zero of
 the polynomial makes the integrand nonnegative on both sides. -/

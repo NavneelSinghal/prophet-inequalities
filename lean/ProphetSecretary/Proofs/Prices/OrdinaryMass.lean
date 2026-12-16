@@ -7,7 +7,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 
-/-! The mass at the distinguished minimum, ran.tex:763–789.
+/-! The mass at the distinguished minimum, ran.tex.
 For a fixed failure probability the quantity q Γ is affine in V.
 We bound it at the endpoints and interpolate, which gives the same
 chord estimate as maximizing first and using convexity. -/

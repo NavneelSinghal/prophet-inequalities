@@ -17,7 +17,7 @@ open Loss
 variable {l a x y z s m : ℝ} {f w : Fn}
 
 
-/-! Integrating the crossing-time estimate of fix-num.tex 362–368.
+/-! Integrating the crossing-time estimate of fix-num.tex.
 For a threshold f with derivative at least m, the Jensen gap on each
 side of the crossing is bounded by the area of a triangle of slope m.
 This argument includes crossings at the endpoints and thresholds whose

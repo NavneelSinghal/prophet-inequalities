@@ -8,7 +8,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-! Continuity of prices for finite streams, needed for the measurability
-of the stream thresholds in fix.tex:174–190. As in at.tex's time-slope
+of the stream thresholds in fix.tex. As in at.tex's time-slope
 argument, separate the change in running reward from the additional
 stream arrivals when the remaining horizon is enlarged. -/
 

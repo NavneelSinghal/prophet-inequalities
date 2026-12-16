@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.Proofs.Windows.VariationEndpoint
 
-/-! **win:variation** (win.tex, lines 684–805).
+/-! **win:variation** (win.tex).
 
 Use the paper's backward iteration, comparison with the individual window,
 and cancellation for ordered paths. To justify differentiation in the

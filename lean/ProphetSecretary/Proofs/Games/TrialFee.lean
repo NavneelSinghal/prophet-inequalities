@@ -14,7 +14,7 @@ namespace Sharp.PS.Trial
 open Flow
 
 
-/- The reward attached to a trial time in at.tex:712–744. Extend the
+/- The reward attached to a trial time in at.tex. Extend the
 price to all real times by clamping, for joint measurability. -/
 
 variable {G R F : Game} {B BR BF K L : ℝ} {g k : ℝ → ℝ}

@@ -6,8 +6,8 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 
-/-! iid/finite-horizons.tex, “Rational linear programs and algebraicity”.
-Normalization and the two quantitative inequalities of Proposition lp. -/
+/-! ps/finite-horizons.tex, “Rational linear programs and algebraicity”.
+Normalization and the two quantitative inequalities of Proposition prop:lp. -/
 
 @[expose] public section
 noncomputable section
@@ -124,7 +124,7 @@ theorem inv_le_omega_add (n K : ℕ) (hn : 1 ≤ n) (hK : 1 ≤ K) :
   rw [inv_mul_le_iff₀ hΩ, add_mul]
   exact (quantile_prophet hμ h0.le hK ⟨hd,hdm⟩ n).trans (add_le_add_left h _)
 
-/-- Both quantitative conclusions of iid/finite-horizons.tex, Proposition lp. -/
+/-- Both quantitative conclusions of ps/finite-horizons.tex, Proposition prop:lp. -/
 theorem lp_bounds (n K : ℕ) (hn : 1 ≤ n) (hK : 1 ≤ K) :
     Ω n K ≤ (cn n)⁻¹ ∧ (cn n)⁻¹ ≤ Ω n K + (n:ℝ)/K :=
   ⟨omega_le_inv n K hn hK, inv_le_omega_add n K hn hK⟩

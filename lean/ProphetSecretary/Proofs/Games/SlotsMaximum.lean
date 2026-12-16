@@ -204,7 +204,7 @@ theorem maximum_Iic_neg (G : Game) {x : ℝ} (hx : x < 0) : G.sample.map G.M (Ii
     exact iff_of_false (fun h => hx.not_ge ((G.M_nonneg ω).trans h)) id
   rw [he, measure_empty]
 
-/-- ps/at.tex:47, the equality of maxima for the full games. The proof
+/-- Lemma lem:slots in ps/limits.tex, the equality of maxima for the full games. The proof
 separates the unchanged background from the N slots without an assumption
 that the total intensity of the background is finite. -/
 theorem maximum_eq (h : G.bounded B) (hν : positiveMarks ν B) (m N : ℕ) (hm : 1 ≤ m) :

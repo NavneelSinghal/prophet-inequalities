@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.Proofs.Windows.Iteration
 
-/-! Bounded convergence and the fixed point in win.tex:170–179. -/
+/-! Bounded convergence and the fixed point in win.tex. -/
 
 @[expose] public section
 noncomputable section

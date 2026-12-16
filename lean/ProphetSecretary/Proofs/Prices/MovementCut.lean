@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.Prices.MovementSlope
 import Mathlib.Tactic.Linarith
 
-/-! Locating the two crossing times in ran.tex:553–561. We work with
+/-! Locating the two crossing times in ran.tex. We work with
 positive times arbitrarily close to the cutoffs. This includes a cutoff
 at zero without having to treat the zero-horizon rule separately. -/
 

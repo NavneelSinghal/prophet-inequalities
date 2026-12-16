@@ -12,7 +12,7 @@ open MeasureTheory Set Real Filter
 open scoped ENNReal Classical Topology
 namespace Sharp.Fixed.DirectCheck
 open Loss Rank
-/-! The direct integral argument in fix-num.tex:286–476, conditional on
+/-! The direct integral argument in fix-num.tex, conditional on
 the five curvature estimates and scalar bounds from each box. The debit
 step function is shared by all four corners of a box. -/
 variable {l L a A r b G q : ℝ} {c : Cells}

@@ -6,7 +6,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-! No positive offer in the first fraction 1-z of the remaining horizon,
-including the case of one omitted label, ps/cap.tex lines 90–102. -/
+including the case of one omitted label, ps/cap.tex. -/
 
 @[expose] public section
 noncomputable section

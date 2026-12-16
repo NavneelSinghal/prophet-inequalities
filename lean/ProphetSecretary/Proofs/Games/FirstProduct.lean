@@ -14,7 +14,7 @@ open scoped ENNReal Classical Topology
 namespace Sharp.PS.First
 
 
-/- The generating function of cap.tex:59–130 for any countable pending set.
+/- The generating function of cap.tex for any countable pending set.
 Finite expected count makes the success probabilities summable. Only finitely
 many can exceed one half, so the odds are summable as well. -/
 

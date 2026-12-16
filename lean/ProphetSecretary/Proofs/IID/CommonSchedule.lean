@@ -5,7 +5,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
-/-! The common cutoff of iid/lower-bound.tex:80–102. We invert the admission
+/-! The common cutoff of ps/lower-bound.tex. We invert the admission
 time on the closed interval of active ranks and extend the inverse constantly
 after the last admission. -/
 

@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.Windows.Edge
 public import Mathlib.Data.Fin.Tuple.Sort
 
-/-! Prefix products and summation by parts in win.tex:427–459.
+/-! Prefix products and summation by parts in win.tex.
 We only take logarithms of prefixes with strictly positive weights. -/
 
 @[expose] public section

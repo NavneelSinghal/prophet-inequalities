@@ -1,5 +1,6 @@
+\clearpage
 \section{Data for the upper-bound instance}\label{app:data}
-The constant offer and the limiting rate in Section~\ref{sec:instance} are $d=82195942055079696\cdot10^{-17}$ and $\lambda=40714698330848896\cdot10^{-17}$. The intermediate stream has rate $\lambda_{\rm int}=\lambda$, so a jackpot of size $J>Q(1)$ brings the total rate to $\lambda_J=\lambda_{\rm int}+1/J$. The same integers and the three columns below specify the instance in \texttt{IID/UpperData.lean}.
+The constant offer and the limiting rate in Appendix~\ref{sec:instance} are $d=82195942055079696\cdot10^{-17}$ and $\lambda=40714698330848896\cdot10^{-17}$. The intermediate stream has rate $\lambda_{\rm int}=\lambda$, so a jackpot of size $H>Q(1)$ brings the total rate to $\lambda_H=\lambda_{\rm int}+1/H$. The same integers and the three columns below specify the instance in \texttt{IID/UpperData.lean}.
 
 Read each column downwards. Its first entry gives the right
 endpoint $e_{i+1}=E_i/2^{40}$, with $e_0=0$. The certificate
@@ -19,7 +20,7 @@ piece at the right. On each piece the derivative in $z$ has strictly
 positive Bernstein coefficients by exact arithmetic. It is a convex
 combination of those coefficients (Appendix~\ref{app:bernstein}),
 so $Q$ increases strictly throughout. Endpoint evaluation verifies
-$Q(0)>d>0$ and the bounds on $Q(0),Q(1)$ in Section~\ref{sec:instance}.
+$Q(0)>d>0$ and the bounds on $Q(0),Q(1)$ in Appendix~\ref{sec:instance}.
 For $\mu_Q$ integrate the corrected pieces with weights $e_{i+1}-e_i$,
 using $\int_0^1\mathcal T_k(2z-1)\,\mathrm{d}z=1/(1-k^2)$
 for even $k$ and zero for odd $k$.
@@ -75,4 +76,3 @@ and the polynomial coefficients are
  \psi_3&=0.0000032325519286954419, &\psi_7&=0.0000000001008844259671639.
  \end{aligned}
 \]
-

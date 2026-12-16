@@ -7,7 +7,7 @@ import Mathlib.MeasureTheory.Integral.Layercake
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! Bounds on the integral of the negative log CDF, ran.tex:294–308.
+/-! Bounds on the integral of the negative log CDF, ran.tex.
 We integrate directly in the amount variable. Below a the CDF is
 constant, and between q and one the logarithm increases at least as
 fast as the identity. -/

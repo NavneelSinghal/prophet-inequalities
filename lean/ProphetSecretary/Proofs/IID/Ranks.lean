@@ -85,11 +85,11 @@ theorem cut_int (hμ : Offer μ) {k : ℝ} (hk : 0 ≤ k) :
   rw [Real.norm_eq_abs, abs_of_nonneg (le_min hk (tprob_unit hμ z).1)]
   exact min_le_right _ _
 
-/- Finite-horizons.tex:106–113. We work with the same rank cutoffs directly
+/- finite-horizons.tex. We work with the same rank cutoffs directly
 in the Bellman recursion. For each reward level z the payoff from admitting
 the first k ranks and otherwise continuing at c has tail
 min(k, Pr(X > z)) + (1-k)·1{z<c}. The maximum of X and c dominates this tail.
-This integrates out the independent tie randomization in preliminaries.tex:26–43. -/
+This integrates out the independent tie randomization in recursions.tex. -/
 theorem cutoff_bound (hμ : Offer μ) {k c : ℝ} (hk : k ∈ Icc (0:ℝ) 1) (hc : 0 ≤ c) :
     cut μ k + (1-k)*c ≤ step μ c := by
   let := hμ.1
@@ -124,7 +124,7 @@ theorem reject_bound (d y : ℝ) {r : ℝ} (hr : r ∈ Icc (0:ℝ) 1) :
   nlinarith [mul_le_mul_of_nonneg_left (le_max_left d y) (sub_nonneg.mpr hr.2),
     mul_le_mul_of_nonneg_left (le_max_right d y) hr.1]
 
-/- The three rows in finite-horizons.tex:113–122, with r=r₁ and s=r₂.
+/- The three rows in finite-horizons.tex, with r=r₁ and s=r₂.
 Each rejection coin is integrated out by the inequality reject_bound. -/
 theorem avg_le (hμ : Offer μ) (hd : 0 ≤ d) {v p r s : ℝ}
     (hv : v ∈ Icc (0:ℝ) 1) (hp : p ∈ Icc (0:ℝ) 1)

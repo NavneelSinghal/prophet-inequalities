@@ -8,9 +8,10 @@
 \definecolor{accent}{HTML}{116760}
 \colorlet{navy}{ink}\colorlet{sea}{accent}\definecolor{rust}{HTML}{923D24}
 \usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
-  pdfauthor={},pdftitle={The sharp free-order prophet inequality},
+  pdfauthor={Navneel Singhal},pdftitle={The sharp free-order prophet inequality},
   pdfsubject={Optimal stopping with order selection},bookmarksnumbered]{hyperref}
 \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{prop}[theorem]{Proposition}
@@ -40,6 +41,7 @@
 \setlength{\abovedisplayskip}{9pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{9pt plus 2pt minus 2pt}
 \begin{center}
 {\LARGE\bfseries The sharp free-order prophet inequality\par}
+\medskip{\large Navneel Singhal\par}
 \end{center}
 \begin{abstract}
 Given independent nonnegative random variables with known laws,
@@ -2874,6 +2876,15 @@ Table~\ref{tab:cert}.
 The code supplement also includes a separate implementation using
 different grids for the small-$q$
 calculation and different enclosures for the polygon and block scores.
+
+\phantomsection\pdfbookmark[1]{AI usage disclosure}{fo-disclosure}
+\section*{AI usage disclosure}
+The author developed the main approach, and discussed mathematical ideas
+with large language models to help rule out some alternative approaches.
+The author used AI assistance in proving mathematical results and
+formalizing the proofs in Lean. The author also used large language models
+to help write the manuscript. The author takes full responsibility for
+the correctness of the mathematical results and their formalization.
 
 \clearpage\pdfbookmark[1]{References}{fo-references}
 \begingroup\raggedright\small

@@ -17,7 +17,7 @@ namespace Sharp.PS.Survival
 open Game
 variable {G : Game} {B t : ℝ}
 
-/-! lift.tex:77–88. Use a second independent copy of the clocks to
+/-! lift.tex. Use a second independent copy of the clocks to
 determine which arrivals occur by t. For these, multiply the first
 copy's time by t. The other clocks keep their late times. For stream
 points the independent tests on the second array supply the thinning

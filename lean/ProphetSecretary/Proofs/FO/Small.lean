@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.Proofs.FO.SmallBins
 
-/-! Dispersed speeds from the finite assertions in free-order.tex:1953–2042.
+/-! Dispersed speeds from the finite assertions in free-order.tex.
 The finite data do not depend on the input family, speeds or number of offers. -/
 @[expose] public section
 noncomputable section

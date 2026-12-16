@@ -6,7 +6,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
-/-! The cutoff and the zero-mean coefficient in ran.tex:943–953. -/
+/-! The cutoff and the zero-mean coefficient in ran.tex. -/
 
 @[expose] public section
 noncomputable section

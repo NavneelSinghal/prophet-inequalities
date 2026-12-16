@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.IID.Prophet
 public import ProphetSecretary.Proofs.IID.PoissonReduction
 import Mathlib.Tactic.Linarith
 
-/-! The analytic part of iid/lower-bound.tex, Proposition localize (lines 343–358).
+/-! The analytic part of ps/lower-bound.tex, Proposition prop:localize.
 The comparison outside the small interval and the Poisson upper bound are
 separate hypotheses, so no numerical certificate is needed in this file. -/
 
@@ -38,7 +38,7 @@ theorem rate_mul_prophet_le (I : Ranked) (h : I.rate ≤ 1) :
   rw [I.prophet_value]
   linarith only [hb]
 
-/-- Here H is the scaled surplus from lower-bound.tex:271 and hm is the
+/-- Here H denotes the scaled surplus 𝓗 from lower-bound.tex and hm is the
 first conclusion of the mass identity. -/
 theorem ratio_of_surplus {I : Ranked} {r : Policy} {g H : ℝ} (h : I.rate ≤ 1)
     (hm : I.earn r = g*I.game.P + (1-g-I.miss r)/I.rate * (∫ v, I.x v ∂I.ranks))

@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.FO.ArrivalSurvival
 import Mathlib.Tactic.Linarith
 
-/-! Free-order.tex lines 1003–1014. The rival survival product decreases with
+/-! free-order.tex. The rival survival product decreases with
 the target g. Its product with the density is exactly g. -/
 
 @[expose] public section

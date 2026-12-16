@@ -6,7 +6,7 @@ import all ProphetSecretary.Proofs.Prices.ConditionalCutoff
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 
-/-! Running term in fix.tex:946–948. The generating function is independent
+/-! Running term in fix.tex. The generating function is independent
 of the comparison level, so the chord estimate from ran.tex applies with
 no change. -/
 

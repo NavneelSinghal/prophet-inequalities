@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.Windows.SumLabel
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
-/-! The sum of rank charges in win.tex:626–646. Changing the order
+/-! The sum of rank charges in win.tex. Changing the order
 of integration replaces the logarithmic weight of H by a weight on W. -/
 @[expose] public section
 noncomputable section

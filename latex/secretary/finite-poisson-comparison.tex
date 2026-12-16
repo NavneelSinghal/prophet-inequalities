@@ -1,37 +1,37 @@
 \section{Finite and Poisson ratios coincide}\label{sec:compare}
-We will approximate each Poisson instance by finite ones to bound
+We approximate each reduced Poisson instance by finite ones to bound
 $\limsup_n c_n$ from above (Proposition~\ref{prop:reverse}
 and Corollary~\ref{cor:equal}). This leaves open the possibility that
 finite instances with a different scaling give a smaller ratio.
 To exclude this possibility, we compare the models at a fixed
-horizon. For $n\ge2$ and $0<\Pr(X>d)<1$, we associate to the finite
+horizon. For $n\ge2$ and $0<\PP(X>d)<1$, we associate to the finite
 instance a Poisson instance with
 \[
-                      \PP=P_n,\qquad \VP\le U_n .
+                      \Ppois=P_{n+1},\qquad \Upois\le U_n .
 \]
 An error tending to zero with $n$ would still allow a single
-finite horizon to give $C<\CP$. In the reverse comparison such
+finite horizon to give $C<\Cpois$. In the reverse comparison such
 an error suffices. For approximate bounds in both directions
 for ordinary IID arrivals see Kehne and Kesselheim
 \cite[Section 2.3, Lemmas 2.1--2.2]{kehnekess}.
 
 \subsection{From finite to Poisson instances}
 \begin{proposition}[Finite-to-Poisson comparison]\label{prop:finite}
-For every $n\ge2$, $c_n\ge\CP$.
+For every $n\ge2$, $c_n\ge\Cpois$.
 \end{proposition}
 \begin{proof}
-Fix a finite instance with $P_n>0$. By Lemma~\ref{lem:reduce}
-we may assume it is reduced. If $p=\Pr(X>d)$ is zero, taking
+Fix a finite instance with $P_{n+1}>0$. By Lemma~\ref{lem:reduce}
+we may assume it is reduced. If $p=\PP(X>d)$ is zero, taking
 $d$ gives the maximum. First suppose $0<p<1$. The rate below
 diverges as $p\uparrow1$, so we handle $p=1$ by thinning.
 
 We shall preserve the prophet's expectation and compare the
-observers at every time, first with the constant gone and
+players at every time, first with the constant gone and
 then with it pending. In each state we want the average finite
 continuation value to dominate the Poisson value weighted
 by a survival probability. In the finite average we count a
 history as zero if an auxiliary cutoff would already have
-stopped play. Initially both weights are one, giving $U_n\ge\VP$.
+stopped play. Initially both weights are one, giving $U_n\ge\Upois$.
 At expiry the weighted values vanish, so we can work backwards
 by comparing their rates of decrease.
 
@@ -52,7 +52,7 @@ The best of $n$ ranks then has tail $w^n$ and hence density
  n f(v)\,w(v)^{n-1}.
 \]
 Of these two factors we should like to keep $n f(v)$ in
-the observer's calculation, since any one of the $n$ draws
+the player's calculation, since any one of the $n$ draws
 can supply the reward. We can do so by multiplying the
 reward itself by $n f(v)$, provided the remaining factor
 is the prophet's Poisson density $e^{-v}$.
@@ -60,20 +60,20 @@ is the prophet's Poisson density $e^{-v}$.
 This determines the change of rank. We require
 $w(v)^{n-1}=e^{-v}$, where $w(v)=1-\zeta$, so
 \[
- v=-(n-1)\log(1-\zeta),\qquad r=\frac{n-1}{n},\qquad
+ v=-(n-1)\log(1-\zeta),\quad r=\frac{n-1}{n},\qquad
  \lambda=-(n-1)\log(1-p),\qquad w(z)=e^{-z/(n-1)}\quad(z\ge0).
 \]
 Here $\lambda$ corresponds to the cutoff $\zeta=p$.
 The density of a single rank is $f(v)=w(v)/(n-1)$.
 On $0<v<\lambda$, invert the tail of the law of $X$
 restricted to $(d,\infty)$ at $1-w(v)$, as in
-Section~\ref{sec:ranks}. This gives $x(v)=Q_X(w(v))>d$.
+Appendix~\ref{sec:ranks}. This gives $x(v)=Q_X(w(v))>d$.
 For $z\ge d$, the ranks with $x(v)>z$ are precisely those
-with $1-w(v)<\Pr(X>z)$. They form the interval $(0,b)$
-with $w(b)=1-\Pr(X>z)$. For any $m\ge1$,
+with $1-w(v)<\PP(X>z)$. They form the interval $(0,b)$
+with $w(b)=1-\PP(X>z)$. For any $m\ge1$,
 \[
  \int_0^b m f(v)w(v)^{m-1}\,\mathrm{d}v
- =1-w(b)^m=1-(1-\Pr(X>z))^m .
+ =1-w(b)^m=1-(1-\PP(X>z))^m .
 \]
 Thus for $m=1$ the density $f$ on $(0,\lambda)$ gives
 exactly the part of the draw law above $d$. For $m=n$
@@ -95,8 +95,8 @@ To match the contributions to the two expected maxima at each rank and at the co
 \]
 Both factors in $w(v)x(v)$ are nonnegative and nonincreasing. Also $w(v)\ge w(\lambda)$ for $v\le\lambda$, $r<1$, and $x(v)>d$ almost everywhere, so $\widetilde x(v)>\widetilde d$ almost everywhere. Integrating against the density of a single finite rank gives $\int_0^\lambda\widetilde x(v)\,\mathrm{d}v=n\E[X\mathbf 1_{\{X>d\}}]<\infty$. Thus the Poisson instance is reduced and has finite mean. Since $e^{-v}w(v)=e^{-v/r}$, its prophet value is
 \[
- \PP=\int_0^\lambda e^{-v}\widetilde x(v)\,\mathrm{d}v+e^{-\lambda}\widetilde d
- =\frac1r\int_0^\lambda e^{-v/r}x(v)\,\mathrm{d}v+e^{-\lambda/r}d=P_n .
+ \Ppois=\int_0^\lambda e^{-v}\widetilde x(v)\,\mathrm{d}v+e^{-\lambda}\widetilde d
+ =\frac1r\int_0^\lambda e^{-v/r}x(v)\,\mathrm{d}v+e^{-\lambda/r}d=P_{n+1} .
 \]
 
 \step{Using the Poisson cutoff on a finite draw.}
@@ -105,8 +105,8 @@ Poisson game, and $V_k,U_k$ to the original game.
 We compare the reward from accepting a draw first, leaving
 its continuation value arbitrary.
 
-Indeed, at a Poisson continuation value $c\ge0$, take the interval
-$(0,b)$ on which $\widetilde x(v)>c$, ignoring endpoints.
+Indeed, at a Poisson continuation value $\xi\ge0$, take the interval
+$(0,b)$ on which $\widetilde x(v)>\xi$, ignoring endpoints.
 Using this same cutoff for a finite draw with continuation
 value $y\ge0$ earns
 \[
@@ -117,10 +117,10 @@ against the density $f$ on $(0,b)$. Extending the integral to
 the whole draw law gives $\mathcal M_X(y)-y$. Consequently
 \[
  n\big(\mathcal M_X(y)-w(b)y\big)
- \ge \int_0^b \widetilde x(v)\,\mathrm{d}v=G(c)+bc.
+ \ge \int_0^b \widetilde x(v)\,\mathrm{d}v=G(\xi)+b\xi.
 \]
-Here ties contribute zero to $G(c)$, and subtracting $c$ from
-each accepted reward accounts for $bc$. We shall average this
+Here ties contribute zero to $G(\xi)$, and subtracting $\xi$ from
+each accepted reward accounts for $b\xi$. We shall average this
 inequality over several possible values of $y$, all with the
 \emph{same} cutoff $b$.
 
@@ -128,7 +128,7 @@ inequality over several possible values of $y$, all with the
 Assign independent uniform times to the finite draws.
 An auxiliary cutoff will determine which histories receive
 weight at a given time. On each of them we use the \emph{optimal}
-finite value for the number of draws left. No finite observer
+finite value for the number of draws left. No finite player
 has to know these times or follow this cutoff.
 
 Fix a deterministic time-dependent cutoff. At time $1-s$
@@ -194,7 +194,7 @@ term involving $\max(d,V_k)$.
 \step{Matching the survival probabilities.}
 We seek $F_V\ge SV$ and $F_W\ge SW$ with a common survival
 weight $S$. Consider first the state after rejection of $d$.
-At the cutoff $b$ for $c=V(s)$ our estimate for a single draw gives
+At the cutoff $b$ for $\xi=V(s)$ our estimate for a single draw gives
 \[
  -\mathcal D_b F_V\ge(s+z)^{n-1}\big(V'(s)+bV(s)\big),
 \]
@@ -271,22 +271,22 @@ $-\mathcal D_b F_V\ge(s+z)^{n-1}(V'+bV)$ at the cutoff for
 $V(s)$. Since $V',V\ge0$ and $(s+z)^{n-1}\ge S$, the comparison
 gives $F_V\ge SV(s)$.
 
-When the constant arrives, the observer can now choose
+When the constant arrives, the player can now choose
 between taking and rejecting it. We have just bounded the
 value of rejection. As for acceptance, recall that the
-Poisson observer gets only $\widetilde d=w(\lambda)d$.
-Since the finite observer can make the choice separately
+Poisson player gets only $\widetilde d=w(\lambda)d$.
+Since the finite player can make the choice separately
 for each $k$, we have
 \[
  B_n[(\max(d,V_k))_k]\ge\max\big((s+z)^nd,F_V\big)
  \ge S\max(\widetilde d,V(s)),
 \]
 where $(s+z)^n\ge S(s+z)\ge Sw(\lambda)$. For the ordinary
-draws use the cutoff for $c=U(s)$. The same estimate as before,
+draws use the cutoff for $\xi=U(s)$. The same estimate as before,
 now with the extra factor $s$ for the pending constant, gives
 by \eqref{eq:poissonbellman}
 \[
- -\mathcal D_b F_W\ge S\big(sG(c)+sbc+\max(\widetilde d,V(s))\big)
+ -\mathcal D_b F_W\ge S\big(sG(\xi)+sb\xi+\max(\widetilde d,V(s))\big)
  =S(W'(s)+bW(s)).
 \]
 This proves $F_W\ge SW(s)$.
@@ -296,14 +296,14 @@ still be unseen. Approach $(s,z)=(1,0)$ along $z=1-s$,
 so that $q=S=1$ throughout and only the term $k=n$ survives
 in the limit. We obtain
 \[
- U_n=F_W(1,0)\ge W(1)=\VP .
+ U_n=F_W(1,0)\ge W(1)=\Upois .
 \]
 Thus matching ranks by their chance of beating the other draws
 and rescaling the rewards preserves the prophet's expectation
-without increasing the observer's value. In particular
-$U_n\ge\CP P_n$.
+without increasing the player's value. In particular
+$U_n\ge\Cpois P_{n+1}$.
 
-\step{The case $p=1$.} The following approximation works for any $p>0$. Independently keep each ordinary draw with probability $\rho\in(0,1)$ and replace it by zero otherwise. Write $U_n^\rho,P_n^\rho$ for the resulting values. This can only decrease the update at each continuation value, so $U_n^\rho\le U_n$ by \eqref{eq:finitebellman}. To bound the loss to the prophet, fix $y\ge d$ and put $h=\Pr(X>y)$. The probability of at least one draw above $y$ retains at least a fraction $\rho$ of its former value. This is immediate for zero draws. For the induction step, use $1-\rho h\ge1-h$ to obtain
+\step{The case $p=1$.} The following approximation works for any $p>0$. Independently keep each ordinary draw with probability $\rho\in(0,1)$ and replace it by zero otherwise. Write $U_n^\rho,P_{n+1}^\rho$ for the resulting values. This can only decrease the update at each continuation value, so $U_n^\rho\le U_n$ by \eqref{eq:finitebellman}. To bound the loss to the prophet, fix $y\ge d$ and put $h=\PP(X>y)$. The probability of at least one draw above $y$ retains at least a fraction $\rho$ of its former value. This is immediate for zero draws. For the induction step, use $1-\rho h\ge1-h$ to obtain
 \[
  \begin{aligned}
  1-(1-\rho h)^{n+1}
@@ -312,21 +312,21 @@ $U_n\ge\CP P_n$.
  =\rho[1-(1-h)^{n+1}].
  \end{aligned}
 \]
-Below $d$ both maxima exceed the level with probability one. Integration gives $P_n^\rho\ge\rho P_n$. Since a modified draw beats $d$ with probability $\rho p\in(0,1)$, the preceding comparison gives $U_n\ge U_n^\rho\ge\CP P_n^\rho\ge\rho\CP P_n$. Letting $\rho\uparrow1$ proves the claim.
+Below $d$ both maxima exceed the level with probability one. Integration gives $P_{n+1}^\rho\ge\rho P_{n+1}$. Since a modified draw beats $d$ with probability $\rho p\in(0,1)$, the preceding comparison gives $U_n\ge U_n^\rho\ge\Cpois P_{n+1}^\rho\ge\rho\Cpois P_{n+1}$. Letting $\rho\uparrow1$ proves the claim.
 \end{proof}
 
 \subsection{From Poisson to finite instances}
 For the reverse inequality the rate can be held fixed
 as $n$ grows. We can now afford to lose the occasional
 second arrival in a short interval. What needs more care
-is the position of $d$, since the finite observer sees it
+is the position of $d$, since the finite player sees it
 in one of exactly $n+1$ equally likely positions.
 
 Following Kehne and Kesselheim~\cite[Appendix B, proof of Lemma 2.2]{kehnekess},
 divide time into $n+1$ equal cells. Reserve the cell containing
 $d$ for the constant, and use the first ordinary arrival in
 each other cell. The reserved position is uniform but unknown
-to the observer. An ordinary arrival before $d$ there could
+to the player. An ordinary arrival before $d$ there could
 be mistaken for that cell's draw. For a cell of expected count
 $z$, the probability of no arrival before an independent uniform
 time in it is
@@ -338,7 +338,7 @@ In particular, $0<f(z)\le1$ for $z\ge0$, and $f$ is continuous at zero.
 \begin{proposition}\label{prop:reverse}
 For every reduced Poisson instance of rate $\lambda>0$ and every $n\ge1$,
 \begin{equation}\label{eq:reverse}
- \frac{\VP}{\PP}\ge \frac n{n+1}\, f\Big(\frac\lambda{n+1}\Big)^2c_n.
+ \frac{\Upois}{\Ppois}\ge \frac n{n+1}\, f\Big(\frac\lambda{n+1}\Big)^2c_n.
 \end{equation}
 \end{proposition}
 \begin{proof}
@@ -361,11 +361,11 @@ that for $0\le j\le n$,
  V(j\vartheta)\ge V_j,\qquad
  W((j+1)\vartheta)\ge(j+1)\vartheta h U_j .
 \]
-To compare one cell $[a,a+\vartheta]\subseteq[0,1]$, use the integrating factor from \eqref{eq:firstevent}. If $y'+\lambda y\ge c$ on the cell, then $e^{\lambda s}(y(s)-c/\lambda)$ is nondecreasing, so
+To compare one cell $[a,a+\vartheta]\subseteq[0,1]$, use the integrating factor from \eqref{eq:firstevent}. If $y'+\lambda y\ge \xi$ on the cell, then $e^{\lambda s}(y(s)-\xi/\lambda)$ is nondecreasing, so
 \[
- y(a+\vartheta)\ge e_0y(a)+(1-e_0)c/\lambda=e_0y(a)+\vartheta h c.
+ y(a+\vartheta)\ge e_0y(a)+(1-e_0)\xi/\lambda=e_0y(a)+\vartheta h \xi.
 \]
-Apply this with $y=V$ and $y=W$. By \eqref{eq:poissonbellman}, $V'+\lambda V=A(V)$ and $W'+\lambda W$ is the integral of $\max(sx(v),W(s))$ over ranks plus $\max(d,V(s))$. Both right-hand sides are nondecreasing because $V,W$ are nondecreasing and $x\ge0$. Taking $c$ to be the respective value at $a$ gives
+Apply this with $y=V$ and $y=W$. By \eqref{eq:poissonbellman}, $V'+\lambda V=A(V)$ and $W'+\lambda W$ is the integral of $\max(sx(v),W(s))$ over ranks plus $\max(d,V(s))$. Both right-hand sides are nondecreasing because $V,W$ are nondecreasing and $x\ge0$. Taking $\xi$ to be the respective value at $a$ gives
 \begin{align*}
  V(a+\vartheta)&\ge e_0V(a)+\vartheta h A(V(a)),\\
  W(a+\vartheta)&\ge e_0W(a)+\vartheta h\left[\int_0^\lambda\max(ax(v),W(a))\,\mathrm{d}v+\max(d,V(a))\right].
@@ -379,35 +379,35 @@ For the pending state, $a=0$ gives $W(\vartheta)\ge\vartheta h d=\vartheta h U_0
 \]
 by \eqref{eq:finitebellman}. In particular,
 \begin{equation}\label{eq:cellonline}
- \VP=W(1)\ge f(\lambda\vartheta)U_{\rm cell}.
+ \Upois=W(1)\ge f(\lambda\vartheta)U_{\rm cell}.
 \end{equation}
 
 \step{Prophet comparison.} For $z\ge0$, let $a_z$ be the length of the rank interval $\{v\in(0,\lambda):x(v)>z\}$. At a level $z\ge d$, the Poisson maximum exceeds $z$ with probability $1-e^{-a_z}$. A single cell draw exceeds $z$ with probability $(1-e_0)a_z/\lambda=\vartheta f(\lambda\vartheta)a_z$. Independence and $1-y\le e^{-y}$ give
 \[
- \Pr(\text{cell maximum}>z)=1-(1-\vartheta f(\lambda \vartheta)a_z)^n\ge1-e^{-\gamma_na_z},\qquad \gamma_n=n\vartheta f(\lambda \vartheta)\le1 .
+ \PP(\text{cell maximum}>z)=1-(1-\vartheta f(\lambda \vartheta)a_z)^n\ge1-e^{-\gamma_na_z},\qquad \gamma_n=n\vartheta f(\lambda \vartheta)\le1 .
 \]
-By concavity in $\gamma$, the function $1-e^{-\gamma a_z}$ lies above its chord on $[0,1]$. Thus $1-e^{-\gamma_na_z}\ge\gamma_n(1-e^{-a_z})$. For $0\le z<d$, both maxima exceed $z$ with probability one. Integrating the tails using $\E Z=\int_0^\infty\Pr(Z>y)\,\mathrm{d}y$ for $Z\ge0$ gives $P_{\rm cell}\ge\gamma_n\PP$.
+By concavity in $\gamma$, the function $1-e^{-\gamma a_z}$ lies above its chord on $[0,1]$. Thus $1-e^{-\gamma_na_z}\ge\gamma_n(1-e^{-a_z})$. For $0\le z<d$, both maxima exceed $z$ with probability one. Integrating the tails using $\E Z=\int_0^\infty\PP(Z>y)\,\mathrm{d}y$ for $Z\ge0$ gives $P_{\rm cell}\ge\gamma_n\Ppois$.
 
-One factor of $f(\lambda\vartheta)$ in \eqref{eq:reverse} comes from the weight of $\max(d,V)$ in the pending equation. The second comes from the probability that the first arrival in a cell beats the given level. The retained rate is positive and the retained rewards exceed $d\ge0$, so $\PP>0$ and $P_{\rm cell}\ge\gamma_n\PP>0$. Combining the two estimates with the definition of $c_n$ gives
+One factor of $f(\lambda\vartheta)$ in \eqref{eq:reverse} comes from the weight of $\max(d,V)$ in the pending equation. The second comes from the probability that the first arrival in a cell beats the given level. The retained rate is positive and the retained rewards exceed $d\ge0$, so $\Ppois>0$ and $P_{\rm cell}\ge\gamma_n\Ppois>0$. Combining the two estimates with the definition of $c_n$ gives
 \[
- \VP\ge f(\lambda\vartheta)U_{\rm cell}
+ \Upois\ge f(\lambda\vartheta)U_{\rm cell}
  \ge f(\lambda\vartheta)c_nP_{\rm cell}
- \ge n\vartheta f(\lambda\vartheta)^2 c_n\PP .
+ \ge n\vartheta f(\lambda\vartheta)^2 c_n\Ppois .
 \]
 \end{proof}
 
 \subsection{Equality of the ratios}\label{sec:equal}
 \begin{corollary}[Finite--Poisson equivalence]\label{cor:equal}
-$c_n\to\CP$ as $n\to\infty$, and $C=\CP$.
+$c_n\to\Cpois$ as $n\to\infty$, and $C=\Cpois$.
 \end{corollary}
 \begin{proof}
-Proposition~\ref{prop:finite} gives $c_n\ge\CP$ for every
+Proposition~\ref{prop:finite} gives $c_n\ge\Cpois$ for every
 $n\ge2$. To include the single draw, recall that $c_1=3/4$ by
 Proposition~\ref{prop:one}. It therefore suffices to get
 down to $3/4$ with two draws, for which we already know
-$c_2\ge\CP$.
+$c_2\ge\Cpois$.
 
-Let $d=1$ and let $X$ pay $J=1/(2p)$ with probability
+Let $d=1$ and let $X$ pay $H=1/(2p)$ with probability
 $0<p<1/2$ and zero otherwise. From $\mathcal M_X(z)\le z+1/2$
 for $z\ge0$ and \eqref{eq:finitebellman},
 \[
@@ -415,24 +415,24 @@ for $z\ge0$ and \eqref{eq:finitebellman},
 \]
 The prophet, on the other hand, earns
 \[
- P_2=1+(J-1)[1-(1-p)^2]=2-5p/2+p^2.
+ P_3=1+(H-1)[1-(1-p)^2]=2-5p/2+p^2.
 \]
 Hence $2c_2\le3/2$ on letting $p\downarrow0$ in
-$c_2P_2\le3/2$. This gives $c_1\ge c_2\ge\CP$.
+$c_2P_3\le3/2$. This gives $c_1\ge c_2\ge\Cpois$.
 
-Now fix any $b>\CP$. By Lemma~\ref{lem:reduce} there is a
-reduced Poisson instance of positive rate with $\VP/\PP<b$.
+Now fix any $b>\Cpois$. By Lemma~\ref{lem:reduce} there is a
+reduced Poisson instance of positive rate with $\Upois/\Ppois<b$.
 Keep this instance fixed as $n$ grows. Since $e^{-z}\le f(z)\le1$
 for $z\ge0$, the factor multiplying $c_n$ in \eqref{eq:reverse}
 tends to one. Thus for all sufficiently large $n$,
 \[
  \frac{n}{n+1} f\Big(\frac{\lambda}{n+1}\Big)^2 c_n
- \le\frac{\VP}{\PP}
+ \le\frac{\Upois}{\Ppois}
  <\frac{n}{n+1} f\Big(\frac{\lambda}{n+1}\Big)^2 b .
 \]
 Hence $c_n<b$ eventually. Together with the lower bound this
-proves $c_n\to\CP$. Since every $c_n\ge\CP$, their infimum
-also equals $\CP$.
+proves $c_n\to\Cpois$. Since every $c_n\ge\Cpois$, their infimum
+also equals $\Cpois$.
 \end{proof}
 
 We will prove the matching lower bound on $c_2$ in

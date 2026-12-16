@@ -14,7 +14,7 @@ open scoped ENNReal Classical
 namespace Sharp.Fixed.Loss
 
 
-/-! The scalar estimate in fix.tex, lines 740–753. After clearing the
+/-! The scalar estimate in fix.tex. After clearing the
 denominator the difference has a nonnegative third derivative and its
 first three Taylor coefficients are zero. -/
 

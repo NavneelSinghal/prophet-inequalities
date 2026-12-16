@@ -13,7 +13,7 @@ namespace Sharp.PS.Percentile
 open Game
 variable {G : Game} {E : Normal} {i j : ℕ} {B x y s t : ℝ}
 
-/-! lift.tex:422–446. Eligibility depends on the other clocks.
+/-! lift.tex. Eligibility depends on the other clocks.
 Resampling the clock of label i leaves the joint price unchanged
 whenever the resampled clock has already rung. -/
 

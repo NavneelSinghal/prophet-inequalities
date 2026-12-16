@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.Proofs.IID.BellmanLegal
 
-/-! The Poisson Bellman equations in iid/preliminaries.tex. Verification
+/-! The Poisson Bellman equations in ps/recursions.tex. Verification
 identifies the analytic solution with the true game values even when
 the stream marks are unbounded. The threshold may accept ties. -/
 
@@ -46,7 +46,7 @@ theorem W_deriv (I : Ranked) {s : ℝ} (hs : s ∈ Ioc (0:ℝ) 1) :
 
 end Ranked
 
-/-- iid/preliminaries.tex:148 · lemma lem:poissonbellman -/
+/-- ps/recursions.tex · lemma lem:poissonbellman -/
 theorem bellman_verified (I : Ranked) :
     I.equations I.V I.W ∧
     (∀ v w, I.equations v w → EqOn v I.V (Icc 0 1) ∧ EqOn w I.W (Icc 0 1)) ∧

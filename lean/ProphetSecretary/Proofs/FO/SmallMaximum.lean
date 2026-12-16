@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.FO.SmallRow
 public import ProphetSecretary.Proofs.FO.SmallCheckTop
 public import ProphetSecretary.Proofs.FO.SmallMass
 
-/-! Upper sum for the unrestricted integral, free-order.tex:1990–1998.
+/-! Upper sum for the unrestricted integral, free-order.tex.
 The last row has height one, and on every finite row the true scaled
 maximum equals the entry at the checked maximizing column. -/
 @[expose] public section

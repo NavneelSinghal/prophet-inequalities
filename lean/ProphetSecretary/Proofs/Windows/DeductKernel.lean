@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.WindowGrid
 public import ProphetSecretary.Proofs.Windows.Single
 
-/-! The kernel deduction in win.tex:906–923. Exchange the order on the
+/-! The kernel deduction in win.tex. Exchange the order on the
 triangle 0 < y < v ≤ Y. Extending the v integral to the full interval
 also accounts for the required vanishing of χ above Y. -/
 

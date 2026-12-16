@@ -1,5 +1,131 @@
-\section{Preliminaries}\label{sec:prelim}
+\section{The finite and Poisson models}\label{sec:recursions}
+By Theorem~\ref{thm:main}, it suffices to evaluate the infimum
+$C$ for one constant and IID draws. We call the draws ordinary
+offers. For IID offers alone, Hill and Kertz~\cite{hill} determined the
+sharp ratios at fixed horizons, Kertz~\cite{kertz} identified
+their limit, and Correa et al.~\cite{correa} proved the uniform
+guarantee. Adding a known constant gives the prophet a sure minimum.
+The player can always ignore the constant, but the example
+of~\cite{separation} shows that the ratio can fall below the IID
+guarantee of about $0.745$.
+
+For $n\ge1$, take $n$ independent copies of a nonnegative integrable
+random variable $X$ and one constant
+$d\ge0$. The labels distinguish the constant from a draw equal
+to $d$. Write $U_n$ for the player's value in this game.
+With $P_{n+1}=\E\max(d,X_1,\ldots,X_n)$, put
+\[
+ c_n=\inf_{d,X:\,P_{n+1}>0}\frac{U_n}{P_{n+1}},
+ \qquad C=\inf_{n\ge1}c_n .
+\]
+Thus $n$ counts the ordinary draws, and $n+1$ counts all offers.
+
+If each draw exceeds $d$ with probability $\lambda/n$, the
+number that do so converges in law to a Poisson variable of
+mean $\lambda$. Assigning independent uniform times to the
+offers gives the required random order and suggests the
+following limiting problem, related to the IID problem with
+Poisson arrivals studied by Allaart~\cite{allaart}
+(see also~\cite{harb,kehnekess}).
+
+Ordinary offers arrive on $[0,1]$ according to a Poisson process
+of rate $\lambda_0>0$, independently of the uniform arrival
+time of $d$. Their values are independent copies of a
+nonnegative integrable random variable $Y$, independent of
+the times. The player knows $d$, $\lambda_0$ and the law
+of $Y$, and observes the arrival times as well. Denote the
+optimal stopping value and the expected maximum by $\Upois$ and
+$\Ppois$, respectively, and put
+\[
+             \Cpois=\inf_{\lambda_0,d,Y:\,\Ppois>0}\frac{\Upois}{\Ppois}.
+\]
+
+\begin{theorem}\label{thm:ratio}
+The ratio $C$ satisfies
+\[
+ \begin{aligned} C&\ge\certlow,\\ C&<\certhigh.\end{aligned}
+\]
+In particular, $C=\certrounded$ to 28 decimal places. Moreover, $C=\lim_{n\to\infty}c_n=\Cpois$.
+\end{theorem}
+
+The interval in Theorem~\ref{thm:ratio} has width less than
+$1.4\cdot10^{-29}$. Write $\cstar$ for its lower endpoint.
+
+\paragraph{Comparison and bounds.}
+With Poisson arrivals we no longer have to count the remaining
+draws (Lemma~\ref{lem:poissonbellman}). We may also discard
+ordinary arrivals worth at most $d$ (Lemma~\ref{lem:reduce}).
+For each such reduced instance of positive rate,
+Proposition~\ref{prop:reverse} bounds $\limsup_n c_n$ by its ratio. The harder direction
+is to rule out worse ratios in finite games. The comparison in
+Proposition~\ref{prop:finite} matches draws by their chance of beating
+their rivals and adjusts the Poisson rewards. The prophet earns
+exactly as much and the player earns no more. This gives equality
+of the two infima (Corollary~\ref{cor:equal}).
+
+The Poisson example in Appendix~\ref{sec:upper} gives the upper
+bound in Theorem~\ref{thm:ratio}. It offers a rare jackpot.
+For a whole range of lesser rewards, stopping and waiting are
+so close in value that the player gains little by choosing
+well. The prophet can always take the best lesser reward if
+the jackpot never comes.
+
+For the lower bound we keep only Poisson draws above the constant
+(Lemma~\ref{lem:reduce}) and rank them by percentile, breaking
+ties at random. At a fixed
+rate the times and ranks have the same distribution under every
+law (Appendix~\ref{sec:ranks}). A rule using only these data
+therefore selects from each range of ranks equally often under
+every law.
+
+We aim to select from each range a fixed fraction as often as the
+prophet does (Lemma~\ref{lem:rank-selection}). Near the rate of our example
+we match \emph{differences} first. We take the first eligible
+offer and make better ranks eligible earlier. As we slide an
+interval towards better ranks, the probability that the prophet
+selects from it increases. We choose the admission times so that
+our probability rises by the prescribed fraction of that increase
+(Appendix~\ref{sec:strategy}).
+
+Any shortfall is now the same per unit of rank everywhere.
+We arrange to take the constant exactly as often as required.
+Since the prophet always takes something, a shortfall anywhere
+would put our overall probability of taking something below
+the target fraction. Only this probability remains to be checked
+(Lemma~\ref{lem:rank-mass}). The certified bounds for the example
+and for the rules over all rates
+(Propositions~\ref{prop:upper} and~\ref{prop:all-rates}) agree to
+28 decimal places.
+
+The same estimates restrict the rates at which the ratio
+can approach $C$ (Proposition~\ref{prop:localize}). This gives
+the uniform bound on $c_n-C$ in Theorem~\ref{thm:finite}.
+
+Appendix~\ref{app:numerics} gives the numerical bounds used in
+the two comparisons with the endpoints of Theorem~\ref{thm:ratio}.
+The quantile and the admission times are specified in
+Appendices~\ref{app:data} and~\ref{app:critical-schedule}.
+
 \subsection{The finite recursion and one ordinary offer}\label{sec:finiterec}
+We write $U_n(X,d)$ and $P_{n+1}(X,d)$ when specifying the law and the constant.
+The ratio is invariant under a common change of scale. Even
+taking the first offer gives
+\[
+       P_{n+1}\ge U_n\ge\frac{d+n\E X}{n+1}\ge\frac{P_{n+1}}{n+1},
+\]
+so $0<c_n\le1$.
+
+With two draws, even an offer above $d$ can call for opposite
+decisions according to whether the constant is still to come.
+For example, let $d=1$ and let each draw pay $4$ with probability
+$1/4$, $1.25$ with probability $1/10$, and zero otherwise.
+Suppose the first ordinary draw pays $1.25$. If we have already
+declined the constant, we should accept $1.25$, since the last draw is
+worth only $1.125$ on average. If the constant is still to come,
+we should wait. Even taking the last draw only if it arrives
+before the constant and beats it, and taking the constant
+otherwise, is worth $1+\tfrac12\E(X-1)_+=1.3875$.
+
 With $k$ ordinary offers still to come, write $U_k$ for the
 optimal expected reward if the constant is pending and $V_k$
 if it has been rejected. No other information about past
@@ -28,16 +154,21 @@ The optimal online value is $U_n$. The map $\mathcal M_X$ is nondecreasing and $
 $c_1=3/4$.
 \end{proposition}
 \begin{proof}
-If the ordinary offer comes first, the observer can obtain the maximum by taking it whenever it beats $d$. If the constant comes first, the observer must compare $d$ with $\E X$. The prophet's value is $P_1=\mathcal M_X(d)$. Since the two orders are equally likely,
+If the ordinary offer comes first, the player can obtain the maximum by taking it whenever it beats $d$. If the constant comes first, the player must compare $d$ with $\E X$. The prophet's value is $P_2=\mathcal M_X(d)$. Since the two orders are equally likely,
 \[
- U_1=\tfrac12P_1+\tfrac12\max(d,\E X)\ge\tfrac34P_1,
+ U_1=\tfrac12P_2+\tfrac12\max(d,\E X)\ge\tfrac34P_2,
 \]
-where the inequality follows from $P_1\le d+\E X\le2\max(d,\E X)$.
+where the inequality follows from $P_2\le d+\E X\le2\max(d,\E X)$.
 
-For sharpness, make the observer indifferent when the constant comes first and let $P_1$ approach $d+\E X$. Take $d=1$ and let $X$ pay a jackpot $J\ge1$ with probability $p=1/J$ and zero otherwise. Then $\E X=1$, $P_1=2-p$, and $c_1P_1\le U_1=(P_1+1)/2\le3/2$. For $0<p\le1/2$ we have $(3/4+p)(2-p)\ge3/2$, so $c_1\le3/4+p$. Since $p$ can be arbitrarily small, $c_1\le3/4$.
+For sharpness, make the player indifferent when the constant comes first and let $P_2$ approach $d+\E X$. Take $d=1$ and let $X$ pay a jackpot $H\ge1$ with probability $p=1/H$ and zero otherwise. Then $\E X=1$, $P_2=2-p$, and $c_1P_2\le U_1=(P_2+1)/2\le3/2$. For $0<p\le1/2$ we have $(3/4+p)(2-p)\ge3/2$, so $c_1\le3/4+p$. Since $p$ can be arbitrarily small, $c_1\le3/4$.
 \end{proof}
 
 \subsection{Ranks and the reduction}\label{sec:ranks}
+In the Poisson model above, ordinary offers arrive at rate $\lambda_0$
+with the law of $Y$. There is no running reward. Unlike the bounded streams of
+Proposition~\ref{thm:restricted}, the marks need only be
+nonnegative and integrable.
+
 For a rule that works for every law, a prescription such as
 \emph{accept the best tenth of the draws} must have the same
 meaning even for a constant reward. More generally we want
@@ -51,36 +182,36 @@ them with different reward functions.
 Write $Y$ for a generic ordinary reward in either model.
 If $Y=y$, the mass strictly above $y$ must precede it and
 the mass strictly below $y$ must follow it. This leaves an
-interval of length $\Pr(Y=y)$. Choose uniformly in that
+interval of length $\PP(Y=y)$. Choose uniformly in that
 interval by drawing an independent $\xi$ uniformly on $[0,1]$
 and setting
 \begin{equation}\label{eq:randomrank}
- \zeta=\Pr(Y>y)+\xi\Pr(Y=y).
+ \zeta=\PP(Y>y)+\xi\PP(Y=y).
 \end{equation}
-The observer evaluates the probabilities under the known law of
+The player evaluates the probabilities under the known law of
 $Y$, holding $y$ fixed. For example, if $Y$ takes values $5$ and
 $2$ with probabilities $0.3$ and $0.7$, the conditional ranks
 are uniform on $[0,0.3]$ and $[0.3,1]$, respectively. A rule
 accepting the best tenth then takes a third of the fives and
 none of the twos.
 
-To verify uniformity, fix $q\in(0,1)$ and find the reward whose rank interval contains $q$. For $0<u<1$, let $Q_Y(u)=\inf\{y\ge0:\Pr(Y\le y)\ge u\}$. Monotonicity and right-continuity of the distribution function give $\Pr(Y<Q_Y(u))\le u\le\Pr(Y\le Q_Y(u))$. Hence $y_q=Q_Y(1-q)$ satisfies
+To verify uniformity, fix $q\in(0,1)$ and find the reward whose rank interval contains $q$. For $0<u<1$, let $Q_Y(u)=\inf\{y\ge0:\PP(Y\le y)\ge u\}$. Monotonicity and right-continuity of the distribution function give $\PP(Y<Q_Y(u))\le u\le\PP(Y\le Q_Y(u))$. Hence $y_q=Q_Y(1-q)$ satisfies
 \[
- \Pr(Y>y_q)\le q\le \Pr(Y\ge y_q).
+ \PP(Y>y_q)\le q\le \PP(Y\ge y_q).
 \]
-Every $y>y_q$ has rank at most $q$, since its upper endpoint $\Pr(Y\ge y)$ is at most $\Pr(Y>y_q)$. Every $y<y_q$ has rank greater than $q$, since $\Pr(Y\le y)<1-q$ by the definition of the quantile. At $y_q$ itself, the mass of the atom is exactly the length of the displayed interval. Uniform randomization assigns to ranks at most $q$ the portion of this length up to $q$. Thus
+Every $y>y_q$ has rank at most $q$, since its upper endpoint $\PP(Y\ge y)$ is at most $\PP(Y>y_q)$. Every $y<y_q$ has rank greater than $q$, since $\PP(Y\le y)<1-q$ by the definition of the quantile. At $y_q$ itself, the mass of the atom is exactly the length of the displayed interval. Uniform randomization assigns to ranks at most $q$ the portion of this length up to $q$. Thus
 \[
- \Pr(\zeta\le q)=\Pr(Y>y_q)+\big(q-\Pr(Y>y_q)\big)=q.
+ \PP(\zeta\le q)=\PP(Y>y_q)+\big(q-\PP(Y>y_q)\big)=q.
 \]
-If $\Pr(Y=y_q)=0$, both endpoints equal $q$ and the second term vanishes. This proves uniformity for arbitrary reward laws.
+If $\PP(Y=y_q)=0$, both endpoints equal $q$ and the second term vanishes. This proves uniformity for arbitrary reward laws.
 
 The extra randomness used to break ties does not prevent us
 from recovering the reward. For any $y\ge0$, the rank is at
-most $\Pr(Y>y)$ on $\{Y>y\}$ and at least this large on
+most $\PP(Y>y)$ on $\{Y>y\}$ and at least this large on
 $\{Y\le y\}$. Since a uniform rank equals this particular
 number with probability zero, we have almost surely
 \[
- \{Y>y\}=\{1-\zeta>\Pr(Y\le y)\}=\{Q_Y(1-\zeta)>y\}.
+ \{Y>y\}=\{1-\zeta>\PP(Y\le y)\}=\{Q_Y(1-\zeta)>y\}.
 \]
 The last equality follows from the quantile definition.
 It suffices to take the union of the exceptional sets for
@@ -93,7 +224,7 @@ construct the rewards. In the Poisson model we measure rank in
 units of \emph{expected arrivals}. Give each arrival an independent
 uniform rank $v$ in $(0,\lambda_0)$, independently of its time.
 An interval of length $b$ then contains on average $b$ offers.
-To recover the reward law, let $\nu(B)=\lambda_0\Pr(Y\in B)$
+To recover the reward law, let $\nu(B)=\lambda_0\PP(Y\in B)$
 and give rank $v$ the reward
 \[
  x(v)=\sup\big(\{0\}\cup\{z\ge0:\nu((z,\infty))>v\}\big).
@@ -108,8 +239,8 @@ tail greater than $v$, and hence so does $z$. Conversely, if
 the tail at $z$ exceeds $v$, it still does so just to the
 right of $z$ by right-continuity. Thus the ranks paying more
 than $z$ form an interval of length $\nu((z,\infty))$.
-Dividing by $\lambda_0$ gives exactly $\Pr(Y>z)$. This also
-identifies $x(v)$ with $Q_Y(1-v/\lambda_0)$, so the observer
+Dividing by $\lambda_0$ gives exactly $\PP(Y>z)$. This also
+identifies $x(v)$ with $Q_Y(1-v/\lambda_0)$, so the player
 can generate the same ranks by taking $v=\lambda_0\zeta$
 with fresh independent randomization in \eqref{eq:randomrank}.
 The inverse construction applies equally to $\nu$ restricted
@@ -137,12 +268,12 @@ time. Thus at a fixed rate all instances have the same law of
 times and ranks. They differ only in the rewards attached to
 them. The expected sum of all rewards is
 $d+\lambda_0\E Y=d+\int_0^{\lambda_0} x(v)\,\mathrm{d}v$.
-Since the observer can generate each rank as soon as the reward
+Since the player can generate each rank as soon as the reward
 is revealed, any online rule using these ranks is admissible.
 
 The prophet can always take $d$. Thus the part of the
 rectangle that matters for the maximum is the strip of ranks
-paying more than $d$. The observer might want a smaller
+paying more than $d$. The player might want a smaller
 reward after rejecting $d$, so removing the rest of the
 rectangle can only make the ratio worse. With a fixed
 number of draws we must keep the places of those observations
@@ -151,16 +282,16 @@ in the order, but we can set their rewards to zero.
 \begin{lemma}\label{lem:reduce}
 In a finite instance, replace every ordinary value at most $d$ by zero. In a Poisson instance, delete every ordinary offer worth at most $d$. Both operations preserve the prophet's value and cannot increase the optimal online value.
 
-We may therefore take the infima defining $c_n$ and $\CP$ over \emph{reduced} instances. In the finite case, each ordinary reward is either zero or greater than $d$, and we may assume $\Pr(X>d)>0$. In the Poisson case, we may assume that the retained rate $\lambda$ is positive and that $x(v)>d$ for almost every $v\in(0,\lambda)$.
+We may therefore take the infima defining $c_n$ and $\Cpois$ over \emph{reduced} instances. In the finite case, each ordinary reward is either zero or greater than $d$, and we may assume $\PP(X>d)>0$. In the Poisson case, we may assume that the retained rate $\lambda$ is positive and that $x(v)>d$ for almost every $v\in(0,\lambda)$.
 \end{lemma}
 \begin{proof}
 In both models, for $z<d$ the maximum exceeds $z$ with certainty. For $z\ge d$ the modification leaves every offer above $z$ unchanged and creates no new one. Thus it preserves the distribution of the maximum.
 
 In the finite model put $X'=X\mathbf 1_{\{X>d\}}$. Then $\mathcal M_{X'}(z)\le\mathcal M_X(z)$ for every $z\ge0$. Both recursions start at $V_0=0$ and $U_0=d$. If the modified values at $k-1$ are no larger, monotonicity in \eqref{eq:finitebellman} gives the same comparison first for $V_k$ and then for $U_k$.
 
-In the Poisson model write $\nu'(B)=\nu(B\cap(d,\infty))$ and $\lambda=\nu'(\mathbb R)=\lambda_0\Pr(Y>d)$. The retained ranks form the interval $(0,\lambda)$ up to endpoints. Restriction to this strip preserves independent Poisson counts on disjoint regions. For $\lambda>0$, the inverse tail of $\nu'$ gives the retained rewards, since for each $z\ge0$ the set of ranks paying more than $z$ has length $\nu'((z,\infty))$. In particular a uniform rank on this interval gives the conditional law of $Y$ given $Y>d$.
+In the Poisson model write $\nu'(B)=\nu(B\cap(d,\infty))$ and $\lambda=\nu'(\mathbb R)=\lambda_0\PP(Y>d)$. The retained ranks form the interval $(0,\lambda)$ up to endpoints. Restriction to this strip preserves independent Poisson counts on disjoint regions. For $\lambda>0$, the inverse tail of $\nu'$ gives the retained rewards, since for each $z\ge0$ the set of ranks paying more than $z$ has length $\nu'((z,\infty))$. In particular a uniform rank on this interval gives the conditional law of $Y$ given $Y>d$.
 
-The original observer can run any rule for the restricted process by ignoring ordinary arrivals worth at most $d$. At every retained arrival and at the constant offer the rule sees precisely the history it would see in the restricted process. This gives the same reward, even if the retained process is empty.
+The original player can run any rule for the restricted process by ignoring ordinary arrivals worth at most $d$. At every retained arrival and at the constant offer the rule sees precisely the history it would see in the restricted process. This gives the same reward, even if the retained process is empty.
 
 If no ordinary offer can beat $d$, taking the constant gives ratio one whenever the benchmark is positive. In each model the reduced class with positive chance of beating $d$ is nonempty (take $d=0$ and unit ordinary rewards), and all ratios are at most one. We may therefore omit cases with no chance of beating $d$. Every remaining instance has a reduced counterpart with ratio no larger, and every such reduced instance belongs to the original class. This proves both infimum identities.
 
@@ -188,7 +319,7 @@ Unless otherwise stated, we now work with reduced Poisson instances of positive 
 
 Let the prophet break ties among ordinary offers by choosing the smallest rank (Figure~\ref{fig:rank-rectangle}). For $0\le v\le\lambda$, the prophet takes an ordinary rank at most $v$ exactly when the strip $[0,1]\times[0,v]$ contains a point. Hence
 \[
- \Pr(\text{the prophet selects an ordinary rank at most }v)=1-e^{-v},
+ \PP(\text{the prophet selects an ordinary rank at most }v)=1-e^{-v},
 \]
 so differentiation gives the unconditional density $e^{-v}$ on $(0,\lambda)$. Its integral is $1-e^{-\lambda}$. With the remaining probability $e^{-\lambda}$ there are no ordinary arrivals and the prophet takes the constant.
 
@@ -200,7 +331,7 @@ exactly the probability that the maximum exceeds $z$.
 Below $d$ this probability is one after including the mass
 at $d$. Taking expectations gives
 \begin{equation}\label{eq:prophet-rank-value}
- \PP=e^{-\lambda}d+\int_0^\lambda e^{-v}x(v)\,\mathrm{d}v.
+ \Ppois=e^{-\lambda}d+\int_0^\lambda e^{-v}x(v)\,\mathrm{d}v.
 \end{equation}
 
 \subsection{Selection probabilities and continuation values}\label{sec:tools}
@@ -209,12 +340,12 @@ online counterpart of \eqref{eq:prophet-rank-value}, we compute
 the joint selection density in time and rank by insertion
 (the Mecke equation).
 
-Fix a rule using only past observations, the current offer, and independent random draws. We use the representation of Section~\ref{sec:ranks}, in which each ordinary point supplies both a rank and its reward. Any further randomization by the rule is independent of the point process. For almost every $(t,v)$ in the time--rank rectangle, let $\pi(t,v)$ be the probability of selecting an ordinary offer inserted at time $t$ with rank $v$ and reward $x(v)$. Generate the other ordinary arrivals, the arrival time of the constant offer, and all remaining randomization as usual. Run the rule from the start without telling it which point was inserted. The inserted offer has the assigned rank $v$ throughout the experiment. If the rule stops before $t$, the inserted point contributes zero. Define both integrands below to be zero on the boundary. This convention requires no value of $x$ at rank zero.
+Fix a rule using only past observations, the current offer, and independent random draws. We use the representation of Appendix~\ref{sec:ranks}, in which each ordinary point supplies both a rank and its reward. Any further randomization by the rule is independent of the point process. For almost every $(t,v)$ in the time--rank rectangle, let $\pi(t,v)$ be the probability of selecting an ordinary offer inserted at time $t$ with rank $v$ and reward $x(v)$. Generate the other ordinary arrivals, the arrival time of the constant offer, and all remaining randomization as usual. Run the rule from the start without telling it which point was inserted. The inserted offer has the assigned rank $v$ throughout the experiment. If the rule stops before $t$, the inserted point contributes zero. Define both integrands below to be zero on the boundary. This convention requires no value of $x$ at rank zero.
 
 \begin{lemma}\label{lem:insert}
 For every measurable region $\mathcal A\subseteq[0,1]\times[0,\lambda]$,
 \[
- \Pr(\text{the rule accepts an ordinary offer with (time, rank) in }\mathcal A)=\iint_{\mathcal A}\pi(t,v)\,\mathrm{d}t\,\mathrm{d}v,
+ \PP(\text{the rule accepts an ordinary offer with (time, rank) in }\mathcal A)=\iint_{\mathcal A}\pi(t,v)\,\mathrm{d}t\,\mathrm{d}v,
 \]
 and the expected reward from such acceptances is $\iint_{\mathcal A} x(v)\pi(t,v)\,\mathrm{d}t\,\mathrm{d}v$. If we fix the arrival time of the constant offer at $t_d$, the same identities hold with $\pi(t,v\mid t_d)$. The line $t=t_d$ has area zero, so we may set both integrands to zero there as well. Conditioning on $t_d$ in this calculation gives the rule no advance information. We call $\pi(t,v)$ the \emph{acceptance probability} of the rule at $(t,v)$.
 \end{lemma}
@@ -236,10 +367,10 @@ Here $1/\lambda$ is the uniform density on the rectangle.
 Observe that the factor $j/\lambda$ is just what is needed
 to restore the original Poisson law for the number of
 \emph{other} points, since
-$j\Pr(N=j)=\lambda\Pr(N=j-1)$. Thus
+$j\PP(N=j)=\lambda\PP(N=j-1)$. Thus
 \begin{align*}
- \Pr(\text{select an ordinary point in }\mathcal A)
- &=\iint_{\mathcal A}\sum_{k=0}^\infty\Pr(N=k)\pi_k(t,v)\,\mathrm{d}t\,\mathrm{d}v\\
+ \PP(\text{select an ordinary point in }\mathcal A)
+ &=\iint_{\mathcal A}\sum_{k=0}^\infty\PP(N=k)\pi_k(t,v)\,\mathrm{d}t\,\mathrm{d}v\\
  &=\iint_{\mathcal A}\pi(t,v)\,\mathrm{d}t\,\mathrm{d}v.
 \end{align*}
 The last integral is over the insertion experiment. The same
@@ -253,7 +384,7 @@ Let $\beta$ be the probability of selecting the constant offer. For almost every
 \begin{equation}\label{eq:selection-density}
  \ell(v)=\int_0^1\pi(t,v)\,\mathrm{d}t.
 \end{equation}
-Lemma~\ref{lem:insert} with $\mathcal A=[0,1]\times E$ gives $\Pr(\text{select an ordinary rank in }E)=\int_E\ell(v)\,\mathrm{d}v$ for every measurable rank set $E$. Thus $\ell$ is the ordinary selection density even if decisions depend on the rewards themselves. Its integral equals the probability of selecting an ordinary offer, which may be less than one.
+Lemma~\ref{lem:insert} with $\mathcal A=[0,1]\times E$ gives $\PP(\text{select an ordinary rank in }E)=\int_E\ell(v)\,\mathrm{d}v$ for every measurable rank set $E$. Thus $\ell$ is the ordinary selection density even if decisions depend on the rewards themselves. Its integral equals the probability of selecting an ordinary offer, which may be less than one.
 
 The process almost surely misses any fixed null set of ranks.
 For pointwise comparisons we use the continuous version of $\ell$
@@ -296,19 +427,19 @@ The functions $V$ and $W(s)=sU(s)$ are the unique solution on $[0,1]$ of
  V'=G(V),\quad V(0)=0,\qquad
  W'=\int_0^\lambda(sx(v)-W)_+\,\mathrm{d}v+\max(d,V),\quad W(0)=0.
 \end{equation}
-For $s>0$, the second equation reads $(sU)'=sG(U)+\max(d,V)$, with $U(s)\to d$ as $s\downarrow0$. The online value is $\VP=U(1)$. An optimal rule accepts an ordinary reward if it is at least the current continuation value, $U(s)$ while the constant offer is pending or $V(s)$ after its rejection. It accepts the constant offer if $d\ge V(s)$. Thus, at each time and in each state, the accepted ranks form an initial interval. The decision on the constant offer depends only on time.
+For $s>0$, the second equation reads $(sU)'=sG(U)+\max(d,V)$, with $U(s)\to d$ as $s\downarrow0$. The online value is $\Upois=U(1)$. An optimal rule accepts an ordinary reward if it is at least the current continuation value, $U(s)$ while the constant offer is pending or $V(s)$ after its rejection. It accepts the constant offer if $d\ge V(s)$. Thus, at each time and in each state, the accepted ranks form an initial interval. The decision on the constant offer depends only on time.
 \end{lemma}
 \begin{proof}
 \step{Solving the equations.} We first solve for $V$ and then for $W$, treating them as candidate values until we have verified optimality. Each equation has the form
 \[
- y'(s)=\int_0^\lambda\big(a(s)x(v)-y(s)\big)_+\,\mathrm{d}v+c(s),\qquad y(0)=0,
+ y'(s)=\int_0^\lambda\big(a(s)x(v)-y(s)\big)_+\,\mathrm{d}v+r(s),\qquad y(0)=0,
 \]
-with $(a,c)=(1,0)$ for $V$ and
-$(a(s),c(s))=(s,\max(d,V(s)))$ for $W$. We may replace $y$
+with $(a,r)=(1,0)$ for $V$ and
+$(a(s),r(s))=(s,\max(d,V(s)))$ for $W$. We may replace $y$
 by $y_+$ on the right, since for either equation every solution
 starts at zero and is nondecreasing. The modified right-hand
 side is continuous, uniformly $\lambda$-Lipschitz in $y$ and
-bounded above by $\int_0^\lambda x(v)\,\mathrm{d}v+\max_{[0,1]}c$.
+bounded above by $\int_0^\lambda x(v)\,\mathrm{d}v+\max_{[0,1]}r$.
 Picard--Lindelöf thus gives existence and uniqueness on $[0,1]$.
 Since $W'(0)=d$, the quotient $U(s)=W(s)/s$ extends continuously
 to $U(0)=d$.

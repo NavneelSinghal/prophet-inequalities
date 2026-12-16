@@ -102,7 +102,7 @@ end Sharp.Prices.Approx
 
 namespace Sharp.Prices
 
-/-- ps/ran.tex:350 · lemma ran:slots -/
+/-- ps/ran.tex · lemma ran:slots -/
 theorem price_approximation_verified (E : Normal) (h : E.valid) (_hb : E.d < top E) :
     (∀ n ≥ 1, (approx E n).sample.map (approx E n).M = E.ordinary.sample.map E.O) ∧
     (∃ μ : ℕ → Measure (Sample × Sample),

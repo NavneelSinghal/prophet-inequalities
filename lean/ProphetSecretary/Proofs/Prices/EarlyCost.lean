@@ -7,7 +7,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-! The two bounds obtained by charging all early offers against
-the ordinary intensity, ran.tex 1094–1124. -/
+the ordinary intensity, ran.tex. -/
 
 @[expose] public section
 noncomputable section

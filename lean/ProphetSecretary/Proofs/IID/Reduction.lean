@@ -69,7 +69,7 @@ theorem reduce_online (hd : 0 ≤ d) (hμ : Offer μ) (n : ℕ) :
       (mul_le_mul_of_nonneg_left ((reduce_step hd hμ _).trans (step_mono hμ ih.2)) (by positivity))
       (max_le_max le_rfl hv)) (by positivity)
 
-/- The coupling of preliminaries.tex:59–61, by applying the same deterministic
+/- The coupling of recursions.tex, by applying the same deterministic
 replacement to the next draw in both finite recursions. -/
 theorem reduce_P (hd : 0 ≤ d) (hμ : Offer μ) (n : ℕ) (b : ℝ) (hb : d ≤ b) :
     P (reduce d μ) b n = P μ b n := by

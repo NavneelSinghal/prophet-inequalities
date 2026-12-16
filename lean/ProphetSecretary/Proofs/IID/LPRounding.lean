@@ -5,7 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 
-/-! iid/finite-horizons.tex, “Rational linear programs and algebraicity”.
+/-! ps/finite-horizons.tex, “Rational linear programs and algebraicity”.
 Mean-preserving rounding of the approximating lists to the fixed number of knots. -/
 
 @[expose] public section

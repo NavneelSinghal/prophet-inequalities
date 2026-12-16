@@ -5,7 +5,7 @@ public import ProphetSecretary.Proofs.FO.SmallFull
 public import ProphetSecretary.Proofs.FO.SmallCheck
 public import ProphetSecretary.Proofs.FO.SmallEnvelope
 
-/-! Assemble the finite assertions of free-order.tex:1953–2042.
+/-! Assemble the finite assertions of free-order.tex.
 
 * SmallCell bounds every pair of cells, with the two degree-79 and
   degree-80 polynomial bounds used by the paper.

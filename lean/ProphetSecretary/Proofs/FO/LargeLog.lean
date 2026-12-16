@@ -12,7 +12,7 @@ open Real Set
 
 namespace Sharp.FO.Large
 
-/-- free-order.tex:2211–2223. Split u into its grid point u₀ and
+/-- free-order.tex. Split u into its grid point u₀ and
 a remainder w with 1-u = (1-u₀)(1-w). The paper uses 40000 units
 throughout, although the calculation below needs just 2434. -/
 theorem loss_bounds {x : ℕ} (hx : x ≤ 940 * step) :

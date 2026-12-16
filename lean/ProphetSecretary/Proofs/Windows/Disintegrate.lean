@@ -84,7 +84,7 @@ lemma integrate_label (i : Fin n) (f : (Fin n → ℝ) → ℝ) (hf : Measurable
 
 include hn
 
-/-- The sum over winning labels in win.tex:603. The factor Q comes from
+/-- The sum over winning labels in win.tex. The factor Q comes from
 integrating the rival coordinates after fixing the percentile. -/
 lemma integrate_rank (ψ : Fn) (hm : Measurable ψ) (hb : ∃ K, ∀ x ∈ unit, |ψ x| ≤ K) :
     (∫ v, ψ (A.winRank v) ∂draws n) =

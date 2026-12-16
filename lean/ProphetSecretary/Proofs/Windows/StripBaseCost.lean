@@ -9,7 +9,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 
-/-! The base cost in windows/verify.cpp. The two profiles interpolate
+/-! The base cost in inputs/secretary/windows/verify.cpp. The two profiles interpolate
 between adjacent knots. The weights on a cell are used for both ends of
 its trapezoid, so the values of the step functions at jumps are irrelevant. -/
 

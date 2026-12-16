@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.Windows.Profile
 import Mathlib.Tactic.Linarith
 
-/-! Initial survival bound, win-num.tex 218–238. The distinguished offer
+/-! Initial survival bound, win-num.tex. The distinguished offer
 forces each ordinary offer of value zero to have zero duration. -/
 
 @[expose] public section

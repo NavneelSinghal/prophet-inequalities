@@ -16,7 +16,7 @@ open Cell
 open Sharp.IID.Finite
 open scoped Ranked
 
-/-- iid/finite-poisson-comparison.tex, Proposition reverse.
+/-- ps/finite-poisson-comparison.tex, Proposition prop:reverse.
 The first factor of f comes from the pending-offer recursion, the second
 from the tail of the first ordinary arrival in each of the other cells. -/
 theorem poisson_to_finite_verified

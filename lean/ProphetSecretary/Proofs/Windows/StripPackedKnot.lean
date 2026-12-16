@@ -6,7 +6,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 
-/-! Interpretation of the three packed comparisons in window_price_pack.py.
+/-! Interpretation of the three packed price comparisons.
 R uses scale 2^50, and H and L use scale 10^9. The packed ordinates
 may bound the exact mesh values on just one side. In particular, J is
 rounded upward, so the H comparison is against a chord through the

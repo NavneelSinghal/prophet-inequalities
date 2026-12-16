@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.Windows.Percentile
 public import Mathlib.Order.Prod.Lex.Basic
 
-/-! Winning keys in win.tex, lines 574–601. Comparing keys from two games
+/-! Winning keys in win.tex. Comparing keys from two games
 requires the last coordinate even though the winner within one game depends
 only on the amounts and the label priorities. -/
 

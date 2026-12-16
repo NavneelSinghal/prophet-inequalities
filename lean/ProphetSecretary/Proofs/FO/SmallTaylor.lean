@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.FO.SmallCheckDefs
 public import ProphetSecretary.Proofs.FO.SmallShape
 
-/-! The integer bounds on exp(−i/N) in free-order.tex:1956–1962.
+/-! The integer bounds on exp(−i/N) in free-order.tex.
 Differentiating exp(x) times the Taylor polynomial gives the sign of
 the remainder on the whole positive half-line. -/
 @[expose] public section

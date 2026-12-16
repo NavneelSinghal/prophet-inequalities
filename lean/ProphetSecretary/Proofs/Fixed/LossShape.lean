@@ -13,7 +13,7 @@ open scoped ENNReal Classical
 namespace Sharp.Fixed.Loss
 
 
-/-! Deterministic threshold facts used in fix.tex:820–905. -/
+/-! Deterministic threshold facts used in fix.tex. -/
 
 attribute [local instance] uniform_prob
 abbrev unit := Icc (0:ℝ) 1

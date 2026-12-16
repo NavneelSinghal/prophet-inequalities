@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.Proofs.Windows.Curvature
 
-/-! A parametric form of the curve π = R_z(v) from win.tex:463–474.
+/-! A parametric form of the curve π = R_z(v) from win.tex.
 We take v = z-J(k), so that π = k exp(-bv). Retaining negative v on
 this curve simplifies the supporting-line proof for the zero extension. -/
 

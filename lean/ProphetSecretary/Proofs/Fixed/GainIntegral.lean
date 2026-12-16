@@ -6,8 +6,8 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-! Integration of the two conditional bounds in fix.tex:529–544.
-Combining these with the projection in fix.tex:641–655 reduces the
+/-! Integration of the two conditional bounds in fix.tex.
+Combining these with the projection in fix.tex reduces the
 lemma to equation fix:info and monotonicity of the pending price U. -/
 
 @[expose] public section
@@ -95,7 +95,7 @@ theorem triangle_bound (h : F.base) (hp : F.standard) (hu : MonotoneOn F.plan.U 
   exact Finset.sum_congr rfl fun _ _ => by ring
 
 /-- Lemma fix:variance after the calculation of the gain integrand
-in fix.tex:395–442 and monotonicity of U in fix.tex:443–445. -/
+in fix.tex and monotonicity of U in fix.tex. -/
 theorem of_information (F : Reduction) (h : F.base) (hp : F.standard)
     (hb : F.d < F.E.B F.labels 1) (H : ℝ) (he : ∀ i ∈ F.labels, F.e i ∈ Icc 0 H)
     (hinfo : Information F (finite h).toFinset)

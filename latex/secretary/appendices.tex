@@ -1,0 +1,37 @@
+\clearpage
+\appendix
+\markboth{Numerical estimates for Part I}{}
+\pdfbookmark[1]{Numerical estimates for Part I}{appendices}
+\thispagestyle{opening}
+\noindent{\LARGE\bfseries Numerical estimates for Part I}\par\medskip
+\phantomsection\label{app:guide}
+\noindent The following table lists the estimates used in the proof
+and the arguments that depend on them.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}c >{\raggedright\arraybackslash}p{.50\linewidth} >{\raggedright\arraybackslash}p{.35\linewidth}@{}}
+\toprule
+App. & Estimate & Use in the proof\\
+\midrule
+\ref{app:witness} & A finite example with ratio below $0.72263539$
+ & Proposition~\ref{thm:restricted}\\
+\ref{win:num} & Bounds on the two window recursions
+ & Lemma~\ref{win:finite}\\
+\ref{cap:num} & Mass at the distinguished minimum for
+$0.25\le q\le0.52205$ & Lemma~\ref{lem:mass}\\
+\ref{ran:num} & Incompatibility of the price bounds for two
+distinguished amounts & Lemma~\ref{ran:finite}\\
+\ref{sec:fixnum} & Cutoffs, parameters and the two comparisons
+for a fixed distinguished offer & Lemmas~\ref{fix:cutnum},
+\ref{fix:directcheck}, \ref{fix:params} and~\ref{fix:centralcheck}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A test on a box covers the entire box. If it is inconclusive,
+we subdivide, including the common boundary in both children.
+The Lean proofs use exact arithmetic. Paths to proofs, including
+generated proofs, are relative to \texttt{lean/ProphetSecretary/Proofs/}.
+Paths to generators are relative to \texttt{lean/}.

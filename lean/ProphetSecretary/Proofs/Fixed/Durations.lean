@@ -6,7 +6,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-! Inverting the two affine prices of fix.tex:218–224.
+/-! Inverting the two affine prices of fix.tex.
 For each pending duration r between the cutoff a and 1 we use the
 mark U(r). Its spent duration is obtained by inverting the exponential. -/
 

@@ -15,7 +15,7 @@ namespace Sharp.FO.Small
 open Loss
 
 
-/-! Cell masses for free-order.tex:1988–1999 and small.py:aggregate.
+/-! Cell masses for free-order.tex and small.py:aggregate.
 Each quotient in the integer computation is rounded outwards. Natural
 subtraction implements the lower clamp at zero. -/
 

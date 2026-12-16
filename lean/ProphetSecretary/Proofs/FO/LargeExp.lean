@@ -6,7 +6,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
-/-! Soundness of the exp_minus test, free-order/supplement/large.py:50–69.
+/-! Soundness of the exp_minus test, inputs/free-order/large.py.
 The lower sum is missing the current even term. At the end this gives
 the degree-23 lower bound and the degree-24 upper bound. The seven
 outward-rounded squarings restore the original argument. -/

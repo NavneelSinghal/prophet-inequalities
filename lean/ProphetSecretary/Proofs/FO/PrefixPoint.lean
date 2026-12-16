@@ -3,9 +3,9 @@ module
 public import ProphetSecretary.Proofs.FO.PrefixProduct
 
 /-!
-Comparison of trial slopes and column maxima, free-order.tex:796–808 and
-877–897. When T(y) ≥ t, the tangent at y bounds every trial slope beyond y
-by the slope at y. This is the restriction on the optimizer used in the paper.
+Comparison of trial slopes and column maxima, free-order.tex. When T(y)
+≥ t, the tangent at y bounds every trial slope beyond y by the slope at
+y. This is the restriction on the optimizer used in the paper.
 -/
 @[expose] public section
 noncomputable section

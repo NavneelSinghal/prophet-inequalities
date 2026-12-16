@@ -8,7 +8,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-! Conditional Jensen and the pointwise lower bounds on the gain
-integrand, fix.tex:529–544. The two sides use separate integrals
+integrand, fix.tex. The two sides use separate integrals
 meeting at α. Values at their shared endpoint do not affect either. -/
 
 @[expose] public section

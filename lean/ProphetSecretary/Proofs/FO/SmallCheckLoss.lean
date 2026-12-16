@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.Proofs.FO.SmallCheckPrefix
 
-/-! Summing the certified prefix losses (free-order.tex:2003–2024).
+/-! Summing the certified prefix losses (free-order.tex).
 Before the starting row all losses are nonnegative. For columns below
 275 we also retain the positive contribution from the diagonal row.
 The remaining estimate is a linear combination of X, Y, Z. -/

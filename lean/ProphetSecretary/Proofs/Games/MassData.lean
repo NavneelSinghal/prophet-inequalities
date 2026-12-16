@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Trials
 
 /-! Contact trials after the distinguished arrival and their limiting
-quantities in cap.tex 270–377 and ran.tex 752–785. -/
+quantities in cap.tex and ran.tex. -/
 
 @[expose] public section
 noncomputable section

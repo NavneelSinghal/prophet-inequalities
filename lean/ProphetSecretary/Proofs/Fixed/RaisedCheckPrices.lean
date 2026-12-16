@@ -17,7 +17,7 @@ variable {l a z G d B x k s : ℝ} {ν : Law} {p : Schedule} {φ : Fn}
 
 
 /-! Equality up to the reference mark and the unit slope extension
-of fix-num.tex 72–89. For the pending price we compare s U(s),
+of fix-num.tex. For the pending price we compare s U(s),
 so the derivative is regular at the initial endpoint. -/
 
 private theorem decrease {f : Fn} {r : ℝ} (hc : ContinuousOn f unit)

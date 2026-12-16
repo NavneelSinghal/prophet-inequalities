@@ -37,7 +37,7 @@ end Game
 namespace PS.Slots
 open Game
 
-/-- ps/at.tex:89–103. Slot failures are discarded. Successful slots and
+/-- ps/limits.tex. Slot failures are discarded. Successful slots and
 the existing stream are both read as source zero. -/
 def keep (N : ℕ) (e : Event) : Prop :=
   source e = 0 ∨ N < source e ∨ 0 < amount e

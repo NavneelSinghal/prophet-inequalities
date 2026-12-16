@@ -5,7 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
-/-! The two rank intervals of the middle policy in iid/lower-bound.tex.
+/-! The two rank intervals of the middle policy in ps/lower-bound.tex.
 The argument allows distinct one-sided derivatives at their shared endpoint. -/
 
 @[expose] public section

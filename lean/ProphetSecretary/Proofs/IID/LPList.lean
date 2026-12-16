@@ -5,7 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 
-/-! iid/finite-horizons.tex, “Rational linear programs and algebraicity”.
+/-! ps/finite-horizons.tex, “Rational linear programs and algebraicity”.
 The list law, including ties, and the explicit LP objective (equation lpobj). -/
 
 @[expose] public section

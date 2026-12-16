@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.Proofs.Windows.Prefixes
 
-/-! The ordering argument in win.tex:427–461. A label with p=1 has
+/-! The ordering argument in win.tex. A label with p=1 has
 zero weight. Thus each prefix used in Abel summation ends before any
 certain event, and all its logarithms have strictly positive arguments. -/
 

@@ -7,8 +7,8 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
-/-! Failure probabilities, the tilted inclusion probabilities of fix.tex:399–463
-and positivity of the reduced slope bound in fix.tex:484–505. -/
+/-! Failure probabilities, the tilted inclusion probabilities of fix.tex
+and positivity of the reduced slope bound in fix.tex. -/
 
 @[expose] public section
 noncomputable section

@@ -8,7 +8,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
-/-! The strengthened tangent from fix.tex:1171–1232. Keep the linear
+/-! The strengthened tangent from fix.tex. Keep the linear
 terms in the product for the other pending labels, then average the
 resulting sum by the inclusion probabilities. -/
 @[expose] public section

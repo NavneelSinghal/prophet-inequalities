@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.Games.Ignore
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 
-/-! Rare large prizes, as in eq:jackpot of intro.tex and Proposition
+/-! Rare large prizes, as in eq:jackpot of ps/limits.tex and Proposition
 at:universal. A stream paying H has mean count J/H. Its first arrival
 matters only up to the stopping time in the absence of that stream. -/
 @[expose] public section

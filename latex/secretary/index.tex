@@ -1,39 +1,41 @@
-\par\bigskip
+\par\medskip
 \thispagestyle{plain}
-\phantomsection\label{index}
-\pdfbookmark[1]{Contents}{toc}
-\noindent{\Large\bfseries Contents\par}
+\phantomsection\label{index}\pdfbookmark[1]{Contents}{toc}
+\noindent{\large\bfseries Contents\par}
 \newcommand{\entry}[2]{\noindent\makebox[2.15em][l]{\ref{#1}}\hyperref[#1]{#2}\enspace\dotfill\enspace\pageref{#1}\par}
-\newcommand{\grouptitle}[1]{\par\smallskip\noindent{\color{blueink}\bfseries #1}\par\nopagebreak}
-\begingroup\small\parskip=0pt
-\grouptitle{The inequality}
-\entry{sec:intro}{The problem and the result}
-\noindent\hspace*{2.15em}\hyperref[earlier]{Earlier guarantees}\enspace\dotfill\enspace\pageref{earlier}\par
-\noindent\hspace*{2.15em}\hyperref[intro:proof]{How the proof works}\enspace\dotfill\enspace\pageref{intro:proof}\par
+\newcommand{\unnumberedentry}[2]{\noindent\hspace*{2.15em}\hyperref[#1]{#2}\enspace\dotfill\enspace\pageref{#1}\par}
+\newcommand{\grouptitle}[2]{\par\smallskip\noindent{\bfseries\hyperref[#1]{#2}}\par\nopagebreak}
+\begingroup\fontsize{9.5}{10.5}\selectfont\parskip=0pt
+\grouptitle{part:reduction}{Part I. Reduction to one constant and IID draws}
+\entry{sec:intro}{The problem and the main result}
 \entry{sec:model}{Limits of finite games}
-\noindent\hspace*{2.15em}\hyperref[intro:replacement]{Replacing individual offers by a single stream}\enspace\dotfill\enspace\pageref{intro:replacement}\par
-\noindent\hspace*{2.15em}\hyperref[at:slots]{Continuation values and approximation by individual offers}\enspace\dotfill\enspace\pageref{at:slots}\par
-\grouptitle{Existence and structure of a worst game}
 \entry{at:compact}{Attaining the infimum in a larger class}
 \entry{sec:route}{Selection in a worst game}
 \entry{at:structure}{A distinguished offer with a separated minimum}
-\grouptitle{Excluding games in which ordinary offers are plentiful}
 \entry{sec:rank}{Winning probability and the percentile of an offer}
 \entry{win:sec}{Final acceptance windows}
 \entry{cap:lower}{The probability of an ordinary success}
-\grouptitle{Identifying the sources of positive offers}
 \entry{ran:setting}{Why the distinguished amount is constant}
 \entry{sec:fixed}{A fixed distinguished offer}
 \entry{sec:affine}{Direct comparison in descending order of the marks}
 \entry{sec:raised}{Comparison with a stream whose lowest marks are raised}
 \entry{sec:finitegames}{Returning to finite games}
-\noindent\hspace*{2.15em}\hyperref[notation]{Notation}\enspace\dotfill\enspace\pageref{notation}\par
-\grouptitle{Numerical appendices}
+\unnumberedentry{notation}{Notation}
+\grouptitle{app:guide}{Numerical estimates for Part I}
 \entry{app:witness}{One finite example below the comparison threshold}
 \entry{win:num}{Verification of the window inequalities}
 \entry{cap:num}{The mass at the distinguished minimum}
 \entry{ran:num}{Ruling out a second distinguished amount}
 \entry{sec:fixnum}{Verification of the fixed-offer comparisons}
-\noindent\hspace*{2.15em}\hyperref[refs]{References}\enspace\dotfill\enspace\pageref{refs}\par
+\grouptitle{part:ratio}{Part II. Evaluation of the sharp ratio}
+\entry{sec:recursions}{The finite and Poisson models}
+\entry{sec:compare}{Finite and Poisson ratios coincide}
+\entry{sec:upper}{An upper bound from a rare prize and a continuous distribution}
+\entry{sec:lower}{A lower bound from the probability of accepting nothing}
+\entry{sec:finiten}{The ratio at a fixed number of IID draws}
+\entry{app:numerics}{Validated numerics}
+\entry{app:data}{Data for the upper-bound instance}
+\entry{app:critical-schedule}{Admission times after rejection on the middle interval}
+\unnumberedentry{refs}{References}
 \endgroup
 \clearpage

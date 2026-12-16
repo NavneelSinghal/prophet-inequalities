@@ -6,7 +6,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 
-/-! Free-order.tex lines 663–679. The uniform error is ε/2. For the
+/-! free-order.tex. The uniform error is ε/2. For the
 replacement term we keep the finite mean of the exponential law symbolic,
 since the only needed limit multiplies it by ε. -/
 

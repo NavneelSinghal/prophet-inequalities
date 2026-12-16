@@ -18,7 +18,7 @@ namespace Sharp.PS.Restore
 open Trial Flow
 variable {G R F : Game} {σ : ℕ → Law} {B z s : ℝ} {S A : State}
 
-/-! lift.tex:134–231. The finite recurrence compares restored and
+/-! lift.tex. The finite recurrence compares restored and
 shifted values after every observation, using the shifted old rule
 to determine which offers are reached. We integrate the resulting
 difference of conditional payoffs with the first-arrival density.

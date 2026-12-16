@@ -5,7 +5,7 @@ public import ProphetSecretary.Proofs.Fixed.RawExcess
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! The two excess estimates of fix:Bcap, fix.tex:942–959. The second
+/-! The two excess estimates of fix:Bcap, fix.tex. The second
 term is expressed using the actual log moment. The assumption on the
 raw cutoff is needed only for replacing that moment by d/u - 1. -/
 

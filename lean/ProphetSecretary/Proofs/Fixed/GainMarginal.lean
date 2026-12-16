@@ -5,9 +5,9 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-! The two contributions to the increase in B in fix.tex:652–655.
+/-! The two contributions to the increase in B in fix.tex.
 We sum explicitly over subsets with independent inclusion probabilities
-to interpret the conditional mean difference in fix.tex:502–504. -/
+to interpret the conditional mean difference in fix.tex. -/
 
 @[expose] public section
 noncomputable section

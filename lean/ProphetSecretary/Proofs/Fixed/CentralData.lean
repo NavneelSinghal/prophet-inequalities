@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.Proofs.Fixed.RankCap
 
-/-! The terms in the adjustment for the raised stream in fix.tex:1124–1169. -/
+/-! The terms in the adjustment for the raised stream in fix.tex. -/
 @[expose] public section
 noncomputable section
 open MeasureTheory Set Real Filter

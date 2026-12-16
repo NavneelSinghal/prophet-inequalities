@@ -5,7 +5,7 @@ public import ProphetSecretary.Proofs.FO.SpeedsBounds
 public import ProphetSecretary.Proofs.FO.ArrivalWinning
 
 /-!
-Lemma fp, free-order.tex lines 478–538. The paper uses weak convergence
+Lemma fp, free-order.tex. The paper uses weak convergence
 of Stieltjes measures. Here a change of time gives the same continuity more
 directly. A draw at speed a becomes a draw at speed b by multiplying by a/b.
 This change also fixes the integration limits of the cumulative hazard inside
@@ -124,7 +124,7 @@ theorem load_cont (hX : Regular X) (hg : g ∈ Ioo 0 1) (i : Fin n) :
       (load_meas hT hX hg hb i).aestronglyMeasurable]
   exact hc.congr he a ha
 
-/-- free-order.tex:478, Lemma fp. -/
+/-- free-order.tex, Lemma fp. -/
 theorem speeds (X : Family n) (hX : Regular X) (g δ : ℝ) (hg : g ∈ Ioo 0 1) (hδ : 0 < δ) :
     ∃ a : Fin n → ℝ, Speeds a ∧
       let L := load X g a

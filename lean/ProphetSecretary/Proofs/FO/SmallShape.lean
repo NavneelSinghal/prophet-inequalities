@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.FO.Small
 
 /-! Locating the peak and the closest pair of endpoints of two finite cells
-(free-order.tex:1964–1988). -/
+(free-order.tex). -/
 @[expose] public section
 noncomputable section
 open Real Set

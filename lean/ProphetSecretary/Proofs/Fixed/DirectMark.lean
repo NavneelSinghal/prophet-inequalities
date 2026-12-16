@@ -18,7 +18,7 @@ open Loss
 variable {l a x y z s m : ℝ} {f w : Fn}
 
 
-/-- The mark estimate from fix-num.tex 359–368. The pending and spent
+/-- The mark estimate from fix-num.tex. The pending and spent
 terms have upper curvature 4 and 3. The last term of value is linear. -/
 theorem mark (hl : 0 < l) (hu : l ≤ 0.65) (ha : 0 < a) {ρ : ℝ} (hρ : ρ ∈ Icc 0 l) :
     Upper 7 unit (value l a ρ) := by

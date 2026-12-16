@@ -5,7 +5,7 @@ import Mathlib.Analysis.Calculus.SmoothSeries
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! Derivative in fix.tex:949–951 for an arbitrary countable pending set.
+/-! Derivative in fix.tex for an arbitrary countable pending set.
 The logarithmic derivatives are bounded by the summable odds. Integrating
 any finite subsum therefore gives an upper bound by the endpoint difference. -/
 

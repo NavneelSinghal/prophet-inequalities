@@ -10,7 +10,7 @@ open scoped Classical Topology
 
 namespace Sharp.FO.Polygon
 
-/-- free-order.tex:1617, lemma partitionbound. Apply the block bound to the
+/-- free-order.tex, lemma partitionbound. Apply the block bound to the
 mesh decomposition, then let its width go to zero and the cutoff to infinity. -/
 theorem partition_bound_proved (g : Polygon) (p : LocalScore) (T' : ℝ → ℝ)
     (hT : AntitoneOn T' (Ici 0)) (hr : MapsTo T' (Ici 0) (Icc 0 1))

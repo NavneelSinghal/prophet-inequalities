@@ -14,7 +14,7 @@ namespace Sharp.FO.Extreme
 open Quad IID.Finite
 variable {g u v : ℝ} {n : ℕ}
 
-/- free-order.tex:1799–1858. The jackpot always exceeds the bounded
+/- free-order.tex. The jackpot always exceeds the bounded
 draw, so taking the maximum with an independent prize is exactly the
 mixture used for the finite IID linear programs. -/
 def prize (g : ℝ) (n : ℕ) := (n:ℝ) + (B g 1 + 1)

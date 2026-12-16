@@ -5,7 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-! The survival-weighted comparison in ran.tex:611–628.
+/-! The survival-weighted comparison in ran.tex.
 Integrate first over the real winning clock, then over the extra
 clock. At a real winning time u, the extra label has arrived earlier
 with probability u. Thus its success removes the first moment of
@@ -13,7 +13,7 @@ each survival factor, multiplied by its own success probability.
 This reverses the paper's order of conditioning in the same experiment.
 The integral of u Π(u) is at least half the square of the integral of
 Π, by replacing u with ∫₀ᵘ Π. Omitting a label can only increase
-that integral, giving the common factor T_S/2 in ran.tex:626. -/
+that integral, giving the common factor T_S/2 in ran.tex. -/
 
 @[expose] public section
 noncomputable section

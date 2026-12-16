@@ -3,8 +3,8 @@ module
 public import ProphetSecretary.Proofs.FO.ArrivalQuantiles
 import Mathlib.Tactic.Linarith
 
-/-! The inverse transform in the definition of the Stieltjes law in free-order.tex,
-lines 340–355. We work on the whole real line, including both endpoints. -/
+/-! The inverse transform in the definition of the Stieltjes law in
+free-order.tex. We work on the whole real line, including both endpoints. -/
 
 @[expose] public section
 noncomputable section

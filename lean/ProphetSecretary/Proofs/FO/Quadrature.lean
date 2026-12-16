@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.FO.RootAnalysis
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 
 /-!
-Quadrature in free-order/paper/free-order.tex, lines 1912–1922. We change
+Quadrature in fo/free-order.tex. We change
 variables to u = exp(−r). Pairing each point of a cell with its reflection
 about the midpoint proves both bounds, including on the cell starting at zero.
 -/

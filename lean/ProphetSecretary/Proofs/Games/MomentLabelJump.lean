@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.Games.MomentLabelCal
 import Mathlib.Tactic.Ring
 
-/-! cap.tex:504–532. After integrating the squared difference of the
+/-! cap.tex. After integrating the squared difference of the
 two shortfalls, calibration gives the lower bound for each level u.
 The two possible orders of the draws are accounted for by labelJump
 using the positive part of the difference. -/

@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.Proofs.Games.FlowState
 
-/-! The additional rate in ps/at.tex, averaged over the set of pending
+/-! The additional rate in ps/limits.tex, averaged over the set of pending
 labels. Only indices below N count as slots. A background label alters the
 weights on subsets but leaves the distribution of the slot count unchanged. -/
 

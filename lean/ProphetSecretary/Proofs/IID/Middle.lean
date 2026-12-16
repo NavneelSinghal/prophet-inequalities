@@ -6,7 +6,7 @@ public import ProphetSecretary.Proofs.IID.RankValue
 import Mathlib.Tactic.Linarith
 
 /-! Reduction of the performance and localization statements in
-iid/lower-bound.tex to the middle admission schedules, scalar enclosures
+ps/lower-bound.tex to the middle admission schedules, scalar enclosures
 and the common-cutoff performance outside the middle interval. -/
 
 @[expose] public section

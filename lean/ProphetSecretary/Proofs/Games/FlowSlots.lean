@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.Games.FlowLimit
 import Mathlib.Tactic.Positivity
 
-/-! The two directions of the slot comparison, ps/at.tex line 47. -/
+/-! The two directions of the slot comparison, ps/limits.tex. -/
 
 @[expose] public section
 noncomputable section

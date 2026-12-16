@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.FO.Fast
 public import ProphetSecretary.Proofs.FO.Arrival
 public import ProphetSecretary.Proofs.FO.Speeds
 
-/-! Regular offers and the three ranges of speeds, free-order.tex:620–661. -/
+/-! Regular offers and the three ranges of speeds, free-order.tex. -/
 
 @[expose] public section
 noncomputable section

@@ -6,7 +6,7 @@ public import ProphetSecretary.Proofs.Prices.AreaData
 public import ProphetSecretary.Proofs.Finite.Clocks
 public import ProphetSecretary.Proofs.Windows.Key
 
-/-! The finite list used in win.tex:1151–1194. The ordinary approximation
+/-! The finite list used in win.tex. The ordinary approximation
 occupies indices up to 2n. We place the distinguished offer immediately
 after these indices, leaving all ordinary labels unchanged. -/
 

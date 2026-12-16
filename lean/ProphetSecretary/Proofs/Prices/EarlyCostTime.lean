@@ -7,7 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-! Integrating the probability that the distinguished label is pending
-and the loss of accepting an ordinary offer, ran.tex 1087–1137. -/
+and the loss of accepting an ordinary offer, ran.tex. -/
 
 @[expose] public section
 noncomputable section

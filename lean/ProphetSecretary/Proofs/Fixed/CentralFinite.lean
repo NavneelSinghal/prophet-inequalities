@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.Fixed.CentralAssembly
 public import ProphetSecretary.Proofs.Fixed.CentralODE
 public import ProphetSecretary.Proofs.Fixed.CentralReach
 
-/-! The finite central comparison, fix.tex:1250–1270. The comparison for
+/-! The finite central comparison, fix.tex. The comparison for
 each mark is supplied separately. The raised stream is the image of the
 ordinary log measure under the stated raising map. -/
 @[expose] public section

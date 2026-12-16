@@ -90,8 +90,8 @@ theorem approx (A B T : ℝ) (ht : 0 < T)
   linarith [min_le_right T ((A-B)/2)]
 
 
-/- In the witnesses from preliminaries.tex:22, finite-poisson-comparison.tex:138
-and finite-horizons.tex:153–171 we only need the upper bound on the online
+/- In the witnesses from recursions.tex, finite-poisson-comparison.tex
+and finite-horizons.tex we only need the upper bound on the online
 value. The limiting Bellman update dominates every finite-jackpot update
 by Admissible.step_le. Thus the paper's limiting recursion gives the desired
 upper bound directly, without proving convergence in both directions. -/

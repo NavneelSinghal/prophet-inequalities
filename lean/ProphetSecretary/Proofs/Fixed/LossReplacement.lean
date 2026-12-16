@@ -14,7 +14,7 @@ open scoped ENNReal Classical
 namespace Sharp.Fixed.Loss
 
 
-/-! Survival and the one-draw expression of fix.tex:791–799. -/
+/-! Survival and the one-draw expression of fix.tex. -/
 
 attribute [local instance] uniform_prob
 variable {F : Reduction} {i : ℕ}

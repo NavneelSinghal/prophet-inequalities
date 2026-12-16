@@ -7,7 +7,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-! Rounding each term and each squaring outwards,
-free-order/supplement/large.py:55–58 and 65–69. -/
+inputs/free-order/large.py. -/
 
 @[expose] public section
 noncomputable section

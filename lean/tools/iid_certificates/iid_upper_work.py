@@ -1,4 +1,4 @@
-"""Prepare the companion upper-bound verifier for the polynomial barrier calculation."""
+"""Prepare the IID upper-bound verifier for the polynomial barrier calculation."""
 from hashlib import sha256
 from pathlib import Path
 
@@ -7,12 +7,12 @@ def certificate_program():
     # Verify the four inputs before assembling the numerical program.
     hashes = {
         "core/checks.py": "2ba5799564442d105db26dd27ad6019ba85ad6f71cbb5b0c2864905123db0af8",
-        "core/interval48.py": "bc7c6d429f243eee6e229d31830e9589cf4d6edf8758ff0b3e956f6c1caee597",
-        "upper/verify.py": "8d09239bd6e8bbac3e9f2ac0e7068a552db1480d790c87339c386339c8c3ee2a",
+        "core/interval48.py": "00e59ff62baaa9019354cd1e70221f78f56b273b9c18878fc52aba87688f326b",
+        "upper/verify.py": "0ec010008267e36274b93a9ab3f1e2f94a4698a34c3cf1ae8e0edeac0047c674",
         "upper/quantile.json": "f1a7af3739289fb47a34c8c63820a87df98ea10a40e52fc53722a5fcfc7c8997",
     }
     files = []
-    folder = Path(__file__).resolve().parents[2] / "inputs/companion"
+    folder = Path(__file__).resolve().parents[2] / "inputs/secretary/iid"
     for name, digest in hashes.items():
         data = (folder / name).read_bytes()
         if sha256(data).hexdigest() != digest:

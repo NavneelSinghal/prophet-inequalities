@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.IID.Criterion
 public import ProphetSecretary.Proofs.IID.Localization
 
-/-! Admission schedules for the common and two-cutoff rules of the IID companion.
+/-! Admission schedules for the common and two-cutoff rules for one constant and IID draws.
 The rank limits b and a are measured at elapsed time. -/
 @[expose] public section
 noncomputable section

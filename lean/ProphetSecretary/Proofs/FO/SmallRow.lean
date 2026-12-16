@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.FO.SmallRowProof
 public import ProphetSecretary.Proofs.FO.SmallCheckTop
 public import ProphetSecretary.Proofs.FO.SmallConcaveData
 
-/-! All finite row maxima of free-order/supplement/small.py, aggregate.
+/-! All finite row maxima of inputs/free-order/small.py, aggregate.
 The tail column is included. -/
 
 @[expose] public section

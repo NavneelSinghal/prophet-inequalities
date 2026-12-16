@@ -7,7 +7,7 @@ import all ProphetSecretary.Proofs.Games.TrialPayLimit
 import all ProphetSecretary.Proofs.Games.TrialBridge
 
 /-! Identify the test-clock payment with A minus Z times the probability
-of taking the offer after D, as in ran.tex:983–987. -/
+of taking the offer after D, as in ran.tex. -/
 
 @[expose] public section
 noncomputable section

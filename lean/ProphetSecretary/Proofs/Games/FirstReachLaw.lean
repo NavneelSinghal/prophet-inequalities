@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.Games.SlotsSuperpose
 public import ProphetSecretary.Trials
 
-/-! Reaching time t without a positive offer, ps/cap.tex lines 90–97.
+/-! Reaching time t without a positive offer, ps/cap.tex.
 The label clocks are independent. For the stream we combine the
 probabilities of avoiding the same region in every mark band. -/
 

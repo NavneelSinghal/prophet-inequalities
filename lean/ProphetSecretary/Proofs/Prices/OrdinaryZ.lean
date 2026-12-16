@@ -7,7 +7,7 @@ public import ProphetSecretary.Proofs.Games.MassLimits
 import Mathlib.Tactic.Linarith
 
 /-! Apply the conditional ratio to every active interval and pass to
-the contact trials, ran.tex:960–999. -/
+the contact trials, ran.tex. -/
 
 @[expose] public section
 noncomputable section

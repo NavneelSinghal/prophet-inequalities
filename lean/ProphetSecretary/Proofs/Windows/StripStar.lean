@@ -5,7 +5,7 @@ public import ProphetSecretary.Proofs.Windows.DeductCut
 import all ProphetSecretary.Proofs.Windows.DeductCut
 import Mathlib.Tactic.Linarith
 
-/-! The two time tests in windows/verify.cpp locate the end of the constant
+/-! The two time tests in inputs/secretary/windows/verify.cpp locate the end of the constant
 tail cut. This argument assumes the profile inequalities alone, so it can
 be used while proving the kernel clause of Test.covers. -/
 

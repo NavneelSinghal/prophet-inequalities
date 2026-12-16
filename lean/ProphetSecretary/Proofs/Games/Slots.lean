@@ -53,7 +53,7 @@ scoped instance maxLaw_prob (ν : Law) [IsFiniteMeasure ν] :
     measure_univ]
 
 /-- At a nonnegative threshold x, the maximum is at most x precisely when
-no sampled amount lies in the open tail. See ps/at.tex, Lemma 1. -/
+no sampled amount lies in the open tail. See ps/limits.tex, Lemma lem:slots. -/
 theorem maxLaw_Iic (ν : Law) [IsFiniteMeasure ν] {x : ℝ} (hx : 0 ≤ x) :
     maxLaw ν (Iic x) = ENNReal.ofReal (exp (-ν.real (Ioi x))) := by
   let ρ := uniform.prod (normalize ν)
@@ -102,7 +102,7 @@ theorem inv_finite (ν : Law) [IsFiniteMeasure ν] {m : ℕ} (hm : 1 ≤ m) :
   rw [smul_apply, smul_eq_mul]
   exact ENNReal.mul_lt_top (ENNReal.inv_lt_top.mpr (by positivity)) (measure_lt_top ν _)
 
-/-- The first equality in ps/at.tex:47. The N independent Poisson samples
+/-- The first equality in Lemma lem:slots in ps/limits.tex. The N independent Poisson samples
 have total rate N/m times the original rate, including when N is zero. -/
 theorem maxLaw_eq (ν : Law) [IsFiniteMeasure ν] (m N : ℕ) (hm : 1 ≤ m) :
     maxLaw (ENNReal.ofReal ((N:ℝ)/m) • ν) =

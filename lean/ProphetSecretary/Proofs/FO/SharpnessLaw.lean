@@ -16,7 +16,7 @@ namespace Sharp.FO.Extreme
 open Quad IID.Finite
 variable {g u v : ℝ} {n : ℕ}
 
-/- free-order.tex:1799–1834. In the coordinates u = exp(-r),
+/- free-order.tex. In the coordinates u = exp(-r),
 the bounded draw is B(U^n), with U uniform. -/
 def bounded (g : ℝ) (n : ℕ) := uniform.map (fun x => B g (x^n))
 

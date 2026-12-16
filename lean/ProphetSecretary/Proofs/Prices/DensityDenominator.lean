@@ -8,7 +8,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-! Quadratic lower bounds on the two factors in the displacement
-denominator above the minimum positive offer, ran.tex:713–729. -/
+denominator above the minimum positive offer, ran.tex. -/
 
 @[expose] public section
 noncomputable section

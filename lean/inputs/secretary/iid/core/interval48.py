@@ -1,4 +1,4 @@
-"""Fixed-point interval primitives for Proposition 4.1 (upper instance).
+"""Fixed-point interval primitives for Proposition H.1 (upper instance).
 
 All ticks are integer multiples of 10^-48. Four-corner multiplication and
 sign-aware positive-denominator division implement directed rounding. exp/log

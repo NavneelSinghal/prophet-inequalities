@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.Games.Sample
 public import ProphetSecretary.Proofs.Finite.Half
 import Mathlib.Tactic.Linarith
 
-/-! The two final deductions of ps/intro.tex. If the ordinary labels
+/-! The nonattainment argument in ps/conclusion.tex. If the ordinary labels
 have no positive mass, the positive ordinary rate must come from the
 stream. A sequence of bounded length would force a zero stream. -/
 

@@ -13,7 +13,7 @@ namespace Sharp.PS.Window
 open Game Windows
 variable {n : ℕ} {A : Windows.System n} {G : Game} {B : ℝ} {a : Fin n ↪ ℕ}
 
-/-! win.tex:123–153 and 186–200. The probability of still waiting
+/-! win.tex. The probability of still waiting
 with s units remaining is the product of the individual probabilities
 Bᵢ(s). The common clock reaches g at time A.time 1. Thus the rule
 earns at least g in running reward as well as g times the expected

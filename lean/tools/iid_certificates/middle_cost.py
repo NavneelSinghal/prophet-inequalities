@@ -1,7 +1,7 @@
 """Build and evaluate the arithmetic graph for the two middle-rate equations."""
 from functools import lru_cache
 import re
-from companion.middle_check import S, field, pt, one, zero
+from iid_certificates.middle_check import S, field, pt, one, zero
 
 
 def graph(first, order):

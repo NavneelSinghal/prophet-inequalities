@@ -8,7 +8,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-! The two estimates on the sum of the tangent coefficients,
-fix.tex:619–636. The first uses the chord of the convex function φ
+fix.tex. The first uses the chord of the convex function φ
 on [0, λ]. The second uses the tangent bound on 1-exp(-x). -/
 
 @[expose] public section

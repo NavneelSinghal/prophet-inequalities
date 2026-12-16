@@ -5,7 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-! The right chord in fix.tex:521–539. Expand B into monomials of
+/-! The right chord in fix.tex. Expand B into monomials of
 the indicators with nonnegative coefficients. For a monomial already
 present at α use the bound 1. Otherwise one absent indicator suffices
 to bound the mean of the entire monomial by the chord parameter t. -/

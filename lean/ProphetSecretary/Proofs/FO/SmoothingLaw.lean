@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! Free-order.tex lines 663–668. Add a uniform perturbation on (0,ε],
+/-! free-order.tex. Add a uniform perturbation on (0,ε],
 then independently replace the result with probability ε by an exponential
 draw. The Radon–Nikodym derivative of the first component need only be
 finite almost everywhere. Taking its real part before adding the exponential

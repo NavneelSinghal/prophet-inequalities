@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.FO.ArrivalWinning
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Tactic.Linarith
 
-/-! Stieltjes integrals in free-order.tex lines 340–375. First prove a substitution
+/-! Stieltjes integrals in free-order.tex. First prove a substitution
 rule for an atomless finite measure, allowing flat parts of its distribution function.
 Then apply Fubini to identify the density of each summand of T. -/
 

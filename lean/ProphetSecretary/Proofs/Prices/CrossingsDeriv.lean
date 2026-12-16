@@ -8,7 +8,7 @@ import Mathlib.Tactic.Ring
 
 /-! Endpoint cutoffs carry zero weight. For interior cutoffs, the
 upper bound on the secant ending at the crossing gives the reciprocal
-slope bound by taking left derivatives of the cutoff (ran.tex 441–462).
+slope bound by taking left derivatives of the cutoff (ran.tex).
 This avoids transferring an exceptional set from time to price. -/
 
 @[expose] public section

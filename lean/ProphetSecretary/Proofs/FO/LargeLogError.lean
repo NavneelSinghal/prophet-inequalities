@@ -12,7 +12,7 @@ open Real Set
 
 namespace Sharp.FO.Large
 
-/-- free-order.tex:2211–2223. At argument t, the scaled power after
+/-- free-order.tex. At argument t, the scaled power after
 k-1 rounded multiplications is at most k units too small. -/
 theorem terms_error {x : ℕ} {t : ℝ} (ht : t = (x:ℝ)/scale) (hx : t ∈ Icc (0:ℝ) 1)
     (n k v : ℕ) (hk : 0 < k) (hv : (scale:ℝ)*t^k ∈ Icc (v:ℝ) (v+k:ℝ)) :

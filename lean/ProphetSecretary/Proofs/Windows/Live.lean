@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.Proofs.Windows.Envelope
 
-/-! The one-label inequality win:live (win.tex:373–406). -/
+/-! The one-label inequality win:live (win.tex). -/
 
 @[expose] public section
 noncomputable section

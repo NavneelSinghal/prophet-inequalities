@@ -6,7 +6,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
-/-! The two shaded triangles in fix.tex:529–585. The line crosses d
+/-! The two shaded triangles in fix.tex. The line crosses d
 on the left because f_A(0)=0, and on the right because B(all,1)>d.
 The area is height squared divided by twice the slope bound. -/
 

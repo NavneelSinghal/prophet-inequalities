@@ -9,7 +9,7 @@ public import ProphetSecretary.Proofs.Games.SelectCompare
 import Mathlib.Tactic.Ring
 
 /-! Extra virtual expiry from a label after the distinguished arrival,
-cap.tex:300–322. Resample all ordinary marks while keeping the clocks
+cap.tex. Resample all ordinary marks while keeping the clocks
 and the distinguished offer fixed. If the other ordinary sources have
 no positive offer, the virtual rule expires but the actual rule takes
 the positive label at the trial time. -/

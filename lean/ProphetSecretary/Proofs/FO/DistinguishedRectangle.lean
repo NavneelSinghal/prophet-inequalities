@@ -15,7 +15,7 @@ open Polygon
 variable {n : ℕ} {a : Fin n → ℝ} {X : Family n}
 
 /-- The compact region of (fastest speed, remaining squared mass)
-in free-order.tex:1737–1746. -/
+in free-order.tex. -/
 def Region (d v : ℝ) :=
   d ∈ Icc (0.01:ℝ) 0.802 ∧ max 0 (0.01-d^2) ≤ v ∧
     v ≤ min (1/4) (min (d-d^2) ((1-d)^2))

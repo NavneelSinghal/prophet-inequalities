@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! The three anchor evaluations and the curvature check in iid/lower-bound.tex.
+/-! The three anchor evaluations and the curvature check in ps/lower-bound.tex.
 The left and right secants separately bound the slope after subtracting the
 lower quadratic. This avoids any need for an upper bound on the curvature. -/
 

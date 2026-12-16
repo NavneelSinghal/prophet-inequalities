@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.IID.AdmissionData
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 
-/-! The short residual, iid/lower-bound.tex:257–273. We first factor the
+/-! The short residual, ps/lower-bound.tex. We first factor the
 survival integral at the time of rejection to differentiate the probability
 of being active after rejection. After the last possible rejection its only
 change is exponential decay at the full arrival rate. -/

@@ -5,9 +5,9 @@ public import ProphetSecretary.Proofs.Witness.Chain
 @[expose] public section
 namespace Sharp.PS.Witness.Certificate
 
-/- Generated with python3 ProphetSecretary/Proofs/Witness/generate.py.
-Each batch checks all the polynomial inequalities for its blocks, and
-equality of both endpoints at each internal boundary. -/
+/- Each batch checks all the polynomial
+inequalities for its blocks, and equality of
+both endpoints at each internal boundary. -/
 
 set_option maxHeartbeats 600000
 

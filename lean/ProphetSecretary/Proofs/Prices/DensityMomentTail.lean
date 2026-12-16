@@ -5,7 +5,7 @@ import all ProphetSecretary.Proofs.Games.TrialCutoffTotal
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! A single ordinary label, ran.tex:671–706. Its expected excess is
+/-! A single ordinary label, ran.tex. Its expected excess is
 the integral of its strict tail. Integrating a nonnegative square gives
 the required Cauchy–Schwarz estimate, including a zero length interval. -/
 

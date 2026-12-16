@@ -6,7 +6,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-! The generating function lies below its chord on the unit interval,
-ran.tex:915–925 and 939–941. Each additional linear factor is
+ran.tex. Each additional linear factor is
 nonnegative and nondecreasing. -/
 
 @[expose] public section

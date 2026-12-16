@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.FO.SmallSlack
 import ProphetSecretary.Proofs.FO.Quadrature
 
 /-! Convex interpolation on the u grid and the large slack estimate from
-free-order.tex:2008–2015, 2035–2042. -/
+free-order.tex. -/
 @[expose] public section
 noncomputable section
 open Real Set MeasureTheory Filter

@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.Prices.OrdinaryZPay
 public import ProphetSecretary.Proofs.Prices.OrdinaryZProduct
 
-/-! One interval on the test clock, ran.tex:966–973. The zero threshold
+/-! One interval on the test clock, ran.tex. The zero threshold
 leaves the trial eligible for payment until the next positive observation.
 Time u is the fraction of this interval's initial horizon still remaining. -/
 

@@ -10,7 +10,7 @@ public import ProphetSecretary.Proofs.Games.CalMinimum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! Proposing the top support point, ran.tex 1035–1067.
+/-! Proposing the top support point, ran.tex.
 The correction to the original value is A(b) − E A(D) since all proposals
 reach exactly the same histories. Calibration equates this difference
 with c times the corresponding change in the prophet's value. -/

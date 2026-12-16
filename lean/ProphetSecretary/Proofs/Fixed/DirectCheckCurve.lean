@@ -15,7 +15,7 @@ variable {l a x ρ σ : ℝ} {c : Cells}
 
 def value (l a ρ x : ℝ) := correction l a ρ x + cplus * success ρ * x
 
-/-- Curvature hypotheses at a corner, as stated in fix-num.tex:329–371. -/
+/-- Curvature hypotheses at a corner, as stated in fix-num.tex. -/
 structure Curve (l a : ℝ) : Prop where
   rate : 0 < l
   cutoff : 0 < a

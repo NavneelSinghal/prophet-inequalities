@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.Windows.LogWeight
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
 
-/-! The product derivative identity in win.tex:155–168. The duration may
+/-! The product derivative identity in win.tex. The duration may
 have atoms. We differentiate the integral of its tail almost everywhere. -/
 
 @[expose] public section

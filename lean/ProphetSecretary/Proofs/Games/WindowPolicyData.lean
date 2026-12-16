@@ -16,7 +16,7 @@ namespace Sharp.PS.Window
 open Game Windows
 variable {n : ℕ} {A : Windows.System n} {G : Game} {B : ℝ} {a : Fin n ↪ ℕ}
 
-/-! win.tex:123–153. Evaluate a score directly from the observed
+/-! win.tex. Evaluate a score directly from the observed
 amount, breaking ties by label priority. The policy uses this score
 to decide whether the clock lies in the final window. -/
 

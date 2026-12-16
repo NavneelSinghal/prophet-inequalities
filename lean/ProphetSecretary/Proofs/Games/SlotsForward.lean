@@ -50,7 +50,7 @@ theorem scaled_succ (G : Game) (ν : Law) (hm : 1 ≤ m) (N : ℕ) :
     simp
   simp only [addStream,he,add_smul,add_assoc]
 
-/-- First direction of ps/at.tex:47. Add the slots one at a time.
+/-- First direction of Lemma lem:slots in ps/limits.tex. Add the slots one at a time.
 The common background at each step includes the slots already exposed.
 All added points are read as stream marks by the copied policy, at a
 loss of at most the collision probability times the payoff bound. -/

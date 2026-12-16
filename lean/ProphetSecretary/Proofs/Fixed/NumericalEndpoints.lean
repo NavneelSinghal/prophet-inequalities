@@ -5,10 +5,10 @@ import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
-/-! The cutoff certificate of fix-num.tex:12–34. We use exactly the
+/-! The cutoff certificate of fix-num.tex. We use exactly the
 610 closed cells [i/1000,(i+1)/1000] for 40 ≤ i < 650, including both
 endpoints. Monotonicity carries each certified corner bound to the
-entire cell. The formulas for the cap and gap are those of fix.tex:926–936. -/
+entire cell. The formulas for the cap and gap are those of fix.tex. -/
 
 open Real Set
 

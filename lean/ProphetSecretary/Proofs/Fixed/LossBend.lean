@@ -13,7 +13,7 @@ open scoped ENNReal Classical
 namespace Sharp.Fixed.Loss
 
 
-/-! The pending integral of fix.tex:835–888. Using the secant of
+/-! The pending integral of fix.tex. Using the secant of
 U(s) + λs²/2 through R/2 and R has the same effect as comparing slopes
 after integrating by parts. The term in its slope integrates to zero. -/
 

@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.Finite.Clocks
 public import ProphetSecretary.Proofs.Finite.Half
 public import Mathlib.Data.Fin.Embedding
 
-/-! Clipping the finite offers, ps/at.tex lines 249–280.
+/-! Clipping the finite offers, ps/at.tex.
 The auxiliary game pays the expected excess when a label is reached. -/
 
 @[expose] public section

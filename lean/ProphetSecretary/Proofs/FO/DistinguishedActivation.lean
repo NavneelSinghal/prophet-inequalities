@@ -82,7 +82,7 @@ lemma activated {b s : ℝ} (hb : 0 ≤ b) (h : b ≤ s) (t : ℝ)
   rw [← intervalIntegral.integral_add_adjacent_intervals (int_y p le_rfl hb) iy]
   ring
 
-/-- The integrated coefficient in the dual bound, free-order.tex:1156–1174. -/
+/-- The integrated coefficient in the dual bound, free-order.tex. -/
 lemma marginal_int {s t : ℝ} (hs : 0 ≤ s) (ht : t ∈ unitI) :
     (∫ x in (0:ℝ)..s, marginal p x t) =
       kernelP p.a t * (s+p.B*max (residual p t s) 0) := by

@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.Proofs.FO.PrefixGrid
 
-/-! Row integration for the prefix-loss bound in free-order.tex:907–923. -/
+/-! Row integration for the prefix-loss bound in free-order.tex. -/
 
 @[expose] public section
 noncomputable section

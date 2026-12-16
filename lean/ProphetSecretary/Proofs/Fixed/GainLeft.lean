@@ -6,8 +6,8 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-! The left side of the triangle in fix.tex:529–544. We use the
-upper bound on the tangent from fix.tex:600–618 directly on each
+/-! The left side of the triangle in fix.tex. We use the
+upper bound on the tangent from fix.tex directly on each
 left secant. The loss of label i has conditional probability 1-p i
 and costs at most its individual contribution to the tangent. -/
 

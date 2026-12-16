@@ -304,7 +304,7 @@ theorem weighted_integral {w : ℝ → ℝ} (hw : Measurable w) (hn : ∀ v, 0 �
     (.of_forall fun _ => ENNReal.ofReal_lt_top)]
   simp only [smul_eq_mul, ENNReal.toReal_ofReal (hn _)]
 
-/-- iid/preliminaries.tex:91–100. The contribution from no arrivals is the
+/-- ps/recursions.tex. The contribution from no arrivals is the
 constant multiplied by the probability of the empty rectangle. -/
 theorem prophet_value :
     I.game.P = exp (-I.rate)*I.d + ∫ v, win v * I.x v ∂I.ranks := by

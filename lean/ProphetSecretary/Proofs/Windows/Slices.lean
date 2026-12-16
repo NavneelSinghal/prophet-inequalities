@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.Proofs.Windows.UniformRank
 
-/-! Slicing the region t < Qᵢ(u) in both directions, as in win.tex:605–611. -/
+/-! Slicing the region t < Qᵢ(u) in both directions, as in win.tex. -/
 
 @[expose] public section
 noncomputable section

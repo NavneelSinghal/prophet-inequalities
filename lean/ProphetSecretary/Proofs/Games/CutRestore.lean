@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.Games.CutRestoreBase
 
 /-! Restoring the original independent sample from the rounded game,
-ps/at.tex lines 220–239. -/
+ps/at.tex. -/
 
 @[expose] public section
 noncomputable section

@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.Prices.CrossingsExpand
 import Mathlib.Tactic.Linarith
 
 /-! Cover the smaller rectangle of reverse arrival clocks by the
-crossing boxes, ran.tex:506–526. -/
+crossing boxes, ran.tex. -/
 @[expose] public section
 noncomputable section
 open MeasureTheory Set Real Filter

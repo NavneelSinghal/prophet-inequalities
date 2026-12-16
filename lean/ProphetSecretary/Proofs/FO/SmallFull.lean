@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.FO.SmallMaximum
 public import ProphetSecretary.Proofs.FO.SmallCheckSums
 
-/-! The numerical unrestricted upper bound in free-order.tex:1995–1998. -/
+/-! The numerical unrestricted upper bound in free-order.tex. -/
 @[expose] public section
 open Real Set
 namespace Sharp.FO.Small

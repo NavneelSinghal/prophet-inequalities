@@ -1,0 +1,57 @@
+\clearpage
+\markboth{Notation}{}
+\phantomsection\label{notation}\pdfbookmark[1]{Notation}{notation}
+\noindent{\Large\bfseries Notation}\hfill
+\begingroup\small
+\hyperref[win:solve]{Scores and windows in Section~\ref*{win:solve} on page~\pageref*{win:solve}}\par\smallskip
+\begingroup\renewcommand{\arraystretch}{1.07}
+\noindent\begin{tabular}{@{}p{5.5em}@{\hspace{.6em}}l@{}}
+$c,\ C$ & Sharp ratios for all finite games and for one constant plus IID draws\\
+$\tau,\ Y$ & Stopping time and amount taken, with $(\tau,Y)=(1,0)$ on expiry\\
+$J,\ M$ & Running reward per unit time and largest regular amount\\
+$V,\ P$ & Online value $\sup\E(Y+J\tau)$ and prophet's benchmark $J+\E M$
+\end{tabular}\par
+\smallskip
+\noindent With $n$ labels, no stream and $J=0$, we have $(V,P)=(V_n,P_n)$.
+In the \hyperref[thm:attain]{normalized extremal game}, $J=1$, $D$ is the distinguished amount and $O$ is the largest ordinary amount (zero if none is positive).\par
+\smallskip
+\noindent\begin{tabular}{@{}p{5.5em}@{\hspace{.6em}}l@{}}
+$d,\ p$ & Minimum of $D$ and its probability $\PP(D=d)$\\
+$a$ & Infimum of the positive points of the ordinary supports\\
+$q,\ \lambda$ & Probability $\PP(O=0)$ and its negative logarithm\\
+$p_i,\ k_i$ & Probability $\PP(X_i>0)$ for ordinary label $i$ and $-\log(1-p_i)$\\
+$H_i(t)$ & Indicator that the player reaches a trial at $i$ at time $t$\\
+$W_i(t)$ & Continuation value after rejecting that trial\\
+$M_{-i}$ & Maximum of the other offers, with $M_{-0}=M$ for a stream trial\\
+$A_i(x),\ R_i(x)$ & Expected gain and selection probability for a trial at $x$ in \eqref{at:A}--\eqref{at:R}\\
+$G_i(x)$ & Difference of gains $A_i(x)-c\,\E(x-M_{-i})_+$ in \eqref{at:G}
+\end{tabular}
+\endgroup
+\par\smallskip
+\noindent In the normalized extremal game, at every positive support point $x$
+of source $i$, \hyperref[lem:cal]{calibration} gives
+$R_i(x)=c\,\PP(M_{-i}<x)$. This holds even when the source has no atom at $x$.
+The mean gain on acceptance equals the mean winning margin
+when $G_i(x)=0$ and the chance of winning is positive.
+See the discussion following Lemma~\ref{lem:cal}.
+
+\par\medskip
+\noindent\textbf{One constant and IID draws}\quad
+\hyperref[sec:recursions]{Appendices~\ref*{sec:recursions}--\ref*{sec:finiten}}\par\smallskip
+\begingroup\renewcommand{\arraystretch}{1.07}
+\noindent\begin{tabular}{@{}p{5.5em}@{\hspace{.6em}}l@{}}
+$U_n,\ P_{n+1}$ & Player's and prophet's values with $n$ draws and the constant $d$\\
+$c_n$ & Infimum of $U_n/P_{n+1}$ for $P_{n+1}>0$, with $C=\inf_{n\ge1}c_n$\\
+$\Upois,\ \Ppois$ & Corresponding values for Poisson arrivals, with ratio at least $\Cpois=C$\\
+$\lambda_0,\lambda$ & Rate of all ordinary arrivals and rate of those above $d$\\
+$v,\ x(v)$ & Rank in units of expected arrivals and the corresponding reward\\
+$U(s), V(s)$ & Values with time $s$ left, with the constant pending and after rejection\\
+$W(s)$ & $sU(s)$ in the two-state Bellman equations \eqref{eq:poissonbellman}\\
+$H,\ 1/H$ & Size and arrival rate of the jackpot in Appendix~\ref{sec:upper}\\
+$Q,\ \lambda_{\rm int}$ & Quantile function and rate of the intermediate rewards\\
+$\ell(v),\beta$ & Density of the selected ordinary rank and probability of taking $d$\\
+$g,\ p_{\rm miss}$ & Target ratio and probability of accepting nothing in Appendix~\ref{sec:lower}\\
+$\Delta$ & Excess $1-p_{\rm miss}-g$ in Lemma~\ref{lem:rank-mass}\\
+$\mathcal H(\lambda)$ & Scaled excess $\lambda\Delta$ on the middle interval in \eqref{eq:short-residual}
+\end{tabular}\endgroup
+\endgroup

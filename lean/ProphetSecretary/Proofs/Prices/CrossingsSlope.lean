@@ -5,7 +5,7 @@ import Mathlib.MeasureTheory.Integral.Layercake
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! Upper slope in ran.tex:436–459. During the final fraction of the
+/-! Upper slope in ran.tex. During the final fraction of the
 horizon all positive offers are eligible. On an interval of length u
 the probability of at least one such label is at least u times the
 full-horizon probability, by the product formula for the clocks. -/

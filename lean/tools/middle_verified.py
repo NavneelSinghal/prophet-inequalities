@@ -2,9 +2,9 @@
 import argparse
 import json
 from pathlib import Path
-from companion.middle_check import S, Q, compute, field, pt
-from companion.middle_cost import graph, evaluate
-from companion.middle_cost import PACKED, balanced, pack
+from iid_certificates.middle_check import S, Q, compute, field, pt
+from iid_certificates.middle_cost import graph, evaluate
+from iid_certificates.middle_cost import PACKED, balanced, pack
 
 
 def subproofs(names, proof):

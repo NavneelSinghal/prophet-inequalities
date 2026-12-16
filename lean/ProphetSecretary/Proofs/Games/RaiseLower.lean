@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.Games.RaiseLowerTime
 public import ProphetSecretary.Proofs.Games.RaiseSum
 
-/-! Sum the lower bound over erased sources in lift.tex:291. -/
+/-! Sum the lower bound over erased sources in lift.tex. -/
 
 @[expose] public section
 noncomputable section

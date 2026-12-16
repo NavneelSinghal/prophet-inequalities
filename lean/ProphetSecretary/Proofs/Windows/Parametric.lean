@@ -3,7 +3,7 @@ module
 public import ProphetSecretary.Proofs.Windows.Live
 public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 
-/-! The integral defining κ in win.tex:463–489, differentiated with
+/-! The integral defining κ in win.tex, differentiated with
 respect to κ before inverting. -/
 
 @[expose] public section

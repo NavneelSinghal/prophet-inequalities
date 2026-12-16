@@ -6,7 +6,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
-/-! The additional check on rectangles touching a = 0.5 in fix-num.tex:202–204.
+/-! The additional check on rectangles touching a = 0.5 in fix-num.tex.
 Our cells bisect the same rate interval. We certify a duration r and use
 zₕ = U(r), exactly as in the two corner comparisons of the appendix.
 As in the cutoff check, use the degree-14 polynomial and twice the

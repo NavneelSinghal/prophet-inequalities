@@ -25,7 +25,7 @@ variable {d : Band} {m : Cell} {j : Bracket}
 attribute [local instance] uniform_prob
 variable {β : ℝ}
 
-/-! Split the clock square as in fix-num.tex 91–117. The pending
+/-! Split the clock square as in fix-num.tex. The pending
 indicator integrates to s, the spent indicator to 1-max(β,s). -/
 def spentPart (β : ℝ) (g : ℝ → ℝ → ℝ) (w : Pair) :=
   ind (max β (1-w.2) < w.1) * g w.1 (1-w.2)

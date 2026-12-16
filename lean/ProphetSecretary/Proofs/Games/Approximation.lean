@@ -7,7 +7,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
-/-! conclusion.tex:10. Add prizes of height m^(1/4) before splitting the
+/-! conclusion.tex. Add prizes of height m^(1/4) before splitting the
 augmented stream into m slots. The comparison only needs the upper bound
 on online value and the lower bound on the benchmark from eq:jackpot. -/
 @[expose] public section

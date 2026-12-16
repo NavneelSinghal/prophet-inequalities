@@ -15,7 +15,7 @@ def fixed(s):
     assert v.denominator==1
     return v.numerator
 
-policy = Path(__file__).resolve().parents[2] / 'inputs/companion/critical_policy.json'
+policy = Path(__file__).resolve().parents[2] / 'inputs/secretary/iid/critical_policy.json'
 data = json.loads(policy.read_bytes())
 target=fixed(data['target'])
 delta=fixed(data['delta'])

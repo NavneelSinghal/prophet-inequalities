@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.Proofs.Windows.Mass
 
-/-! The covariance comparison in win.tex:390–400 in the original time
+/-! The covariance comparison in win.tex in the original time
 variable. Relative to the score variable, the Jacobian contributes S/g.
 The two monotone factors here are S and the decreasing density divided by B. -/
 

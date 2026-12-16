@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.Prices.CrossingsTime
 public import ProphetSecretary.Proofs.Prices.CrossingsSlope
 public import ProphetSecretary.Proofs.Prices.CrossingsCover
 
-/-! Counting crossings, ran.tex 427–529. For each fixed subset of
+/-! Counting crossings, ran.tex. For each fixed subset of
 labels the weighted contribution is a primitive up to its cutoff.
 Differentiate this finite sum, use the lower bound on the time saved
 in the reciprocal slope estimate, and then sum the product bounds. -/

@@ -7,7 +7,7 @@ public import ProphetSecretary.Proofs.Games.FirstReachLaw
 import Mathlib.Tactic.Ring
 
 /-! Integrating calibrated trial gains against the stream tail gives
-a lower bound on the squared jumps at stream arrivals, cap.tex:529–545. -/
+a lower bound on the squared jumps at stream arrivals, cap.tex. -/
 
 @[expose] public section
 noncomputable section

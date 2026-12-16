@@ -5,7 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 
-/-! iid/finite-horizons.tex, “Rational linear programs and algebraicity”.
+/-! ps/finite-horizons.tex, “Rational linear programs and algebraicity”.
 Rationality of the optimum of each family of linear programs, and the error for RN. -/
 
 @[expose] public section

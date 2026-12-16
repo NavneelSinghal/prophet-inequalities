@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.Games.TrialOperator
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Tactic.Linarith
 
-/-! Each rejection of a positive offer begins one more interval, ran.tex:960–976.
+/-! Each rejection of a positive offer begins one more interval, ran.tex.
 This extends the first-event comparison in Games/TrialCompare to different
 decision thresholds. A threshold of zero ends the calculation at the first
 positive observation. The actual price p may instead start a new interval.

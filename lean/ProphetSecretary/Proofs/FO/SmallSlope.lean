@@ -2,7 +2,7 @@ module
 
 public import ProphetSecretary.Proofs.FO.SmallChord
 
-/-! The two optimizers in free-order.tex:785–824. We use the last point of
+/-! The two optimizers in free-order.tex. We use the last point of
 each level set of T so that the open upper tail has exactly the desired mass. -/
 @[expose] public section
 noncomputable section

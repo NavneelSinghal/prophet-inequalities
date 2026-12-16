@@ -6,7 +6,7 @@ public import ProphetSecretary.Proofs.Games.WindowOnline
 public import ProphetSecretary.Proofs.Windows.Limits
 public import ProphetSecretary.Proofs.Windows.Time
 
-/-! Applying the window bound, win.tex:1149–1202. For all sufficiently
+/-! Applying the window bound, win.tex. For all sufficiently
 large approximations, the percentile bound implies the two caps, so the
 certificate bounds the duration and the policy achieves the target.
 The prophet value is unchanged and the online bound passes to the limit. -/

@@ -6,7 +6,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
-/-! The surplus bound from thinning, ran.tex:897–913. After subtracting
+/-! The surplus bound from thinning, ran.tex. After subtracting
 the original surplus one may bound the normalized tail integral on
 [w,1] from below by its value at w. This has the same limit as w → 1. -/
 

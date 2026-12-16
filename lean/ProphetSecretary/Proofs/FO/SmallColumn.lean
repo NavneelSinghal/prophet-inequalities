@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.FO.SmallEnvelopeNodes
 public import ProphetSecretary.Proofs.FO.SmallMass
 
 /-! Recover a certified column bound from a strict scaled prefix comparison
-(free-order.tex:2003 and 2024). -/
+(free-order.tex). -/
 @[expose] public section
 noncomputable section
 open Real Set

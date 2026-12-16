@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.FO.SmallPeak
 
 /-! The cell maxima from the supplement small.py. The exponential chosen for
 the second summand of the numerator depends on its sign. Truncation of a
-negative lower bound to zero uses D ≥ 0 (free-order.tex:1968–1988). -/
+negative lower bound to zero uses D ≥ 0 (free-order.tex). -/
 @[expose] public section
 noncomputable section
 open Real Set

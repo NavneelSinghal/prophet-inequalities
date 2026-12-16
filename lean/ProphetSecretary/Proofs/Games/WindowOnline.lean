@@ -7,7 +7,7 @@ import all ProphetSecretary.Proofs.Prices.ApproxTailValue
 import all ProphetSecretary.Proofs.Prices.ApproxRelabel
 import Mathlib.Tactic.Linarith
 
-/-! For the finite game of win.tex 1151–1194 first remove the tail
+/-! For the finite game of win.tex first remove the tail
 maximum. Relabelling the distinguished offer then gives precisely
 the retained prefix with slots for the original stream. -/
 

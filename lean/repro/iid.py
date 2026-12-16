@@ -1,4 +1,4 @@
-"""Generate the companion certificates from lean/inputs/companion/. Run from lean/."""
+"""Generate the IID certificates from lean/inputs/secretary/iid/. Run from lean/."""
 
 import json
 import sys
@@ -9,15 +9,15 @@ if not __debug__:
 
 sys.path.insert(0, str(Path("tools").absolute()))
 
-from companion import anchor_proofs
+from iid_certificates import anchor_proofs
 import assemble_receipts
-from companion import cell_proofs
-from companion import common_check
-from companion import iid_barrier
-from companion import iid_batches
-from companion import middle_batches
-from companion import middle_cells
-from companion import middle_check
+from iid_certificates import cell_proofs
+from iid_certificates import common_check
+from iid_certificates import iid_barrier
+from iid_certificates import iid_batches
+from iid_certificates import middle_batches
+from iid_certificates import middle_cells
+from iid_certificates import middle_check
 
 
 def middle_inputs():
@@ -51,7 +51,7 @@ def main():
     # Keep existing files intact and report any differences on a second run.
     middle_batches.save = anchor_proofs.write
     middle_batches.generate([])
-    assemble_receipts.companion()
+    assemble_receipts.iid_bounds()
 
     anchor_proofs.dest.mkdir(exist_ok=True)
     for name in anchor_proofs.names:
