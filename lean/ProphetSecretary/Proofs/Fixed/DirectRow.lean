@@ -21,7 +21,7 @@ open RaisedCheck
 variable {d : Band} {m : Cell} {j : Bracket}
 
 
-/-! Finite mark and rate rows in fixed/direct.cpp. The four corner
+/-! Finite mark and rate rows for the direct comparison. The four corner
 tests use the time midpoints and the rank trapezoid rule in Corner.
 The same nonnegative debit is used on the whole parameter rectangle.
 Rounding may lower the certified line and raise the three coefficients. -/

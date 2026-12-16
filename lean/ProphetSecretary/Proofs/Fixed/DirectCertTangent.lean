@@ -4,7 +4,7 @@ public import ProphetSecretary.Proofs.Fixed.CertTangent
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! The direct tangent in fixed/direct.cpp. The cap uses the unraised
+/-! The tangent for the direct comparison. The cap uses the unraised
 root zero. The two formulas for N are enclosed separately whenever
 a box crosses 1/2. Grouping the coefficient of H before interval
 multiplication keeps the subtraction of σ H in the same expression. -/

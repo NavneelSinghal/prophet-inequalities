@@ -1,16 +1,23 @@
 \section{The mass at the distinguished minimum}\label{cap:num}
 \label{cap:atomnum}
 
-We exclude the scalar parameters at the end of the proof of
-Lemma~\ref{lem:mass}, allowing $0\le p\le0.45q$ throughout
-$0.25\le q\le0.52205$. For the ordinary trials approaching $a$,
-calibration bounds both the limiting selection probability
-$R_a=cp\bar q$ and the limiting gain $R_a\Delta_a$ from above.
-We compare these upper bounds with the lower
-bounds from trials after $D$ in \eqref{cap:trial2}. The calculation
-subdivides only the ranges of $q$, $\bar q$, and $a$. On each
-box we bound $d$ from below and use \eqref{cap:trial} to eliminate
-the unknown expiry probability.
+The stronger window rule needs mass at least $0.45q$ at $d$
+when $0.25\le q\le0.52205$. Suppose instead that
+$0\le p\le0.45q$. As an ordinary trial approaches $a$ from
+the positive ordinary supports, its selection probability
+tends to $R_a=cp\bar q$ and its gain to $R_a(a-d)$. Trials
+after $D$ alone give lower bounds on both in \eqref{cap:trial2}.
+To finish the proof of Lemma~\ref{lem:mass} we show that on
+each box at least one lower bound is too large.
+
+Here $q$ is the chance that all ordinary offers fail and
+$\bar q$ is its limiting value with the trial source omitted
+for an individual offer. These two probabilities and $a$ are
+the only coordinates we subdivide. The worst cases for
+the two tests occur at the largest allowed $R_a$ and, for
+the gain test, the largest allowed $a-d$. Thus a lower bound
+on $d$ suffices. Some care is needed with the expiry
+probability, which depends on $R_a$ through \eqref{cap:trial}.
 
 \paragraph{Starting bounds.}
 Subscripts $-$ and $+$ denote lower and upper bounds on a box.
@@ -42,17 +49,21 @@ We form successive powers by multiplying by $t$, rounding down
 on the left and up on the right.
 
 \paragraph{Improving the lower bound on the minimum.}
-Since $-\log q$ decreases in $q$, we take a lower bound on
-$-\log q_+$ for $\lambda_-$. Start with $d^{(0)}=0.72q_-$.
-For $0\le j<4$ put
+A better lower bound on $d$ may allow a larger $\delta$
+in the estimate of the time lost to pending offers, and
+so improve the bound on $d$ once more. We iterate four
+times. Start with
+$d^{(0)}=0.72q_-$ and take for $\lambda_-$ a lower bound
+on $-\log q_+$, since $-\log q$ decreases in $q$. For
+$0\le j<4$ let
 \[
  \delta_j=\min\{d^{(j)},0.5,\lambda_-a_-/(2+\lambda_-)\},\qquad
  F_j(x)=0.72q_-+x\delta_j-\max(x,0.5)\delta_j^2 .
 \]
-We round $\delta_j$ down and hold it fixed. Since
-$\lambda/(2+\lambda)$ increases in $\lambda$, this choice of
-$\delta_j$ is admissible in \eqref{cap:improved} whenever
-$d^{(j)}\le d\le1$. Hence in this case
+In each application we round $\delta_j$ down and then
+hold it fixed. This is admissible in \eqref{cap:improved}
+for \emph{every} $d^{(j)}\le d\le1$, since
+$\lambda/(2+\lambda)$ increases with $\lambda$. Thus
 \[
  d\ge F_j(d)\ge F_j(d^{(j)}).
 \]
@@ -89,15 +100,21 @@ with downward rounding of the first term and upward rounding of the
 subtracted term. In particular we round $s_*^2$ up in both terms
 and $s_*/3$ down in the second.
 
-Recall that $\alpha_{\rm exp}$ is the limiting probability of
-virtual expiry in Lemma~\ref{lem:survival}, and $R_{\rm after}$
-is the limiting probability of selecting the trial after $D$. With
-$\xi_-=(\bar q_--q_+)_+$, \eqref{cap:trial}
-gives $\alpha_{\rm exp}\ge0.277+\xi_-R_{\rm after}$. We have two
-lower bounds on $R_{\rm after}$, namely $\alpha_{\rm exp}B_-$
-and $(R_a-E_+)_+$. The second still involves the unknown $R_a$.
-To use $R_+$ in its place, we must account for the possible
-overestimate. Put
+\paragraph{Eliminating the expiry probability.}
+With the trial label withheld, let $\alpha_{\rm exp}$ be the
+limiting expiry probability and $R_{\rm after}$ the limiting
+probability of taking the trial after $D$. For
+$\xi_-=(\bar q_--q_+)_+$, \eqref{cap:trial} gives
+$\alpha_{\rm exp}\ge0.277+\xi_-R_{\rm after}$.
+We could substitute $R_{\rm after}\ge\alpha_{\rm exp} B_-$
+and solve for $\alpha_{\rm exp}$. Sometimes the other
+bound $R_{\rm after}\ge(R_a-E_+)_+$ is better, but we have
+only an \emph{upper} bound on $R_a$. Substituting $R_+$ in
+this second estimate might give too high an expiry probability.
+Both tests need only an upper bound on $R_a/\alpha_{\rm exp}$.
+We use $H_{\rm exp}$ as the denominator of a comparison ratio,
+without assuming $H_{\rm exp}\le\alpha_{\rm exp}$. Our bound is
+$R_a/\alpha_{\rm exp}\le R_+/H_{\rm exp}$, where
 \[
  H_{\rm exp}=\max\left\{\frac{0.277}{1-\xi_- B_-},
               0.277+\xi_-(R_+-E_+)_+\right\}.
@@ -109,8 +126,8 @@ For the second term, the positive part is $1$-Lipschitz, so
 $(R_+-E_+)_+\le R_{\rm after}+(R_+-R_a)$. Consequently
 $H_{\rm exp}\le\alpha_{\rm exp}+(R_+-R_a)$.
 
-The same excess $R_+-R_a$ is available on the other side of
-each comparison. We check $R_+\le0.18$ in each box. Thus
+We can absorb this excess when we replace $R_a$ by $R_+$ on
+the other side as well. In each box we check $R_+\le0.18$. Thus
 $R_a\le R_+\le0.18<0.277\le\alpha_{\rm exp}$, so
 \[
  H_{\rm exp}R_a\le\alpha_{\rm exp}R_a+(R_+-R_a)R_a
@@ -118,7 +135,7 @@ $R_a\le R_+\le0.18<0.277\le\alpha_{\rm exp}$, so
 \]
 Multiplying \eqref{cap:trial2} by $H_{\rm exp}$, using
 $R_{\rm after}\le R_a$ and the product bound just proved, and
-cancelling $\alpha_{\rm exp}>0$ gives
+canceling $\alpha_{\rm exp}>0$ gives
 \[
  R_+\ge H_{\rm exp} B_-,\qquad R_+\Delta_{a,+}\ge H_{\rm exp}I_- .
 \]

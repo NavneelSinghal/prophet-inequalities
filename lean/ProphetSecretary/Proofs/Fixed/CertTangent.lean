@@ -5,7 +5,7 @@ public import ProphetSecretary.Proofs.Fixed.CertCap
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! The two coefficients of the affine tangent from fixed/raised.cpp.
+/-! The two coefficients of the affine tangent for the raised-mark comparison.
 The signed interval quotient for the offset covers both choices of
 the denominator endpoint, including offsets of indeterminate sign. -/
 @[expose] public section

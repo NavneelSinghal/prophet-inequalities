@@ -6,7 +6,9 @@
 | The sharp prophet secretary inequality | [PDF](Prophet-secretary.pdf) | [Source](latex/secretary/main.tex) | [53 results](lean/THEOREMS.md#prophet-secretary) |
 | The prophet secretary ratio with one deterministic offer and IID random offers | [PDF](Companion.pdf) | [Source](latex/companion/prophet-secretary-with-one-deterministic-offer-and-iid-random-offers.tex) | [18 results](lean/THEOREMS.md#companion) |
 
-The [theorem index](lean/THEOREMS.md) follows the order of the papers. Each entry gives the result number, the LaTeX source and the Lean proof. The [Lean guide](lean/README.md) explains the model, the numerical certificates and the verification commands.
+The [theorem index](lean/THEOREMS.md) follows the order of the papers. Each entry links to the current LaTeX source line and Lean proof. Source locations in Lean comments refer to the version used for formalization. The [Lean guide](lean/README.md) explains the model, the numerical certificates and the verification commands.
+
+[ProphetSecretary.lean](lean/ProphetSecretary.lean) imports the proofs. The separate [challenge modules](lean/ProphetSecretary/Challenge/) use `sorry` in place of proofs to record the reference statements.
 
 ## Verify the submission
 

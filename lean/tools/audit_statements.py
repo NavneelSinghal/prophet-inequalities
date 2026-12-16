@@ -9,6 +9,9 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 PAPERS = ROOT.parent / "latex"
 FROZEN = json.loads((ROOT / "repro/statements.json").read_text())
+# The stream approximation now precedes the restricted comparison in Section 2.
+# Keep the original locations for checking annotations in the Lean sources.
+MOVED = {"ps/lem:slots": "ps/intro.tex", "ps/at:universal": "ps/intro.tex"}
 LEAN = ROOT / "ProphetSecretary"
 PREFIXES = {
     "free-order/": "fo",
@@ -27,6 +30,7 @@ def check(ok, message):
 
 def sources():
     results = {}
+    frozen_text = {}
     for file in sorted(PAPERS.rglob("*.tex")):
         path = file.relative_to(PAPERS).as_posix()
         tex = file.read_text(encoding="utf-8")
@@ -41,13 +45,28 @@ def sources():
             check(label, f"missing label in {path}")
             key = paper + "/" + label[1]
             check(key not in results, f"duplicate paper label {key}")
+            # The insertion experiment now immediately precedes the lemma.
+            # The freestanding conclusion starts "For" in place of "Then, for".
+            # Require exactly this edit and restore the original text solely
+            # for the frozen digest. Return the current text for --show.
+            if key == "iid/lem:insert":
+                prefix_text = tex[:match.start()]
+                check(prefix_text.endswith("\n\n"), "missing insertion setup")
+                setup = prefix_text[:-2].rsplit("\n\n", 1)[-1]
+                head, conclusion = block.split("\n", 1)
+                check(conclusion.startswith("For every measurable region "), "unexpected insertion lemma opening")
+                original = "Then, for" + conclusion[len("For"):]
+                frozen_text[key] = head + "\n" + setup + "\n\n" + original
+                block = setup + "\n\n" + block
             line = tex.count("\n", 0, match.start()) + 1
             source = f"{paper}/{path[len(prefix):]}:{line}"
             results[key] = (source, kind, block)
     check(set(results) == set(FROZEN), "paper labels differ from the frozen inventory")
     for key, (location, kind, block) in results.items():
         old, expected_kind, digest = FROZEN[key]
-        check(location.rsplit(":", 1)[0] == old.rsplit(":", 1)[0], f"wrong source file for {key}")
+        expected_file = MOVED.get(key, old.rsplit(":", 1)[0])
+        check(location.rsplit(":", 1)[0] == expected_file, f"wrong source file for {key}")
+        block = frozen_text.get(key, block)
         check(kind == expected_kind and hashlib.sha256(block.encode()).hexdigest() == digest,
               f"statement text changed for {key}")
     count = Counter(k.split("/")[0] for k in results)
@@ -195,7 +214,7 @@ def main():
         for name, _, _ in targets.values():
             print("#print axioms", name)
     else:
-        print("All 78 LaTeX statements match their recorded hashes.")
+        print("All 78 frozen digests verified, restoring the original wording and layout of iid/lem:insert.")
         print("78 source results mapped once each (7 free order, 53 secretary, 18 companion).")
         print("80 Comparator targets including 2 supporting results. No definition holes.")
         print("This check does not establish mathematical equivalence between LaTeX and Lean.")

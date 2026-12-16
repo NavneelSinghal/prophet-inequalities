@@ -6,7 +6,7 @@ import all ProphetSecretary.Proofs.Fixed.Lengths
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! The two moments used in fixed/raised.cpp. If r is below a, the
+/-! The two moments for the raised-mark comparison. If r is below a, the
 positive part vanishes between r and a. The next interval, where the
 length equals the distinguished clock, is empty if h is also below a. -/
 @[expose] public section

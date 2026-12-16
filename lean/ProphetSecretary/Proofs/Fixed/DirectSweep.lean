@@ -5,7 +5,7 @@ public import ProphetSecretary.Proofs.Fixed.DirectCertData
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! Running sums for fixed/direct.cpp. Once a probe has been taken, its
+/-! Running sums for the direct comparison. Once a probe has been taken, its
 linear contribution is a lower bound at every mark, whether or not its
 price exceeds that mark. Thus the checking proof needs no hypothesis on
 the sort order. Descending order is what makes the bound tight. -/

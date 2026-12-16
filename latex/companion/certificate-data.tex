@@ -1,8 +1,28 @@
 \section{Data for the upper-bound instance}\label{app:data}
 The constant offer and the limiting rate in Section~\ref{sec:instance} are $d=82195942055079696\cdot10^{-17}$ and $\lambda=40714698330848896\cdot10^{-17}$. The intermediate stream has rate $\lambda_{\rm int}=\lambda$, so a jackpot of size $J>Q(1)$ brings the total rate to $\lambda_J=\lambda_{\rm int}+1/J$. The same integers and the three columns below specify the instance in \texttt{IID/UpperData.lean}.
 
-Column $i$ gives the right endpoint and coefficients of piece $i$. Put $e_0=0$, $e_{i+1}=E_i/2^{40}$, and $p_i(z)=10^{-17}\sum_{k=0}^{22}\gamma_{i,k}\mathcal T_k(2z-1)$.
-With $z=(u-e_i)/(e_{i+1}-e_i)$, the correction joining each of the first two pieces to its successor gives $Q(u)=p_i(z)+(p_{i+1}(0)-p_i(1))z$ for $i=0,1$. On piece $i=2$, $Q(u)=p_2(z)$.
+Read each column downwards. Its first entry gives the right
+endpoint $e_{i+1}=E_i/2^{40}$, with $e_0=0$. The certificate
+checks $0=e_0<e_1<e_2<e_3=1$. The remaining entries are the
+coefficients in the Chebyshev basis, with $\mathcal T_0(z)=1$,
+$\mathcal T_1(z)=z$ and $\mathcal T_{k+1}(z)=2z\mathcal T_k(z)-\mathcal T_{k-1}(z)$.
+For $e_i\le u\le e_{i+1}$ and $z=(u-e_i)/(e_{i+1}-e_i)$ set
+\[
+ p_i(z)=10^{-17}\sum_{k=0}^{22}\gamma_{i,k}\mathcal T_k(2z-1),
+ \qquad Q(u)=\begin{cases}
+ p_i(z)+(p_{i+1}(0)-p_i(1))z,&i=0,1,\\
+ p_2(z),&i=2.
+ \end{cases}
+\]
+The linear correction fixes the left endpoint and joins the next
+piece at the right. On each piece the derivative in $z$ has strictly
+positive Bernstein coefficients by exact arithmetic. It is a convex
+combination of those coefficients (Appendix~\ref{app:bernstein}),
+so $Q$ increases strictly throughout. Endpoint evaluation verifies
+$Q(0)>d>0$ and the bounds on $Q(0),Q(1)$ in Section~\ref{sec:instance}.
+For $\mu_Q$ integrate the corrected pieces with weights $e_{i+1}-e_i$,
+using $\int_0^1\mathcal T_k(2z-1)\,\mathrm{d}z=1/(1-k^2)$
+for even $k$ and zero for odd $k$.
 \begin{center}\small
 \renewcommand{\arraystretch}{0.87}
 \begin{tabular}{@{}rrrr@{}}
@@ -39,9 +59,10 @@ $\gamma_{i,22}$ & $5$ & $4$ & $3$\\
 \end{center}
 
 
-\section{Data for the critical schedule}\label{app:critical-schedule}
+\clearpage
+\section{Admission times after rejection on the middle interval}\label{app:critical-schedule}
 The last $\delta$ units of rank become eligible after rejection according to \eqref{eq:postshape}, with admission time $S(v)$ measured from the start of the game. The latest such time is $\tau$. The schedule uses $\Pi(r)=r+r(1-r)\psi(2r-1)$ with $\psi(z)=\sum_{j=0}^7\psi_jz^j$.
-The exact parameters, as in \texttt{IID/MiddleShape.lean}, are
+The exact parameters in \texttt{IID/MiddleShape.lean} are
 \[
  \delta=0.086853194394216737,\qquad \tau=0.040255414859911021,
 \]

@@ -10,7 +10,7 @@ open Sharp.IID.Finite
 
 namespace Sharp.PS.Witness
 
-/-- witness.cpp multiplies on the grid, rounding up. The fuel r supplies
+/-- Multiplication on the grid rounds up. The fuel r supplies
 the r low digits of k, including any leading zeroes. -/
 def ceilMul (x y : ℕ) := (x*y + (S-1)) / S
 

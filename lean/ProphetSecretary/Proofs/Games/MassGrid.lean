@@ -5,9 +5,9 @@ public import ProphetSecretary.Proofs.Games.MassImprove
 public import ProphetSecretary.Proofs.Games.MassRatio
 public import ProphetSecretary.Proofs.Prices.Rates
 
-/-! The three split coordinates are the zero probability, the zero probability
-after omitting the distinguished offer, and the contact price. Prices.Cert
-provides both directed logarithm approximations and the common scale. -/
+/-! Appendix C splits boxes in q (the probability of no ordinary success),
+q̄ (its limiting value with the trial label omitted, if any), and a (the lower
+endpoint of positive ordinary amounts). Prices.Cert supplies the logarithm bounds. -/
 @[expose] public section
 namespace Sharp.PS.Mass
 open Sharp.Prices.Cert

@@ -118,7 +118,7 @@ namespace Sharp.Prices.Data
 open Grid
 variable {u : Data}
 
-/-- These are the two sums in the loop in random/exclude.cpp. The
+/-- These are the two sums in lean/inputs/secretary/prices/exclude.cpp. The
 first gap has an additional contribution from the second gap in the
 weighted sum. -/
 theorem density_sums (h : u.ranges) (hs : u.scalars) (hd : u.densities)

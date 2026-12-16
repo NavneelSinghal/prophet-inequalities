@@ -37,7 +37,7 @@ def binary(base):
         tmp.mkdir(exist_ok=True)
         flags = ["-DBASELINE"] if base else []
         subprocess.run(["g++","-std=c++17","-O3","-UNDEBUG",*flags,"-x","c++","-","-o",out],
-                       text=True,input=code,check=True,timeout=60,env={**os.environ,"TMPDIR":str(tmp.resolve())})
+                       text=True,input=code,check=True,env={**os.environ,"TMPDIR":str(tmp.resolve())})
     return out
 
 

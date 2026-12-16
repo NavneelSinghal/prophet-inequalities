@@ -1,19 +1,20 @@
 \section{Winning probability and the percentile of an offer}
 \label{sec:rank}
 
-Fix the normalized extremal game of Theorem~\ref{thm:attain}.
-At each positive support point $y$ on label $i$, calibration
-equates the selection probability to $c$ times the winning probability.
-To choose the acceptance windows in Section~\ref{win:sec}, we also
-need to know how often $i$ itself pays less than $y$. Write
+In Section~\ref{win:sec} we allow a longer interval for accepting
+an amount more likely to win. A label could require too much
+time if even its low percentiles often won. We therefore need
+to limit the fraction of its law with high winning probability.
+
+In the normalized extremal game of Theorem~\ref{thm:attain},
+fix a positive support point $y$ of $X_i$. Its chance of beating
+all rivals and its percentile in its own law are, respectively,
 \[
            f=f_i(y)=\PP(M_{-i}<y), \qquad r=\PP(X_i<y).
 \]
-Here $f$ is the winning probability from Section~\ref{sec:route},
-and the percentile $r$ excludes any atom at $y$. In an arbitrary
-game the least amount on a label may beat almost every rival,
-giving $r=0$ with $f$ close to one. In the extremal game only one
-positive support point can have $r=0$.
+For arbitrary laws even the smallest value on a label can beat
+almost every rival. In the extremal game there is just one
+exception to the following restriction.
 
 \begin{lemma}[Percentile bound]\label{lem:rank}
 For each individual label $i$ and each positive support point $y$
@@ -30,32 +31,48 @@ we exploit the presence of a smaller positive rival. We defer the
 possible limit point $y=a$ on the distinguished label to the end
 of the proof.
 
-Erase the positive rival amounts below $y$ and raise $X_i$ to
-$\max(X_i,Z)$, where $Z$ is an independent draw from the law of
-$M_{-i}$ given $M_{-i}<y$. Together these changes preserve the law
-of the maximum. Since the original game attains equality at $c$,
-the online value cannot fall. Thus raising $X_i$ must compensate
-the player for losing the smaller offers on their original clocks.
-Yet the raise changes the amount only when $X_i<y$, an event of
-probability $r$. To bound $r$ from below, we estimate both changes in
-value in terms of the gains from trials at the erased amounts.
+Suppose $f>0$. We can concentrate all the small offers
+on label $i$ without changing the law of the maximum.
+Erase the rival offers in $(0,y)$. This matters to the
+prophet only when $M_{-i}<y$, an event of probability $f$.
+On that event the missing amount is the largest erased
+offer. Giving $i$ that very amount would destroy independence.
+Instead, let $i$ pay $\max(X_i,Z)$, where $Z$ is an independent
+draw from the conditional law of $M_{-i}$ given $M_{-i}<y$.
+When all rivals fall below $y$, this restores the conditional
+law of the maximum. When some rival pays at least $y$, it
+leaves the maximum unchanged.
+
+For the player the two arrangements are quite different.
+The erased offers were available at their own arrival
+times. Their replacement is available only at the arrival
+of $i$, and even then it helps only if $X_i<y$. This event
+has probability $r$. Since the prophet's reward is unchanged,
+extremality requires the replacement to be worth at least
+what was lost. To make this a comparison of $r$ with $f$, keep
+the raised label in place and restore the erased offers as well.
+We have then improved on the original game in just one place,
+on label $i$. Equivalently we have improved on a game with
+the original benchmark by restoring all the small offers.
+We shall bound the first improvement from above and the
+second from below.
 
 \subsection{Reaching an offer given what is still to come}
 
-The gain from a trial depends on which labels are still pending.
-So does the chance that the player reaches the trial. We need a
-lower bound on this chance \emph{given} the pending set, even when
-we evaluate the gain and the chance of reaching the trial in
-different games.
+A trial is worth more when few valuable offers remain. But if
+many offers have already passed, the player may well have taken
+one of them. Thus we cannot multiply the mean gain at a trial
+by the unconditional chance of reaching it. We will bound the
+latter probability from below even after conditioning on the
+entire set of pending labels.
 
 Recall the experiment defining $H_i(t)$ in~\eqref{at:R}. We
 withhold the arrival of $i$ while the rule treats $i$ as pending.
 For $i=0$, we simply run the game. The rule \emph{reaches} the
 trial at time $t$ if it has not stopped before $t$. By
-Lemma~\ref{lem:cal}, the actual game expires with probability
+Lemma~\ref{lem:cal} the actual game expires with probability
 $\eta=1-c$.
 
-\filbreak
 \begin{lemma}[Conditional survival]\label{lem:survival}
 Recall that $\alpha_i=\E H_i(1)$ is the expiry probability in
 this experiment. Let $\mathcal S_{-i}(t)$ be the set of other labels
@@ -72,22 +89,43 @@ expected number of positive offers, unit running reward rate, and a fixed
 nonnegative payment on expiry.
 \end{lemma}
 \begin{proof}
-First take the expiry payment to be zero. We use the optimal
-threshold rule of Lemma~\ref{lem:slope}. The rejection price is
-measurable in the pending indicators and time. Thus the event of
-reaching a fixed time is measurable also in the withholding
-experiment, where we keep one label pending throughout.
+Allow a fixed payment $z\ge0$ on expiry throughout. Since the
+player can always wait for this payment, only positive offers
+can exceed the rejection price. Almost surely there are only
+finitely many such offers, so if any qualifies there is a first one.
+
+For $z=0$ the rejection price of Lemma~\ref{lem:slope} is
+measurable in the pending indicators and time. To see this also
+for $z>0$, subtract $z$ from every terminal payoff. Expiry now
+pays zero and acceptance of $x$ pays $x-z$, in addition to the
+accrued running reward. Before the deadline, waiting to expiry
+strictly improves on taking a nonpositive amount. We can therefore
+use $(x-z)_+$, keeping every label and its clock. If a rule used
+the original amount at a transformed zero, the player could draw
+it from that label's law conditional on $x\le z$. Discarded stream
+points with $x\le z$ form an independent Poisson process and can
+likewise be simulated. Conversely, the player can apply the
+transformed rule to the original observations. Thus for every
+pending set and remaining time the original rejection price is
+$z$ plus the transformed price. The event of reaching a fixed
+time is therefore measurable also in the withholding experiment.
 
 Withholding a label can only postpone the stop. The rules agree
-until its arrival. If the actual rule rejects the label, the
-virtual rule still has it pending and hence uses thresholds at
-least as high thereafter. This proves the second inequality.
+until its arrival. If the player rejects the label, it is
+still pending in the withholding experiment, so the thresholds
+there remain at least as high. This proves the second inequality.
 
-For the first inequality, fix $0<t<1$. We couple expiry on one
-schedule to survival up to $t$ on another, arranging that the
-pending set at $t$ is independent of the first schedule. Take two
-independent copies of the clocks. For each label with times $T$
-and $T'$ in the two copies, use the time
+For the first inequality fix $0<t<1$. Conditioning on the set
+still to come tells us exactly which labels have already
+appeared. The times of those earlier labels are independent
+uniforms on $[0,t]$. We can therefore produce their entire
+history by deleting some labels from a full run and compressing
+the times of the rest by a factor $t$. We choose the deletions
+independently of that run.
+
+In detail, start with a complete run of the withholding
+experiment. For each other label with arrival time $T$, draw
+a fresh independent uniform $T'$ and give it the new time
 \[
              \widehat T=\begin{cases}
                   tT,& T'\le t,\\
@@ -100,12 +138,16 @@ the first copy. Compress its stream times by the factor $t$ and
 retain each point independently with probability $t$ to recover
 the correct intensity up to $t$. Withhold $i$ as before.
 
-Each arrival before $t$ comes from the first copy. At the compressed
-time the rule has at least as much time left, and every label still
-pending at the original time is still pending. The rejection price
-can therefore only increase. Expiry in the first copy implies
-survival up to $t$ in the new schedule. For any event $A$ determined
-by the new pending set, independence therefore gives
+On expiry in the first run every offer in it was rejected.
+Every offer before $t$ in the new run is one of these, presented
+with at least as much time left and with every originally pending
+label still pending. With extra time we can dilate the old rule,
+thinning the stream to its old expected count. This preserves
+the expiry payment and can only increase the running reward.
+Extra labels can be ignored. Hence the rejection price can only
+have increased, and expiry in the first run implies survival to $t$ in the new
+one. Since the first run is independent of any event $A$ determined
+by the new pending set, we have
 \[
  \PP(A\cap\{H_i(t)=1\})\ge \PP(A)\,\alpha_i .
 \]
@@ -113,24 +155,6 @@ This proves the conditional bound even when individual pending
 sets have probability zero. At $t=0$ survival is certain.
 At $t=1$ the other labels have almost surely all arrived, so the
 first inequality is an equality.
-
-For an expiry payment $z\ge0$, subtract $z$ from every terminal
-payoff. Expiry now pays zero and acceptance of $x$ pays $x-z$,
-in addition to the accrued running reward. Before the deadline,
-waiting to expiry strictly improves on taking a nonpositive
-amount. We may therefore apply the zero-payment rule to
-$(x-z)_+$. This transformation keeps every label and its clock.
-If a rule used the original amount at a transformed zero, the
-player could draw it from that label's law conditional on $x\le z$.
-Discarded stream points with $x\le z$ form an independent Poisson
-process and can likewise be simulated. Conversely, the player
-can apply the transformed rule to the original observations.
-This argument works for every pending set and every remaining
-time, so the original rejection price exceeds the transformed
-price by exactly $z$. The two threshold rules therefore agree
-on every decision before the deadline, also when a label is
-withheld. Their survival and expiry events coincide, and the
-pending sets are unchanged. The two inequalities follow.
 \end{proof}
 
 At fixed $t$, the pending set determines $W_i(t)$. Multiplying
@@ -140,9 +164,7 @@ $\ind_{\{W_i(t)<x\}}$ and integrating gives
  R_i(x)\ge \alpha_i\int_0^1\PP(W_i(t)<x)\,dt .
 \end{equation}
 The same argument works for any nonnegative weight determined by
-the pending set and $t$. In Lemma~\ref{lift:restore} the weight
-will be $(x-W_j^{\rm restored}(t))_+$, the gain in the game with
-the erased offers restored.
+the pending set and $t$.
 
 \subsection{A comparison that pays for erased offers}
 
@@ -168,8 +190,9 @@ after play has stopped. Define
                   \E\pos{x-W_j^{\rm restored}(t)}\,dt .
 \]
 Thus $T_{\rm add}$ sums the expected gains from all restored offers,
-\emph{without} requiring the player to reach them. The next
-inequality recovers a fraction of that sum.
+\emph{without} requiring the player to reach them. In the next
+lemma we recover a fraction of that sum by using the gain
+$(x-W_j^{\rm restored}(t))_+$ as the weight.
 
 \begin{lemma}[Restoring offers]\label{lift:restore}
 Let $M_{\rm old}$ be the regular maximum in the old game and
@@ -179,65 +202,96 @@ $V_{\rm restored}$ the online value in the restored game. Then
 \]
 \end{lemma}
 \begin{proof}
-First suppose there are finitely many labels.
-Lemma~\ref{lem:survival} guarantees a fraction of $T_{\rm add}$
-equal to the probability of expiry. We need the fraction $\eta$,
-but we do not know the expiry probability in the old game.
-We introduce a parameter $z$ to cancel it.
+First suppose there are finitely many labels. To use
+Lemma~\ref{lem:survival} we would like the old game to
+expire with probability at least $\eta$. There is no reason
+for this to be so. Give the player $z$ on expiry instead,
+and denote the new expiry probability by $\alpha$. Restoring
+the offers then earns at least $\alpha T_{\rm add}$, while
+withdrawing the expiry payment costs $\alpha z$ along the
+same rule. Taking $z=T_{\rm add}$ eliminates the unknown
+probability, whatever effect the payment has on behavior.
 
-For $z\ge0$, replace each old amount $x$ by $(x-z)_+$, keeping
-the running reward and paying nothing on expiry. Write $U$ for
-the value of this shifted game and $\alpha$ for the probability
-that its optimal threshold rule expires. Its regular maximum is
-$(M_{\rm old}-z)_+$. Proposition~\ref{at:universal} gives
+To evaluate the game with this payment, subtract $z\ge0$ from
+the terminal payoff. As in Lemma~\ref{lem:survival}, this replaces
+each old amount $x$ by $(x-z)_+$, with the same running reward
+and zero payment on expiry. Let $U$ be the shifted value and use
+the optimal threshold rule in defining $\alpha$. The shifted
+maximum is $(M_{\rm old}-z)_+$, so Proposition~\ref{at:universal}
+gives, with $\eta=1-c$,
 \begin{equation}\label{lift:paid}
  U+z\ge z+c\bigl(1+\E\pos{M_{\rm old}-z}\bigr)
            \ge c(1+\E M_{\rm old})+\eta z .
 \end{equation}
 
-For a pending set $S$ and time left $s$, write $u_S(s)$ and
-$v_S(s)$ for the shifted and restored continuation values.
-We compare them up to the first arrival and continue the
-comparison whenever the shifted rule rejects.
+We compare the restored game with the game paying $z$ on
+expiry, following the latter's rule up to its stopping time.
+On this part of the path the restored game has the benefit
+of each additional offer. Against their gains we must count
+the payment $z$ if the path runs to expiry.
 
-To charge the extra $z$ on the left of \eqref{lift:paid} only
-on paths that expire, spread it over times near the deadline. Put
+For the comparison by continuation equations, approximate
+the payment by a running reward concentrated near expiry. With $s$ units
+left and labels $S$ pending, write $u_S(s)$ and $v_S(s)$ for
+the shifted and restored values, respectively. Put
 \[
  b_n(s)=z\bigl(1-(1-s)^{n+1}\bigr),\qquad
  L_S(s)=u_S(s)+b_n(s)-v_S(s).
 \]
 Thus $L_S(1)$ at the initial state equals
 $U+z-V_{\rm restored}$, and $L_\varnothing(0)=0$.
-The rate $b_n'(s)=z(n+1)(1-s)^n$ integrates to $z$ over the full
-horizon and to a vanishing amount up to any earlier stopping time.
+In elapsed time $t=1-s$ the rate $b_n'(s)=z(n+1)t^n$
+integrates to $z$ over the full horizon and to a vanishing
+amount up to any fixed earlier stop.
 
-Couple the clocks and count each point of the added stream as
-a zero in the old game. At an arrival let $x,x'$ be the original
-old and restored amounts, and $T$ the pending set after rejection.
-At remaining time $s$, abbreviate $u_T(s),v_T(s)$ by $u,v$.
-We have
+Compare the gains in~\eqref{at:flow} at a single source $j$.
+Let $\mu_j,\mu'_j,\mu''_j$ be its label law or stream measure
+in the old, shifted and restored games, respectively. For $w\ge0$,
 \[
- \max\{(x-z)_+,u\}+b_n(s)-\max\{x',v\}
- \le \ind_{\{x\le u+z\}} L_T(s)
-         -\ind_{\{x'>x\}}(x'-v)_+ .
+ g_{\mu'_j}(w)=g_{\mu_j}(w+z),\qquad
+ g_{\mu''_j}(w)=g_{\mu_j}(w)+g_{\sigma_j}(w).
 \]
-If the shifted rule accepts, then $x'=x$ and $b_n(s)\le z$, so the
-left side is nonpositive. If it rejects, the left side equals
-$L_T(s)-(x'-v)_+$. We retain the subtracted gain only at restored
-offers, all of which were zeros in the old game.
+Indeed, zero amounts contribute nothing to the gain. At a trial
+from $j$ let $T$ be the set left after rejection, $S-j$ for
+a label and $S$ for the stream. Write $u=u_T(s)$ and $v=v_T(s)$,
+and suppress the index $j$ on the measures.
 
-Let $\gamma$ be the full stream rate, counting the
-added stream, and write $\int\cdot\,d\rho_{S,s}$ for integration
-over the paired arrivals at their rates, $1/s$ per pending label
-and the respective mark measures for the streams. Subtracting the
-two continuation equations \eqref{at:flow} and using the last bound gives
+We want the comparison to depend on the decision of the
+\emph{shifted} rule. The tangent inequality
+\[
+ g_\rho(a)-g_\rho(b)\le \rho((a,\infty))(b-a)
+\]
+does just this, since its coefficient counts the amounts
+accepted at price $a$. It follows by integrating the difference
+of the two positive parts separately above and below $a$.
+For $v\ge z$, apply it to $\mu'$ at $u$ and $v-z$ to obtain
+\[
+ g_{\mu'}(u)-g_\mu(v)\le \mu'((u,\infty))(v-u-z).
+\]
+For $v<z$ we must compare through the price $z$. Applying the
+tangent inequality at the two ends of the price interval gives
+\[
+ u\mu'((u,\infty))\le g_\mu(z)-g_\mu(u+z)
+                         \le u\mu((z,\infty)).
+\]
+Since $u\ge s>0$, we have $\mu'((u,\infty))\le\mu((z,\infty))$.
+Adding $g_\mu(z)-g_\mu(v)\le\mu((z,\infty))(v-z)$ to the bound
+on $g_{\mu'}(u)-g_\mu(z)$ gives the same comparison as before.
+
+Now $v-u-z\le-L_T(s)$ since $b_n(s)\le z$. Thus
+\[
+ g_{\mu'}(u)-g_{\mu''}(v)+\mu'([0,\infty))L_T(s)
+ \le \mu'([0,u])L_T(s)-g_{\sigma_j}(v).
+\]
+Only the rejected amounts carry the difference $L_T$ forward.
+Write $\gamma$ for the shifted stream rate, $r_0=1$ and
+$r_j=1/s$ for $j\in S$. Subtracting the two equations
+\eqref{at:flow} and using this inequality at each source yields
 \[
  L'_S(s)+(\gamma+|S|/s)L_S(s)
- \le b_n'(s)+\int\!
- \left[\ind_{\{x\le u+z\}} L_T(s)-\ind_{\{x'>x\}}(x'-v)_+\right]
- \,d\rho_{S,s}.
+ \le b_n'(s)+\sum_{j\in S\cup\{0\}}r_j
+ \left[\mu'_j([0,u_T(s)])L_T(s)-g_{\sigma_j}(v_T(s))\right].
 \]
-The extra zero stream points leave the old equation unchanged.
 Starting with $s_0$ time left, the probability of no arrival before
 remaining time $s$ is $e^{-\gamma(s_0-s)}(s/s_0)^{|S|}$. This is
 also the integrating factor on the left. Multiply by it and
@@ -246,47 +300,62 @@ since the factor vanishes at zero unless $S=\varnothing$, when
 $L_\varnothing(0)=0$. On the right the factor turns the arrival
 rates into first-arrival densities.
 
-To see why this bounds the full comparison, let $D_S(s)$ be
-the expected integral of the rate $b_n'$ until the shifted rule
-stops, less the expected sum of the restored gains $(x'-v)_+$
-at restored offers it reaches. Conditioning on the first arrival
-gives the same recursion with equality for $D$, with $D_T$ in
-place of $L_T$ after a rejection. We claim $L_S\le D_S$.
-Induct on $|S|$. A label arrival leaves a smaller set, so by
+To cancel the negative terms, add to $L_S(s)$ the expected gains
+from the restored sources up to the shifted rule's stop. For the
+stream this means integrating $g_{\sigma_0}$ at the current
+restored price until the rule stops. For a pending label $j$,
+withhold it as in Lemma~\ref{lem:survival}, integrate
+$g_{\sigma_j}$ at the restored price after removal of $j$ until
+the rule stops, and divide by $s$, the length of the interval
+on which its arrival is uniform. Denote the resulting sum,
+including $L_S(s)$, by $D_S(s)$.
+
+Condition these added terms on the first shifted arrival.
+For a label withheld from a run starting with $s_0$ units left,
+the no-arrival probability lacks one factor $s/s_0$. Dividing
+by $s_0$ therefore gives exactly the full no-arrival probability
+times $1/s$. Thus the added terms cancel the integrals of
+$r_j g_{\sigma_j}(v_T(s))$. After a rejection they continue in
+state $T$, with the term for a departing label gone.
+Consequently $D_S$ satisfies the first-arrival inequality with
+only $b_n'$ as running reward and $D_T$ after a rejection.
+
+Let $C_S(s)$ be the expected integral of $b_n'$ up to the shifted
+rule's stop. It satisfies the same relation with equality. To
+show that $D_S\le C_S$, we induct on $|S|$.
+A label arrival leaves a smaller set, so by
 induction it contributes no positive difference. Only a stream
 arrival can leave $S$ unchanged. Its probability of occurring
 first is at most $1-e^{-\gamma}$, uniformly in $s\le1$. Thus
-the finite supremum $m_S=\sup_{0<s\le1}(L_S(s)-D_S(s))_+$
+the finite supremum $m_S=\sup_{0<s\le1}(D_S(s)-C_S(s))_+$
 satisfies $m_S\le(1-e^{-\gamma})m_S$. This also covers
 $S=\varnothing$, and proves the claim.
 
-Up to the shifted rule's stopping time $\tau$, the integrated
-payment is $\int_0^\tau z(n+1)t^n\,dt=z\tau^{n+1}$. Its expectation
-tends to $\alpha z$ by dominated convergence, since $\tau=1$
-precisely on expiry up to a null event. Thus
+At the initial state, let $\tau$ be the elapsed time when the
+shifted rule stops. The integrated payment is
+$\int_0^\tau z(n+1)t^n\,dt=z\tau^{n+1}$. Thus $D_S(1)\le C_S(1)$
+reads
 \[
- V_{\rm restored}\ge U+z-\alpha z+
-    \E\!\sum_{\text{restored offers reached by the shifted rule}}
-                                   \pos{x-W_j^{\rm restored}(t)} ,
+ U+z-V_{\rm restored}+
+    \sum_j\int_0^1\E\!\left[H_j^{\rm shifted}(t)
+       g_{\sigma_j}(W_j^{\rm restored}(t))\right]dt
+ \le z\,\E\tau^{n+1}.
 \]
-where $x$ now denotes the restored amount.
-
-Fix the time and amount of a restored offer and the other pending
-indicators. These data determine the excess over the restored
-rejection price. Before a restored label arrives, the shifted rule
-acts as in the experiment with the label withheld. Inserting a
-stream point likewise leaves its earlier decisions unchanged.
-Lemma~\ref{lem:survival} in the shifted game with zero expiry payment
-gives a conditional probability of reaching the offer of at least
-$\alpha$. Integrating over label clocks and using Poisson insertion
-for stream points bounds the expected sum below by $\alpha T_{\rm add}$.
-Consequently
+Here we evaluate both quantities on the shifted game's clocks.
+The restored price depends only on the other pending labels
+and the time, so it has the same law as in the restored game.
+We may therefore use its gain as a nonnegative weight in
+Lemma~\ref{lem:survival}. The shifted rule reaches each trial
+with conditional probability at least $\alpha$, so the sum is
+at least $\alpha T_{\rm add}$. On the right, $\tau=1$ precisely
+on expiry up to a null event. Dominated convergence now gives
 \[
                          V_{\rm restored}\ge U+z+\alpha(T_{\rm add}-z).
 \]
-The restored prices, hence $T_{\rm add}$, are independent of our
-choice of $z$. Taking $z=T_{\rm add}$ cancels the term containing
-$\alpha$, and \eqref{lift:paid} supplies the desired $\eta T_{\rm add}$.
+Now $T_{\rm add}$ depends on the restored prices alone.
+We can therefore choose $z=T_{\rm add}$ and eliminate
+$\alpha$ altogether. The remaining $\eta T_{\rm add}$ comes
+from \eqref{lift:paid}.
 
 For countably many labels, fix a finite set of sources in
 $T_{\rm add}$. Truncate both games to the same increasing finite
@@ -294,8 +363,9 @@ lists of labels, keeping these sources and both streams. Removing
 other labels can only lower the restored rejection prices, so the
 truncated sum bounds the chosen partial sum from above. The
 truncated restored value is at most $V_{\rm restored}$, and the
-old maxima increase to $M_{\rm old}$. The finite inequality and
-monotone convergence give the claim for the chosen partial sum.
+old maxima converge to $M_{\rm old}$ and are bounded by it.
+The finite inequality and dominated convergence give the claim
+for the chosen partial sum.
 Take the supremum over finite sets of sources.
 \end{proof}
 
@@ -308,12 +378,14 @@ Draw $Z$ independently of the game with law
 \[
                        \mathcal L(Z)=\mathcal L(M_{-i}\mid M_{-i}<y).
 \]
-In the original extremal game, of value $V$, raise $X_i$ to
-$\max(X_i,Z)$ and leave all rivals unchanged. This is the
-\emph{restored game} of Lemma~\ref{lift:restore}. Its corresponding
-\emph{old game} retains the raise on $i$ but erases every positive
-rival amount below $y$, replacing such label amounts by zeros and
-omitting such stream points.
+When no rival reaches $y$, $Z$ has exactly the law of the best
+amount we would lose by erasing all smaller rivals. Raise $X_i$
+to $\max(X_i,Z)$ in \emph{both} games of Lemma~\ref{lift:restore}.
+In the old game erase all positive rival offers below $y$,
+replacing them by zeros on labels and deleting them from the
+stream. In the restored game leave all rivals unchanged. Thus
+only the raised label distinguishes the restored game from the
+original.
 
 Write $F(x)=\PP(M_{-i}\le x)$. At $x\ge0$, the distribution
 function of the rivals after erasure is $F(\max(x,y))$, since
@@ -327,16 +399,20 @@ Lemma~\ref{lift:restore} gives $V_{\rm restored}-V\ge\eta T_{\rm add}$.
 For an upper bound on this same difference we can compare the
 original and restored games directly, since only label $i$ changes.
 
-Use $\sigma_j$ for the original rival measures restricted to $(0,y)$,
-with the same stream convention as above. Write $\int\cdot\,d\sigma$
-for their sum of integrals, keeping the source $j$ as part of the variable.
+We need both comparisons in terms of the \emph{same}
+individual offers. Write $\sigma_j$ for the
+original rival measures restricted to $(0,y)$, with the
+same stream convention as above, and $\int\cdot\,d\sigma$
+for their sum of integrals, retaining the source $j$.
 
-To compare a trial of $x$ on its own source $j$ with one on
-label $i$, omit both labels from the continuation game. For $j=0$
-omit only $i$. Write $w_s$ for the resulting value with $s$ units
-of time left, evaluated on the other clocks. The expected gain
-$g_x(s)$, eligibility probability $e_x(s)$, integrated gain
-$\mathcal G$, and mean remaining time $\bar s$ are
+For an erased offer $x$ from source $j$ we compare the gain
+from taking it at its own arrival with the gain from taking it
+at the arrival of $i$. To use a common rejection price $w_s$,
+omit both labels (only $i$ if $j=0$) and compute the continuation
+value with $s$ units left from the other arrival times. Denote
+the expected gain by $g_x(s)$ and the probability of eligibility
+by $e_x(s)$. The total gain $\mathcal G$ and the mean time
+remaining $\bar s$ are calculated by integrating over trial times,
 \[
  g_x(s)=\E\pos{x-w_s},\quad e_x(s)=\PP(w_s<x),\quad
  \mathcal G=\int_0^1g_x(s)\,ds,\quad
@@ -368,13 +444,13 @@ arrived. At remaining time $s$, this has probability $1-s$, independently
 of $w_s$, and the continuation value $W_j^{\rm restored}(1-s)$ is then $w_s$.
 Integrating $(1-s)g_x(s)$ gives $(1-\bar s)\mathcal G$.
 
-For the upper bound we need the trial gain evaluated using
-decisions in the restored game. We therefore apply the lower
-inequality in \eqref{at:trialbounds} with $\epsilon=1$, starting
-in the restored game and changing $i$ back to its original law.
-The rejection price is unchanged since $i$ is then gone.
-Reversing the sign of the value difference and writing
-$A_i^{\rm restored}$ for the trial gain in the restored game gives
+For the upper bound, a player in the original game can act
+as if $i$ had been raised, right up to its arrival. After
+rejecting $i$ the games are identical, so the only possible
+loss is the smaller option at that arrival. In terms of the
+trial gain $A_i^{\rm restored}$ this gives (equivalently, use
+the lower bound in \eqref{at:trialbounds} in reverse with
+$\epsilon=1$)
 \[
  V_{\rm restored}-V
  \le \E\big[A_i^{\rm restored}(\max(X_i,Z))-A_i^{\rm restored}(X_i)\big]
@@ -385,10 +461,12 @@ $A_i^{\rm restored}(Z)$ and vanishes unless $X_i<Z<y$. The event
 $X_i<y$ has probability $r$ independently of $Z$.
 
 Multiplication by $f$ removes the conditioning in the law of $Z$.
-On $\{M_{-i}<y\}$, the gain at $M_{-i}$ is at most the sum of the
-gains at all positive rivals below $y$, since one of them attains
-the maximum or the maximum and its gain are both zero. Taking
-expectations and using Poisson insertion for the stream gives
+If $M_{-i}$ lies in a measurable subset of $(0,y)$, some erased
+rival lies in that set. The probability is at most the sum of
+the corresponding label probabilities and the expected number
+of stream points in the set, by Poisson insertion. Integrating
+the gain against this measure inequality and using
+$A_i^{\rm restored}(0)=0$ gives
 \[
  f\,\E A_i^{\rm restored}(Z)\le
               \int A_i^{\rm restored}(x)\,d\sigma .
@@ -401,22 +479,27 @@ $A_i^{\rm restored}(x)\le\mathcal G_{j,x}$. This proves the upper bound.
 
 \subsection{Two estimates for the time of a trial}
 
-By \eqref{lift:costs}, any uniform lower bound on $1-\bar s$
-gives a lower bound on $r/f$ after multiplication by $\eta$.
-Waiting to expiry makes a trial less attractive early in the
-game and yields the constant $0.150$ in \eqref{lift:target}.
-For small $f$ we need a stronger estimate. Calibration limits how
-often a smaller rival can be eligible when $r$ is small.
-
+After division by $\int\mathcal G\,d\sigma$, \eqref{lift:costs}
+bounds $r/f$ from below by $\eta$ times a weighted average of
+$1-\bar s$. Late trials carry particular weight in this bound
+because $i$ is then likely to have arrived. The option of waiting
+alone will give $r/f\ge0.150$. For small $f$ we improve the bound
+by applying calibration to the erased rivals.
 \begin{proof}[Proof of Lemma~\ref{lem:rank}]
 \emph{The estimate from waiting.}
-Waiting to expiry gives $w_s\ge s$, hence $g_x(s)\le(x-s)_+$.
-To compare the means under the two weights we show that the
-ratio $g_x(s)/(x-s)$ is nonincreasing for $0<s<x$ within the horizon.
-First retain finitely many labels. For a pending set $S$, write
-$w_S(s)$ for its value, $b_S(s)=(x-w_S(s))_+$, and $S_s$ for the
-random set pending at remaining time $s$. Differentiating the
-probabilities of the pending sets gives, for $0<s<1$,
+If the only alternative to accepting $x$ were to wait until
+expiry, the gain would be $(x-s)_+$. Competition from the other
+offers reduces it. Were this reduction concentrated near expiry
+(small $s$), the mean remaining time $\bar s$ could increase.
+In fact the reduction is proportionately greatest when there
+is still a long time to play.
+
+More precisely,
+$g_x(s)/(x-s)$ is nonincreasing for $0<s<x$ within the
+horizon. To see this, retain finitely many labels and let
+$w_S(s)$ be the value with $S$ pending. If
+$b_S(s)=(x-w_S(s))_+$ and $S_s$ is the random pending set,
+then for $0<s<1$,
 \[
  g_x'(s)=\E\left[b'_{S_s}(s)+
        \sum_{\ell\in S_s}\frac{b_{S_s}(s)-b_{S_s\setminus\{\ell\}}(s)}s
@@ -480,20 +563,31 @@ $\eta=1-c>0.277$ before collecting the terms in $r$. This gives
 where the second inequality uses $f\le1$.
 
 \emph{The estimate from calibration.}
-For a rival trial $(j,x)$ with $x<y$, winning requires $X_i<x$.
-At support points calibration thus bounds its selection probability by $cr$.
-To deduce a bound on $\bar s$, we first relate the mean under
-the gain density to the time for which this trial is eligible.
+When $f$ is small we would like a coefficient close to $\eta$
+in place of $0.150$. In \eqref{lift:costs} this amounts to
+showing that the erased offers derive almost all their value
+from trials near expiry. We need this only when $r$ too is small.
+A rival amount $x<y$ can win only if $X_i<x$. At a support
+point, calibration bounds its selection probability by $cr$.
+By Lemma~\ref{lem:survival} small $r$ leaves only a short interval
+of eligibility. To use this in the gain-weighted average $\bar s$,
+we put the eligibility test and the gain estimate on independent
+schedules. With $s+u$ units left, eligibility requires eligibility
+with just $u$ left, whereas the gain is at most that with just
+$s$ left. The coupling below makes these two bounds independent.
 
-Fix $s,u>0$ with $s+u\le1$. Use the two independent schedules
-in the proof of Lemma~\ref{lem:survival}, with $t=1-u$. The
-combined schedule at remaining time $s+u$ retains every label
-pending in the second schedule at remaining time $u$. It also
-contains every label pending in the first at remaining time $s$,
-since $(1-u)(1-s)\ge1-s-u$. Denote the two independent values
-by $w_u$ and $\widetilde w_s$, respectively. By monotonicity in
-the pending set and time left, the combined value $w_{s+u}$ dominates both
-values. Consequently,
+We use the two independent schedules of
+Lemma~\ref{lem:survival} once more, this time with $t=1-u$,
+where $s,u>0$ and $s+u\le1$. At remaining time $s+u$ the
+combined schedule retains every label pending in the second
+schedule at time remaining $u$. It also retains every label
+pending in the first at time remaining $s$, since
+$(1-u)(1-s)\ge1-s-u$.
+
+Thus $w_{s+u}$ dominates two independent values $w_u$ and
+$\widetilde w_s$, by monotonicity in the pending set and in
+time left. One can use the first to rule out any gain at all,
+and the second to bound its size when positive,
 \[
  (x-w_{s+u})_+\le \ind_{\{w_u<x\}}(x-\widetilde w_s)_+ .
 \]
@@ -525,21 +619,24 @@ $R_j(x)\le c\,\PP(X_i<x)\le cr$. In the other direction, apply
 \eqref{lift:survival} to $j$ and retain only trials after the
 arrival of $i$. This gives
 $R_j(x)\ge\eta\int_0^1(1-s)e_x(s)\,ds\ge2\eta\bar s/3$.
-The resulting bound $\bar s\le 3cr/(2\eta)$ holds for almost
-every trial in~\eqref{lift:costs}. Cancelling the common positive
-integral yields $r/f\ge\eta-3cr/2$. Rearranging before rounding
-gives
+Hence $\eta(1-\bar s)\ge\eta-3cr/2\ge0.277-1.085r$
+for almost every trial in~\eqref{lift:costs}, since $c<0.723$.
+Canceling the common positive integral gives
 \[
- r\ge\frac{\eta f}{1+3cf/2}
-   \ge\frac{0.277 f}{1+1.085 f},
+ \frac rf\ge0.277-1.085r,\qquad
+ r\ge\frac{0.277 f}{1+1.085 f}.
 \]
-since $3c/2<1.085$. This proves both parts of~\eqref{lift:target}
+This proves both parts of~\eqref{lift:target}
 for the chosen $i,y$.
 
 Finally, Theorem~\ref{thm:attain} gives $\PP(D=a)=0$. If $a$ is
-nevertheless a support point of $D$, there are support points
-$y_k>a$ decreasing to $a$. Then $\PP(D<y_k)\to\PP(D<a)$, while
-$f_D(y_k)\ge f_D(a)$. Both functions in the maximum defining
-$h(f)=\max\{0.150f,0.277f/(1+1.085f)\}$ are increasing.
-Passing to the limit gives the same bound at $a$.
+nevertheless a support point of $D$, take $t_k$ decreasing
+strictly to $a$ and choose a support point $y_k\in(a,t_k)$.
+Both functions in the maximum defining
+$h(f)=\max\{0.150f,0.277f/(1+1.085f)\}$ are increasing. Thus
+$h(f_D(a))\le h(f_D(y_k))\le\PP(D<y_k)\le\PP(D<t_k)$.
+The last probability tends to $\PP(D<a)$, as required.
 \end{proof}
+
+Thus on any one label the fraction of realizations with winning probability
+above $t$ is at most $1-h(t)$, apart from the exception at $d$.

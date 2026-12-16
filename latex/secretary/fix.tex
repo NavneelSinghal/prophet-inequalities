@@ -1,9 +1,22 @@
 \section{A fixed distinguished offer}\label{sec:fixed}
 
-The distinguished offer is now fixed at $d>0$. We compare the
-ordinary offers with a Poisson stream whose maximum has the same
-law as the ordinary maximum $O$. Recall that $q=e^{-\lambda}$ is
-the probability of no ordinary success.
+We have reached the game in which the comparison suggested at
+the start of the paper has a chance of working. One offer is
+already constant by Lemma~\ref{lem:ranbase}. Keep it, and replace
+the ordinary offers by a single stream with the same maximum.
+The prophet earns exactly as much as before. By
+Proposition~\ref{thm:restricted} the player in the stream game
+earns at least $CP$.
+
+We want to earn at least this guarantee in the original game.
+Copying the decisions of the stream player can cost us reward,
+even with just one competing offer (Example~\ref{ex:two}).
+There is one decision we can improve without having to redesign
+any earlier part of the rule. On reaching $d$, we know the set
+of ordinary labels still pending. We can reconsider whether to
+accept and, on rejection, play optimally from then on. The
+following bound allows for both the loss on the way to $d$ and
+the advantage of observing failures.
 
 \begin{theorem}[The excess value of individual ordinary labels]\label{thm:fixed}
 In the normalized extremal game of Theorem~\ref{thm:attain}, suppose that
@@ -16,34 +29,31 @@ Since $V=cP$ and $c\le C$, this forces $c=C$ and
 $p_i=0$ for every ordinary label.
 \end{theorem}
 
-The replacement in Section~\ref{fix:replacement} preserves $P$,
-so the stream game has online value at least $CP$ by
-Proposition~\ref{thm:restricted}. Copying its acceptance thresholds
-can lose value. For example, the stream replacing one label can
-offer a second chance after a rejection. The player facing the
-individual labels has a different advantage. At the arrival of $d$,
-the player knows exactly which labels can still succeed.
+The strict term must allow a positive offer to be arbitrarily
+rare. A stream with the same failure probability as
+$i$ has mean count $k_i=-\log(1-p_i)$. The expected number
+of points beyond the first is
+\[
+                  k_i-p_i=p_i^2/2+O(p_i^3).
+\]
+The gain from information can be just as small. Knowing
+that $i$ is pending can increase the value of waiting by
+an amount of order $p_i$. To gain from changing the decision
+at $d$, this increase must reverse the comparison with $d$. If the
+continuation value crosses $d$ at a fixed nonzero speed,
+a change of that size shifts the crossing by order $p_i$.
+The expected gain is then the area of a region of width
+and height both of order $p_i$. This calculation suggests
+why even the leading coefficients matter. It is only a scale
+comparison. The proof bounds each effect in units of
+$p_i k_i\sim p_i^2$, uniformly over the possible laws.
 
-Consider a rule that takes $d$ precisely when at most $\alpha$
-units of time remain. Near $\alpha$, some pending sets may make it
-worthwhile to continue when the rule would stop, others to stop
-when it would continue. We bound the gain from reconsidering this
-decision in terms of a variance at $\alpha$. Independence then
-lets us assign a share of the gain to each label and compare it
-with the loss from copying the rule on that label.
-
-For small ordinary amounts the gain alone may fall short. Near
-the sharp ratio we apply Proposition~\ref{thm:restricted} after
-raising the lowest stream marks. In Section~\ref{sec:raised} we
-choose how far to raise them so that $C$ times the increase in
-the benchmark covers the extra cost of copying and helps pay
-for the loss on small marks. Elsewhere we can prove a uniform
-strict bound directly. In Section~\ref{sec:affine} we compute
-explicit thresholds as if
-rejecting an offer $y$ below the threshold $w$ cost $w-y$.
-Since rejection is free, we recover this charge in
-\eqref{fix:telAffine}. Both comparisons use the estimates for
-the gain and loss proved below.
+There is a further difficulty. The loss depends on what
+amount the label pays. The decision at $d$ can use only its
+law, since the amount is still unknown. We shall express
+the loss as an average over possible amounts and find a
+lower bound on the information gain that can be averaged
+in exactly the same way.
 
 As in Lemma~\ref{lem:first}, omit ordinary labels with $p_i=0$
 throughout, including in finite approximations. They contribute
@@ -62,38 +72,432 @@ satisfies $d<y\le V$. Thus $H_*=V-d$ bounds the excess $y-d$. We use
  d\ge cq,\qquad
  H_*\le\frac{c-(1-c)d}{1-c(1-q)},\qquad v_{\rm all}(1)>d .
 \end{equation}
-The distinguished offer wins precisely when no ordinary offer
-succeeds. By calibration, the player takes it with probability
-$R_D(d)=cq$.
-Waiting to expiry earns $s$, so taking $d$ requires $s\le d$.
-The distinguished clock is uniform, giving $cq\le d$.
-Only an ordinary success can raise the maximum above $d$, so
-$P\le1+d+(1-q)H_*$. Substituting $d+H_*=V=cP$ gives the bound on $H_*$.
-
-Finally, apply \eqref{at:strict} to the distinguished label.
-Its essential supremum is $d$, and deleting it leaves the ordinary
-game with online value $v_{\rm all}(1)$. Thus $d<v_{\rm all}(1)$.
+Indeed, $d$ wins with probability $q=e^{-\lambda}$, the chance
+of no ordinary success. By calibration the player takes it with
+probability $cq$. Waiting to expiry earns $s$, so acceptance
+requires $s\le d$, giving $cq\le d$ by uniformity. Only an
+ordinary success can increase the maximum above $d$. Thus
+$P\le1+d+(1-q)H_*$, which gives the bound on $H_*$ upon
+substituting $V=cP=d+H_*$. Finally, \eqref{at:strict} bounds
+$d$ strictly by the value $v_{\rm all}(1)$ after deleting $D$.
 
 \subsection{Replacing the ordinary offers by a stream}\label{fix:replacement}
 
-For $y\ge0$, write $\overline F_i(y)=1-F_i(y)=\PP(X_i>y)$ for the
-upper tail of label $i$. The probability that all
-ordinary amounts are at most $y$ is the product of the stream
-probability $e^{-\nu((y,\infty))}$ and the probabilities $1-\overline F_i(y)$.
-Taking its negative logarithm gives the tail of the ordinary log
-measure $\ell$,
+The mark measure we need is exactly the log measure $\ell$ of
+Section~\ref{ran:setting}. For $y\ge0$ let
+$\overline F_i(y)=\PP(X_i>y)=1-F_i(y)$. Taking negative logarithms
+in the product formula for $\PP(O\le y)$ gives
 \[
  \Lambda(y)=\ell((y,\infty))=\nu((y,\infty))+\sum_i k_i(y),\qquad
  k_i(y)=-\log(1-\overline F_i(y)) .
 \]
 A Poisson stream with mark measure $\ell$ therefore has the
 required distribution function $e^{-\Lambda(y)}$ for its maximum.
+Each term $k_i(y)$ is a rate, whereas the corresponding
+label supplies only $\overline F_i(y)$ offers above $y$
+in expectation. We will have to pay for this difference
+only at times when an offer above $y$ can be taken.
 
-\paragraph{Finite reduction.}
-We want to compare gains and losses one label at a time, with
-the same reference stream throughout. To do so we approximate
-all ordinary sources by finitely many labels while preserving
-$\ell$ exactly. We keep the distinguished offer.
+\subsection{When the stream player takes the constant}
+
+In the stream game, rejecting $d$ with $s$ units of time
+left gives a continuation value depending on $s$ alone.
+This value decides whether to take $d$, and after rejection
+the same function of remaining time gives the threshold
+for an ordinary offer. We call it the \emph{spent} threshold,
+reserving \emph{pending} for the threshold while $d$ is still
+to come.
+
+\paragraph{Units and cutoff.}
+Use $d$ as the origin for amounts. When the threshold is exactly
+$d$, the running reward contributes one per unit time and every
+stream offer above $d$ contributes its excess. For the pooled
+stream with measure $\ell$ their combined rate is
+\[
+ G_{\rm raw}=1+\int (y-d)\ell(dy).
+\]
+In fact this single moment and the total rate $\lambda$ suffice
+to decide when to take $d$. They need not determine the optimal
+decision at an ordinary offer. Write $G$ for the combined rate,
+initially $G_{\rm raw}$. We will also compare with a stream in
+which the lowest offers have been increased. Subtract $d$ from
+amounts and divide by $G$, so an offer $y$ has normalized
+mark $x=(y-d)/G$ and the spent threshold starts at $-u=-d/G$
+at expiry. As long as this threshold is negative every
+ordinary mark beats it. At height $x$ the gain per unit
+of extra time is then $1-\lambda x$, since each point
+contributes an additional $-x$ over its excess above $d$.
+This is the part of the Bellman equation we can solve
+without knowing the mark distribution.
+
+Solving $v'=1-\lambda v$ from $v(0)=-d/G$ gives
+$v(s)=I(s-\alpha)$ until it first reaches zero, where
+\[
+ u=d/G,\qquad
+ I(s)=(1-e^{-\lambda s})/\lambda,\qquad
+ u_\lambda(\alpha)=(e^{\lambda\alpha}-1)/\lambda .
+\]
+Indeed $-I(-\alpha)=u_\lambda(\alpha)$, so the initial
+condition requires $u=u_\lambda(\alpha)$. If $0<\alpha<1$,
+the player takes $d$ in the last $\alpha$ units of time
+(with indifference at the boundary). For $G=G_{\rm raw}$
+write $\alpha_{\rm raw}$ for this candidate cutoff.
+
+\subsection{Bounds on the original cutoff}\label{fix:cutoff}
+
+An arrival very near the cutoff is where learning that a
+label failed is most likely to change the decision. To count
+the benefit on either side we must first show that the cutoff
+is inside the horizon. We locate it in $[0.1,0.9]$ by comparing
+$G_{\rm raw}u_\lambda(s)$ with $d$ at the two endpoints.
+The harder direction is to exclude a stream player willing
+to take $d$ almost all the time. We know how often the
+\emph{original} player takes $d$, and must relate these two
+games.
+
+For the lower endpoint a rough bound on the excess suffices. By
+Theorem~\ref{thm:windows} and Proposition~\ref{thm:restricted},
+$0.72\le c<0.723$. Since $q=e^{-\lambda}\ge1-\lambda\ge0.35$,
+\eqref{fix:inputs} gives $d\ge0.72q\ge0.252$ and
+\[
+ H_*\le H_{\rm cap}(d)\le1.5,\qquad
+ H_{\rm cap}(d)=\frac{0.723-0.277d}{1-0.723(1-q)} .
+\]
+Thus $G_{\rm raw}\le1+\lambda H_*\le2$. The tangent bound
+$e^{-0.1\lambda}\ge1-0.1\lambda$ now gives
+\[
+ G_{\rm raw}u_\lambda(0.1)
+ \le 2\cdot\frac{0.1}{1-0.1\lambda}\le 2\cdot0.12\le d .
+\]
+
+For the later estimates on individual marks we need a unit bound.
+Applying the same tangent bound at $-\lambda/4$ gives
+$q\ge(1-\lambda/4)^4\ge0.837^4>0.49$. Thus for any $w\ge0.72q$,
+\[
+ H_{\rm cap}(w)
+ \le\frac{0.723-0.277\cdot0.72\cdot0.49}{1-0.723\cdot0.51}<1 .
+\]
+In particular, at $w=d$ this gives $H_*<1$.
+
+For the upper cutoff, recall that calibration fixes the
+probability of taking $d$ at $cq$. With $\gamma$ the rate of
+the original stream, the probability of no ordinary success
+before the last $s$ units of time is
+\[
+ e^{-(1-s)\gamma}\prod_i[(1-p_i)(1+K_i s)]
+ \ \ge\ e^{-(1-s)\gamma}\prod_i(1-p_i)^{1-s}
+ =q e^{\lambda s},
+\]
+where $1+K_i s\ge(1+K_i)^s$. On these paths the player reaches
+$d$ if it arrives with $s$ units left. Choose
+$b_*=\log(1+0.723\lambda)/\lambda\le0.723$. If every pending
+set favored acceptance strictly throughout this final interval,
+counting just these paths would give
+\[
+ \PP(\text{take }d)\ge q\int_0^{b_*}e^{\lambda s}\,ds
+ = q\,\frac{e^{\lambda b_*}-1}{\lambda}=0.723q>cq,
+\]
+contradicting calibration. Thus some pending set $S$
+with $0<s\le b_*$ must allow continuation to do at least as
+well as acceptance. By Lemma~\ref{lem:first} this requires
+$B(S,s)\ge d$.
+
+We can dispense with the unknown set $S$ by bounding $B(S,s)$
+uniformly. Write $T=e^\lambda-1$ for the odds of an ordinary
+success. For $0<s\le1$ the cap on each excess and the total log
+moment give two bounds on the prize contribution,
+\begin{equation}\label{fix:Bcap}
+ B(S,s)\le s(1+T/2)+\min\{TH_*,e^\lambda(G_{\rm raw}-1)\}.
+\end{equation}
+Here $G_S(z)=e^{s\gamma z}\prod_{i\in S}(1+K_i z)$. For the running term, use the
+chord of $G_S$ and $G_S(1)\le e^\lambda$. To use the cap,
+differentiate $\log G_S$ term by term. This is valid since
+$K_i/(1+K_i z)\le K_i\le e^\lambda p_i$ and $\sum_i p_i<\infty$.
+Thus
+\[
+ G'_S(z)=s\gamma G_S(z)+\sum_{i\in S} K_i G_{S\setminus\{i\}}(z).
+\]
+Replace each excess by $H_*$ in Lemma~\ref{lem:first}. The stream
+term and any finite sum of label terms are together at most
+\[
+ H_*(G_S(1)-1)\le H_*T,
+\]
+since the corresponding terms of the derivative sum to at most
+$G'_S$. The bound persists on taking the limit over finite sums.
+For the second bound, omitting label $i$ gives
+$G_{S\setminus\{i\}}(z)\le (1-p_i)G_S(1)$, canceling the denominator
+in $K_i$. Also
+$p_i(m_i-d)=\int_d^\infty \overline F_i(y)\,dy\le\int_d^\infty k_i(y)\,dy$.
+Adding the stream contribution gives at most
+\[
+ e^\lambda\int(y-d)\ell(dy)=e^\lambda(G_{\rm raw}-1).
+\]
+
+Applying \eqref{fix:Bcap} to the set and time with $B(S,s)\ge d$ gives
+\[
+ d\le (1+T/2)b_*+\min\{TH_*,e^\lambda(G_{\rm raw}-1)\}.
+\]
+Suppose now that $d>G_{\rm raw}u$ with $u=u_\lambda(0.9)$.
+In the two bounds on the prize contribution we may then use
+$H_*\le H_{\rm cap}(d)$ and $G_{\rm raw}\le d/u$, respectively.
+The last restriction on $d$ becomes
+\[
+ (1+T/2)b_*\ge\max\{d-TH_{\rm cap}(d),\,d-e^\lambda(d/u-1)\}.
+\]
+The first affine function increases. If $u<e^\lambda$, the
+second decreases, so their maximum is least at their intersection
+$d_*$. Since $T/e^\lambda=1-q$, this point satisfies
+$d_*=u(1+(1-q)H_{\rm cap}(d_*))$. Substitution gives the cap
+$H_c=H_{\rm cap}(d_*)$ displayed below. It remains to compare
+the common value $d_*-TH_c$ with $(1+T/2)b_*$.
+
+\begin{lemma}[Endpoint estimates for the cutoff]\label{fix:cutnum}
+For $0.04\le\lambda\le 0.65$, put $\alpha_0=0.9$.
+Recall the odds $T=e^\lambda-1$. Set $u=u_\lambda(\alpha_0)$,
+$b_*=\log(1+0.723\lambda)/\lambda$ and
+\[
+ H_c=\frac{0.723-0.277u}{1-0.723(1-q)+0.277u(1-q)} .
+\]
+Then $u<e^\lambda$ and
+\[
+ u(1+(1-q)H_c)-TH_c-(1+T/2)b_* > 0.1.
+\]
+\end{lemma}
+
+Appendix~\ref{sec:fixnum} proves Lemma~\ref{fix:cutnum}.
+Thus $u<e^\lambda$ as required. For $d\le d_*$ the second affine
+function is at least $d_*-TH_c$, and for $d\ge d_*$ the first
+is at least this large. Since $d_*-TH_c>(1+T/2)b_*+0.1$, both
+cases contradict the bound above. Hence
+\[
+ G_{\rm raw}u_\lambda(0.1)\le d\le G_{\rm raw}u_\lambda(0.9).
+\]
+Continuity of $u_\lambda$ gives a cutoff
+$\alpha_{\rm raw}\in[0.1,0.9]$.
+
+\subsection{Two rules to copy}\label{fix:choice}
+
+Knowing when to take $d$ does not tell us whether we will get
+there. A low threshold on the ordinary offers may end play
+long before $d$ appears. To price these earlier decisions,
+consider a reference stream with measure $\ell_0$ in original
+units, of rate $\lambda$, with bounded marks above $d$. Use its own
+$G=1+\int(y-d)\ell_0(dy)$ and cutoff $\alpha\in(0,1)$.
+For now one can take $\ell_0=\ell$.
+With $s$ units of time remaining, write $U(s)$ for the normalized
+pending threshold and $\bar v(s)$ for the normalized spent threshold.
+The rule takes an ordinary mark $x$ if it exceeds the applicable
+threshold. At the distinguished clock, the rule compares the
+normalized mark $0$ with $\bar v(s)$, accepting $d$ if
+$\bar v(s)\le0$. We will see that this is equivalent to $s\le\alpha$.
+
+For the optimal stream rule, the two thresholds in original units,
+$d+GU(s)$ and $d+G\bar v(s)$, are the continuation values after
+rejecting an ordinary offer. In the game with individual labels,
+the continuation value after rejecting $d$ is $v_S(s)$ and
+depends on which ordinary labels are pending.
+If the stream game gives enough above $CP$ to absorb a loss,
+we can use explicit thresholds depending only on the cutoff and
+rate. Where there may be no margin, we need optimal thresholds
+for a suitably chosen stream.
+
+At a normalized threshold $x$, the corresponding amount is $d+Gx$.
+The expected gain per unit time from the running reward and the
+option to take an ordinary offer is, in normalized units,
+\[
+ \Phi(x)=\frac{1+\int (y-d-Gx)_+\,\ell_0(dy)}{G}.
+\]
+We call $\Phi(x)$ the \emph{drift} at $x$. The optimal stream
+thresholds satisfy
+\begin{equation}\label{fix:bell}
+ \bar v'=\Phi(\bar v),\qquad (sU)'=s \Phi(U)+(\bar v)_+ .
+\end{equation}
+At expiry $U(0)=0$ and $\bar v(0)=-u$.
+
+The factor $s$ in the pending equation comes from counting
+the possible positions of $d$ among finitely many draws.
+With $j$ draws left there are $j+1$ equally likely positions.
+If $A_j$ is the value with $d$ pending, the recursion for
+$(j+1)A_j$ counts each position once.
+
+To include the running reward in the draws, replace it by
+prizes of height $H_m=m^{1/4}$ arriving at rate $1/H_m$.
+Each draw $Y_m$ is the maximum of an independent Poisson
+sample with measure $(\ell_0+H_m^{-1}\delta_{H_m})/m$,
+with value zero for an empty sample. There is no other
+reward for waiting. Work in original units and let $D_j$
+be the value of the $j$ draws alone. Put
+\[
+ W_j=\frac{j+1}{m}A_j,\qquad g_m(w)=m\E(Y_m-w)_+ .
+\]
+Then $A_0=d$ and $D_0=0$. With $j+1$ draws and $d$ pending,
+each draw is as likely as $d$ to arrive first. Conditioning
+on the first offer gives
+\[
+ (j+2)A_{j+1}=(j+1)\E\max(Y_m,A_j)+\max(d,D_{j+1}).
+\]
+In terms of increments the two recursions read
+\begin{align*}
+ m(D_{j+1}-D_j)&=g_m(D_j),\\
+ m(W_{j+1}-W_j)&=\frac{j+1}{m}g_m(A_j)+\max(d,D_{j+1}).
+\end{align*}
+
+Both values increase weakly with the number of draws, and
+$D_j\le A_j$. Indeed the update $w\mapsto\E\max(Y_m,w)$
+is nondecreasing and at least $w$. The first recursion
+gives monotonicity of $D_j$. In the second, both alternatives
+are at least $D_{j+1}$ if $A_j\ge D_j$. For monotonicity of
+$A_j$, start with $A_1\ge d$. If $A_j\ge A_{j-1}$, then in
+the expression for $(j+2)A_{j+1}$ the first $j$ draw terms
+and the term for $d$ give at least $(j+1)A_j$ by the preceding
+recursion. The extra draw term gives at least $A_j$.
+
+The gain $g_m$ is nonincreasing. Summing the two recursions
+from $i$ to $j-1$ and bounding each factor at the appropriate
+endpoint therefore gives, for $0\le i<j\le m$,
+\begin{align*}
+ g_m(D_j)&\le\frac{D_j-D_i}{(j-i)/m}\le g_m(D_i),\\
+ \frac{i}{m}g_m(A_j)+\max(d,D_i)
+ &\le\frac{W_j-W_i}{(j-i)/m}
+ \le\frac{j}{m}g_m(A_i)+\max(d,D_j).
+\end{align*}
+
+We first pass to the limit on a fixed interval $[s,t]\subseteq[0,1]$
+with $s<t$. For either endpoint $r$, let $k=\lfloor mr\rfloor$.
+The $k$ draws are precisely the slots of Lemma~\ref{lem:slots}
+for the combined stream on an interval of length $k/m$.
+For large $m$ the prize $H_m$ bounds all amounts. The slot
+error is then $O(H_m/\sqrt m)$ by \eqref{at:sloterror}, and
+the error in replacing the running reward is $O(1/H_m)$ by
+the estimate following \eqref{eq:prizebounds}. Both vanish.
+By continuity of the stream values in the time remaining,
+\[
+ A_k\longrightarrow A(r)=d+GU(r),\qquad
+ D_k\longrightarrow D(r)=d+G\bar v(r),\qquad
+ W_k\longrightarrow rA(r).
+\]
+At zero the finite values are always $d$ and zero, giving
+the stated initial conditions. Both $A$ and $D$ inherit
+monotonicity from the finite values, and $A\ge\max(d,D)$.
+
+For $w_m\ge0$ tending to $w$, we also have
+\[
+ g_m(w_m)\longrightarrow
+ g_\infty(w)=1+\int(y-w)_+\,\ell_0(dy).
+\]
+Indeed, if the mass above a level in
+$\ell_0+H_m^{-1}\delta_{H_m}$ is $b$, then
+\[
+ be^{-(\lambda+1/H_m)/m}\le m(1-e^{-b/m})\le b .
+\]
+Integrate over levels above $w_m$. The extra atom contributes
+$(H_m-w_m)_+/H_m$ to the integral of $b$, and the contribution
+from $\ell_0$ is continuous in the threshold.
+
+Taking $i=\lfloor ms\rfloor$ and $j=\lfloor mt\rfloor$ now
+bounds the secant slopes of $D$ and $rA(r)$ on $[s,t]$.
+As the endpoints coalesce at any interior point $r$, the
+two bounds on each slope tend to the same value. Hence
+\[
+ D'(r)=g_\infty(D(r)),\qquad
+ (rA(r))'=r g_\infty(A(r))+\max(d,D(r)).
+\]
+In the pending equation the $d$ in $(rA(r))'=d+G(rU(r))'$
+cancels the $d$ in $\max(d,D(r))=d+G(\bar v(r))_+$.
+Dividing both equations by $G$ and using
+$g_\infty(d+Gx)=G\Phi(x)$ gives \eqref{fix:bell}.
+
+\paragraph{An explicit pair of thresholds.}
+We solved the spent equation below zero because every
+ordinary mark there is acceptable. The same calculation
+works all the way up to the lowest mark. Above that mark,
+continuing to use $1-\lambda x$ in place of $\Phi(x)$
+has a simple interpretation. A point below threshold, which
+the player could ignore, is now charged its shortfall from
+the threshold. In return the two equations depend only on
+$\lambda$ and $\alpha$ and can be solved explicitly. We
+shall return the charges when evaluating the rule.
+In other words, we value waiting as if we had to take
+the next stream prize unless we took the constant first.
+When we use that value as a threshold we are still free
+to reject a prize below it.
+
+The affine drift gives a particularly simple description
+after the constant has been rejected. The spent threshold
+solves $\bar v_{\rm lin}'=1-\lambda\bar v_{\rm lin}$ and,
+by our choice $u=u_\lambda(\alpha)$, crosses zero at
+$\alpha$. The pending equation becomes
+\[
+ \frac{d}{ds}\big(e^{\lambda s}sU_{\rm lin}(s)\big)
+   =e^{\lambda s}\big(s+(\bar v_{\rm lin}(s))_+\big).
+\]
+Thus the option of rejecting $d$ contributes only for $s>\alpha$.
+With $s_\alpha=(s-\alpha)_+$, integration from zero gives
+\begin{equation}\label{fix:prices}
+ \bar v_{\rm lin}(s)=I(s-\alpha),\qquad
+ U_{\rm lin}(s)=\frac{s-I(s)+I(s_\alpha)-s_\alpha e^{-\lambda s_\alpha}}
+                      {s\lambda}\quad(s>0).
+\end{equation}
+For the pending threshold, rewrite
+\eqref{fix:prices} for $s>0$ as
+\begin{equation}\label{fix:Uint}
+ U_{\rm lin}(s)=\int_0^1 I(sz)\,dz+
+ \frac1s\int_0^{s_\alpha} \xi e^{-\lambda \xi}\,d\xi .
+\end{equation}
+Near zero, the second term vanishes and $I(sz)$ tends uniformly
+to zero. Set $U_{\rm lin}(0)=0$ by continuity.
+
+Since $\Phi(x)\ge1-\lambda x$, the same
+integrating factor in \eqref{fix:bell} gives $\bar v\ge\bar v_{\rm lin}$ and then,
+using $(\bar v)_+\ge(\bar v_{\rm lin})_+$, $U\ge U_{\rm lin}$.
+The spent equations agree up to the lowest mark. In particular,
+both spent thresholds reach zero at $\alpha$.
+
+Both pairs satisfy $U\ge\max(0,\bar v)$. For the optimal stream
+rule this is just $A\ge\max(d,D)$ in normalized units.
+For the explicit rule, $U_{\rm lin}\ge0$ by \eqref{fix:Uint}
+and $\bar v_{\rm lin}\le0$ until $s=\alpha$. For $s\ge\alpha$,
+\eqref{fix:prices} gives
+\[
+ U_{\rm lin}(s)-\bar v_{\rm lin}(s)
+ =\frac{(\lambda\alpha-1+e^{-\lambda\alpha})e^{-\lambda(s-\alpha)}}
+        {\lambda^2s}\ge0 .
+\]
+Since the spent threshold never exceeds the
+pending one, the pending equations also agree until the
+pending threshold reaches the lowest mark.
+
+Both drifts are at most one on
+$[0,\infty)$ and $(\bar v)_+-U\le0$, so each threshold has slope at
+most one wherever it is nonnegative. The optimal thresholds have
+strictly positive slopes by Lemma~\ref{lem:slope}.
+
+We need the eligible times for each mark to form an interval.
+The explicit spent threshold increases with remaining time by
+\eqref{fix:prices}. For the pending threshold in \eqref{fix:Uint},
+put $x=\lambda s$ and $y=\lambda s_\alpha$, so
+$0\le y\le x\le1$. Differentiating the two terms gives
+\[
+ x^2 U_{\rm lin}'(s)
+ =1-(1+x)e^{-x}+\big[(1+y+xy)e^{-y}-1\big].
+\]
+The first term is at least $x^2/2-x^3/3$, since the difference
+starts at zero and has derivative $x(e^{-x}-1+x)\ge0$.
+The bracket is nonnegative since $(1+y+y^2)e^{-y}$ starts at one
+and has derivative $y(1-y)e^{-y}\ge0$. This also covers
+$s=\alpha$, where the second term of \eqref{fix:Uint} has derivative
+zero. Thus $U_{\rm lin}'(s)\ge1/2-\lambda/3>0$.
+
+\subsection{The cost of copying a rule}
+
+We now have two ways to specify a rule using only the time
+and the presence or absence of $d$. For either rule the
+effect of replacing the stream by the original labels comes
+from the same difference. A stream point can be preceded by
+an earlier point of that same stream, whereas an individual
+offer cannot precede itself. To separate this difference
+label by label we first put all ordinary offers on individual
+labels, keeping the same stream for comparison.
 
 Use the approximation of Lemma~\ref{ran:slots}, whose construction
 and price estimates involve only the ordinary offers. Retain the
@@ -121,229 +525,26 @@ omitted labels. Both errors vanish. The second assertion follows
 from the price approximation at $s=1$ in Lemma~\ref{ran:slots}.
 All labels are then pending and the price is deterministic.
 
-The finite games need not be extremal. We keep the original
-$H_*=V-d$ as a bound on all excesses and take $m$ large enough
-that $v_{\rm all}^{(m)}(1)>d$. The ordinary labels now include
-the slots and the draw of the omitted maximum whenever they have
-positive success probability. In proving Theorem~\ref{thm:fixed},
-we can first keep only the terms $p_i k_i$ from a fixed finite set
-of original labels. These terms are unchanged for all large $m$,
-and the other terms are nonnegative. By \eqref{fix:finitevalues}
-the resulting lower bound for $V^{(m)}$ passes to $V$. We can then
-exhaust the original labels, since $\sum_i p_i k_i\le\sum_i k_i\le
-\Lambda(0)=\lambda$.
+We shall work for a while in this finite game. It need not be
+extremal. We use $H_*=V-d$ from the \emph{original} game as a
+bound on excesses and take $m$ large enough that
+$v_{\rm all}^{(m)}(1)>d$. The ordinary labels include the new
+draws whenever they have positive success probability.
 
-\subsection{Thresholds before and after the distinguished offer}\label{fix:choice}
+It suffices to prove the bound in Theorem~\ref{thm:fixed} for
+these finite games. Indeed, suppose it holds there. Keep
+only the terms $p_i k_i$ for a fixed finite set of original
+labels. These terms are unchanged for large $m$, and all omitted
+terms are nonnegative. Apply \eqref{fix:finitevalues} and then
+let the finite sets exhaust the labels, using
+$\sum_i p_i k_i\le\sum_i k_i\le\Lambda(0)=\lambda$.
 
-For an ordinary offer, the reference rule uses one threshold while
-$d$ is still pending and another after $d$ has been rejected.
-We call these the \emph{pending} and \emph{spent} thresholds.
-Both refer to the status of the distinguished offer.
-In Sections~\ref{sec:fixed}--\ref{sec:affine}, we measure excesses
-over $d$ in units of a scale $G>0$. An amount $y$ in original
-units has normalized mark $x=(y-d)/G$. Write
-\[
- u=d/G,\qquad
- I(s)=(1-e^{-\lambda s})/\lambda,\qquad
- u_\lambda(\alpha)=(e^{\lambda\alpha}-1)/\lambda .
-\]
-We choose $G$ so that $u=u_\lambda(\alpha)$ for some
-$\alpha\in(0,1)$. Then the explicit spent threshold in
-\eqref{fix:prices} is $I(s-\alpha)$, so the rule accepts $d$
-exactly when $s\le\alpha$.
-
-\paragraph{Choice of the reference rule.}
-For the original log measure, take
-\[
- G_{\rm raw}=1+\int(y-d)\ell(dy),\qquad
- u_\lambda(\alpha_{\rm raw})=d/G_{\rm raw}.
-\]
-At the threshold $d$, the running reward and the expected excess
-of stream offers over $d$ contribute $1+\int(y-d)\ell(dy)$ per
-unit time. In normalized units the threshold is zero and this
-rate is one.
-We need $\alpha_{\rm raw}\in[0.1,0.9]$. Section~\ref{fix:cutoff}
-also rules out the endpoints.
-This initial cutoff and the ordinary log rate determine which
-comparison we use.
-
-\[
- \begin{array}{lll}
- \toprule
- \lambda&\alpha_{\rm raw}&\text{reference thresholds}\\\midrule
- {[0.04,0.455]}&[0.565,0.64]&\text{raised stream, Section~\ref{sec:raised}}\\
- {[0.04,0.455]}&[0.1,0.565]\cup[0.64,0.9]&\text{explicit, Section~\ref{sec:affine}}\\
- {[0.455,0.65]}&[0.1,0.9]&\text{explicit, Section~\ref{sec:affine}}\\
- \bottomrule
- \end{array}
-\]
-Both arguments apply on their common boundaries. In the first
-row, raising marks changes $G$ and hence the cutoff $\alpha$.
-In the other rows we keep $G_{\rm raw}$ and $\alpha_{\rm raw}$.
-
-\paragraph{Thresholds and continuation values.}
-Write $\ell_0$ for the mark measure of the reference stream in
-original units. We use the raised measure in Section~\ref{sec:raised}
-and $\ell_0=\ell$ in Section~\ref{sec:affine}.
-With $s$ units of time remaining, write $U(s)$ for the normalized
-pending threshold and $\bar v(s)$ for the normalized spent threshold.
-The rule takes an ordinary mark $x$ if it exceeds the applicable
-threshold. At the distinguished clock, the rule compares the
-normalized mark $0$ with $\bar v(s)$, accepting $d$ if
-$\bar v(s)\le0$. We will see that this is equivalent to $s\le\alpha$.
-
-For the optimal stream rule, the two thresholds in original units,
-$d+GU(s)$ and $d+G\bar v(s)$, are the continuation values after
-rejecting an ordinary offer. In the game with individual labels,
-the continuation value after rejecting $d$ is $v_S(s)$ and
-depends on which ordinary labels are pending.
-Our second rule uses explicit thresholds that can lie below the
-optimal stream thresholds.
-
-At a normalized threshold $x$, the corresponding amount is $d+Gx$.
-The expected gain per unit time from the running reward and the
-option to take an ordinary offer is, in normalized units,
-\[
- \Phi(x)=\frac{1+\int (y-d-Gx)_+\,\ell_0(dy)}{G}.
-\]
-We call $\Phi(x)$ the drift at $x$. For the optimal stream thresholds,
-we use the Bellman equations
-\begin{equation}\label{fix:bell}
- \bar v'=\Phi(\bar v),\qquad (sU)'=s \Phi(U)+(\bar v)_+ .
-\end{equation}
-The factor $s$ in the second equation is the probability that
-the distinguished clock is still pending. Its uniform density
-gives the term $\max(0,\bar v)$, the normalized value at that clock.
-The initial values are $U(0)=0$ and $\bar v(0)=-u$.
-
-To derive the equations by conditioning on the first arrival,
-approximate the stream by slots and the running reward by rare
-prizes. Take $H_m=m^{1/4}$ and let a slot pay the
-maximum $Y_m$ of a Poisson sample with measure
-$(\ell_0+H_m^{-1}\delta_{H_m})/m$, or zero for an empty sample.
-Write $A_j,D_j$ for the values in original units with $j$ slots
-and with $d$ pending or spent, respectively. There is no running
-reward in this approximation. Put $g_m(w)=m\E(Y_m-w)_+$.
-With $j+1$ slots and $d$ pending, each of the $j+2$ clocks is
-equally likely to ring first. Thus
-$A_0=d$, $D_0=0$ and
-\begin{align*}
- m(D_{j+1}-D_j)&=g_m(D_j),\\
- (j+2)A_{j+1}-(j+1)A_j
- &=\frac{j+1}{m}g_m(A_j)+\max(d,D_{j+1}).
-\end{align*}
-For bounded $w\ge0$, $g_m(w)$ tends uniformly to
-$g_\infty(w)=1+\int(y-w)_+\,\ell_0(dy)$. Indeed, for a tail of mass $b$
-in $\ell_0+H_m^{-1}\delta_{H_m}$, $m(1-e^{-b/m})$ lies between
-$be^{-(\lambda+1/H_m)/m}$ and $b$. Integrate from $w$ upwards,
-observing that the extra atom contributes $(H_m-w)_+/H_m$.
-
-For $j=\lfloor ms\rfloor$, compare $A_j,D_j$ with the stream
-values on the interval of length $j/m$. Lemma~\ref{lem:slots}
-bounds the error for the slots by $O(H_m/\sqrt m)$ and the estimate
-following \eqref{eq:prizebounds} gives $O(1/H_m)$ for the prizes. Both
-errors vanish. The stream values are continuous for $s>0$ and
-have the stated limits at zero since the expected total ordinary
-reward is $O(s)$. Hence $A_j,D_j$ tend to $A(s)=d+GU(s)$ and
-$D(s)=d+G\bar v(s)$, respectively.
-
-To recover derivatives, sum the recursions between two indices
-$i<j$. The player can ignore extra slots, so $A_j$ and $D_j$
-are nondecreasing in $j$, while $g_m$ is nonincreasing.
-Writing $W_j=(j+1)A_j/m$, we obtain
-\begin{align*}
- g_m(D_j)&\le\frac{D_j-D_i}{(j-i)/m}\le g_m(D_i),\\
- \frac{i}{m}g_m(A_j)+\max(d,D_i)
- &\le\frac{W_j-W_i}{(j-i)/m}
- \le\frac{j}{m}g_m(A_i)+\max(d,D_j).
-\end{align*}
-For $0\le s<t\le1$, take $i=\lfloor ms\rfloor$ and $j=\lfloor mt\rfloor$.
-As $m\to\infty$ the middle quotients tend to the secant slopes
-of $D(s)$ and $sA(s)$ on $[s,t]$. By continuity, as the endpoints
-coalesce at an interior point $r$, the two bounds for each slope
-have the same limit. Thus
-\[
- D'(r)=g_\infty(D(r)),\qquad
- (rA(r))'=r g_\infty(A(r))+\max(d,D(r)).
-\]
-Substituting the normalized values gives \eqref{fix:bell}.
-
-\paragraph{An explicit pair of thresholds.}
-In both comparisons, $\ell_0$ has mass $\lambda$,
-$G=1+\int(y-d)\ell_0(dy)$, and every reference mark is nonnegative
-in normalized units. Thus below the lowest mark we can drop the
-positive part in $\Phi$ and obtain $1-\lambda x$. Extending this
-formula to all $x$ gives an affine lower bound. It counts every
-shortfall below threshold as a loss. The advantage is that the
-resulting thresholds depend only on $\lambda$ and $\alpha$.
-
-For the affine drift, the spent threshold solves
-$\bar v_{\rm lin}'=1-\lambda\bar v_{\rm lin}$ and vanishes at
-$\alpha$ because $u=u_\lambda(\alpha)$. The integrating factor for
-the pending equation gives
-\[
- \frac{d}{ds}\big(e^{\lambda s}sU_{\rm lin}(s)\big)
-   =e^{\lambda s}\big(s+(\bar v_{\rm lin}(s))_+\big).
-\]
-Only $s>\alpha$ contributes to the second term. Write
-$s_\alpha=(s-\alpha)_+$. Integrating from zero gives
-\begin{equation}\label{fix:prices}
- \bar v_{\rm lin}(s)=I(s-\alpha),\qquad
- U_{\rm lin}(s)=\frac{s-I(s)+I(s_\alpha)-s_\alpha e^{-\lambda s_\alpha}}
-                      {s\lambda}\quad(s>0).
-\end{equation}
-Set $U_{\rm lin}(0)=0$ by continuity, as follows from
-\eqref{fix:Uint} below. Since $\Phi(x)\ge1-\lambda x$, the same
-integrating factor in \eqref{fix:bell} gives $\bar v\ge\bar v_{\rm lin}$ and then,
-using $(\bar v)_+\ge(\bar v_{\rm lin})_+$, $U\ge U_{\rm lin}$.
-The spent equations agree up to the lowest mark. In particular,
-both spent thresholds reach zero at $\alpha$. The pending equations
-also agree up to the corresponding crossing, since the spent
-threshold never exceeds the pending one, as we now verify.
-
-Both pairs satisfy $U\ge\max(0,\bar v)$. For the optimal stream
-rule, this follows from the options of waiting for $d$ or ignoring
-it. For the affine equations, subtract
-$(s\bar v_{\rm lin})'$ from $(sU_{\rm lin})'$ in \eqref{fix:bell}
-and multiply by $e^{\lambda s}$ to obtain
-\[
- \big(e^{\lambda s}s(U_{\rm lin}-\bar v_{\rm lin})\big)'
-    =e^{\lambda s}(-\bar v_{\rm lin})_+\ge0 .
-\]
-The expression being differentiated starts at zero, so
-$U_{\rm lin}\ge\bar v_{\rm lin}$. Also, $U_{\rm lin}\ge0$ by
-\eqref{fix:Uint} below. Since both drifts are at most one on
-$[0,\infty)$ and $(\bar v)_+-U\le0$, each threshold has slope at
-most one wherever it is nonnegative. The optimal thresholds have
-strictly positive slopes by Lemma~\ref{lem:slope}.
-
-We need the eligible times for each mark to form an interval.
-The explicit spent threshold increases with remaining time by
-\eqref{fix:prices}. For the pending threshold, rewrite
-\eqref{fix:prices} for $s>0$ as
-\begin{equation}\label{fix:Uint}
- U_{\rm lin}(s)=\int_0^1 I(sz)\,dz+
- \frac1s\int_0^{s_\alpha} \xi e^{-\lambda \xi}\,d\xi .
-\end{equation}
-Near zero, the second term vanishes and $I(sz)$ tends uniformly
-to zero. Put $x=\lambda s$ and $y=\lambda s_\alpha$, so
-$0\le y\le x\le1$. Differentiating the two terms gives
-\[
- x^2 U_{\rm lin}'(s)
- =1-(1+x)e^{-x}+\big[(1+y+xy)e^{-y}-1\big].
-\]
-The first contribution is $\int_0^x t e^{-t}\,dt\ge x^2/2-x^3/3$.
-The bracket is nonnegative since $(1+y+y^2)e^{-y}$ starts at one
-and has derivative $y(1-y)e^{-y}\ge0$. This also covers
-$s=\alpha$, where the second term of \eqref{fix:Uint} has derivative
-zero. Thus $U_{\rm lin}'(s)\ge1/2-\lambda/3>0$.
-
-\paragraph{Accounting for the change in payoff.}
-To separate the effects of individual labels, fix the distinguished
-arrival time and trace the thresholds as if no ordinary offer
-stopped play. End this auxiliary path when the rule takes $d$,
-or at expiry if it rejects $d$. The player still learns the
-distinguished arrival time only when the clock rings.
+\paragraph{The payoff from using the stream thresholds.}
+Apply the thresholds in the finite game, ignoring the identities
+of earlier failures. For the calculation only, fix the arrival
+time of $d$ and trace the thresholds as if no ordinary offer
+stopped play. This auxiliary path ends at $d$ if the rule
+accepts it, and at expiry otherwise.
 
 On the auxiliary path, write $t=1-s$ for elapsed time. The normalized
 threshold $W(t)$ is $U(s)$ before the clock and $\bar v(s)$ after
@@ -357,47 +558,38 @@ The threshold decreases as time elapses and can jump down at
 rejection. Thus once a mark becomes eligible it stays eligible
 until the path ends.
 
-Say that label $i$ qualifies if its amount exceeds the threshold
-at its clock. Let $\pi_i(t)$ be the probability that it qualifies
-before $t$ on the auxiliary path. Its uniform clock makes this
-the mean of $b_t$ over its normalized mark, including failures.
-Write $S(t)$ for the probability of no earlier qualifying ordinary
-offer and $S_{-i}(t)$ for the same probability with $i$ removed.
-Independence gives
+Conditional on this path the ordinary offers qualify independently.
+Qualification tests the threshold at arrival even after an
+earlier ordinary acceptance. The probability $\pi_i(t)$ that
+$i$ qualifies before $t$ is the mean of $b_t$ over its normalized
+mark, including failures, by uniformity of the arrival time.
+The probabilities of no earlier qualifying offer, with and
+without label $i$, are
 \[
  S(t)=\prod_j(1-\pi_j(t)),\qquad S_{-i}(t)=\prod_{j\ne i}(1-\pi_j(t)).
 \]
 
-In the finite game, copy the rule by accepting the first offer
-that passes its test. An ordinary offer must exceed $w_{\rm ref}(t)$,
-and $d$ must arrive with $s\le\alpha$.
-Let $V_{\rm copy}$ be its value. Define the signed loss on label
-$i$ and the expected time that an amount $y$ is eligible while
-play continues by
+Let $V_{\rm copy}$ be the value of taking the first qualifying
+offer, counting $d$ as qualifying when $s\le\alpha$. An ordinary
+offer that qualifies pays the threshold plus its excess. Consider
+one level $y$ of that excess. A stream with the maximum law of
+$i$ supplies $k_i(y)$ opportunities per unit time to exceed $y$,
+each worth counting only while \emph{all} labels have yet to
+qualify. The single offer supplies only $\overline F_i(y)$,
+but only its rivals can have qualified earlier. The difference,
+integrated over levels and time, gives the signed loss below.
+We also record the expected time $R(y)$ for which $y$ is
+eligible while play continues,
 \begin{align}
  \mathsf{Loss}_i&=\E\int S_{-i}(t)\int_{w_{\rm ref}(t)}^\infty
  \left[(1-\pi_i(t))k_i(y)-\overline F_i(y)\right]dy\,dt,\label{fix:Di}\\
  R(y)&=\E\int S(t)\ind_{\{w_{\rm ref}(t)<y\}}\,dt .\notag
 \end{align}
-The time integrals end at the acceptance of $d$ or at expiry on
-the auxiliary path. The expectation averages over the distinguished
-clock.
-
-The two terms in $\mathsf{Loss}_i$ compare expected counts above
-$y$, weighted by the chance of still playing. The replacement
-stream has the same chance $\overline F_i(y)$ as label $i$ of
-offering at least one such amount, but its expected count is
-$k_i(y)\ge\overline F_i(y)$. In the opposite direction, a label
-arriving at $t$ could never have stopped play earlier. Its survival
-factor is therefore $S_{-i}(t)$, whereas the stream count carries
-the smaller factor $S(t)=S_{-i}(t)(1-\pi_i(t))$. This is why the
-loss can have either sign.
-
-The next identities separate these losses from the effect of
-modifying the stream or charging for rejections. In the first
-identity, the two integrals vanish if we use the original stream.
-In the second, the last integral restores the charges included in
-the affine drift.
+The integrals end at acceptance of $d$ or expiry on the auxiliary
+path. The expectation averages over the time of $d$. If we copy
+the optimal thresholds of the pooled stream $\ell$, the losses
+sum to the entire difference in value. Changing the comparison
+stream affects both payoffs, as the two integrals below record.
 
 \begin{lemma}[The value of copying the stream rule]\label{fix:tel}
 Consider the restricted game of Proposition~\ref{thm:restricted}
@@ -420,47 +612,64 @@ If $G=1+\int(y-d)\ell(dy)$ and the explicit thresholds
 \end{equation}
 \end{lemma}
 \begin{proof}
-Fix the distinguished clock. Since $\pi_i$ is the integral of the
-probability of passing the test, $S$ is absolutely continuous and
+Consider what is paid at an ordinary stop at time $t$. The
+running reward already earned is $t$. At threshold
+$w=w_{\rm ref}(t)$, an acceptance pays $t+w$ plus the excess
+of the offer over $w$. We shall see that the terms $t+w$,
+the payments at $d$ and the reward at expiry all cancel in
+the comparison with the stream.
+
+Conditional on the arrival time of $d$, consider the first
+ordinary offer to qualify. Its density is $-S'(t)$, since
+each $\pi_i$ is an integral of the probability of passing
+the test and hence the product $S$ is absolutely continuous.
+More explicitly,
 \[
  -S'(t)=\sum_i S_{-i}(t)\overline F_i(w_{\rm ref}(t))
  \quad\text{a.e.}
 \]
-First use the optimal stream thresholds. Write
-$g(w)=\int(y-w)_+\,\ell_0(dy)$ and $s=1-t$. To compare the two
-payoffs, weight the stream value $t+w$ (including the running
-reward already earned) by survival under the copied rule.
-Before the clock rings, neither $S(t)$ nor $w=w_{\rm ref}(t)$
-depends on its exact time. The weight is therefore $sS(t)$.
-Differentiation using \eqref{fix:bell} cancels the unit running
-reward and gives
+We want to know what the possibility of stopping at such
+an offer is worth compared with continuing in the stream.
+We therefore weight the optimal stream value $t+w$ by
+survival under the copied rule.
+
+Before $d$ arrives, neither $S(t)$ nor $w$ depends on
+which later time it will arrive, so averaging over these
+arrival times gives a factor $s=1-t$. With
+$g(w)=\int(y-w)_+\,\ell_0(dy)$, \eqref{fix:bell} gives
 \[
  -\frac{d}{dt}\big[sS(t)(t+w)\big]
  =s\{S(t)g(w)-S'(t)(t+w)\}
    +S(t)\big[t+d+G(\bar v(s))_+\big].
 \]
-The last term gives the value at the distinguished clock against
-its uniform density. Upon acceptance it is the payment weighted
-by survival. Upon rejection it is exactly the initial value of
-$S(t)(t+w)$ for the spent threshold. From then on,
+To average over the arrival time of $d$, add
+\[
+ s\int_0^t\big[S(u)g(w_{\rm ref}(u))-S'(u)(u+w_{\rm ref}(u))\big]\,du
+\]
+to the product inside the derivative. Since $s=1-t$, this
+replaces the first term on the right by the integral alone,
+the cost accumulated up to $t$ while $d$ is pending.
+The last term accounts for an arrival of $d$ at $t$, with
+density one. On acceptance it is the payment weighted by
+survival. On rejection it is the initial value of $S(t)(t+w)$
+with the threshold for the remaining ordinary offers. From then on,
 \[
  -\frac{d}{dt}\big[S(t)(t+w)\big]=S(t)g(w)-S'(t)(t+w),
 \]
 and the terminal value $S(1)$ accounts for expiry. These products
 are absolutely continuous by \eqref{fix:bell}, including at expiry.
 
-Integrating and averaging over the clock now expresses $V_0$ as
-the payments at $d$ or expiry plus the expected integral of
-$Sg(w)-S'(t)(t+w)$ along the auxiliary path. The payments at $d$
-or expiry are the same in $V_{\rm copy}$. An ordinary acceptance
-on label $i$ pays $t+X_i=(t+w)+(X_i-w)$, with the other labels
-surviving with probability $S_{-i}(t)$. Summed over labels, the
-first part accounts for $-S'(t)(t+w)$. Only the excesses remain
-to be compared.
+Integrating and averaging over the time of $d$ expresses $V_0$
+as the payments at $d$ or expiry plus the expected integral of
+$Sg(w)-S'(t)(t+w)$ along the auxiliary path. In $V_{\rm copy}$
+the first two payments and the contribution $-S'(t)(t+w)$
+are identical. What replaces $Sg(w)$ is the expected excess
+from the individual offers. For label $i$ this excess carries
+the weight $S_{-i}(t)$, since $i$ itself arrives at $t$.
 
-Express the excesses as integrals of tails. At fixed $t$ and
-$y>w_{\rm ref}(t)$, insert the original stream term $S\Lambda$
-between the two tails.
+Write both excesses as integrals over $y>w$. To separate the
+loss from using individual labels from the effect of modifying
+the stream, add and subtract $S\Lambda$.
 Since $S=S_{-i}(1-\pi_i)$ and $\Lambda=\sum_i k_i$
 in the finite reduction,
 \[
@@ -482,9 +691,267 @@ Using $-(y-w_{\rm ref})=-(y-w_{\rm ref})_++(w_{\rm ref}-y)_+$
 gives the correction in \eqref{fix:telAffine}.
 \end{proof}
 
+For example, if the stream has tail $\Lambda$ and online
+value $V_0$, copying its optimal rule costs exactly
+\[
+                   V_0-V_{\rm copy}=\sum_i\mathsf{Loss}_i .
+\]
+At an ordinary stop the threshold is the value of continuing
+in the stream game. Only the excess over it enters the
+comparison. For a different reference stream
+we must also account for the change in the excesses and
+in the prophet's reward. For the explicit rule we must
+restore the shortfalls charged on the rejected offers.
+
+\subsection{The loss of a single label}
+
+The discrepancy in the number of opportunities favors
+the stream, whereas survival favors the single offer. At
+level $y$ the signed difference in \eqref{fix:Di} is
+\[
+ \bigl(k_i(y)-\overline F_i(y)\bigr)-\pi_i(t)k_i(y).
+\]
+Both terms are quadratic in small probabilities, but they
+count different pairs. The first concerns two offers above
+the \emph{same} level. In the second, a label could have
+qualified earlier at one level while a fresh stream offer
+would now exceed another.
+
+We can represent the second term exactly by two independent
+draws. One, $X$, has the normalized law of a success on
+label $i$. It tells us how long the label would have been
+eligible. For the other, draw a point from the measure with
+tail $k_i(y)$ divided by its positive mass $k=k_i$, and
+normalize the amount by subtracting $d$ and dividing by $G$.
+Call the result the \emph{log draw} $X^\ell$. Take both
+draws independent of the arrival time of $d$. The first
+term will be bounded using the minimum of this very pair.
+
+To compare the draws, order the label's log measure from highest
+amount to lowest. Let the local rank $\rho\in[0,k]$ measure mass
+from the top, with an atom occupying an interval of ranks.
+A uniform rank gives $X^\ell$. To generate $X$, use density
+$e^{-\rho}/p_i$ instead. Indeed, at any boundary between amounts,
+the first $\rho$ units of log mass correspond to unconditional
+probability $1-e^{-\rho}$. Within an atom the choice of rank
+leaves the mark unchanged.
+
+Write $x(\rho)$ for the normalized mark at rank $\rho$.
+Pairing $(\rho,\sigma)$ with $(\sigma,\rho)$ gives
+\[
+ \E X-\E X^\ell
+ =\frac1{p_i k}\int_{0<\rho<\sigma<k}
+ (e^{-\rho}-e^{-\sigma})(x(\rho)-x(\sigma))\,d\rho\,d\sigma\ge0 .
+\]
+Both factors are nonnegative, and ranks in the same atom give
+zero. Applying the same argument to indicators of upper tails
+also gives stochastic dominance. In particular any increasing
+affine lower bound on the gain in terms of the mean of $X$
+will still hold with the mean of $X^\ell$. There is a reason
+to prefer this second draw. If we give the law of $X^\ell$
+weight $k_i$ and sum over labels, we recover the very measure
+$\ell$ of the comparison stream, in normalized units.
+
+In \eqref{fix:Di} the extra count at level $y$ is
+$k_i(y)-\overline F_i(y)$. We bound it by a multiple of
+$\overline F_i(y)k_i(y)$, so that the whole integral can be
+estimated using the two draws just defined. The multiplier
+$\theta=1/2+k/12$ will do for every level of this label.
+
+\begin{lemma}[A loss bound from two independent draws]\label{fix:minloss}
+Let $X^*=\min(X,X^\ell)$. Then
+\begin{equation}\label{fix:pair}
+ \frac{\mathsf{Loss}_i}{G p_i k}
+ \le \E\int S_{-i}(t)
+ \left[\theta(X^*-W(t))_+-b_t(X)(X^\ell-W(t))_+\right]dt .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $v=k_i(y)\in[0,k]$ and $p=\overline F_i(y)=1-e^{-v}$.
+Then $v-p\le(1/2+v/12)pv\le\theta pv$. Indeed, multiplying
+the first difference $(1/2+v/12)pv-(v-p)$ by $12e^v$ gives
+\[
+ f(v)=(v^2-6v+12)e^v-(v^2+6v+12).
+\]
+We have $f(0)=f'(0)=f''(0)=0$ and $f'''(v)=v^2e^v\ge0$.
+Now change variables from $y$ to the normalized mark $x=(y-d)/G$.
+Independence gives $\overline F_i(y)k_i(y)=p_i k\,\PP(X^*>x)$ for $y\ge0$.
+Thus, on each auxiliary path,
+\[
+ \int_{w_{\rm ref}(t)}^\infty \overline F_i(y)k_i(y)\,dy
+     =Gp_i k\,\E(X^*-W(t))_+ .
+\]
+For the subtracted term in \eqref{fix:Di}, use
+$\pi_i(t)=p_i\,\E b_t(X)$ and
+$\int_{w_{\rm ref}(t)}^\infty k_i(y)\,dy=Gk\,\E(X^\ell-W(t))_+$.
+Independence of $X$ and $X^\ell$ now gives \eqref{fix:pair}.
+\end{proof}
+
+If a label has only one positive amount, the two draws agree
+and the bracket in \eqref{fix:pair} is
+\[
+ (\theta-b_t(X^\ell))(X^\ell-W(t))_+ .
+\]
+The bound allows a loss early in the period of eligibility
+and gives a saving once the elapsed eligible time $b_t(X^\ell)$
+exceeds $\theta$. For a positive coefficient we can bound $S_{-i}$ by one. For a
+negative one we can still count the event of probability
+$e^{k-\lambda}$ that all other labels fail. This gives
+\begin{equation}\label{fix:loss}
+ \mathcal L_i(x)=\E\int(x-W(t))_+
+ \left[\theta-b_t(x)+(1-e^{k-\lambda})(b_t(x)-\theta)_+\right]dt .
+\end{equation}
+
+For a general label we want to use this same function of
+just $X^\ell$. Replacing $X$ by $X^\ell$ in the minimum
+only increases the first term. But the replacement also
+changes the length of past eligibility, and the resulting
+error can have either sign. We will pair the assignments
+of the higher and lower marks to the two draws. Only a
+difference in eligibility exceeding half the horizon can
+survive the cancellation with a positive sign.
+
+In the next comparison both $x$ and $y$ are normalized marks.
+Write $r(y)$ and $h(y)$ for the lengths of the sets of remaining
+times $s\in[0,1]$ on which $U(s)<y$ and $\bar v(s)<y$,
+respectively. Thus $r(y)\le h(y)$ and $h(y)\ge\alpha$ for $y\ge0$.
+Let $H\le1$ bound the original labels' normalized marks from
+above. We can use any $H\in[H_*/G,1]$, since $G\ge1$ and
+Section~\ref{fix:cutoff} gave $H_*\le1$.
+The error left by the pairing depends only on the lower mark.
+The two parts of the bound below allow for the time before
+the arrival of $d$ and the time after rejecting it, respectively.
+If $r(y)\ge1/2$, set $J_{\rm pair}(y)=0$. Otherwise, put
+\begin{equation}\label{fix:J}
+ J_{\rm pair}(y)=\frac{\lambda}{240}+(H-y)_+
+ \left[\frac{1-\alpha^2}{2}(1/2-h(y))_+
+       +\frac{(1/2-\alpha)_+^2}{4}\right].
+\end{equation}
+
+\begin{lemma}[Loss in terms of the log draw]\label{fix:logloss}
+For either choice of thresholds,
+\[
+                  \frac{\mathsf{Loss}_i}{G p_i k}\le\E[\mathcal L_i(X^\ell)+J_{\rm pair}(X^\ell)] .
+\]
+\end{lemma}
+\begin{proof}
+As just observed, after the substitution the bounds
+$e^{k-\lambda}\le S_{-i}\le1$ give $\E\mathcal L_i(X^\ell)$
+upon integration. It remains to bound the original expression
+minus its replacement. Fix a high mark $x$ and a lower one $y$.
+The differences in their eligibility times and in their
+current gains are
+\[
+ \Delta b=b_t(x)-b_t(y),\qquad
+ \Delta u=(x-W(t))_+-(y-W(t))_+ .
+\]
+For $W=W(t)$ the two possible differences are
+\[
+ \begin{aligned}
+ X=x,\ X^\ell=y &: \quad -\Delta b(y-W)_+,\\
+ X=y,\ X^\ell=x &: \quad \phantom{-}\Delta b(x-W)_+-\theta\Delta u .
+ \end{aligned}
+\]
+The first difference is nonpositive. It also has the larger
+weight, since the corresponding ranks satisfy $\rho_x<\rho_y$.
+We can therefore bound the sum of the two differences first
+and account for the weights afterwards. The sum is
+$(\Delta b-\theta)\Delta u\le(\Delta b-1/2)\Delta u$.
+We will bound the integral of $S_{-i}(t)(\Delta b-1/2)\Delta u$
+by $J_{\rm pair}(y)$ after averaging over the time of $d$.
+Only times when the higher mark has had more than
+half a unit of additional eligibility can contribute positively.
+Write $r=r(y)$ and $h=h(y)$.
+
+\emph{Before the distinguished clock.}
+Let $R=r(x)$ and use remaining time $s=1-t$. For $s>R$ we
+have $\Delta u=0$. For $s<R$ we have $\Delta b=\min(R-s,R-r)$,
+so there is no positive contribution if $R-r\le1/2$.
+Otherwise $r<R/2$ since $R\le1$, and
+$\Delta b-1/2\le R-s-1/2\le R/2-s$. For $s\le R/2$ we may bound
+$\Delta u$ above by $x-U(s)$. For $s>R/2$ the factor $R/2-s$ is
+negative, but then $s>r$ and $\Delta u=x-U(s)$ exactly.
+
+The probability that $d$ is still pending is $s$. In this case
+$S_{-i}(1-s)$ is nondecreasing in $s$. Replacing it by its value
+at $s=R/2$ increases the positive part of the bound and decreases
+the magnitude of the negative part. Thus the contribution is at most
+\[
+ S_{-i}(1-R/2)\int_0^R s(R/2-s)(x-U(s))\,ds .
+\]
+
+Observe that a gain $x-U(s)$ proportional to $R-s$ would
+cost us nothing in this integral, since $s(R-s)$ is
+symmetric about $R/2$ and $R/2-s$ is antisymmetric.
+We can therefore subtract a secant through the right
+endpoint and pay only for the curvature.
+
+For either rule, we claim that
+\begin{equation}\label{fix:bend}
+ F(s)=U(s)+\lambda s^2/2\quad\text{is convex on }[0,1].
+\end{equation}
+Use $\Phi$ from \eqref{fix:bell} for the optimal thresholds and
+$\Phi(x)=1-\lambda x$ for the explicit ones. Put
+$g(s)=(U(s)-(\bar v(s))_+)/s$ for $s>0$. Then $U'=\Phi(U)-g$.
+To bound $g'$ for $s<\alpha$, compare the drift at smaller
+remaining times with $\Phi(U(s))$. For $0<t<s$,
+\[
+ \frac{d}{dt}\left(tU(t)-t^2\Phi(U(s))/2\right)
+ =t[\Phi(U(t))-\Phi(U(s))]+(\bar v(t))_+\ge0
+\]
+by monotonicity of $U$ and of the drift. The expression in
+parentheses starts at zero, so $s\Phi(U(s))\le2U(s)$. For
+$s<\alpha$ this gives $sg'=\Phi(U)-2g\le0$.
+For $s>\alpha$, $sg'=\Phi(U)-\Phi(\bar v)-2g\le0$.
+Hence $g$ is nonincreasing by continuity at $\alpha$.
+Since $\Phi$ is $\lambda$-Lipschitz and $0\le U'\le1$,
+$\Phi(U(s))+\lambda s$ is nondecreasing. So is $F'$, proving
+\eqref{fix:bend}.
+
+Choose the secant of $F$ through $R/2$ and $R$ so that the
+direction of comparison switches precisely where the weight
+changes sign. If $m$ is its slope, the line lies below $F$ to
+the left of $R/2$ and above it between $R/2$ and $R$. Write
+$D=x-U(R)\ge0$ to allow for $R=1$ when the mark is eligible
+throughout. Then
+\begin{align*}
+ &\int_0^R s(R/2-s)(x-U(s))\,ds\\
+ &\quad\le\int_0^R s(R/2-s)\big[D+m(R-s)+\lambda(s^2-R^2)/2\big]\,ds\\
+ &\quad=\lambda R^5/240-DR^3/12\le\lambda/240 .
+\end{align*}
+The term in $m$ integrates to zero. Since survival lies in $[0,1]$,
+this also bounds the contribution before the clock.
+
+\emph{After rejection.}
+Let $s_D>\alpha$ be the time remaining at the distinguished clock.
+Only times with $y\le W(t)<x$ contribute to $\Delta b$.
+The low mark is eligible for the final
+$\max(r,\min(h,s_D))$ units of the path. Thus $\Delta b$ is at
+most one minus this length. If $r\ge1/2$, the signed difference
+is nonpositive both here and before the distinguished clock, so
+we may take $J_{\rm pair}(y)=0$. Otherwise, we have
+$(\Delta b-1/2)_+\le(1/2-h)_++(1/2-s_D)_+$.
+The interval after rejection has length $s_D$, and $\Delta u\le H-y$.
+Integrating over $s_D$ gives the second term in \eqref{fix:J},
+using $\int_\alpha^{1/2}s_D(1/2-s_D)ds_D\le(1/2-\alpha)^2/4$
+when $\alpha<1/2$.
+
+Now subtract $J_{\rm pair}(X^\ell)$ from each integrated error.
+The first error remains nonpositive, and the sum is at most
+$J_{\rm pair}(y)-J_{\rm pair}(y)-J_{\rm pair}(x)\le0$.
+The two densities are $e^{-\rho_x}/(p_i k)$ and
+$e^{-\rho_y}/(p_i k)$, respectively. Reducing the first to the
+second can only increase the weighted sum, which is therefore
+nonpositive. Equal marks have zero error even before subtraction.
+Integration over the paired ranks gives the claim.
+\end{proof}
+
 \subsection{The gain from observing which labels are pending}
 
-Recall Figure~\ref{fig:jump}. With $0.55$ units of time left,
+The cost of ignoring the identities of the ordinary offers
+is now bounded in terms of their individual laws. To pay
+for it we have one decision, whether to take $d$. Recall
+Figure~\ref{fig:jump}. With $0.55$ units of time left,
 waiting is worth $1.1125$ if the other label is pending and only
 $0.55$ if it has failed. The player should reject $0.85$ in the
 first case and accept it in the second. A rule using only the time
@@ -507,32 +974,39 @@ the pending indicators remain independent with means $s/S_i^{\rm pre}(s)$.
 For a pending label, survival imposes no condition on its amount
 or on the position of its clock in the remaining interval.
 
-Given the pending set $S$, Lemma~\ref{lem:first} lets us bound
-the gain on both sides of $\alpha$ using the same quantity
-$q_S(B(S,s)-d)$. This is the advantage over $d$ of waiting for
-the first positive offer. For $s\le\alpha$ the copied rule takes
-$d$, so having the option to wait improves the value by at least
-$q_S(B(S,s)-d)_+$. For $s>\alpha$ the copied rule rejects $d$.
-Its continuation earns at most $v_S(s)$, and the lemma gives
-$(d-v_S(s))_+=q_S(d-B(S,s))_+$. This is a lower bound on the gain
-from having the option to accept.
+The probability of making a different decision is of little
+use by itself. We need the \emph{cost} of the wrong decision.
+If $s\le\alpha$, the copied rule takes $d$. The alternative
+of taking the first ordinary success is worth
+$d+q_S(B(S,s)-d)$ by Lemma~\ref{lem:first}. If $s>\alpha$,
+the copied rule continues and earns at most $v_S(s)$.
+Thus the two improvements available are at least
+\[
+\begin{array}{ll}
+ q_S(B(S,s)-d)_+, & s\le\alpha,\\
+ (d-v_S(s))_+=q_S(d-B(S,s))_+, & s>\alpha.
+\end{array}
+\]
+The first line uses only a feasible continuation, while
+the second uses the exact shortfall of the optimum below $d$.
 
-The common factor $q_S$ is the probability of no further success.
-In the finite reduction it equals $\prod_{i\in S}(1-p_i)$, so
-we can absorb it into the probability of reaching $d$ with pending
-set $S$ without losing independence.
-For each label, the weight of being pending changes from $s$ to
-$s(1-p_i)$, while the weight of an earlier arrival that failed
-the test remains $S_i^{\rm pre}(s)-s$. Write $h_i(s)$ for the sum
-of the two weights and $z_i(s)$ for the probability of being
-pending after dividing by this sum. Thus
+We shall need to average these inequalities over the
+pending set. The factor $q_S=\prod_{i\in S}(1-p_i)$ varies
+with that same set, but has exactly the product form that
+preserves independence on reweighting. Equivalently, for
+purposes of integration, we require all pending labels
+to fail. The player has no such information. Label $i$ now
+gets weight $s(1-p_i)$ if pending and $S_i^{\rm pre}(s)-s$
+if it has already arrived and failed the test. Thus the
+total weight $h_i$ and conditional probability $z_i$ of
+still being pending are
 \[
  h_i(s)=S_i^{\rm pre}(s)-sp_i,\qquad
  z_i(s)=\frac{s(1-p_i)}{h_i(s)} .
 \]
-Let $A_s$ include each label $i$ independently with probability
-$z_i(s)$. Averaging over
-the distinguished clock gives
+Let $A_s$ contain each $i$ independently with probability
+$z_i(s)$. Since the arrival time of the distinguished offer
+is uniform, we obtain
 \begin{equation}\label{fix:info}
  \mathsf{Gain}\ge\int_0^1\left(\prod_i h_i(s)\right)\E
  \begin{cases}
@@ -544,12 +1018,11 @@ The bounds $1-p_i\le h_i\le1-sp_i$ give $\prod_i h_i\ge q$.
 To compare nearby times in \eqref{fix:info}, we need to know how
 fast the probabilities $z_i$ can change. For either rule $U$
 increases, by Lemma~\ref{lem:slope} or the derivative bounds after
-\eqref{fix:Uint}. Hence the almost-everywhere derivative
-$h_i'(s)=\PP(X_i>d+GU(s))-p_i$ is nonincreasing and lies in
-$[-p_i,0]$. Thus $h_i$ is concave and nonincreasing.
-Its reciprocal is nondecreasing and convex. Multiplying by
-$s(1-p_i)$ shows that $z_i$ is increasing and convex, with endpoints
-zero and one. For $s\le\alpha$, $0\le h_i(s)-h_i(\alpha)\le p_i(\alpha-s)$.
+\eqref{fix:Uint}. On any interval the slope of the chord of $h_i$
+is the average of $\PP(X_i>d+GU(s))-p_i$ there. This integrand
+is nonincreasing and lies in $[-p_i,0]$. Thus $h_i$ is concave
+and nonincreasing, and $z_i$ increases from zero to one.
+For $s\le\alpha$, $0\le h_i(s)-h_i(\alpha)\le p_i(\alpha-s)$.
 Using $h_i(s)\ge1-p_i$ in the ratio
 $z_i(s)/z_i(\alpha)=s h_i(\alpha)/(\alpha h_i(s))$ gives
 \begin{equation}\label{fix:tilt}
@@ -559,77 +1032,40 @@ $z_i(s)/z_i(\alpha)=s h_i(\alpha)/(\alpha h_i(s))$ gives
 \end{equation}
 The first pair of bounds holds throughout $[0,1]$ by the bounds on $h_i$.
 
-The sign of $B(A_\alpha,\alpha)-d$ tells us on which side of
-the cutoff to look for a gain. A positive value favors continuing
-just below $\alpha$, a negative one accepting just above it.
-The clock has no atom at $\alpha$, so we must also control how
-long this advantage lasts. Conditional on $A_\alpha$, we bound
-the change in the mean of $B(A_s,s)$ by a constant times
-$|s-\alpha|$. This gives a triangle of height
-$|B(A_\alpha,\alpha)-d|$ and base proportional to that height.
-Its expected area is therefore bounded below in terms of the
-variance of $B(A_\alpha,\alpha)$.
+\paragraph{From a change of decision to a variance.}
+At the cutoff the sign of $B(A_\alpha,\alpha)-d$ determines
+which change pays. A positive difference favors continuing just
+below $\alpha$ in remaining time. A negative one favors accepting
+just above it. A gain at the cutoff itself counts for nothing,
+since $d$ arrives there with probability zero.
+
+Suppose the difference has magnitude $h$. If the conditional
+mean of $B(A_s,s)$ moves by at most $L|s-\alpha|$ in the
+unfavorable direction, the gain persists for at least $h/L$
+units of time. The triangle under this linear bound has area
+$h^2/(2L)$. Averaging gives a mean square. Since the pending
+indicators are independent under the new law, the variations
+explained by the individual indicators add. We can therefore
+compare this gain with the separate losses for each label.
 
 To fit the triangle on the right inside $[0,1]$ we will use
-$B(\mathrm{all},1)>d$. Otherwise Lemma~\ref{lem:first} would
-give $v_{\rm all}(1)\le d$, contrary to \eqref{fix:inputs}.
+$B(\mathrm{all},1)>d$. Otherwise the finite-label argument
+in the proof of Lemma~\ref{lem:first} would
+give $v_{\rm all}^{(m)}(1)\le d$, contrary to \eqref{fix:finitevalues}
+for the chosen $m$.
 
-\begin{lemma}[Gain from variation in the pending set]\label{fix:variance}
-Suppose $B(\mathrm{all},1)>d$ and $0\le e_i=m_i-d\le H_0$ for every
-label. Here $e_i$ is the mean excess conditional on success.
-Let $T=e^\lambda-1$ be the odds of at least one ordinary success.
-To bound the slopes in Figure~\ref{fig:triangles}, put
-\begin{align*}
- N&=\begin{cases}
- (1/\alpha+T)T,&\alpha\ge1/2,\\
- e^\lambda(\lambda/\alpha+T-\lambda),&\alpha<1/2,
- \end{cases}\\
- L_*&=\max\left\{1+\frac{(1/2+H_0)T}{1-\alpha},
-       \ 1+T/2+(\alpha/2+H_0)N\right\},\\
- \sigma_i&=K_i\min\{1/(1-\alpha),1/\alpha+K_i\},\qquad
- L_{\rm av}=L_*-\sum_i\sigma_i(H_0-e_i).
-\end{align*}
-The two entries in $L_*$ bound a chord slope and a tangent
-slope, respectively. The coefficient $\sigma_i$ measures how much
-we can reduce both bounds when $e_i$ falls below $H_0$.
-Let $\Delta_i$ be the increase in the conditional mean of
-$B(A_\alpha,\alpha)$ when indicator $i$ is set to one instead of zero.
-Then $L_{\rm av}>0$ and
-\[
- \mathsf{Gain}\ge\frac q{2 L_{\rm av}}\sum_i
- z_i(\alpha)(1-z_i(\alpha))\Delta_i^2,\qquad
- \Delta_i\ge K_i(e_i+\alpha/2).
-\]
-\end{lemma}
-\begin{proof}
-Equation~\eqref{fix:info} depends only on the separate laws of
-$A_s$, so we are free to couple the sets at different times.
-To make them increasing in $s$, draw independent $U_i$ uniformly
-on $[0,1]$ and set
-$A_s=\{i\mid U_i\le z_i(s)\}$, using the same $U_i$ at every time.
-Conditional on $A_\alpha=A$, put
-$f_A(s)=\E[B(A_s,s)\mid A_\alpha=A]$.
-The indicators remain conditionally independent. Below $\alpha$,
-their conditional means are $z_i(s)/z_i(\alpha)$
-on $A$ and zero otherwise. Above $\alpha$, they are one on $A$ and
-$(z_i(s)-z_i(\alpha))/(1-z_i(\alpha))$ off $A$. Write $b_A=B(A,\alpha)$ and $b_1=B(\mathrm{all},1)$.
-We will prove
-\[
- b_A-f_A(s)\le L_{\rm av}(\alpha-s)\quad(s\le\alpha),\qquad
- f_A(s)-b_A\le L_{\rm av}(s-\alpha)\quad(s\ge\alpha).
-\]
-First see why these two bounds suffice. By conditional Jensen's
-inequality in \eqref{fix:info}, replacing
-$B(A_s,s)$ by $f_A(s)$ inside the positive parts gives a lower
-bound. If $b_A>d$, the line of slope $L_{\rm av}$ through
-$(\alpha,b_A)$ lies below $f_A$ on the left and crosses $d$ there
-since $f_A(0)=0$. If $b_A<d$, the line lies above $f_A$ on the right
-and crosses $d$ there since $f_A(1)=b_1>d$. This gives the triangles
-in Figure~\ref{fig:triangles}, each with base $|b_A-d|/L_{\rm av}$.
-Using $\prod_i h_i\ge q$ and averaging over $A=A_\alpha$ gives
-\[
- \mathsf{Gain}\ge\frac q{2L_{\rm av}}\E[(b_A-d)^2].
-\]
+We need two properties of the pending set. At the cutoff
+we want the indicators to be independent so that we can
+isolate their separate contributions to the variance.
+Near the cutoff we want to know how quickly this set can
+change. The expectation in \eqref{fix:info} uses just the
+marginal law at each time, so we may couple these laws
+by drawing independent uniform $U_i$ once and taking
+$A_s=\{i\mid U_i\le z_i(s)\}$ throughout.
+Now condition on $A_\alpha=A$ and let
+$f_A(s)=\E[B(A_s,s)\mid A_\alpha=A]$. Write
+$b_A=B(A,\alpha)$ and $b_1=B(\mathrm{all},1)$.
+
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
@@ -672,15 +1108,69 @@ the gain from accepting. Each bound is $q$ times the shaded area.}
 \label{fig:triangles}
 \end{figure}
 
-For the right-hand bound we compare $f_A$ with its chord from
-$\alpha$ to $1$. Put $\tau=(s-\alpha)/(1-\alpha)$ for $s\ge\alpha$.
-By convexity of $z_i$, a label absent from $A$ belongs to $A_s$
-with conditional probability at most $\tau$. Expand $B$ in
-Lemma~\ref{lem:first} into monomials in the indicators, with
-nonnegative coefficients constant or proportional to $s$. If all
-the required indicators are present in $A$, the term varies
-affinely in $s$. Otherwise its conditional mean is at most $\tau$
-times its value with every label present at time $1$. Thus
+\begin{lemma}[Gain from variation in the pending set]\label{fix:variance}
+Suppose $B(\mathrm{all},1)>d$ and $0\le e_i=m_i-d\le H_0$ for every
+label. Here $e_i$ is the mean excess conditional on success.
+Let $T=e^\lambda-1$ be the odds of at least one ordinary success.
+To bound the slopes in Figure~\ref{fig:triangles}, put
+\begin{align*}
+ N&=\begin{cases}
+ (1/\alpha+T)T,&\alpha\ge1/2,\\
+ e^\lambda(\lambda/\alpha+T-\lambda),&\alpha<1/2,
+ \end{cases}\\
+ L_*&=\max\left\{1+\frac{(1/2+H_0)T}{1-\alpha},
+       \ 1+T/2+(\alpha/2+H_0)N\right\},\\
+ \sigma_i&=K_i\min\{1/(1-\alpha),1/\alpha+K_i\},\qquad
+ L_{\rm av}=L_*-\sum_i\sigma_i(H_0-e_i).
+\end{align*}
+The two entries in $L_*$ bound a chord slope and a tangent
+slope, respectively. The coefficient $\sigma_i$ measures how much
+we can reduce both bounds when $e_i$ falls below $H_0$.
+Let $\Delta_i$ be the increase in the conditional mean of
+$B(A_\alpha,\alpha)$ when indicator $i$ is set to one instead of zero.
+Then $L_{\rm av}>0$ and
+\[
+ \mathsf{Gain}\ge\frac q{2 L_{\rm av}}\sum_i
+ z_i(\alpha)(1-z_i(\alpha))\Delta_i^2,\qquad
+ \Delta_i\ge K_i(e_i+\alpha/2).
+\]
+\end{lemma}
+\begin{proof}
+Independence survives
+the conditioning. For $s<\alpha$, only members of $A$ can belong to $A_s$,
+each with probability $z_i(s)/z_i(\alpha)$. For $s>\alpha$
+all members of $A$ are present, and each other label joins
+with probability $(z_i(s)-z_i(\alpha))/(1-z_i(\alpha))$.
+
+We will prove
+\[
+ b_A-f_A(s)\le L_{\rm av}(\alpha-s)\quad(s\le\alpha),\qquad
+ f_A(s)-b_A\le L_{\rm av}(s-\alpha)\quad(s\ge\alpha).
+\]
+
+\emph{Controlling the two sides of the cutoff.}
+On moving to the right of $\alpha$, every label in $A$ stays.
+Terms in $B$ involving no new label change only through the
+running reward. The remaining terms vanish at $\alpha$,
+so we bound how quickly they appear by a chord to the
+all-pending state at $1$. Put $\tau=(s-\alpha)/(1-\alpha)$.
+Since $h_i(s)-s(1-p_i)$ is concave and vanishes at one, it is at
+least $(1-\tau)[h_i(\alpha)-\alpha(1-p_i)]$. Dividing by
+$h_i(s)\le h_i(\alpha)$ gives
+$1-z_i(s)\ge(1-\tau)(1-z_i(\alpha))$. Thus a label absent
+from $A$ joins $A_s$ with conditional probability at most $\tau$.
+
+First hold the time fixed at $\alpha$. Expanding $B(A_s,\alpha)$
+in Lemma~\ref{lem:first} gives monomials in the indicators with
+nonnegative coefficients. A monomial requiring any label absent
+from $A$ has conditional mean at most $\tau$ times its value with
+every label present. All other monomials are unchanged. Hence
+\[
+ \E[B(A_s,\alpha)\mid A_\alpha=A]
+ \le (1-\tau)b_A+\tau B(\mathrm{all},\alpha).
+\]
+Increasing the time to $s$ adds at most the running reward increment
+with every label present, $\tau(b_1-B(\mathrm{all},\alpha))$. Thus
 $f_A(s)\le(1-\tau)b_A+\tau b_1$.
 
 To bound the chord slope $(b_1-b_A)/(1-\alpha)$, use
@@ -695,23 +1185,28 @@ by $1-\alpha$, since the product over the other labels is at least
 one. This gives the first entry in $L_*$ with a reduction of
 $K_i(H_0-e_i)/(1-\alpha)$ for each label.
 
-For the left-hand bound $s\le\alpha$, first increase the time
-argument of $B(A_s,s)$ to $\alpha$. This adds at most
-$(\alpha-s)(1+T/2)$ by the same chord bound. To reach $b_A$ we
-must also restore the labels in $A\setminus A_s$. By
-\eqref{fix:tilt}, each $j\in A$ is missing with conditional
-probability at most $(\alpha-s)(1/\alpha+K_j)$.
-The change from restoring $j$ is nonnegative and nondecreasing
-in every other indicator by the monomial expansion. Hence we can
-bound it with all other labels present, and sum over all $j$,
-including those outside $A$. Start with all excesses equal to $H_0$.
-The change due to $j$ is at most $(\alpha/2+H_0)e^\lambda p_j$.
-For the running part, bound the product without $j$ by its value
-at $1$, namely $e^\lambda(1-p_j)$, and integrate $\alpha K_j z$
-over $[0,1]$. For the prize part, the change in $H_0(G_S(1)-1)$
-equals $H_0 e^\lambda p_j$. Restoring $e_i$ reduces the bound
-on term $i$ alone by at least $(1/\alpha+K_i)K_i(H_0-e_i)$.
-We can sum these reductions since they concern different terms.
+On the left we lose labels already present at the cutoff.
+Here a chord would bound $f_A$ in the wrong direction.
+Instead start from $A_s$ and restore the time and the
+missing labels separately. Changing $s$ to $\alpha$ in
+$B(A_s,s)$ adds at most $(\alpha-s)(1+T/2)$ by the running
+reward estimate. By \eqref{fix:tilt}, the conditional
+probability of having to restore $j\in A$ is at most
+$(\alpha-s)(1/\alpha+K_j)$.
+Restore the missing labels one at a time. Whatever set $S$ is
+present just before restoring $j$, we have
+$G_S(z)\le G_{\mathrm{all}\setminus\{j\}}(1)=e^\lambda(1-p_j)$.
+Thus integrating $\alpha K_j z G_S(z)$ bounds the running
+increment by $(\alpha/2)e^\lambda p_j$. With all excesses equal
+to $H_0$, the prize increment is $H_0 K_jG_S(1)\le H_0e^\lambda p_j$.
+Using the actual excesses reduces this increment by at least
+$K_j(H_0-e_j)$ from $j$ alone, since the coefficients of
+the other excesses can only increase when $j$ is restored.
+The resulting upper bound on the increment is nonnegative.
+We may therefore multiply it by the bound on the probability
+of restoring $j$ and sum over all labels, including those
+outside $A$. This gives a reduction in the slope bound of
+$(1/\alpha+K_j)K_j(H_0-e_j)$ for each $j$.
 
 Summing the bounds for the missing labels gives the second
 entry in $L_*$ provided that
@@ -735,430 +1230,365 @@ $N$, valid also on intervals crossing $1/2$.
 
 Since $\sigma_i$ is the smaller of the two reduction coefficients
 for label $i$, these estimates give the two claimed inequalities.
-In particular, the bound on the left secants also bounds the
-left tangent at $\alpha$, which exists by the finite expansion.
-The chord slope $(b_1-b_A)/(1-\alpha)$ is at least one by the
-running term, so $L_{\rm av}\ge1$.
+Finally,
+\[
+ \sum_i\sigma_i(H_0-e_i)
+ \le\frac{1/2+H_0}{1-\alpha}\sum_i K_i
+ \le\frac{(1/2+H_0)T}{1-\alpha}.
+\]
+Subtracting this bound from the first entry of $L_*$ shows
+that $L_{\rm av}\ge1$.
 
-It remains to separate the gain into contributions from individual
-labels. Put $Z=B(A_\alpha,\alpha)$, $I_i=\ind_{\{i\in A_\alpha\}}$
-and $z_i=z_i(\alpha)$. Conditioning on $I_i$ gives
-$\E[(Z-d)(I_i-z_i)]=z_i(1-z_i)\Delta_i$.
-Since the centered indicators are orthogonal by independence,
-expanding a square gives
+\emph{The gain on the two sides.} By conditional Jensen's
+inequality in \eqref{fix:info}, replacing
+$B(A_s,s)$ by $f_A(s)$ inside the positive parts gives a lower
+bound. If $b_A>d$, the line of slope $L_{\rm av}$ through
+$(\alpha,b_A)$ lies below $f_A$ on the left and crosses $d$ there
+since $f_A(0)=0$. If $b_A<d$, the line lies above $f_A$ on the right
+and crosses $d$ there since $f_A(1)=b_1>d$. This gives the triangles
+in Figure~\ref{fig:triangles}, each with base $|b_A-d|/L_{\rm av}$.
+Using $\prod_i h_i\ge q$ and averaging over $A=A_\alpha$ gives
+\[
+ \mathsf{Gain}\ge\frac q{2L_{\rm av}}\E[(b_A-d)^2].
+\]
+
+\emph{Separating the labels.}
+Even if the player learned only whether $i$ was pending,
+that information alone would explain a part of the variation
+at the cutoff. With $Z=B(A_\alpha,\alpha)$,
+$I_i=\ind_{\{i\in A_\alpha\}}$ and $z_i=z_i(\alpha)$,
+\[
+          \E[Z\mid I_i]-\E Z=\Delta_i(I_i-z_i).
+\]
+These predictions are orthogonal for different labels by
+independence. Also $\E[(Z-d)(I_i-z_i)]=z_i(1-z_i)\Delta_i$.
+Thus their mean squares can all be counted in the same
+triangle bound,
 \[
  0\le\E\left[\left(Z-d-\sum_i\Delta_i(I_i-z_i)\right)^2\right]
  =\E[(Z-d)^2]-\sum_i z_i(1-z_i)\Delta_i^2 .
 \]
-The triangle bound now gives the claimed gain. Adding $i$
-increases the prize contribution by at least $K_i e_i$ and
-the running reward term by at least $K_i\alpha\int_0^1z\,dz$.
-Hence $\Delta_i\ge K_i(e_i+\alpha/2)$.
+Even if $i$ were the only label, its presence would add
+$K_i e_i$ in the prize term and $K_i\alpha\int_0^1 z\,dz$
+in the running term. The other terms in the expansion
+are nonnegative, giving $\Delta_i\ge K_i(e_i+\alpha/2)$.
 \end{proof}
 
-For fixed success probabilities the resulting lower bound on
-the gain depends on each label through its mean excess,
-whereas the loss in \eqref{fix:Di} depends on the entire law.
-An affine lower bound on the gain as a function of the mean
-will let us compare the two by averaging over individual marks.
-When considering a single label $i$, abbreviate $k_i,K_i$ to $k,K$.
-Keep $p_i=1-e^{-k}$ for its probability of success.
-Write $t_i$ for the lower bound on $z_i(\alpha)$ from
-\eqref{fix:tilt} and $a_i^*$ for the resulting coefficient in
-the variance bound,
+\paragraph{From a mean to individual amounts.}
+It is tempting to compare the gain and loss conditional on
+each successful amount. There is an obstacle. The player
+at $d$ knows which labels are pending, but has yet to learn
+their amounts. Accordingly the gain bound squares a
+\emph{mean}. Putting the realized excess inside the square
+and averaging would increase our lower bound without
+justification. We first take an affine minorant, for which
+averaging is exact.
+
+Fix $i$ and write $k=k_i$, $K=K_i$, so $p_i=1-e^{-k}$.
+Let $t_i$ be the lower bound on $z_i(\alpha)$ in \eqref{fix:tilt}
+and $a_i^*$ the resulting coefficient in the variance bound,
 \[
  t_i=\frac{\alpha}{1+(1-\alpha)K},\qquad
  a_i^*=\frac{qK^2}{2p_i k}\min\{t_i(1-t_i),\alpha(1-\alpha)\}.
 \]
-Let $X$ have the law of $(X_i-d)/G$ conditional on $X_i>0$.
-Then $e_i=G\E X$. By \eqref{fix:tilt}, $z_i(\alpha)\in[t_i,\alpha]$.
-The concave function $z(1-z)$ has its minimum on this interval at
-an endpoint. Dropping the other labels' reductions in the
-denominator gives $L_{\rm av}\le L_*-\sigma_i(H_0-e_i)$.
-In units of $G p_i k$, the contribution of $i$ to the variance
-bound is therefore at least
+For comparison with the loss we measure the contribution
+of $i$ in units of $G p_i k$. Indeed, $e_i=G\E X$,
+where $X$ has the law of $(X_i-d)/G$ conditional on $X_i>0$.
+By \eqref{fix:tilt}, $z_i(\alpha)\in[t_i,\alpha]$, and
+$z(1-z)$ is smallest at one of the two endpoints by
+concavity. Even if we give up the reductions in the
+denominator due to all the other labels, we still have
+$L_{\rm av}\le L_*-\sigma_i(H_0-e_i)$. Thus label $i$
+alone contributes at least
 \[
  \frac{a_i^*(e_i+\alpha/2)^2}{G[L_*-\sigma_i(H_0-e_i)]}.
 \]
-First, replace $a_i^*$ by any $0\le\widetilde a_i\le a_i^*$,
-which preserves the bound because the square is nonnegative.
-Then, for $b=e_i+\alpha/2$ and $L=L_*-\sigma_i(H_0-e_i)>0$,
-use $b^2/L\ge2wb-w^2L$ for any $w\ge0$. The difference is
-$(b-wL)^2/L$, so equality holds at $w=b/L$.
-Substituting $e_i=G\E X$ gives the expected value $\E\mathcal T_i(X)$
-of the affine lower bound
+At this stage the fraction is nonnegative, so we may replace
+$a_i^*$ by any $\widetilde a_i\in[0,a_i^*]$. For $b=e_i+\alpha/2$
+and $L=L_*-\sigma_i(H_0-e_i)>0$, write
+\[
+  \frac{b^2}{L}=2wb-w^2L+\frac{(b-wL)^2}{L}.
+\]
+Discarding the square gives an affine bound in $e_i$, exact at
+$w=b/L$. For any fixed $w\ge0$, substitution of $e_i=G\E X$
+now gives the lower bound $\E\mathcal T_i(X)$, where
 \begin{equation}\label{fix:tangent}
  \mathcal T_i(x)=\widetilde a_i\left[(2w-w^2\sigma_i)x
        +\frac{w\alpha-w^2(L_*-\sigma_i H_0)}G\right].
 \end{equation}
-We lowered the coefficient before taking the tangent because
-lowering it on a negative tangent would increase the bound.
-Since $x\ge0$, we may further decrease the constant and slope
-of $\mathcal T_i$. We choose nonnegative slopes so that we can
-replace $X$ by a draw of smaller mean in the comparison.
-We must fix $w$ across all marks of a label because the tangent
-inequality was applied at the mean $e_i=G\E X$.
+The same $w$ must serve for all marks of $i$ since the tangent
+was taken at the mean. Also, reducing the coefficient \emph{after}
+taking the tangent could increase the bound where the tangent
+is negative. We may decrease the constant and slope of
+$\mathcal T_i$ since $x\ge0$. We keep the slope nonnegative so
+that we can replace $X$ by the log draw $X^\ell$ of smaller
+mean.
 
-\subsection{The loss of a single label}
+\subsection{How much of the loss remains}\label{fix:ranges}
 
-We now estimate the loss incurred before any improvement at $d$.
-In \eqref{fix:Di}, the extra expected count $k_i(y)-\overline F_i(y)$
-is offset in part by $\pi_i(t)k_i(y)$, since $i$ cannot have
-stopped play before its own arrival. We need to retain this
-subtraction. Both terms involve the label's probability law and
-its log measure. After normalization, the product of their tails
-is the tail of the minimum of two independent draws.
-
-Take the draws independently of the distinguished clock. As
-before, $X$ is the normalized mark conditional on success.
-For the second draw, take the measure with tail $k_i(y)$ in
-original units, divide it by $k$, and map the sampled amount
-$y$ to the normalized mark $(y-d)/G$. Call this independent mark $X^\ell$
-the \emph{log draw}.
-
-To compare the draws, order the label's log measure from highest
-amount to lowest. Let the local rank $\rho\in[0,k]$ measure mass
-from the top, with an atom occupying an interval of ranks.
-A uniform rank gives $X^\ell$. To generate $X$, use density
-$e^{-\rho}/p_i$ instead. Indeed, at any boundary between amounts,
-the first $\rho$ units of log mass correspond to unconditional
-probability $1-e^{-\rho}$. Within an atom the choice of rank
-leaves the mark unchanged.
-
-Write $x(\rho)$ for the normalized mark at rank $\rho$.
-Pairing $(\rho,\sigma)$ with $(\sigma,\rho)$ gives
+We copied a stream rule up to the arrival of the constant and
+then reconsidered whether to take it knowing which rivals remained.
+We can now compare the gain from this information with the loss of
+repeated chances on the same scale. Restoring the index on the log
+draw, we have
 \[
- \E X-\E X^\ell
- =\frac1{p_i k}\int_{0<\rho<\sigma<k}
- (e^{-\rho}-e^{-\sigma})(x(\rho)-x(\sigma))\,d\rho\,d\sigma\ge0 .
+ \sum_i\mathsf{Loss}_i-\mathsf{Gain}\ \le\
+ G\sum_i p_i k_i\,\E\big[
+   \mathcal L_i(X_i^\ell)+J_{\rm pair}(X_i^\ell)-\mathcal T_i(X_i^\ell)
+ \big].
 \]
-Both factors are nonnegative, and ranks in the same atom give
-zero. Applying the same argument to indicators of upper tails
-also gives stochastic dominance. For the gain bound we need only
-the mean comparison, since $\mathcal T_i$ is affine with
-nonnegative slope. We may therefore use $\E\mathcal T_i(X^\ell)$
-in that bound. We seek a loss bound in terms of the same draw,
-since the labels' log measures sum to $\ell$.
+This estimate does not say that observing failures makes up
+for the loss at every mark. In fact the rest of the comparison
+depends on how much the reference rule itself can earn above
+the required $CP$.
 
-For this label, set $\theta=1/2+k/12$. The next lemma uses
-$\theta$ to bound the difference between log mass and probability.
-Define
-\begin{equation}\label{fix:loss}
- \mathcal L_i(x)=\E\int(x-W(t))_+
- \left[\theta-b_t(x)+(1-e^{k-\lambda})(b_t(x)-\theta)_+\right]dt .
-\end{equation}
-The first two terms in brackets correspond to the extra count
-and the correction for earlier opportunities to stop. The last
-term accounts for survival when their difference is negative.
-We first derive a bound in which the two draws still appear
-separately.
+For most cutoffs, even the explicit rule earns enough in total
+to allow a deficit at some marks. Its thresholds are known, so
+we can compare its payoff directly with the prophet's. This
+leaves a range where the restricted game may itself be extremal.
+There we can count on no fixed margin at all. We shall need
+the optimal rule and a comparison that holds separately at
+each mark. The ranges below give the extent of the two
+estimates, with $\alpha_{\rm raw}$ the cutoff for the unmodified
+stream bounded in Section~\ref{fix:cutoff}.
 
-\begin{lemma}[A loss bound from two independent draws]\label{fix:minloss}
-Let $X^*=\min(X,X^\ell)$. Then
-\begin{equation}\label{fix:pair}
- \frac{\mathsf{Loss}_i}{G p_i k}
- \le \E\int S_{-i}(t)
- \left[\theta(X^*-W(t))_+-b_t(X)(X^\ell-W(t))_+\right]dt .
+\[
+ \begin{array}{lll}
+ \toprule
+ \lambda&\alpha_{\rm raw}&\text{reference thresholds}\\\midrule
+ {[0.04,0.455]}&[0.1,0.565]\cup[0.64,0.9]&\text{explicit, Section~\ref{sec:affine}}\\
+ {[0.455,0.65]}&[0.1,0.9]&\text{explicit, Section~\ref{sec:affine}}\\
+ {[0.04,0.455]}&[0.565,0.64]&\text{raised stream, Section~\ref{sec:raised}}\\
+ \bottomrule
+ \end{array}
+\]
+Both arguments apply on their common boundaries. Only in
+the last row do we change $G$ and hence the cutoff $\alpha$.
+
+\section{Direct comparison in descending order of the marks}\label{sec:affine}
+
+Consider the explicit thresholds $U,\bar v$ of \eqref{fix:prices},
+with $G=G_{\rm raw}$ and $\alpha=\alpha_{\rm raw}$. Apart from
+the loss just estimated, the one unknown in the player's payoff
+\eqref{fix:telAffine} is how much we get back for having charged
+shortfalls on rejected offers. An amount $y$
+below threshold now was below every earlier threshold.
+Thus the only offers which could have prevented us from
+recovering its charge were \emph{higher} than $y$. The
+prophet, too, cares about the higher offers, since $y$
+contributes to the maximum only if none of them occurs.
+Thus we can compare the two payoffs rank by rank, provided
+we rank each mark among \emph{all} ordinary offers.
+
+Pool the log measures, counting mass from the top down
+and giving each atom an interval of ranks of length equal
+to its mass. If the
+amount at rank $\rho\in(0,\lambda)$ is $d+Gx(\rho)$,
+then
+\begin{equation}\label{fix:rankP}
+ \frac1G=1-\int_0^\lambda x(\rho)\,d\rho,\qquad
+ \frac{P}G=\frac1G+u+\int_0^\lambda e^{-\rho}x(\rho)\,d\rho .
 \end{equation}
-\end{lemma}
+The first identity is the definition of $G_{\rm raw}$
+divided by $G$. To see the second, note that the prophet
+takes rank $\rho$ with density $e^{-\rho}$, in the sense
+that this density gives the correct law of the amount
+even at atoms. Indeed, for every $y\ge d$ the ranks with
+$d+Gx(\rho)>y$ form an initial interval of length
+$\Lambda(y)$, of mass $1-e^{-\Lambda(y)}$ under this
+density. This is precisely the probability of exceeding
+$y$. The remaining mass $e^{-\lambda}$ goes to $d$, giving
+the formula on integrating the excess over $d$.
+
+To express the copying loss and the gain on this same scale
+we must dispense with the identity of the label at rank
+$\rho$. First we need an upper bound on its mark. Put
+\[
+ d_{\min}=\max(0.72q,u),\qquad H_0=H_{\rm cap}(d_{\min}),
+\]
+where $H_{\rm cap}$ bounds excesses in the original units as in
+Section~\ref{fix:cutoff}.
+Since $d=Gu\ge u$ and $d\ge0.72q$, we have $H_*\le H_0$ and
+$1\le G\le1+\lambda H_0$. Also $d_{\min}\ge0.72q$, so
+the calculation in Section~\ref{fix:cutoff} gives $H_0\le1$.
+Thus $H=H_0$ also bounds the normalized marks in \eqref{fix:J}.
+For each label $i$ in the finite reduction choose one tangent
+\eqref{fix:tangent} of nonnegative slope. Bound the net loss
+in Section~\ref{fix:ranges} by means of a nonnegative step
+function $\mathcal D$ on $[0,1]$ satisfying
+\begin{equation}\label{fix:debit}
+ \mathcal D(x)\ge p_i[\mathcal L_i(x)+J_{\rm pair}(x)-\mathcal T_i(x)]
+                      \qquad\text{for every label } i .
+\end{equation}
+Indeed, our estimates for label $i$ are in units of $G p_i k_i$.
+Dividing by $G$ and spreading the result over its $k_i$ units
+of log mass leaves the factor $p_i$. Thus $\mathcal D(x)$ bounds
+the loss left after improving the decision at $d$, per unit of
+log mass and for any label supplying the mark $x$. We can
+afford to compare with $c_+P$, where
+$c_+=0.72263539>C$ by Proposition~\ref{thm:restricted}.
+
+\begin{proposition}[Comparison by the rank of an ordinary mark]\label{prop:direct}
+Let $A_\rho(x)$ be the following lower bound on the normalized
+correction per unit of log mass in \eqref{fix:telAffine},
+\[
+ A_\rho(x)=\int_0^1 e^{-\rho(1-s)}
+ [s(U(s)-x)_++(1-s)(\bar v(s)-x)_+]\,ds .
+\]
+Then
+\begin{equation}\label{eq:direct}
+ \frac{V^{(m)}-c_+P}G\ge (1-c_+)u+U(1)-c_+ +
+ \int_0^\lambda\inf_{0\le x\le1}
+ \{A_\rho(x)+c_+(1-e^{-\rho})x-\mathcal D(x)\}\,d\rho .
+\end{equation}
+\end{proposition}
 \begin{proof}
-Put $v=k_i(y)\in[0,k]$ and $p=\overline F_i(y)=1-e^{-v}$.
-Then $v-p\le(1/2+v/12)pv\le\theta pv$. Indeed, multiplying
-the first difference $(1/2+v/12)pv-(v-p)$ by $12e^v$ gives
+We must give the player credit for having charged a
+shortfall at marks below the threshold. Fix a rank $\rho$.
+We need this credit only on paths with $W(t)>x(\rho)$.
+On such a path the thresholds at all earlier times also
+exceed $x(\rho)$. Hence only a draw above this mark can
+have stopped the player. If the probability of such a draw
+on one label is $p'$, that label's factor in $S(t)$ is at
+least $1-tp'\ge(1-p')^t$. The sum of the corresponding
+$-\log(1-p')$ over the labels is at most $\rho$. At an atom
+it counts only the ranks preceding the entire tied interval.
+Multiplication gives
 \[
- f(v)=(v^2-6v+12)e^v-(v^2+6v+12).
+ S(t)(W(t)-x(\rho))_+\ge e^{-\rho t}(W(t)-x(\rho))_+ .
 \]
-We have $f(0)=f'(0)=f''(0)=0$ and $f'''(v)=v^2e^v\ge0$.
-Now change variables from $y$ to the normalized mark $x=(y-d)/G$.
-Independence gives $\overline F_i(y)k_i(y)=p_i k\,\PP(X^*>x)$ for $y\ge0$.
-Thus, on each auxiliary path,
+There are two contributions on averaging over the arrival
+time of $d$. With probability $s=1-t$ it has yet to arrive.
+For the spent threshold to contribute, we must have
+$\bar v(s)>x(\rho)\ge0$, hence $s>\alpha$. In that case
+\emph{every} earlier arrival of $d$ would have been rejected,
+so the full probability $1-s$ counts. These are the weights
+in $A_\rho$. Integrating in time and rank gives at least
+$\int_0^\lambda A_\rho(x(\rho))\,d\rho$ for the last term
+of \eqref{fix:telAffine} divided by $G$.
+
+Integrating \eqref{fix:debit} against the log measure of label $i$
+means evaluating it at the log draw $X_i^\ell$, taking the expectation
+and multiplying by $k_i$. By Lemma~\ref{fix:logloss} and the
+gain bound \eqref{fix:tangent}, summing gives
 \[
- \int_{w_{\rm ref}(t)}^\infty \overline F_i(y)k_i(y)\,dy
-     =Gp_i k\,\E(X^*-W(t))_+ .
+ \frac{\sum_i \mathsf{Loss}_i-\mathsf{Gain}}{G}
+ \le\sum_i k_i\E\mathcal D(X_i^\ell)
+ =\int_0^\lambda\mathcal D(x(\rho))\,d\rho .
 \]
-For the subtracted term in \eqref{fix:Di}, use
-$\pi_i(t)=p_i\,\E b_t(X)$ and
-$\int_{w_{\rm ref}(t)}^\infty k_i(y)\,dy=Gk\,\E(X^\ell-W(t))_+$.
-Independence of $X$ and $X^\ell$ now gives \eqref{fix:pair}.
-\end{proof}
+The last equality uses only that the log measures sum to $\ell$,
+so it allows overlapping supports and atoms.
 
-Replacing $X$ by $X^\ell$ throughout \eqref{fix:pair} would give
-the desired single integral, but this substitution can increase
-the subtracted term. We bound the error by pairing each assignment
-of the two marks with the reverse assignment. In this comparison
-both $x$ and $y$ are \emph{normalized} marks. Write $r(y)$ and
-$h(y)$ for the two eligibility durations of $y$, namely the
-lengths of the sets of remaining times $s\in[0,1]$ where $U(s)<y$
-and $\bar v(s)<y$, respectively. We have $r(y)\le h(y)$ and
-$h(y)\ge\alpha$ for $y\ge0$.
-Let $H\le1$ bound the original labels' normalized marks from
-above. We can use any $H\in[H_*/G,1]$, since $G\ge1$ and
-Section~\ref{fix:cutoff} will show that $H_*<1$.
-If $r(y)\ge1/2$, set $J_{\rm pair}(y)=0$. Otherwise, put
-\begin{equation}\label{fix:J}
- J_{\rm pair}(y)=\frac{\lambda}{240}+(H-y)_+
- \left[\frac{1-\alpha^2}{2}(1/2-h(y))_+
-       +\frac{(1/2-\alpha)_+^2}{4}\right].
-\end{equation}
-
-\begin{lemma}[Loss in terms of the log draw]\label{fix:logloss}
-For either choice of thresholds,
-\[
-                  \frac{\mathsf{Loss}_i}{G p_i k}\le\E[\mathcal L_i(X^\ell)+J_{\rm pair}(X^\ell)] .
-\]
-\end{lemma}
-\begin{proof}
-First make the substitution in \eqref{fix:pair}. The bracket
-becomes $(\theta-b_t(X^\ell))(X^\ell-W(t))_+$. Since the other
-labels all fail with probability $e^{k-\lambda}$, we have
-$e^{k-\lambda}\le S_{-i}\le1$. Using the upper bound where
-$b_t(X^\ell)\le\theta$ and the lower bound elsewhere gives
-$\mathcal L_i(X^\ell)$ after integration and averaging over the
-clock.
-
-To bound the original expression minus its replacement, fix a
-high mark $x$ and a lower one $y$. Write
-\[
- \Delta b=b_t(x)-b_t(y),\qquad
- \Delta u=(x-W(t))_+-(y-W(t))_+ .
-\]
-For $W=W(t)$ the two possible differences are
-\[
- \begin{aligned}
- X=x,\ X^\ell=y &: \quad -\Delta b(y-W)_+,\\
- X=y,\ X^\ell=x &: \quad \phantom{-}\Delta b(x-W)_+-\theta\Delta u .
- \end{aligned}
-\]
-Adding gives $(\Delta b-\theta)\Delta u$. We can use this
-cancellation even though the two assignments have different
-weights. At descending ranks $\rho_x<\rho_y$, the first assignment
-has density $e^{-\rho_x}/(p_i k)$, the second $e^{-\rho_y}/(p_i k)$.
-The larger density multiplies a nonpositive difference, so we
-can reduce it to the smaller density for an upper bound. Using
-$\theta\ge1/2$, we are left to bound the integral of
-$S_{-i}(t)(\Delta b-1/2)\Delta u$ for each fixed pair. Equal
-marks give zero. Write $r=r(y)$ and $h=h(y)$.
-
-\emph{Before the distinguished clock.}
-Let $R=r(x)$ and use remaining time $s=1-t$. For $s>R$ we
-have $\Delta u=0$. For $s<R$ we have $\Delta b=\min(R-s,R-r)$,
-so there is no positive contribution if $R-r\le1/2$.
-Otherwise $r<R/2$ since $R\le1$, and
-$\Delta b-1/2\le R-s-1/2\le R/2-s$. For $s\le R/2$ we may bound
-$\Delta u$ above by $x-U(s)$. For $s>R/2$ the factor $R/2-s$ is
-negative, but then $s>r$ and $\Delta u=x-U(s)$ exactly.
-
-The probability that $d$ is still pending is $s$. In this case
-$S_{-i}(1-s)$ is nondecreasing in $s$. Replacing it by its value
-at $s=R/2$ increases the positive part of the bound and decreases
-the magnitude of the negative part. Thus the contribution is at most
-\[
- S_{-i}(1-R/2)\int_0^R s(R/2-s)(x-U(s))\,ds .
-\]
-
-A term proportional to $R-s$ in place of $x-U(s)$ would
-integrate to zero. To exploit this cancellation we need control
-of how far $U$ bends below or above a secant. For either rule,
-\begin{equation}\label{fix:bend}
- F(s)=U(s)+\lambda s^2/2\quad\text{is convex on }[0,1].
-\end{equation}
-Use $\Phi$ from \eqref{fix:bell} for the optimal thresholds and
-$\Phi(x)=1-\lambda x$ for the explicit ones. Put
-$g(s)=(U(s)-(\bar v(s))_+)/s$ for $s>0$. Then $U'=\Phi(U)-g$.
-For $s<\alpha$, monotonicity of $U$ and of the drift gives
-\[
- sU(s)=\int_0^s z\Phi(U(z))\,dz\ge s^2\Phi(U(s))/2,
- \qquad sg'=\Phi(U)-2g\le0 .
-\]
-For $s>\alpha$, $sg'=\Phi(U)-\Phi(\bar v)-2g\le0$.
-Hence $g$ is nonincreasing by continuity at $\alpha$.
-Since $\Phi$ is $\lambda$-Lipschitz and $0\le U'\le1$,
-$\Phi(U(s))+\lambda s$ is nondecreasing. So is $F'$, proving
-\eqref{fix:bend}.
-
-Choose the secant of $F$ through $R/2$ and $R$ so that the
-direction of comparison switches precisely where the weight
-changes sign. If $m$ is its slope, the line lies below $F$ to
-the left of $R/2$ and above it between $R/2$ and $R$. Write
-$D=x-U(R)\ge0$ to allow for $R=1$ when the mark is eligible
-throughout. Then
+We can now express both payoffs in terms of the same ranks.
+For the first line below, use
+$V^{(m)}\ge V_{\rm copy}+\mathsf{Gain}$ and \eqref{fix:telAffine}.
+For the second, eliminate $1/G$ between the identities in
+\eqref{fix:rankP}.
 \begin{align*}
- &\int_0^R s(R/2-s)(x-U(s))\,ds\\
- &\quad\le\int_0^R s(R/2-s)\big[D+m(R-s)+\lambda(s^2-R^2)/2\big]\,ds\\
- &\quad=\lambda R^5/240-DR^3/12\le\lambda/240 .
+ \frac{V^{(m)}}G &\ge u+U(1)+
+ \int_0^\lambda [A_\rho(x(\rho))-\mathcal D(x(\rho))]\,d\rho,\\
+ \frac {c_+P}G &= c_+(1+u)-c_+\int_0^\lambda (1-e^{-\rho})x(\rho)\,d\rho .
 \end{align*}
-The term in $m$ integrates to zero. Since survival lies in $[0,1]$,
-this also bounds the contribution before the clock.
+Subtracting leaves just one unknown at rank $\rho$, the mark
+$x(\rho)$. Minimizing independently over $x\in[0,1]$ at each
+rank drops the monotonicity constraint on the marks and thus
+gives a lower bound.
 
-\emph{After rejection.}
-Let $s_D>\alpha$ be the time remaining at the distinguished clock.
-Only times with $y\le W(t)<x$ contribute to $\Delta b$.
-The low mark is eligible for the final
-$\max(r,\min(h,s_D))$ units of the path. Thus $\Delta b$ is at
-most one minus this length. If $r\ge1/2$, the signed difference
-is nonpositive both here and before the distinguished clock, so
-we may take $J_{\rm pair}(y)=0$. Otherwise, we have
-$(\Delta b-1/2)_+\le(1/2-h)_++(1/2-s_D)_+$.
-The interval after rejection has length $s_D$, and $\Delta u\le H-y$.
-Integrating over $s_D$ gives the second term in \eqref{fix:J},
-using $\int_\alpha^{1/2}s_D(1/2-s_D)ds_D\le(1/2-\alpha)^2/4$
-when $\alpha<1/2$.
-
-The resulting bound $J_{\rm pair}(y)$ is nonnegative and depends
-only on the lower mark. We may therefore increase the smaller
-density to that of $X^\ell=y,X=x$. Integrating over the ranks
-with $X>y$ gives a factor $\PP(X>y)\le1$. Averaging over the
-rank of $X^\ell$ leaves $\E J_{\rm pair}(X^\ell)$, as required.
+The step function $\mathcal D$ may jump, but the pointwise
+infimum in \eqref{eq:direct} is integrable. Subtract
+$c_+(1-e^{-\rho})$ from it. For fixed $x$, both $A_\rho(x)$
+and $c_+(1-e^{-\rho})(x-1)$ are nonincreasing in $\rho$.
+Subtracting $\mathcal D(x)$ from their sum preserves this
+monotonicity, as does taking the infimum over $x$. The resulting
+function is bounded because $\mathcal D$ is bounded. This proves
+\eqref{eq:direct}.
 \end{proof}
 
-\subsection{Bounds on the original cutoff}\label{fix:cutoff}
-
-Return to the original log measure and its cutoff $\alpha_{\rm raw}$
-from Section~\ref{fix:choice}. We bound the cutoff from both sides.
-Theorem~\ref{thm:windows} and Proposition~\ref{thm:restricted} give
-$0.72\le c<0.723$. Since $q\ge e^{-0.65}>0.522$, \eqref{fix:inputs}
-gives $d\ge0.72q>0.375$ and
+\begin{lemma}[The direct integral bound]\label{fix:directcheck}
+In each of the ranges
 \[
- H_*<\frac{0.723-0.277\cdot0.375}{1-0.723\cdot0.478}<1 .
+ \begin{split}
+ 0.04\le\lambda\le0.455,\quad &\alpha\in[0.1,0.565]\cup[0.64,0.9],\\
+ 0.455\le\lambda\le0.65,\quad &\alpha\in[0.1,0.9],
+ \end{split}
 \]
-We will need $H_*<1$ to bound the normalized marks. For the
-lower cutoff alone even $q\ge1-\lambda\ge0.35$ suffices.
-With this bound \eqref{fix:inputs} gives $d\ge0.252$ and
-$H_*\le1.5$, so $G_{\rm raw}\le1+\lambda H_*\le2$. Since
-$e^{-0.1\lambda}\ge1-0.1\lambda$, we have
-\[
- G_{\rm raw}u_\lambda(0.1)
- \le 2\cdot\frac{0.1}{1-0.1\lambda}\le 2\cdot0.12<d .
-\]
-For the other endpoint we use calibration. If every pending set
-favored taking $d$ throughout a final interval of length $b_*$,
-paths with no earlier ordinary success alone would give a
-probability of taking $d$ at least $0.723q>cq$. We use this
-observation to bound $d$ in terms of $G_{\rm raw}$.
-
-\begin{lemma}[Endpoint estimates for the cutoff]\label{fix:cutnum}
-For $0.04\le\lambda\le 0.65$, put $\alpha_0=0.9$.
-Recall the odds $T=e^\lambda-1$. Set $u=u_\lambda(\alpha_0)$,
-$b_*=\log(1+0.723\lambda)/\lambda$ and
-\[
- H_c=\frac{0.723-0.277u}{1-0.723(1-q)+0.277u(1-q)} .
-\]
-Then $u<e^\lambda$ and
-\[
- u(1+(1-q)H_c)-TH_c-(1+T/2)b_* > 0.1.
-\]
+there are choices of tangents and $\mathcal D$ as above for which
+the right-hand side of \eqref{eq:direct} exceeds $10^{-6}$.
+Here, $H=H_0=H_{\rm cap}(d_{\min})$ and $1\le G\le1+\lambda H_0$ as above.
 \end{lemma}
 
-Appendix~\ref{sec:fixnum} proves the endpoint estimates.
-We first bound $B(S,s)$ for every pending set in the original
-game and $0<s\le1$. The cap on each excess and the total log
-moment give two bounds on the prize contribution,
-\begin{equation}\label{fix:Bcap}
- B(S,s)\le s(1+T/2)+\min\{TH_*,e^\lambda(G_{\rm raw}-1)\}.
-\end{equation}
-Here $G_S(z)=e^{s\gamma z}\prod_{i\in S}(1+K_i z)$ includes the
-original stream of rate $\gamma$. For the running term, use the
-chord of $G_S$ and $G_S(1)\le e^\lambda$. To use the cap,
-differentiate $\log G_S$ term by term. This is valid since
-$K_i/(1+K_i z)\le K_i\le e^\lambda p_i$ and $\sum_i p_i<\infty$.
-Thus
+On each mark interval the proof in Appendix~\ref{sec:fixnum}
+bounds the remaining loss uniformly over $0<k\le\lambda$.
+Thus in each finite reduction we can use the same $\mathcal D$
+for all labels. Since $C<c_+$ and $G\ge1$,
+Proposition~\ref{prop:direct} and Lemma~\ref{fix:directcheck}
+give $V^{(m)}-CP>10^{-6}$. The ordinary labels of the reduction
+satisfy $\sum_i p_i k_i\le\sum_i k_i=\lambda<1$, so in particular
 \[
- G'_S(z)=s\gamma G_S(z)+\sum_{i\in S} K_i G_{S\setminus\{i\}}(z).
+ V^{(m)}-CP\ge 10^{-6}\sum_i p_i k_i .
 \]
-Replacing each excess by $H_*$ in Lemma~\ref{lem:first} therefore
-bounds the stream and label contributions together by
-\[
- H_*\int_0^1G'_S(z)\,dz=H_*(G_S(1)-1)\le H_*T.
-\]
-For the second bound, omitting label $i$ gives
-$G_{S\setminus\{i\}}(z)\le (1-p_i)G_S(1)$, canceling the denominator
-in $K_i$. Also
-$p_i(m_i-d)=\int_d^\infty \overline F_i(y)\,dy\le\int_d^\infty k_i(y)\,dy$.
-Adding the stream contribution gives at most
-\[
- e^\lambda\int(y-d)\ell(dy)=e^\lambda(G_{\rm raw}-1).
-\]
-
-Calibration now implies
-\[
- d\le (1+T/2)b_*+\min\{TH_*,e^\lambda(G_{\rm raw}-1)\}.
-\]
-Indeed, if this failed, \eqref{fix:Bcap} would give $B(S,s)<d$
-for every $0<s\le b_*$ and every pending set. Lemma~\ref{lem:first}
-would then force acceptance whenever the player reaches $d$ in
-this interval. In particular the player reaches it if there has
-been no earlier ordinary success. When $s$ units remain, this
-event has probability
-\[
- e^{-(1-s)\gamma}\prod_i[(1-p_i)(1+K_i s)]
- \ \ge\ e^{-(1-s)\gamma}\prod_i(1-p_i)^{1-s}
- =q e^{\lambda s},
-\]
-where $1+K_i s\ge(1+K_i)^s$. As $b_*\le0.723<1$, integration gives
-\[
- \PP(\text{take }d)\ge q\int_0^{b_*}e^{\lambda s}\,ds
- = q\,\frac{e^{\lambda b_*}-1}{\lambda}=0.723q>cq,
-\]
-contradicting calibration.
-
-We will use the following cap throughout both comparisons.
-Replacing $c$ in \eqref{fix:inputs} by its upper bound $0.723$ gives
-\[
- H_*\le H_{\rm cap}(d),\qquad
- H_{\rm cap}(d)=\frac{0.723-0.277d}{1-0.723(1-q)} .
-\]
-Suppose now that $d\ge G_{\rm raw}u$ with $u=u_\lambda(0.9)$.
-Then $G_{\rm raw}\le d/u$. Combining this with the cap and the
-calibration bound gives
-\[
- (1+T/2)b_*\ge\max\{d-TH_{\rm cap}(d),\,d-e^\lambda(d/u-1)\}.
-\]
-The first affine function increases, and the second decreases
-because $u<e^\lambda$. Their maximum is least at their intersection
-$d_*$. Since $T/e^\lambda=1-q$, the intersection satisfies
-$d_*=u(1+(1-q)H_{\rm cap}(d_*))$. Substitution into the formula
-for $H_{\rm cap}$ gives $H_{\rm cap}(d_*)=H_c$.
-By Lemma~\ref{fix:cutnum}, the minimum $d_*-TH_c$ exceeds
-$(1+T/2)b_*+0.1$. This contradiction gives $d/G_{\rm raw}<u_\lambda(0.9)$.
-Since $u_\lambda$ is continuous and strictly increasing, there is
-a unique cutoff $\alpha_{\rm raw}\in[0.1,0.9]$ as required in
-Section~\ref{fix:choice}. The strict comparisons exclude both endpoints.
+Keep just the terms from any fixed finite set of original labels.
+They occur unchanged for all sufficiently large $m$.
+By \eqref{fix:finitevalues} the same partial sum, multiplied by
+$10^{-6}$, is at most $V-CP$. Taking the supremum over finite
+sets proves Theorem~\ref{thm:fixed} in the first two ranges.
 
 \section{Comparison with a stream whose lowest marks are raised}\label{sec:raised}
 
-Suppose $0.04\le\lambda\le 0.455$ and $0.565\le\alpha_{\rm raw}\le 0.64$.
-In this range we want a bound that holds even if the reference
-stream has $V_0=CP_0$. Equation~\eqref{fix:telesc} distinguishes
-two costs. Copying a stream rule on the individual labels incurs
-the signed losses $\mathsf{Loss}_i$. Raising the lowest marks of
-the reference stream incurs a further cost, since the player
-copying its thresholds still receives the original amounts.
-We choose how far to raise the marks so that $C(P_0-P)$ covers
-this extra cost and leaves a gain on small marks. We add this
-gain to the improvement from observing the pending set at $d$
-and compare the sum with $\mathsf{Loss}_i$ for each label.
+Suppose $0.04\le\lambda\le0.455$ and
+$0.565\le\alpha_{\rm raw}\le0.64$. The stream with the same
+maximum as the original offers may itself have $V_0=CP_0$.
+If we simply copy its optimal rule and improve the decision
+at $d$, we are left with the difference between $\mathsf{Gain}$
+and $\sum_i\mathsf{Loss}_i$. Our estimates allow a deficit on
+the smallest marks. Yet it is just these marks that we can
+afford to change in the comparison game.
 
-\subsection{Choosing how far to raise the marks}
+Consider a mark just above $d$. Raising it increases the
+maximum at each level it crosses if no other offer exceeds
+that level. For the player, the change at that level counts
+only while play continues and the threshold is low enough.
+Near $d$ there may be very little such time. We can use
+the difference to pay for the deficit on low marks. We
+need to calculate it with the thresholds of the \emph{raised}
+stream, since these are the ones we copy in the original game.
 
-Here, $y$ again denotes an amount in original units. We replace each
-stream amount $y$ by $\max(y,d+Gz_*)$. The imposed lower bound
-$z_*$ on normalized marks and the remaining-time cutoff $\alpha$ must satisfy
+\subsection{The change in the two payoffs}
+
+In original units replace each stream amount $y$ by
+$\max(y,d+Gz_*)$. Raising the marks changes both the unit $G$
+and the cutoff $\alpha$. We therefore need
 \begin{equation}\label{fix:G}
  G=1+\int\max\{y-d,G z_*\}\ell(dy),\qquad d=G u_\lambda(\alpha).
 \end{equation}
-The cost of raising a mark depends on the optimal thresholds
-for the resulting stream. We can bound this cost using only
-the explicit thresholds, since the two rules agree up to the
-proposed level. For each tentative
-$\alpha\in[0.5,0.64]$ we will choose $z_*$ using these thresholds
-and put $G=d/u_\lambda(\alpha)$. We then vary $\alpha$ to satisfy
-the first equation of \eqref{fix:G}, as we show after
-Lemma~\ref{fix:params}.
+For the moment suppose these equations hold, with
+$\alpha\in[0.5,0.64]$. We will choose the level $z_*$ and prove
+existence of the parameters after deriving the comparison.
 
-On the auxiliary path, let $L_x$ be the total time for which the
+For $0\le x\le z_*$, put $y=d+Gx$ and
+$\delta(x)=\lambda-\Lambda(y)$, the log mass at or below $y$.
+The raised tail is $\lambda$
+below $z_*$ and equals the original tail at and above it. Hence the
+two integral terms in \eqref{fix:telesc}, divided by $G$, sum to
+\begin{equation}\label{fix:change}
+ \int_0^{z_*}\{Cq(e^{\delta(x)}-1)-\delta(x) R(d+Gx)\}\,dx .
+\end{equation}
+At a crossed level the prophet's probability of exceeding $y$
+increases from $1-qe^\delta$ to $1-q$. The loss to the player
+is linear in the missing mass $\delta$, with coefficient $R(y)$,
+the expected time for which $y$ is eligible while play continues.
+For small $\delta$ the comparison is therefore between $Cq$
+and $R(y)$. To decide how far up we can go we need to estimate
+this duration, including the effect of earlier stops.
+
+\paragraph{Eligibility and survival.}
+Start with the explicit thresholds \eqref{fix:prices} for
+the new cutoff $\alpha$. Given the time of $d$, follow these
+thresholds to acceptance of $d$ or expiry, ignoring ordinary
+stops. Let $L_x$ be the total time on this path for which the
 normalized threshold is below $x$. Thus $L_x$ is $b_t(x)$ at
-the end of that path. Recall the eligibility lengths
-$r=r(x)$ while $d$ is pending and $h=h(x)$ after rejection.
+the end of the path. Recall the eligibility lengths $r=r(x)$
+while $d$ is pending and $h=h(x)$ after rejection.
 If $d$ arrives with $s_D$ units of time left, then
 \begin{equation}\label{fix:length}
  L_x=\begin{cases}
@@ -1170,33 +1600,12 @@ Acceptance ends the path at the distinguished clock. After
 rejection the mark is eligible for the final $\min(h,s_D)$ units
 of time. If it was already eligible before the clock, then
 $s_D<r\le h$ and its total eligible time is $r$.
-Use the explicit thresholds to define $\bar L(x)=\E L_x$ and
-$R_2(x)=\E L_x^2/2$. These lengths ignore stops at ordinary offers.
-The actual survival probability enters later through $R(y)$ in
-\eqref{fix:telesc}.
+Write $\bar L(x)=\E L_x$ and $R_2(x)=\E L_x^2/2$. The first
+counts available time. The second counts ordered pairs of
+eligible times, allowing for a stop at the earlier one.
 
-At a level $x$ crossed by raised marks, the cost per unit of
-mass is at most $\bar L(x)$ in normalized units. We can improve
-this bound because an earlier qualifying offer may have stopped
-play. This will give a correction involving $R_2(x)$. For the
-benchmark increase we may use $0.72\le c\le C$ by
-Theorem~\ref{thm:windows}. The calculation in the next subsection
-gives the following linear and quadratic coefficients in the
-mass raised through $x$. Put
-$g_0=0.72$ and
-\begin{equation}\label{fix:C1}
- C_1(x)=g_0 q-\bar L(x)+(1-q)R_2(x),\qquad
- E_1(x)=g_0q/2-\frac{1-q}{\lambda}R_2(x).
-\end{equation}
-As $x$ increases, $L_x$ is nondecreasing on each path. Hence $E_1$
-is nonincreasing, and so is $C_1$ because $l-(1-q)l^2/2$ increases
-on $[0,1]$.
-
-We choose $z_*$ at the zero of the linear coefficient,
-$C_1(z_*)=0$, computed with the explicit thresholds.
-Lemma~\ref{fix:params} guarantees a positive root. To see why
-this calculation is valid for the optimal rule, suppose
-\eqref{fix:G} holds.
+For $x\le z_*$ this calculation is exact even for the
+optimal thresholds of the raised stream.
 Every normalized mark in the raised stream is at least $z_*$,
 so $\Phi(x)=1-\lambda x$ for $x\le z_*$. The optimal spent threshold
 solves the affine equation up to its crossing of $z_*$. While
@@ -1208,15 +1617,76 @@ slope bounds from Section~\ref{fix:choice} give lower bounds of
 $\min(1,r(z_*)+x-z_*)$ and $\min(1,h(z_*)+x-z_*)$ on the two
 eligibility lengths for the optimal rule.
 
-This choice ensures that both coefficients are nonnegative
-throughout the interval of integration. Indeed, monotonicity
-gives $C_1(x)\ge0$ for $x\le z_*$. Since $0\le L_x\le1$, we
-have $\bar L\ge2R_2$. Together these imply $(1+q)R_2\le g_0q$,
-so
+To account for stops at ordinary offers, now follow the optimal
+thresholds on the auxiliary path in the finite reduction.
+Whenever the normalized threshold is
+below $x$, any amount above $y$ qualifies. Thus label $i$
+qualifies before $t$ with probability at least
+$b_t(x)\overline F_i(y)$. With $b=b_t(x)$,
+\[
+ S(t)\le\prod_i(1-b\overline F_i(y))
+ \le 1-b+b\prod_i(1-\overline F_i(y))
+ =1-b(1-e^{-\Lambda(y)}).
+\]
+For the middle inequality, add one factor at a time. If $Q$ is
+the product of the preceding failure probabilities at level $y$
+and $p$ is the new tail probability, then
+$(1-b+bQ)(1-bp)=1-b+bQ(1-p)-b(1-b)p(1-Q)$.
+
+For total eligible length $L$, integrating $b_t(x)$ over
+eligible times gives $L^2/2$ by counting pairs $\xi<t$.
+The optimal thresholds are at
+least the explicit ones, so $L\le L_x$. The function
+$l\mapsto l-(1-e^{-\Lambda(y)})l^2/2$ increases on $[0,1]$.
+Replacing $L$ by $L_x$ and averaging over the clock gives
+\[
+ R(y)\le \bar L(x)-(1-e^{-\Lambda(y)})R_2(x).
+\]
+With $g_0=0.72\le c\le C$ by
+Theorem~\ref{thm:windows}, substitute $e^{-\Lambda(y)}=qe^\delta$
+to obtain the following bound on the integrand in \eqref{fix:change},
+\begin{align*}
+ Cq(e^\delta-1)-\delta R(y)
+ &\ge g_0q(e^\delta-1)-\delta\big[\bar L-(1-q)R_2\big]
+             -\delta q(e^\delta-1)R_2\\
+ &\ge C_1(x)\delta+E_1(x)\delta^2 .
+\end{align*}
+Here
+\begin{equation}\label{fix:C1}
+ C_1(x)=g_0 q-\bar L(x)+(1-q)R_2(x),\qquad
+ E_1(x)=g_0q/2-\frac{1-q}{\lambda}R_2(x).
+\end{equation}
+For the positive term, we used $e^\delta-1\ge\delta+\delta^2/2$.
+For the last term, which is subtracted, the chord on $[0,\lambda]$ gives
+$q(e^\delta-1)\le\delta(1-q)/\lambda$.
+
+\subsection{Choosing how far to raise the marks}
+
+The mass crossing a level may be arbitrarily small. If the
+linear coefficient $C_1(x)$ in our lower estimate is negative,
+the quadratic term cannot cover the deficit for all small
+$\delta$. We therefore raise marks up to a zero $z_*$ of
+this coefficient, where
+\[
+              \bar L(z_*)-(1-q)R_2(z_*)=g_0q .
+\]
+
+For each proposed cutoff $\alpha$ we can solve this equation
+using the explicit thresholds, since the eligibility lengths
+agree up to $z_*$. As $x$ increases, $L_x$ is nondecreasing
+on each path, so $E_1$ is nonincreasing. The same holds for
+$C_1$, since $l-(1-q)l^2/2$ increases on $[0,1]$. Hence
+$C_1(x)\ge0$ for $x\le z_*$. In fact this suffices for the
+quadratic term as well. We have $\bar L\ge2R_2$ since
+$0\le L_x\le1$, so $(1+q)R_2\le g_0q$ and
 \[
  E_1(x)\ge g_0q\left(\frac12-\frac{1-q}{\lambda(1+q)}\right)
- =g_0q\left(\frac12-\frac{\tanh(\lambda/2)}{\lambda}\right)\ge0 .
+ \ge0 .
 \]
+Indeed, after multiplication by $e^\lambda$, the inequality
+$2(1-q)\le\lambda(1+q)$ says that $t+2-(2-t)e^t$ is nonnegative
+at $t=\lambda$. This function vanishes at zero and has derivative
+$1-(1-t)e^t\ge0$ for $t\ge0$.
 
 \begin{lemma}[Reference parameters]\label{fix:params}
 For $0.04\le\lambda\le 0.455$ and $0.5\le\alpha\le 0.64$, the
@@ -1225,16 +1695,35 @@ $\alpha\le r(z_*)<1$. At $\alpha=0.5$, we have
 $u_\lambda(0.565)(1-\lambda z_*)>u_\lambda(0.5)$.
 \end{lemma}
 
-Appendix~\ref{sec:fixnum} proves the lemma. We now show that
-the root can be followed continuously as we vary $\alpha$.
+Appendix~\ref{sec:fixnum} proves the lemma. To choose a
+consistent scale, recall that proposing $\alpha$ fixes
+$G(\alpha)=d/u_\lambda(\alpha)$. Raising the marks to $Gz_*$
+above $d$ must give back this same rate. We first show that
+$z_*$ varies continuously with $\alpha$.
 Parameterize the mark by $x=U_{\rm lin}(r)$, $\alpha\le r\le1$,
-so the pending duration is exactly $r$. Increasing $r$ strictly
-increases the eligible time whenever $s_D<\alpha$. Thus
-$C_1(U_{\rm lin}(r))$ decreases strictly in $r$, so the root duration
-is unique. At fixed $r$ the expression varies continuously with
-$\alpha$ by \eqref{fix:length} and continuity of the inverse spent
-threshold capped at one. Indeed, the change of branch in
-\eqref{fix:length} affects a set of clock times of vanishing length.
+so the pending duration is exactly $r$. Inverting the spent
+threshold in \eqref{fix:prices} gives
+\[
+ h(x)=\min\left\{1,r-\frac1\lambda
+ \log\left(1-\frac{\lambda\alpha-1+e^{-\lambda\alpha}}{\lambda r}\right)
+ \right\}.
+\]
+The numerator in the fraction lies strictly between zero and
+$\lambda\alpha$. Thus $h(x)$ varies continuously with $\alpha$
+at fixed $r$, and so does $C_1(x)$ by the moment formulas in
+the proof of Lemma~\ref{fix:params}.
+
+To compare two pending durations $r<t\le1$, first increase the
+spent duration to $h(U_{\rm lin}(t))$. This can only decrease
+$C_1$. With the spent duration now fixed, the same moment formulas
+give the secant slope of $C_1$ in the pending duration as
+\[
+ -\frac{r+t}{2}+(1-q)\left(\frac{r^2+rt+t^2}{3}
+                                    -\frac{\alpha^2}{2}\right)<0,
+\]
+since $2rt\le r^2+t^2$ and $r^2+t^2\le r+t$. Thus
+$C_1(U_{\rm lin}(r))$ decreases strictly in $r$ and the root
+duration is unique.
 
 Choose a duration just above the root and below one. The sign
 there is negative and stays negative for nearby cutoffs. Likewise
@@ -1244,9 +1733,10 @@ provides the lower bound. Thus the root duration varies continuously
 with $\alpha$, and so does the corresponding mark $z_*(\alpha)$.
 We have $z_*\le1$ since $U_{\rm lin}(0)=0$ and $U_{\rm lin}'\le1$.
 
-Write $B(t)=1+\int\max(y-d,t)\ell(dy)$ and
-$G(\alpha)=d/u_\lambda(\alpha)$. Then $B(0)=G_{\rm raw}$ and $B$
-is nondecreasing and $\lambda$-Lipschitz. At $\alpha=0.5$,
+The rate after raising is $B(Gz_*)$, where
+$B(t)=1+\int\max(y-d,t)\ell(dy)$. We have $B(0)=G_{\rm raw}$
+and $B$ is nondecreasing and $\lambda$-Lipschitz.
+At $\alpha=0.5$,
 Lemma~\ref{fix:params} and $\alpha_{\rm raw}\ge0.565$ give
 \[
  G(1-\lambda z_*)>d/u_\lambda(0.565)\ge G_{\rm raw},
@@ -1270,65 +1760,20 @@ $G\ge1/(1-\lambda z_*)$, hence the lower bound on $d$. Since $H_{\rm cap}$
 is decreasing, $H_*\le H_0$. Applying \eqref{fix:G} again with
 raised excesses at most $\max(Gz_*,H_0)$ gives the upper bound on $G$.
 
-\subsection{The gain on small prizes}
-
-For $0\le x\le z_*$, put $y=d+Gx$ and
-$\delta(x)=\lambda-\Lambda(y)$, the log mass at or below $y$.
-The raised tail is $\lambda$
-below $z_*$ and equals the original tail at and above it. Hence the
-two integral terms in \eqref{fix:telesc}, divided by $G$, sum to
-\begin{equation}\label{fix:change}
- \int_0^{z_*}\{Cq(e^{\delta(x)}-1)-\delta(x) R(d+Gx)\}\,dx .
-\end{equation}
-Here the first term measures the increase in $CP_0$ relative to
-$CP$, and the second charges for amounts missing when we copy the
-raised thresholds. To bound that charge from above, fix the
-auxiliary path in the finite reduction. Whenever the threshold
-lies below $x$, any amount above $y$ qualifies. Thus label $i$
-qualifies before $t$ with probability at least
-$b_t(x)\overline F_i(y)$. With $b=b_t(x)$,
-\[
- S(t)\le\prod_i(1-b\overline F_i(y))
- \le 1-b+b\prod_i(1-\overline F_i(y))
- =1-b(1-e^{-\Lambda(y)}).
-\]
-For the middle inequality, add one factor at a time. If $Q$ is
-the product of the preceding failure probabilities at level $y$
-and $p$ is the new tail probability, then
-$(1-b+bQ)(1-bp)=1-b+bQ(1-p)-b(1-b)p(1-Q)$.
-Now integrate over eligible times $t$. If their total length is
-$L$, the integral of $b_t(x)$ over these times is $L^2/2$, since
-it counts ordered pairs $\xi<t$. The optimal thresholds are at
-least the explicit ones, so $L\le L_x$. The function
-$l\mapsto l-(1-e^{-\Lambda(y)})l^2/2$ increases on $[0,1]$.
-Replacing $L$ by $L_x$ and averaging over the clock gives
-\[
- R(y)\le \bar L(x)-(1-e^{-\Lambda(y)})R_2(x).
-\]
-Substitute $e^{-\Lambda(y)}=qe^\delta$ in this bound. The integrand
-in \eqref{fix:change} satisfies
-\begin{align*}
- Cq(e^\delta-1)-\delta R(y)
- &\ge g_0q(e^\delta-1)-\delta\big[\bar L-(1-q)R_2\big]
-             -\delta q(e^\delta-1)R_2\\
- &\ge C_1(x)\delta+E_1(x)\delta^2 .
-\end{align*}
-For the positive term, we used $e^\delta-1\ge\delta+\delta^2/2$.
-For the last term, which is subtracted, the chord on $[0,\lambda]$ gives
-$q(e^\delta-1)\le\delta(1-q)/\lambda$. Both coefficients in
-\eqref{fix:C1} are nonnegative for $0\le x\le z_*$.
-
-We can now assign the gain in \eqref{fix:change} to individual
-labels. In the finite reduction, write $X_i^\ell$ for the log
-draw from label $i$, so $\delta(x)=\sum_i k_i\PP(X_i^\ell\le x)$.
-Drop the nonnegative quadratic term. In the linear term a draw
-below $z_*$ contributes at every level from the draw to $z_*$.
-Interchanging expectation and integration gives the lower bound
+\paragraph{Contribution of one label.}
+In the finite reduction, let $X_i^\ell$ be the log draw from
+label $i$. Then $\delta(x)=\sum_i k_i\PP(X_i^\ell\le x)$.
+Discard the nonnegative quadratic term. In the linear term
+each draw below $z_*$ contributes at every level between the
+draw and $z_*$. Interchanging expectation and integration
+therefore bounds \eqref{fix:change} below by
 \[
              \sum_i k_i\E\int_{\min(X_i^\ell,z_*)}^{z_*} C_1(x)\,dx .
 \]
-This bound and the loss bound in Lemma~\ref{fix:logloss} now
-involve the same draw $X_i^\ell$ for each label.
+In the units $G p_i k_i$ used for the loss, the extra allowance
+at a mark $x<z_*$ is therefore $p_i^{-1}\int_x^{z_*} C_1(t)\,dt$.
+At a mark above $z_*$ there is no allowance. There we still
+need the decision at $d$ alone to cover the entire loss.
 
 \subsection{The gain at the distinguished offer}
 
@@ -1340,31 +1785,41 @@ pending labels in $B$, and conversely these labels increase the
 contribution of $i$. Here $\alpha\ge1/2$ allows us to retain
 part of both increases.
 
-Fix label $i$ and write $k=k_i$. The remaining labels have total
-log mass $\lambda-k$. To bound their contribution, put
-$\eta_0=\alpha(1-(\lambda-k)^2/12)$ and $\omega=\eta_0(\lambda-k)$.
-For $j\ne i$, we have $\sigma_j\ge k_j/\alpha$ since $K_j\ge k_j$
-and $1-\alpha\le\alpha$. Also, by \eqref{fix:tilt},
+For example, with just $i$ and $j$, restoring $i$ to the
+pending set when $j$ is already present adds more than
+$K_i(e_i+\alpha/2)$. The product
+$(1+K_i z)(1+K_j z)$ contributes an extra
+$\alpha K_iK_j/3$ to the running term. The two prize terms
+together add a further $K_iK_j(e_i+e_j)/2$. We can keep
+all such pair contributions because the omitted higher
+products have nonnegative coefficients.
+
+Let us see how much the other labels can contribute to the
+bound for label $i$. We will use only their total log mass
+$\lambda-k$, where $k=k_i$. For $j\ne i$ we have
+$\sigma_j\ge k_j/\alpha$, since $K_j\ge k_j$ and
+$1-\alpha\le\alpha$. Moreover, with
+$\eta_0=\alpha(1-(\lambda-k)^2/12)$ and
+$\omega=\eta_0(\lambda-k)$, \eqref{fix:tilt} gives
 \[
  K_j z_j(\alpha)\ge\frac{\alpha K_j}{1+K_j/2}
  =2\alpha\tanh(k_j/2)\ge\eta_0 k_j .
 \]
 The last step uses $\tanh x\ge x-x^3/3$ for $x\ge0$, obtained by
 integrating $1-\tanh^2 x\ge1-x^2$, and $k_j\le\lambda-k$.
-By independence, the constant and linear terms in the product over
-the other labels give
+For a fixed pending set $S$ excluding $i$, retain the constant
+and linear terms $1+z\sum_{j\in S}K_j$ of $G_S(z)$ in the running
+term and in the term for $i$. In each prize term for $j\in S$,
+bound the product over $S\setminus\{j\}$ below by one. As in
+the two-label calculation, restoring $i$ adds at least
 \[
- \E G_{A_\alpha\setminus\{i\}}(z)
- =\prod_{j\ne i}(1+K_jz_j(\alpha)z)\ge1+\omega z .
+ K_i\left[e_i+\frac\alpha2+
+   \sum_{j\in S}K_j\left(\frac{e_i+e_j}{2}+\frac\alpha3\right)\right]
 \]
-Adding $i$ multiplies this product by $1+K_i z$. In
-$\Delta_i/K_i$, the excess of label $i$ and the running reward
-together contribute at least
-$\int_0^1(e_i+\alpha z)(1+\omega z)\,dz$.
-In the excess term of each $j\ne i$, bound the product over
-labels other than $i$ and $j$ below by one. The contribution of
-label $j$ is at least $\int_0^1 K_jz_j(\alpha)e_j z\,dz$.
-Integration gives
+to $B(S,\alpha)$. By independence we can average over
+$S=A_\alpha\setminus\{i\}$ regardless of whether $i$ is present.
+Each $K_j$ in the sum then carries the weight $z_j(\alpha)$,
+so $K_jz_j(\alpha)\ge\eta_0 k_j$ gives
 \[
  \frac{\Delta_i}{K_i}\ge
  (1+\omega/2)e_i+\alpha(1/2+\omega/3)
@@ -1391,8 +1846,10 @@ lower bound is $\E \mathcal T_i(X)$, where
  +H_0(\lambda-k)\min(w\eta_0,w^2/\alpha)}{G}\bigg].
  \label{fix:centralgain}
 \end{align}
-If the slope is nonnegative, then $\E \mathcal T_i(X)\ge\E \mathcal T_i(X^\ell)$
-since $\E X\ge\E X^\ell$.
+If the slope is nonnegative, $\E \mathcal T_i(X)\ge\E \mathcal T_i(X^\ell)$
+since $\E X\ge\E X^\ell$. The decision at $d$ precedes observation
+of a pending label's amount, so we need the same affine bound
+for every mark on that label.
 
 \begin{lemma}[Comparison for each mark]\label{fix:centralcheck}
 Suppose the parameters lie in the range of Lemma~\ref{fix:params}
@@ -1436,175 +1893,4 @@ fixed finite set of original labels. All these terms are present
 for sufficiently large $m$. Taking the upper limit in $m$ and
 using \eqref{fix:finitevalues} gives the same lower bound for
 $V-CP$. Taking the supremum over finite sets proves
-Theorem~\ref{thm:fixed} in this range.
-
-\section{Direct comparison in descending order of the marks}\label{sec:affine}
-
-In the remaining ranges the gain at $d$ need not cover the
-copying loss at each mark. We can instead bound the total loss
-after this gain and compare it with the margin over $CP$ obtained
-from the explicit thresholds. We will prove a strict bound at
-the higher target $c_+=0.72263539$ from Section~\ref{ran:setting},
-which suffices since $C<c_+$ by Proposition~\ref{thm:restricted}.
-
-Take $G=G_{\rm raw}$ and $\alpha=\alpha_{\rm raw}$. Throughout
-this section $U,\bar v$ denote the explicit thresholds in
-\eqref{fix:prices}. The last integral in \eqref{fix:telAffine}
-restores the charge $w_{\rm ref}(t)-y$ for a mark below threshold
-while play continues. To bound this correction from below we need
-a lower bound on survival. Since the threshold decreases with
-elapsed time, only higher marks could have stopped play earlier.
-Thus the same rank that determines a mark's weight in the
-prophet's reward will also bound the correction.
-
-Write $x(\rho)$, $0<\rho<\lambda$, for the decreasing quantile of the
-ordinary log measure expressed in normalized marks. We now measure
-rank $\rho$ from the top across all ordinary sources, just as we
-measured rank within a single label in Lemma~\ref{fix:logloss}.
-A tied amount fills an interval of ranks. We have
-\begin{equation}\label{fix:rankP}
- \frac1G=1-\int_0^\lambda x(\rho)\,d\rho,\qquad
- \frac{P}G=\frac1G+u+\int_0^\lambda e^{-\rho}x(\rho)\,d\rho .
-\end{equation}
-The first identity follows by dividing the definition of
-$G_{\rm raw}$ by $G$. For the second, the ranks for which
-$d+Gx(\rho)>y$ form an initial interval of length $\Lambda(y)$
-for every $y\ge d$, even at an atom. Their mass under the density
-$e^{-\rho}$ is $1-e^{-\Lambda(y)}$, the probability that the
-maximum exceeds $y$. Assign the remaining mass $e^{-\lambda}$ to
-$d$. Integrating the excess over $d$ gives the second identity.
-
-In the finite reduction, choose one tangent \eqref{fix:tangent}
-with nonnegative slope for each label. Since $\E X\ge\E X^\ell$,
-we can use $\E \mathcal T_i(X^\ell)$ in the gain bound. For the cap, put
-\[
- d_{\min}=\max(0.72q,u),\qquad H_0=H_{\rm cap}(d_{\min}),
-\]
-where $H_{\rm cap}$ bounds excesses in the original units as in
-Section~\ref{fix:cutoff}.
-Since $d=Gu\ge u$ and $d\ge0.72q$, we have $H_*\le H_0$ and
-$1\le G\le1+\lambda H_0$. Also $d_{\min}\ge0.72q>0.375$, so
-the calculation in Section~\ref{fix:cutoff} gives $H_0<1$.
-Thus $H=H_0$ also bounds the normalized marks in \eqref{fix:J}.
-Choose a common nonnegative step function
-$\mathcal D$ on $[0,1]$ satisfying
-\begin{equation}\label{fix:debit}
- \mathcal D(x)\ge p_i[\mathcal L_i(x)+J_{\rm pair}(x)-\mathcal T_i(x)]
-                      \qquad\text{for every label } i .
-\end{equation}
-The factor $p_i$ converts the estimates in units of $G p_i k_i$
-into bounds per unit of log mass after division by $G$. Thus
-$\mathcal D$ bounds the copying loss left after improving the
-decision at $d$, regardless of which label supplied the mark.
-
-\begin{proposition}[Comparison by the rank of an ordinary mark]\label{prop:direct}
-Let $A_\rho(x)$ be the following lower bound on the normalized
-correction per unit of log mass in \eqref{fix:telAffine},
-\[
- A_\rho(x)=\int_0^1 e^{-\rho(1-s)}
- [s(U(s)-x)_++(1-s)(\bar v(s)-x)_+]\,ds .
-\]
-Then
-\begin{equation}\label{eq:direct}
- \frac{V^{(m)}-c_+P}G\ge (1-c_+)u+U(1)-c_+ +
- \int_0^\lambda\inf_{0\le x\le1}
- \{A_\rho(x)+c_+(1-e^{-\rho})x-\mathcal D(x)\}\,d\rho .
-\end{equation}
-\end{proposition}
-\begin{proof}
-Fix $\rho$. On an auxiliary path with $W(t)>x(\rho)$, all earlier
-thresholds also exceed $x(\rho)$. If a label exceeds this mark with
-probability $p'$, the chance that it has qualified by $t$ is at
-most $tp'$. Thus its factor in $S(t)$ is at least
-$1-tp'\ge(1-p')^t$. The log mass strictly above the mark is at
-most $\rho$, even when the mark is an atom. Multiplying the bounds
-over labels gives
-\[
- S(t)(W(t)-x(\rho))_+\ge e^{-\rho t}(W(t)-x(\rho))_+ .
-\]
-Integrate over $\rho$ and then over time and the distinguished clock
-to bound the final term of \eqref{fix:telAffine} divided by $G$.
-
-The weights in $A_\rho$ follow by averaging over the distinguished
-clock. At remaining time $s=1-t$ the probability that $d$ is
-pending is $s$. A spent threshold contributes only if
-$\bar v(s)>x\ge0$, hence only for $s>\alpha$. Any earlier arrival
-of $d$ would then have been rejected, so all of the probability
-$1-s$ counts. Thus the last term of \eqref{fix:telAffine} divided
-by $G$ is at least $\int_0^\lambda A_\rho(x(\rho))\,d\rho$.
-
-Integrating \eqref{fix:debit} against the log measure of label $i$
-means evaluating it at the log draw $X_i^\ell$, taking the expectation
-and multiplying by $k_i$. By Lemma~\ref{fix:logloss} and the
-gain bound \eqref{fix:tangent}, summing gives
-\[
- \frac{\sum_i \mathsf{Loss}_i-\mathsf{Gain}}{G}
- \le\sum_i k_i\E\mathcal D(X_i^\ell)
- =\int_0^\lambda\mathcal D(x(\rho))\,d\rho .
-\]
-The last equality uses only that the log measures sum to $\ell$,
-so it allows overlapping supports and atoms.
-
-We can now express both payoffs in terms of the same ranks.
-For the first line below, use
-$V^{(m)}\ge V_{\rm copy}+\mathsf{Gain}$ and \eqref{fix:telAffine}.
-For the second, eliminate $1/G$ between the identities in
-\eqref{fix:rankP}.
-\begin{align*}
- \frac{V^{(m)}}G &\ge u+U(1)+
- \int_0^\lambda [A_\rho(x(\rho))-\mathcal D(x(\rho))]\,d\rho,\\
- \frac {c_+P}G &= c_+(1+u)-c_+\int_0^\lambda (1-e^{-\rho})x(\rho)\,d\rho .
-\end{align*}
-After subtraction, the only unknown in the integrand is the
-mark at each rank. Allowing a separate choice of $x$ at every
-rank drops the requirement that the marks form a decreasing
-function, so the infimum can only lower the bound. To see that
-the infimum is integrable even when $\mathcal D$ has jumps, subtract
-$c_+(1-e^{-\rho})$ from it. For each fixed $x$, both $A_\rho(x)$
-and $c_+(1-e^{-\rho})(x-1)$ are nonincreasing in $\rho$. The
-resulting infimum is therefore nonincreasing and bounded, since
-$\mathcal D$ is bounded. This proves \eqref{eq:direct}.
-\end{proof}
-
-\begin{lemma}[The direct integral bound]\label{fix:directcheck}
-In each of the ranges
-\[
- \begin{split}
- 0.04\le\lambda\le0.455,\quad &\alpha\in[0.1,0.565]\cup[0.64,0.9],\\
- 0.455\le\lambda\le0.65,\quad &\alpha\in[0.1,0.9],
- \end{split}
-\]
-there are choices of tangents and $\mathcal D$ as above for which
-the right-hand side of \eqref{eq:direct} exceeds $10^{-6}$.
-Here, $H=H_0=H_{\rm cap}(d_{\min})$ and $1\le G\le1+\lambda H_0$ as above.
-\end{lemma}
-
-On each mark interval the proof in Appendix~\ref{sec:fixnum}
-bounds the remaining loss uniformly over $0<k\le\lambda$.
-In particular, the same $\mathcal D$ works for all sufficiently
-large $m$. Since $C<c_+$ and $G\ge1$, Proposition~\ref{prop:direct}
-and Lemma~\ref{fix:directcheck} give
-\[
- V^{(m)}-CP>10^{-6}\ge 10^{-6}\sum_i p_i k_i ,
-\]
-where the sum is over the finite reduction and
-$\sum_i p_i k_i\le\sum_i k_i=\lambda<1$.
-Keeping any fixed finite set of original labels and applying
-\eqref{fix:finitevalues} as in Section~\ref{sec:raised} proves
-Theorem~\ref{thm:fixed} in all remaining cases.
-
-We can also retain the uniform margin. The right side of
-\eqref{eq:direct} is independent of $m$ because the reduction
-preserves $\ell$, hence $G$ and $\alpha$. Calling this right side
-$b$, we obtain from \eqref{fix:finitevalues}
-\[
- \frac{V-CP}{G}\ge\frac{V-c_+P}{G}
- \ge\limsup_{m\to\infty}\frac{V^{(m)}-c_+P}{G}\ge b>10^{-6}.
-\]
-This applies even on the common boundaries in
-Section~\ref{fix:choice}. Since $0.04<\lambda<0.65$ by
-Lemma~\ref{lem:moment}, equality $V=CP$ requires
-$0.04<\lambda<0.455$ and $0.565<\alpha_{\rm raw}<0.64$.
-In this range, the lower bound on $V-CP$ from
-Section~\ref{sec:raised} is proportional to $\sum_i p_i k_i$.
-It vanishes precisely when all ordinary successes come from the stream.
+Theorem~\ref{thm:fixed} in the last range as well.

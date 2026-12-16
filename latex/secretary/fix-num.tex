@@ -1,14 +1,14 @@
 \section{Verification of the fixed-offer comparisons}\label{sec:fixnum}
 
-Both comparisons use \eqref{fix:loss} and \eqref{fix:J} to bound
-the cost of copying a rule from above. They use tangents to
-bound the gain from observing the pending set at $d$ from below. For the
-raised stream we add the gain from raising marks and verify
-Lemma~\ref{fix:centralcheck} at every mark. For the explicit
-thresholds we allow a loss at individual marks and bound the
-whole rank integral in \eqref{eq:direct}. The certificates in
-\texttt{Fixed} check these inequalities on closed rectangles,
-including their common boundaries.
+The deficit allowed by the bounds in Section~\ref{fix:ranges}
+is a function of a mark $x$ and the log rate $k$ of the label
+that supplies it. We must bound it over all $k$ even for
+one fixed mark. For the explicit thresholds the resulting
+bound enters the integral in \eqref{eq:direct}. For the raised
+stream each mark must earn back its own deficit, with the
+additional margin in Lemma~\ref{fix:centralcheck}. The certificates
+in \texttt{Fixed} cover closed rectangles, including all shared
+boundaries.
 
 \subsection{Cutoffs and elementary functions}
 
@@ -32,14 +32,14 @@ bounds. A lower bound for the claimed gap is
  u_-(1+(1-q_+)H_{c,-})
  -(e^{L'}-1)H_{c,+}-(1+(e^{L'}-1)/2)b_*(l).
 \]
-On $[0,1]$ the exponential series through degree $14$ bounds
-the exponential from below. Adding twice the next term gives
-an upper bound. Taking reciprocals gives bounds for $q$.
-For the logarithm in $b_*(l)$ use the alternating polynomial
-through degree $15$. Its derivative exceeds $1/(1+t)$ by
-$t^{15}/(1+t)$ for $t\ge0$, so it gives an upper bound on
-$\log(1+t)$. With these rational
-bounds, \texttt{NumericalEndpoints} checks $u_+<e^l$ and a gap
+For the exponential on $[0,1]$ we use the sum through
+degree $14$ as a lower bound and add twice the next term
+for an upper bound. Reciprocals suffice for $q$. For
+$b_*(l)$ only an upper bound on $\log(1+t)$ is needed,
+so we use the alternating polynomial through degree $15$
+(its derivative exceeds $1/(1+t)$ by $t^{15}/(1+t)$ for
+$t\ge0$). With these rational bounds,
+\path{Fixed/NumericalEndpoints.lean} checks $u_+<e^l$ and a gap
 strictly greater than $0.1$ on every cell.
 \end{proof}
 
@@ -51,9 +51,15 @@ the degree-$36$ Taylor polynomial for $e^x$ exactly, round outwards
 and extend each end by one unit, since $e/37!<10^{-40}$.
 
 Consider a rectangle $[l,L']\times[\alpha_-,\alpha_+]$ of
-rates $\lambda$ and cutoffs $\alpha$. By \eqref{fix:Uint} and
-$I(s)=\int_0^s e^{-\lambda t}\,dt$, the explicit thresholds
-decrease in both parameters. Denote the lower pair at
+rates $\lambda$ and cutoffs $\alpha$. Both explicit thresholds
+are nonincreasing in both parameters. For the pending threshold
+this follows from \eqref{fix:Uint} and
+$I(s)=\int_0^s e^{-\lambda t}\,dt$ for $s\ge0$. For the spent
+threshold $I(s-\alpha)$, the argument can be negative. Even
+then, convexity of $t\mapsto e^{-t(s-\alpha)}$ makes its secant
+slope from zero to $\lambda$ nondecreasing in $\lambda$. The
+spent threshold is the negative of this slope and decreases
+with $\alpha$ as well. Denote the lower pair at
 $(L',\alpha_+)$ by $(U_-,\bar v_-)$ and the upper pair at
 $(l,\alpha_-)$ by $(U_+,\bar v_+)$.
 
@@ -68,14 +74,19 @@ $0\le r\le h\le1$ and $h\ge\alpha$.
 
 \subsection{Integrating the loss on a mark interval}\label{fix:lossnum}
 
-In \eqref{fix:loss} the multiplier of $(x-W(t))_+$ decreases
-with the earlier eligible time $b_t(x)$. Its slope is $-1$ below
-$\theta$ and $-e^{k-\lambda}$ above it. For an upper bound on
-a mark cell $[x_-,x_+]\subset[0,1]$ we can therefore shorten
-both eligibility durations. Invert the upper explicit thresholds
-$U_+,\bar v_+$ at $x_-$ to obtain lower bounds $r,h$, taking
-$h\ge r$. Both durations increase weakly with the mark, so the
-bounds hold throughout the cell.
+For a label of log rate $k$, recall that $\theta=1/2+k/12$
+and that $b_t(x)$ counts the time before $t$ for which $x$
+would have been eligible along the path determined by the
+arrival of $d$. Lowering the threshold in \eqref{fix:loss} increases
+$(x-W(t))_+$, but also lengthens the time $b_t(x)$ during
+which the mark could already have been taken. The multiplier
+of the excess decreases with this time, with slope $-1$ below
+$\theta$ and $-e^{k-\lambda}$ above it. To bound the multiplier
+from above we therefore need \emph{lower} bounds on the two
+eligibility durations. On a mark cell $[x_-,x_+]\subset[0,1]$,
+invert the upper explicit thresholds $U_+,\bar v_+$ at $x_-$
+to get such bounds $r,h$, taking $h\ge r$. They hold throughout
+the cell by monotonicity in the mark.
 
 For the raised stream, use this inversion only up to a known lower
 bound $z_l$ on the root $z_*$. Up to that mark the optimal and
@@ -86,46 +97,46 @@ explicit pair $U_+,\bar v_+$ have slopes at most one by
 Section~\ref{fix:choice}. The extended bounds therefore apply to
 both pairs, as needed in the subtracted integral below.
 
-We can now use explicit thresholds throughout the loss integral,
-even for the raised stream. Keep the shortened durations fixed in
-the multiplier and replace the optimal thresholds in the excess
-by the explicit ones at the same $(\lambda,\alpha)$. Where the
-multiplier is nonnegative, lowering the threshold increases the
-bound. A negative multiplier requires $t\ge b_t(x)>\theta\ge1/2$,
-so $s=1-t<1/2$. Here the two pairs agree since
-$r(z_*),h(z_*)\ge1/2$.
+There remains a sign issue. With the shortened durations in
+place, we want to use the smaller, explicit thresholds in
+$(x-W(t))_+$ even for the raised stream. This gives an upper
+bound wherever the multiplier is nonnegative. Where it is
+negative we must have $t\ge b_t(x)>\theta\ge1/2$. But then less
+than half a unit of time remains, and the thresholds still
+agree, since $r(z_*),h(z_*)\ge1/2$.
 
-We integrate the three terms of the multiplier separately, always
-using the same shortened durations. For the constant term take
-an upper bound on $\theta$ times
+At remaining time $s$ there are two ways the mark can matter.
+The offer $d$ may still be pending (probability $s$), or we may
+have rejected it when the remaining time $s_D$ exceeded both
+$\alpha$ and $s$. Thus the constant term of the multiplier
+contributes at most an upper bound on $\theta$ times
 \[
  \int_0^1\left[s(x_+-U_-(s))_+
  +(1-\max(\alpha_-,s))(x_+-\bar v_-(s))_+\right]ds .
 \]
-At remaining time $s$, the pending probability is $s$. For play
-after rejection we need $s_D>\max(\alpha,s)$, where $s_D$ is the
-time remaining at the distinguished clock. This has probability
-at most $1-\max(\alpha_-,s)$.
 For each lower threshold $W=U_-$ or $\bar v_-$, let $[s_1,s_2]$ enclose
 the duration for which $W(s)<x_+$. Integrate up to $s_1$. The
 remaining contribution is at most $(s_2-s_1)(x_+-W(s_1))_+$,
 since the time weight is at most one and the excess decreases.
 
 \paragraph{The subtracted term and the survival correction.}
-The two remaining integrals use $b_t(x)$ and
-$(b_t(x)-\theta)_+$. In the second we can lower $\theta$ to
-$1/2$ for an upper bound. To treat both cases, take
-$c'\in\{0,1/2\}$ and let $\beta$ be the lower limit of
-integration over $s_D$ after rejection. For a mark $x$ and
-explicit thresholds $\widetilde U,\widetilde{\bar v}$ put
+With the durations shortened to $r,h$, write $B$ for the
+resulting lower bound on $b_t(x)$. While $d$ is pending we
+have $B=(r-s)_+$. If $d$ was rejected with $s_D$ units left,
+\eqref{fix:length} gives $B=(\max(r,\min(h,s_D))-s)_+$.
+We now integrate the excess twice, with weights $B$ and
+$(B-1/2)_+$. The latter bounds $(B-\theta)_+$ from above.
+This use of the same $B$ in both terms is justified by
+monotonicity of the \emph{combined} multiplier.
+
+Let $\beta$ be the lower limit for $s_D$. For a mark $x$,
+explicit thresholds $\widetilde U,\widetilde{\bar v}$ and
+$c'\in\{0,1/2\}$, put
 \begin{align*}
  J_{\rm pend}(w)&=\int_0^w(w-s)s(x-\widetilde U(s))\,ds,\\
  J_{\rm spent}(c')&=\int_{\beta}^1\int_0^{s_D}
  (\max(r,\min(h,s_D))-s-c')_+(x-\widetilde{\bar v}(s))\,ds\,ds_D .
 \end{align*}
-While $d$ is pending, the lower estimate of earlier eligibility
-is $(r-s)_+$. After rejection, it is
-$(\max(r,\min(h,s_D))-s)_+$ by \eqref{fix:length}.
 In $J_{\rm pend}$ we use only $w\le r$. In $J_{\rm spent}$ the time factor
 vanishes for $s>h$ because $r\le h$ and $c'\ge0$.
 By construction, $r,h$ are lower bounds on the durations for the
@@ -172,10 +183,15 @@ piece it is $\Psi_1((s_D-c')_+)$. Since $\Psi_2'=\Psi_1$ and
 $\Psi_1(0)=0$, its integral from $\max(\beta,r)$ to $h$ is a
 difference of $\Psi_2$ values.
 
-On the first piece, $s_D<r$, replacing the inner integral by
-$\Psi_1(w_r)$ counts times $s>s_D$ whenever $s_D<w_r$. At
-fixed $s\in[\beta,w_r]$ the extra clock times have length
-$s-\beta$. Subtracting their contribution gives
+On the first piece, $s_D<r$, the inner integral is $\Psi_1(w_r)$
+unless $s_D<w_r$. In the latter range an antiderivative in
+$s_D$ is
+\[
+ \int_0^{s_D}(s_D-s)(w_r-s)(x-\widetilde{\bar v}(s))\,ds ,
+\]
+as differentiation shows. When $\beta<w_r$, evaluating at
+$w_r$ and $\beta$ gives $(w_r-\beta)\Psi_1(w_r)$ less the
+correction in the last line below. Combining the pieces gives
 \begin{align*}
  J_{\rm spent}(c')={}&(r-\beta)_+\Psi_1(w_r)+\Psi_2(w_h)
  -\Psi_2((\max(\beta,r)-c')_+)\\
@@ -191,88 +207,24 @@ For $j=0,1,2$ compute
  I_j(w)=\int_0^w s^j I(s)\,ds
        =\frac{w^{j+1}/(j+1)-M_j(w)}{\lambda}.
 \]
-Integration by parts gives $M_0(w)=I(w)$ and
+Starting from $M_0(w)=I(w)$, use
 $\lambda M_j(w)=j M_{j-1}(w)-w^je^{-\lambda w}$ for $j>0$.
+Indeed, the right side vanishes at zero and has derivative
+$\lambda w^je^{-\lambda w}$.
 For the spent moments use $\bar v_{\rm lin}(s)=-u+e^{\lambda\alpha}I(s)$.
 For the pending moments use \eqref{fix:prices} and split at
 $\alpha$. In the terms involving $s_\alpha$ expand the weight in
 powers of $s-\alpha$. Only degrees zero and one multiply
 $sU_{\rm lin}$, so these moments suffice.
 
-\subsection{The raised stream}
-
-\begin{proof}[Verification of Lemma~\ref{fix:params}]
-On $[0.04,0.455]\times[0.5,0.64]$ we locate the zero of $C_1$
-by varying the pending duration $r$ from $\alpha$ towards one.
-To evaluate $C_1$ we need the first two moments of the total
-eligible time. Integrating \eqref{fix:length} over the
-distinguished clock gives, for $r\le h$,
-\begin{align*}
- \bar L&=r^2/2+(1-\alpha)h-(h-\alpha)_+^2/2,\\
- R_2&=\frac{r^3-(r-\alpha)_+^3+h^3-\max(r,\alpha)^3}{6}
- +\frac{(r-\alpha)_+r^2+(1-h)h^2}{2}\qquad(h\ge\alpha).
-\end{align*}
-For $h<\alpha$, use $R_2=r^3/6+(1-\alpha)h^2/2$.
-Write $\mathcal C(q,\alpha,r,h)$ for $C_1$ in \eqref{fix:C1}
-using these moments. By \eqref{fix:length}, $L_x$ is nondecreasing
-in $r,h$ and nonincreasing in $\alpha$. Thus
-$\mathcal C$ is nonincreasing in $r,h$ and nondecreasing in
-$\alpha$. At fixed lengths it increases in $q$, since the
-coefficient of $q$ is $g_0-R_2>0$ by $R_2\le1/2<g_0$.
-
-Parameterize the mark by $x=U_{\rm lin}(r)$
-for $\alpha\le r\le1$. Then $r(x)=r$ and $h(x)\ge r$. At $r=\alpha$,
-use $q\ge0.61$ and $h\le1$ to get
-\[
- C_1(x)\ge\mathcal C(0.61,\alpha,\alpha,1)
- =0.72\cdot0.61-1/2+0.39/6>0 .
-\]
-At $r=0.99$ use $q\le1$ and $h\ge r$ to get
-$C_1(x)\le\mathcal C(1,\alpha,r,r)=0.72-r+\alpha^2/2<0$.
-The spent duration varies continuously with $r$, so the sign
-change gives a root at a duration below one. Its mark is positive
-since $U_{\rm lin}$ increases from zero and $r\ge\alpha>0$.
-
-At $\alpha=1/2$ we need a sharper upper bound on the root to
-solve \eqref{fix:G}. A lower bound on the spent duration at a
-trial mark will give an upper bound on $C_1$ there.
-Put $c_\lambda=1/2-I(1/2)$, which increases with $\lambda$.
-Solving \eqref{fix:prices} gives, for $x=U_{\rm lin}(r)$,
-\[
- 1-\lambda x=(1-c_\lambda/r)e^{-\lambda(r-1/2)},\qquad
- h(x)=\min\{1,r-\lambda^{-1}\log(1-c_\lambda/r)\}.
-\]
-On each rate interval $[l,L']$, choose $1/2\le r\le h_0\le1$
-with $r<1$. The trial mark $x=U_{\rm lin}(r)$ varies with
-$\lambda$, but $r,h_0$ are fixed. Check
-\begin{align*}
- h_0&\le r+c_l/(rL'),&
- \mathcal C(e^{-l},1/2,r,h_0)&\le0.
-\end{align*}
-Also check
-\begin{align*}
- u_{L'}(1/2)&<u_l(0.565)(1-c_{L'}/r)e^{-L'(r-1/2)} .
-\end{align*}
-Since $-\log(1-t)\ge t$, the first inequality ensures
-$h_0\le h(x)$. The second then gives $C_1(x)\le0$. Thus at
-$\alpha=1/2$ we can use this trial duration in place of $0.99$
-as the right endpoint, giving $z_*\le x$.
-In the last inequality the right side is a lower bound for
-$u_\lambda(0.565)(1-\lambda x)$, hence also for
-$u_\lambda(0.565)(1-\lambda z_*)$. This proves the required
-strict bound. The $13$ intervals and pairs $(r,h_0)$ are given
-in \texttt{Parameters}. For example the first interval is
-$[0.04,0.14375]$ with $(r,h_0)=(0.821,0.863)$.
-These tests use the same rational exponential bounds as
-Lemma~\ref{fix:cutnum}.
-\end{proof}
-
 \paragraph{A common affine estimate.}
-Both \eqref{fix:centralgain} and \eqref{fix:tangent} bound the
-gain at $d$ as a function of the label's mean excess. Accordingly,
-on each rectangle we choose one pair $(w,\widetilde a_i)$ per
-label-rate interval $[k_-,k_+]\subset[0,L']$. It must work for
-all marks and every $k$ in that interval with $0<k\le\lambda$.
+The gain in \eqref{fix:tangent} or \eqref{fix:centralgain}
+comes from a decision made without knowing the pending
+amounts. Its tangent must be valid at the mean of each
+label even if its possible marks lie in widely separated
+cells. We therefore fix $(w,\widetilde a_i)$ on $[0,1]$, using the
+same pair also for all $k\in[k_-,k_+]\subset[0,L']$ with
+$0<k\le\lambda$ on the rectangle in question.
 
 To bound $a_i^*$ from below, use $K^2/(p_i k)=e^k(e^k-1)/k$.
 Both factors are increasing, so evaluate them at $k_-$, using
@@ -280,61 +232,26 @@ the limiting value one at zero. The variance factor is bounded
 below by the smaller value of $t(1-t)$ at
 $t=\alpha_-/[1+(e^{k_+}-1)(1-\alpha_-)]$ and $t=\alpha_+$.
 Take this lower bound on $a_i^*$ as $\widetilde a_i$ before
-forming the tangent. Enclose $H_0,G$ using \eqref{fix:inputs}
-and \eqref{fix:scale}, and $\lambda-k$ by $[(l-k_+)_+,L'-k_-]$.
-Interval arithmetic then bounds the constant and slope in
-\eqref{fix:centralgain}. We check that $w$ and the lower bound on
-the slope are nonnegative.
-
-\begin{proof}[Verification of Lemma~\ref{fix:centralcheck}]
-On each rectangle we bracket $z_*$ uniformly. For the lower
-endpoint $z_l$ we need a lower bound on $C_1(z_l)$, so we take
-$q_-$, $\alpha_-$ and upper duration bounds from $(U_-,\bar v_-)$.
-For the upper endpoint $z_h$ we take $q_+$, $\alpha_+$ and
-lower duration bounds from $(U_+,\bar v_+)$. The monotonicities
-above justify these choices. Checking $C_1(z_l)>0$ and
-$C_1(z_h)<0$ gives the bounds needed in \eqref{fix:scale} and
-Section~\ref{fix:lossnum}.
-
-On each mark cell in $[0,1]$ the nonnegative slope lets us use
-the affine gain at the left endpoint. We subtract the loss bound
-of Section~\ref{fix:lossnum}. It remains to add the gain from
-raising marks.
-
-For the integral of $C_1/p_i$, include only complete cells above
-the tested cell with right endpoint at most $z_l$. If $[x_-,x_+]$
-is such a cell, let $\underline C$ be the maximum of zero and the
-lower bound for $C_1(x_+)$, and let $\overline p$ bound $p_i$
-above. The integrand is nonnegative and nonincreasing up to $z_l$.
-Use the contribution
-\[
- (x_+-x_-)\min\{5,\underline C/\overline p\},
-\]
-rounding the quotient and the product down. Capping the integrand
-at $5$ before multiplying by the cell width only lowers the bound.
-
-A single pass in descending order of the mark cells suffices.
-At each step the accumulated integral includes only cells strictly
-above the current one. We add the current cell's contribution
-after testing it, since a mark at its right endpoint need not
-gain anything from that cell. The certificate checks that the
-affine gain plus the accumulated integral minus the loss bound is
-at least $10^{-6}$ at every step. The $78$ rectangles in
-\texttt{repro/fixed-plan.json} use between $256$ and $8192$ equal
-mark cells each. The same file gives the subdivisions of $[0,L']$
-and the tangent choices. There are $1391$ label-rate intervals
-across the rectangles. The checks cover each mark and rate
-interval without gaps. Joining adjacent rectangles along their
-common edges gives the full range of Lemma~\ref{fix:params}.
-\end{proof}
+forming the tangent. In both comparisons we check that $w$
+and the lower bound on the slope are nonnegative.
 
 \subsection{The direct integral bound}
 
+The direct comparison allows a deficit at some marks.
+At each rank we have to allow for the worst mark, but we
+can offset a deficit at one rank by a surplus at another.
+The minimizing mark may change abruptly with rank, rate or
+cutoff. Instead of tracking it, we bound the curvature from
+above uniformly in the mark. Subtracting a common quadratic
+then gives concave functions, whose infimum is again concave.
+This requires a fixed family throughout the rectangle.
+
 \paragraph{A common upper bound on the remaining loss.}
-In the three ranges of Lemma~\ref{fix:directcheck} we bound
-\eqref{eq:direct} below at $c_+=0.72263539$. We use one
-$\mathcal D$ throughout each rectangle so that this term stays
-fixed when we interpolate in $\lambda$ and $\alpha$.
+We take $c_+=0.72263539$ in \eqref{eq:direct}. First replace
+the loss still to be charged at $x$ by a function $\mathcal D(x)$
+valid throughout the rectangle. In the subsequent interpolation
+no change of the loss estimate with either parameter will then
+have to be accounted for.
 
 On each rectangle enclose $H_0=H_{\rm cap}(\max(0.72q,u))$
 and $1\le G\le1+\lambda H_0$. Use $H=H_0$ in \eqref{fix:J}.
@@ -373,11 +290,12 @@ over marks using cells of maximum width $\Delta_x$. We then
 integrate in rank by the trapezoid rule with $n_\rho$ equal cells
 and interpolate in $\lambda$ and $\alpha$.
 
-We need a lower bound after each step. A midpoint value can be too high where
-the graph is concave, whereas a secant can be too high where
-the graph is convex. We therefore need a lower bound on the
-second derivative in time and upper bounds in the other four
-variables. We use the constants
+At each step we need a lower bound, but the direction of the
+curvature estimate changes. A midpoint value can overestimate
+the mean on a concave piece. A secant can overestimate the
+function on a convex piece. Hence we need a \emph{lower} bound
+on the second derivative in time and \emph{upper} bounds in the
+other four variables. We use
 \begin{equation}\label{fix:errors}
  (M_t,M_x,M_\rho,M_\lambda,M_\alpha)=(6,7,1/12,5,7).
 \end{equation}
@@ -387,9 +305,8 @@ in mark and rank are at most $M_x,M_\rho$, respectively. We
 interpret these bounds in a way that allows for corners. An
 upper bound $M$ in $y$ means that subtracting $My^2/2$ gives a
 concave function. A lower bound $-M$ means that adding $My^2/2$
-gives a convex function. An infimum of concave functions is
-concave. Thus any uniform upper bound passes through the
-infimum over a fixed family, even if the minimizing mark changes.
+gives a convex function. The former bound thus survives taking
+the infimum over marks.
 
 \emph{Time.}
 We have $0\le\psi\le s$. By \eqref{fix:prices},
@@ -416,15 +333,21 @@ below by $-6$. Adding $3s^2$ gives a convex function, and its maximum
 with $3s^2$ gives the same bound after taking the positive part.
 
 \emph{The cost of taking a positive part.}
-Taking a positive part can create an upward jump in the slope
-with respect to the mark, rate or cutoff. Only times at which
-the two endpoint values straddle zero can add to the secant
-error, so we bound the extra error after integrating in time.
+For the time estimate an upward jump of the slope did no harm.
+In the other coordinates even $(W(s)-x)_+$, as a function
+of $x$, has no finite upper second derivative bound at
+$x=W(s)$. On an interval of marks of width $\delta$ the
+secant error there can be of order $\delta$. But if the
+threshold traverses that interval in time $O(\delta)$, the
+integrated error is again of order $\delta^2$. We give the
+constant, allowing the rate or cutoff to vary in place of
+the mark.
 
 Let $p<q$ be endpoints of the varying parameter and
 $r=a p+b q$, where $a,b\ge0$ and $a+b=1$. Suppose the untruncated
 term $w_t(s)P_t(s)$, with $0\le w_t(s)\le1$, has upper second
-derivative bound $M(s)\ge0$ in $t$. Suppose also
+derivative bound $M(s)\ge0$ in $t$. Assume $w_t,P_t$ are continuous
+in $s$ and $M$ is integrable. Suppose also
 $0\le P_p(s)-P_q(s)\le\epsilon=K(q-p)$ and $P_p$ increases
 in $s$ with slope at least $m>0$. We claim that replacing $P_t$
 by $(P_t)_+$ adds at most $K^2/m$ to the upper bound after
@@ -441,21 +364,31 @@ Thus the extra error is bounded by both quantities, giving
 \[
  \min\{a P_+,b(\epsilon-P)_+\}.
 \]
-As a function of $P$ this triangle has base $\epsilon$ and height
-$ab\epsilon$. Since $P_p$ increases at speed at least $m$, the
-integral of the extra error is at most $ab\epsilon^2/(2m)$,
-as claimed.
+Split the time interval where $P_p$ crosses $b\epsilon$, using
+the nearer endpoint if it never crosses. At distance $u$ to the
+left the error is at most $a(b\epsilon-mu)_+$, and at distance
+$u$ to the right it is at most $b(a\epsilon-mu)_+$. The two
+triangle areas sum to at most
+$(ab^2+ba^2)\epsilon^2/(2m)=ab\epsilon^2/(2m)$, as claimed.
 
 \emph{Mark and rank.}
-By \eqref{fix:Uint} and $e^{-z}\ge1-z$ we have
-$U'\ge1/2-\lambda/3\ge1/4$. Also $\bar v'\ge e^{-\lambda}\ge1/3$.
-For the mark parameter take $P_t(s)=W(s)-t$, where $W=U$ or
-$\bar v$, and use the corresponding weight in $A_\rho$.
-The untruncated terms are affine in $t$ and $K=1$, so the two
-costs sum to at most $4+3=7$.
-The second rank derivative of $\mathcal S_\rho$ is at most $(1-s)^2$. Use
-$\int_0^1(1-s)^2s\,ds=1/12$ and the nonpositive second derivative
-of $c_+(1-e^{-\rho})x$ in $\rho$.
+The estimate following \eqref{fix:Uint} gives
+$U'\ge1/2-\lambda/3\ge1/4$. Also
+$\bar v'\ge e^{-\lambda}\ge(1-\lambda/2)^2\ge1/3$.
+For $W=U$ or $\bar v$, the secant error of $(W(s)-x)_+$ in the
+mark $x$ is bounded by $a(W(s)-p)_+$ when $W(s)\le r$ and
+by $b(q-W(s))_+$ when $W(s)\ge r$. The time weights are at
+most one. Splitting at $W(s)=r$ as above gives an error of at
+most $[a(r-p)^2+b(q-r)^2]/(2m)=ab(q-p)^2/(2m)$ for a time
+slope at least $m$. The two curvature bounds sum to $4+3=7$.
+
+For ranks $p<q$ we have
+$\mathcal S_p(s)-\mathcal S_q(s)\le(q-p)(1-s)$ by
+$e^{-z}\ge1-z$. Thus the rank derivative of
+$\mathcal S_\rho(s)\psi(s,x)$ increases by at most
+$(q-p)(1-s)^2s$, since $\psi\le s$. Integrating gives
+$\int_0^1(1-s)^2s\,ds=1/12$ for the curvature bound.
+The remaining term $c_+(1-e^{-\rho})x$ is concave in $\rho$.
 
 \emph{Rate and cutoff.}
 The interval of ranks varies with $\lambda$. Set
@@ -477,13 +410,16 @@ $W=U$ or $\bar v$ now satisfy
  -1\le W_\alpha\le0,\quad U_{\alpha\alpha}\le1/s,\quad
  \bar v_{\alpha\alpha}\le0 .
 \]
-For $U$, differentiate \eqref{fix:Uint}. Its two terms contribute
-at most $1/6$ and $1/3$ to $|U_\lambda|$ and at most $1/12$ and
-$1/4$ to $U_{\lambda\lambda}$. Also
-$U_\alpha=-s_\alpha e^{-\lambda s_\alpha}/s$.
-The spent bounds follow from $I(s-\alpha)$ above the cutoff and
-the linear extension below. Both first cutoff derivatives are
-continuous across the join.
+In \eqref{fix:Uint}, $U$ integrates $e^{-\lambda t}$ with weight
+$(s-t)/s$ on $[0,s]$ and an additional weight $t/s$ on
+$[0,s_\alpha]$. The total weight at each $t$ is at most one.
+The rate slope of the exponential lies in $[-t,0]$ and its
+upper second derivative bound is $t^2$. Integrating these
+bounds on $[0,1]$ gives $1/2$ and $1/3$. The same bounds apply
+to $I(s-\alpha)$ above the cutoff, and the linear extension below
+is constant in the rate. The cutoff derivatives are
+$U_\alpha=-s_\alpha e^{-\lambda s_\alpha}/s$ and
+$\bar v_\alpha=-e^{-\lambda s_\alpha}$, continuous across the join.
 
 For the rate, the product rule applied to
 $\mathcal S_{\lambda z}(W-x)$ gives an upper second derivative
@@ -502,10 +438,11 @@ in $\lambda$ because the weight and both thresholds are. Since
 $\mathcal D$ is fixed and $c_+(1-e^{-\lambda z})x$ is concave
 with slope at most $c_+$, we have $f(q)-f(p)\le c_+(q-p)$.
 Thus the extra term contributes at most $2c_+$ to the upper
-second derivative bound. Finally,
-$u=\int_0^\alpha e^{\lambda t}\,dt$ gives
-$\partial_\lambda^2u\le e^{0.65}/3<1$ and
-$\partial_\alpha^2u\le0.65e^{0.65}<2$.
+second derivative bound. Finally, $e^{0.65}\le 1/(1-0.65)<3$.
+In $u=\int_0^\alpha e^{\lambda t}\,dt$ the rate curvature
+of the integrand is therefore at most $3t^2$, giving
+$\partial_\lambda^2u\le1$. Also
+$\partial_\alpha^2u=\lambda e^{\lambda\alpha}\le0.65\cdot3<2$.
 The resulting bounds, uniform in $x,z$, are
 \begin{align*}
  (1-c_+)+1/3+2c_+ +0.65(7/3+7/4)&<5,\\
@@ -514,27 +451,30 @@ The resulting bounds, uniform in $x,z$, are
 They pass through the infimum and the integral as required.
 
 \paragraph{Using the bounds.}
-At each rank node $\rho=j\lambda/n_\rho$ use lower bounds on
-the thresholds at the exact time midpoints. Round $\rho$ up
-in $e^{-\rho(1-s)}$ and down in $c_+(1-e^{-\rho})x$ to obtain
-lower bounds on both terms. The midpoint sum can overestimate
-the integral by at most $M_t/(24n_t^2)$, by the midpoint
-inequality for a convex function after adding $M_t s^2/2$.
-For a function with second derivative bounded above by $M$, its
-secant on a cell of width $\Delta$ overestimates the function by
-at most $M\Delta^2/8$, and the mean overestimate is at most
-$M\Delta^2/12$. Both follow by subtracting $Mx^2/2$.
-Use the pointwise estimate on each mark cell for
-$\widetilde A_\rho$ minus that cell's constant $\mathcal D$.
-At a shared endpoint the larger adjacent value of $\mathcal D$
-can only lower the endpoint bound, so the bound is valid for both
-cells. The smaller of the two endpoint bounds then gives a lower
-bound throughout the cell after allowance for $M_x\Delta_x^2/8$.
+At each rank node $\rho=j\lambda/n_\rho$, round $\rho$ up in
+$e^{-\rho(1-s)}$ and down in $c_+(1-e^{-\rho})x$. Both terms
+then err on the low side. Use lower bounds for the thresholds
+at the exact time midpoints. The midpoint sum itself can
+overestimate the time integral by at most $M_t/(24n_t^2)$,
+by the midpoint inequality applied after adding $M_ts^2/2$.
 
-Take the minimum over marks at each rank node and use the mean
-secant estimate for the trapezoid rule in rank. Since the time
-and mark errors are uniform we can deduct them once at the end.
-The total deduction is
+For the remaining variables we use two versions of the secant
+estimate. If $f(y)-My^2/2$ is concave on a cell $[a,b]$, the
+secant of $f$ exceeds $f(y)$ by at most $M(y-a)(b-y)/2$.
+On a cell of width $\Delta$ this costs $M\Delta^2/8$ at
+worst and $M\Delta^2/12$ on average.
+
+For marks we are taking a minimum, so we need the first
+estimate. On the interior of a mark cell we subtract a constant
+$\mathcal D$ from $\widetilde A_\rho$. Using the larger adjacent
+value of $\mathcal D$ at a shared endpoint can only decrease
+the secant. Thus the smaller endpoint bound less
+$M_x\Delta_x^2/8$ works throughout the cell.
+
+For ranks we are integrating, so the mean estimate suffices.
+Take the minimum over marks at each rank node and use the
+trapezoid rule. Since the time and mark errors are uniform,
+the total deduction is
 \[
  \frac{M_t}{24n_t^2}+\frac{M_x\Delta_x^2}{8}
              +\frac{M_\rho\lambda^2}{12n_\rho^2}
@@ -590,11 +530,130 @@ After adding the linear correction and subtracting $\mathcal D$,
 we check the proposed lower bound for that rank at every mark
 endpoint.
 
-The proof in \texttt{DirectPackedCorner} joins consecutive blocks
+The proof in \path{Fixed/DirectPackedCorner.lean} joins consecutive blocks
 of rank samples before applying the trapezoid estimate. Thus only
 the two outer endpoints receive half weight. On each rectangle
 the certificate checks that all four corner estimates exceed
 $10^{-6}$ plus the two interpolation errors. Joining at the split
-points as in \texttt{DirectCoverAssembly} proves the strict
+points as in \path{Fixed/DirectCoverAssembly.lean} proves the strict
 inequality on all three ranges.
+\end{proof}
+
+\subsection{The raised stream}
+
+\begin{proof}[Verification of Lemma~\ref{fix:params}]
+To locate the zero of $C_1$ on
+$[0.04,0.455]\times[0.5,0.64]$, we need two moments of
+eligible time. Neither requires integrating a threshold
+function. Indeed, once we know how long the mark is
+eligible with $d$ pending and after rejection (durations
+$r$ and $h$), only the arrival time of $d$ remains random
+in \eqref{fix:length}.
+
+We use $r$ itself as a parameter for the mark, increasing
+from $\alpha$ towards one. For $r\le h$ the two moments,
+averaged over the arrival time of $d$, are
+\begin{align*}
+ \bar L&=r^2/2+(1-\alpha)h-(h-\alpha)_+^2/2,\\
+ R_2&=\frac{r^3-(r-\alpha)_+^3+h^3-\max(r,\alpha)^3}{6}
+ +\frac{(r-\alpha)_+r^2+(1-h)h^2}{2}\qquad(h\ge\alpha).
+\end{align*}
+For $h<\alpha$, use $R_2=r^3/6+(1-\alpha)h^2/2$.
+Write $\mathcal C(q,\alpha,r,h)$ for $C_1$ in \eqref{fix:C1}
+using these moments. By \eqref{fix:length}, $L_x$ is nondecreasing
+in $r,h$ and nonincreasing in $\alpha$. Thus
+$\mathcal C$ is nonincreasing in $r,h$ and nondecreasing in
+$\alpha$. At fixed lengths it increases in $q$, since the
+coefficient of $q$ is $g_0-R_2>0$ by $R_2\le1/2<g_0$.
+
+For $x=U_{\rm lin}(r)$ we have $r(x)=r$ and $h(x)\ge r$. At $r=\alpha$,
+use $q\ge0.61$ and $h\le1$ to get
+\[
+ C_1(x)\ge\mathcal C(0.61,\alpha,\alpha,1)
+ =0.72\cdot0.61-1/2+0.39/6>0 .
+\]
+At $r=0.99$ use $q\le1$ and $h\ge r$ to get
+$C_1(x)\le\mathcal C(1,\alpha,r,r)=0.72-r+\alpha^2/2<0$.
+The spent duration varies continuously with $r$, so the sign
+change gives a root at a duration below one. Its mark is positive
+since $U_{\rm lin}$ increases from zero and $r\ge\alpha>0$.
+
+At $\alpha=1/2$ we need a sharper upper bound on the root to
+solve \eqref{fix:G}. A lower bound on the spent duration at a
+trial mark will give an upper bound on $C_1$ there.
+Put $c_\lambda=1/2-I(1/2)$, which increases with $\lambda$.
+Solving \eqref{fix:prices} gives, for $x=U_{\rm lin}(r)$,
+\[
+ 1-\lambda x=(1-c_\lambda/r)e^{-\lambda(r-1/2)},\qquad
+ h(x)=\min\{1,r-\lambda^{-1}\log(1-c_\lambda/r)\}.
+\]
+On each rate interval $[l,L']$, choose $1/2\le r\le h_0\le1$
+with $r<1$. The trial mark $x=U_{\rm lin}(r)$ varies with
+$\lambda$, but $r,h_0$ are fixed. Check
+\begin{align*}
+ h_0&\le r+c_l/(rL'),&
+ \mathcal C(e^{-l},1/2,r,h_0)&\le0.
+\end{align*}
+Also check
+\begin{align*}
+ u_{L'}(1/2)&<u_l(0.565)(1-c_{L'}/r)e^{-L'(r-1/2)} .
+\end{align*}
+Since $-\log(1-t)\ge t$, the first inequality ensures
+$h_0\le h(x)$. The second then gives $C_1(x)\le0$. Thus at
+$\alpha=1/2$ we can use this trial duration in place of $0.99$
+as the right endpoint, giving $z_*\le x$.
+In the last inequality the right side is a lower bound for
+$u_\lambda(0.565)(1-\lambda x)$, hence also for
+$u_\lambda(0.565)(1-\lambda z_*)$. This proves the required
+strict bound. The $13$ intervals and pairs $(r,h_0)$ are given
+in \path{Fixed/Parameters.lean}. For example the first interval is
+$[0.04,0.14375]$ with $(r,h_0)=(0.821,0.863)$.
+These tests use the same rational exponential bounds as
+Lemma~\ref{fix:cutnum}.
+\end{proof}
+
+\begin{proof}[Verification of Lemma~\ref{fix:centralcheck}]
+On each rectangle we bracket $z_*$ uniformly. For the lower
+endpoint $z_l$ we need a lower bound on $C_1(z_l)$, so we take
+$q_-$, $\alpha_-$ and upper duration bounds from $(U_-,\bar v_-)$.
+For the upper endpoint $z_h$ we take $q_+$, $\alpha_+$ and
+lower duration bounds from $(U_+,\bar v_+)$. The monotonicities
+above justify these choices. Checking $C_1(z_l)>0$ and
+$C_1(z_h)<0$ gives the bounds needed in \eqref{fix:scale} and
+Section~\ref{fix:lossnum}. Enclose $H_0,G$ using \eqref{fix:inputs}
+and \eqref{fix:scale}, and $\lambda-k$ by $[(l-k_+)_+,L'-k_-]$.
+Interval arithmetic now gives bounds on the constant and slope
+in \eqref{fix:centralgain}.
+
+For a mark $x$ we can now subtract the loss from the affine
+gain. The latter is smallest at the left endpoint of its cell.
+If the difference is too small, the mark must earn the rest
+as it is raised towards $z_*$. There is little compensation
+near $z_*$ and none above it.
+
+Accordingly we test the cells of $[0,1]$ from right to left.
+On reaching a cell we have a lower bound on the integral of
+$C_1/p_i$ from its right endpoint up to $z_l$ (zero above $z_l$).
+This much is available to \emph{every} mark in the cell. Only
+after the test do we credit the cell itself. For
+$[x_-,x_+]\subset[0,z_l]$ its contribution is at least
+\[
+ (x_+-x_-)\min\{5,\underline C/\overline p\},
+\]
+where $\underline C$ is the larger of zero and our lower
+bound on $C_1(x_+)$, and $\overline p$ bounds $p_i$ above.
+Indeed $C_1$ is nonnegative and nonincreasing up to $z_l$.
+We round the quotient and product down and may truncate the
+quotient at $5$. Cells straddling $z_l$ contribute nothing
+to this lower bound.
+The test at each step is that the affine gain plus the
+accumulated integral exceeds the loss bound by at least
+$10^{-6}$. The $78$ rectangles in
+\texttt{repro/fixed-plan.json} use between $256$ and $8192$ equal
+mark cells each. The same file gives the subdivisions of $[0,L']$
+and the tangent choices. There are $1391$ label-rate intervals
+across the rectangles. The checks cover each mark and rate
+interval without gaps. Together the rectangles cover
+$[0.04,0.455]\times[0.5,0.64]$, as required in
+Lemma~\ref{fix:centralcheck}.
 \end{proof}

@@ -18,7 +18,7 @@ open Loss
 variable {l L a A r b k x y q G s : ℝ} {f g : Fn} {c : Cells}
 
 
-/-! Parameter and corner checks of fixed/direct.cpp. The five
+/-! Parameter and corner checks for the direct comparison. The five
 curvature bounds are consequences of the parameter range. -/
 
 structure Band where

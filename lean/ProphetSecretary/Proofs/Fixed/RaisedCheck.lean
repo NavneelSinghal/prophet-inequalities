@@ -17,7 +17,7 @@ variable {l a z G d B x k s : ℝ} {ν : Law} {p : Schedule} {φ : Fn}
 
 
 /-! Reverse sweep through a finite partition of the mark interval,
-as in verification/fixed/raised.cpp, Box::cell and Trial::check.
+used in the raised-mark comparison.
 Each step uses the benefit accumulated strictly to its right.
 The lower bound added afterwards allows both truncation and rounding.
 All checks involve only the affine plan and scalar parameters. -/

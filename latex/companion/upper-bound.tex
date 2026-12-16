@@ -4,16 +4,56 @@ The Poisson ratio satisfies
 \[\CP<\certhigh,\]
 and consequently $C$ satisfies the same bound.
 \end{proposition}
-By Corollary~\ref{cor:equal}, one Poisson instance suffices. Consider first a constant offer and a jackpot of size $J$ arriving at rate $1/J$, as in the Poisson version of the two-level example in~\cite[Section 7]{blind}. The expected sum of jackpots per unit time is one, however rare the prize. An observer who takes an intermediate reward gives up the chance of a jackpot and, if the constant offer is still pending, the option of taking it later. The same reward may therefore be worth taking only after rejection of the constant offer. In place of the single intermediate atom of~\cite{separation}, we use a continuous quantile function so that this choice arises over a range of rewards.
+By Corollary~\ref{cor:equal}, it suffices to give one Poisson
+instance. Start with the constant and a stream of jackpots
+worth $J$ at rate $1/J$, as in the Poisson version of the
+two-level example of~\cite[Section 7]{blind}. Even as the chance
+of seeing a jackpot tends to zero, the expected sum of jackpots
+per unit time stays equal to one.
+
+Now add a second stream, initially with a single reward
+between $d$ and $J$. In deciding whether to accept it the
+observer must allow for the possibility of a later jackpot.
+If $d$ is still to come, there is also the option of taking
+$d$ should the jackpot fail to arrive in the meantime.
+Consequently the same reward can be worth taking after
+rejection of $d$ and worth declining while $d$ is pending,
+as in~\cite{separation}.
+
+There is a similar distinction even between two arrivals
+in the \emph{same} state. A reward that barely compensates
+for the loss of future opportunities at one time can be
+well worth taking a little later. By varying the intermediate
+reward continuously we can present the observer with a close
+decision at a whole interval of times.
+At such a decision the observer gains little by choosing
+the better of the two actions. The prophet can take the
+intermediate reward whenever nothing better comes along
+and still collect the jackpot whenever it arrives.
 
 \subsection{The instance}\label{sec:instance}
-The constant offer $d$ and the rate $\lambda_{\rm int}$ of intermediate rewards stay fixed as $J$ varies. The total ordinary rate $\lambda_J=\lambda_{\rm int}+1/J$ tends to $\lambda=\lambda_{\rm int}$. We take
+Besides the jackpot, the ordinary offers have a continuous
+range of rewards from about $1.22$ to about $1.45$. We fix their
+arrival rate $\lambda_{\rm int}$ and law as $J$ varies. Thus
+the total rate $\lambda_J=\lambda_{\rm int}+1/J$ tends to
+$\lambda=\lambda_{\rm int}$. We take
 \[
  d=0.82195942055079696,\qquad \lambda=0.40714698330848896.
 \]
-These decimals are exact. They are the integers for $d$ and $\lambda$ in Appendix~\ref{app:data} multiplied by $10^{-17}$. This family differs from the finite example with $d=0.822$ in Appendix E of~\cite{unrestricted}.
+The intermediate reward has continuous strictly increasing
+quantile $Q$ with mean $\mu_Q=\int_0^1 Q(u)\,\mathrm{d}u$.
+Its argument increases with the reward, whereas rank increases
+towards worse rewards. Appendix~\ref{app:data} constructs $Q$
+in three polynomial pieces and verifies
+\[
+ 1.22<Q(0)<1.23,\qquad 1.44<Q(1)<1.45,\qquad
+ 1.32<\mu_Q<1.34 .
+\]
 
-Let $Q:[0,1]\to(d,\infty)$ be the increasing quantile specified below and take $J>Q(1)$. Both types of ordinary reward exceed $d$, so the retained rate is $\lambda_J$. At each ordinary arrival draw the reward independently according to the law
+This differs from the finite example with $d=0.822$ in
+Appendix~A of~\cite{unrestricted}. Take $J>Q(1)$. All ordinary
+rewards exceed $d$, so the retained rate is $\lambda_J$.
+At each ordinary arrival we draw independently from the law
 \[
  \begin{cases}
  Q(u),\quad u\text{ uniform on }[0,1], &\text{with probability }{\lambda_{\rm int}}/\lambda_J,\\
@@ -22,50 +62,111 @@ Let $Q:[0,1]\to(d,\infty)$ be the increasing quantile specified below and take $
 \]
 The constant offer arrives at an independent uniform time. In rank coordinates the jackpots occupy the first $1/J$ units of rank. At rank $v\in(1/J,\lambda_J)$ the reward is $Q(1-(v-1/J)/\lambda_{\rm int})$. A uniform rank on $(0,\lambda_J)$ gives exactly the mixture above. The two disjoint strips of the time--rank rectangle give independent Poisson streams, so we can compute their contributions separately.
 
-The three columns $i=0,1,2$ in Appendix~\ref{app:data} specify the polynomial pieces of $Q$. Each gives an integer endpoint and coefficients $(\gamma_{i,k})_{k=0}^{22}$. Set $e_0=0$ and divide the endpoint of column $i$ by $2^{40}$ to obtain $e_{i+1}$. The certificate checks $0=e_0<e_1<e_2<e_3=1$. On $[e_i,e_{i+1}]$, put $z=(u-e_i)/(e_{i+1}-e_i)$ and
-\[
- p_i(z)=10^{-17}\sum_{k=0}^{22}\gamma_{i,k}\mathcal T_k(2z-1),
-\]
-where $\mathcal T_0(z)=1$, $\mathcal T_1(z)=z$, and $\mathcal T_{k+1}(z)=2z\mathcal T_k(z)-\mathcal T_{k-1}(z)$ are the Chebyshev polynomials. Set $Q(u)=p_i(z)+(p_{i+1}(0)-p_i(1))z$ on the first two pieces and $Q(u)=p_2(z)$ on the last. The linear correction leaves each left endpoint unchanged and makes the right endpoint agree with the next piece.
-
-On each of the three pieces of $Q$ we express the derivative with respect to $z$ in the Bernstein basis. Exact arithmetic gives positive coefficients throughout. Since the basis functions are nonnegative and sum to one on $[0,1]$ (Appendix~\ref{app:bernstein}), the derivative is a convex combination of these coefficients and is strictly positive. Continuity at the joins gives strict increase on all of $[0,1]$. The certificate also checks $Q(0)>d>0$.
-
 \subsection{Bounding the effect of a finite jackpot}\label{sec:prizelimit}
-We need an upper bound on the online value that is uniform in $J$. With $s$ units of time left, write $V_J(s)$ for the value after rejecting the constant offer and $U_J(s)$ for the value while it is pending. Put $W_J(s)=sU_J(s)$. In the notation of Lemma~\ref{lem:poissonbellman}, the intermediate rewards contribute
+Both the prophet and the observer can gain at most one
+in expectation from the jackpots. For the upper bound on
+the ratio, we can afford to credit the observer with the
+full rate of gain until acceptance or expiry. For the prophet
+we have to account for the other rewards a jackpot displaces.
+
+With $s$ units of time left, denote the value after rejection
+by $V_J(s)$ and the pending value by $U_J(s)$, and recall the
+change of variable $W_J(s)=sU_J(s)$ in
+Lemma~\ref{lem:poissonbellman}. The intermediate rewards contribute
 \[
  F(t,y)=\lambda_{\rm int}\int_0^1(tQ(u)-y)_+\,\mathrm{d}u
 \]
-to $V_J'$ at $(t,y)=(1,V_J)$ and to $W_J'$ at $(t,y)=(s,W_J)$. The jackpot contributes $(tJ-y)_+/J$. For $t,y\ge0$, this quantity increases to $t$ as $J$ grows. Using $t$ as an upper bound gives the limiting equations
+to the derivatives, with multiplier $t=1$ and $y=V_J$ for
+$V_J'$, and $t=s$ and $y=W_J$ for $W_J'$.
+In either case the corresponding contribution of the jackpot
+is $(tJ-y)_+/J$, which increases to $t$ for $t,y\ge0$.
+Substituting this bound in the Bellman equations eliminates
+$J$ from the online calculation. We then compare with the
+prophet's value for a sufficiently large finite $J$.
+The limiting equations are
 \begin{equation}\label{eq:upperode}
  V'=1+F(1,V),\qquad W'=s+F(s,W)+\max(d,V),\qquad V(0)=W(0)=0.
 \end{equation}
-The right-hand sides are continuous and globally Lipschitz in the two values. The unique solution has $W'(0)=d$, so $U(s)=W(s)/s$ extends continuously to $U(0)=d$.
+The right-hand sides are continuous and globally Lipschitz
+in the two values. The unique solution has $W'(0)=d$, so
+$U(s)=W(s)/s$ extends continuously to $U(0)=d$.
 
-We compare the values after rejection first. Wherever $V_J\ge V$, the jackpot bound and the fact that $F(t,y)$ is nonincreasing in $y$ give $V_J'\le V'$. On any component of $\{s:V_J(s)>V(s)\}$ the difference would therefore be nonincreasing from zero at the left endpoint. This proves $V_J\le V$, hence $\max(d,V_J)\le\max(d,V)$. The same argument now gives $W_J\le W$. In particular, $U_J(1)\le W(1)$ for every $J>Q(1)$.
+We can already see what happens just after an early rejection
+of $d$, without solving these equations to high precision.
+Until $V$ first reaches $Q(1)$ we have
+\[
+ 1+\lambda\mu_Q\le V'+\lambda V\le1+\lambda Q(1).
+\]
+Indeed, $V'+\lambda V=1+\lambda\E\max(Q(u),V)$ for uniform
+$u$. The upper inequality gives
+\[
+ V(s)\le (1+\lambda Q(1))(1-e^{-\lambda s})/\lambda<1.32
+ \qquad(s\le1),
+\]
+so there is no such crossing. The lower one gives $V(1)>1.26$.
+For both estimates it suffices to bound $e^{-\lambda}$ by
+its alternating sums through degrees four and five.
 
-For finite $J$, the Bellman equations distinguish the two states:
-an intermediate reward $x$ is eligible after rejection when
-$x\ge V_J(s)$ and while the constant offer is pending when
-$x\ge U_J(s)$. The upper bound uses the comparisons with $V$ and
-$U$, without requiring a numerical comparison of crossing times.
+Thus $Q(0)<V(1)<Q(1)$. In the limiting rule, even after
+an early rejection of the constant a whole interval of the worst
+ranks must wait. The best intermediate rewards can be taken
+as soon as the constant is gone.
+
+For every finite $J>Q(1)$ we have $V_J\le V$. Otherwise, on
+a component of $\{V_J>V\}$ the difference starts at zero and
+has nonpositive derivative, since $F(1,V_J)\le F(1,V)$ and
+the jackpot contributes at most one. With
+$\max(d,V_J)\le\max(d,V)$ the same argument gives $W_J\le W$,
+in particular $U_J(1)\le W(1)$. This bounds the value without
+locating the times at which either threshold, $V_J(s)$ after
+rejection or $U_J(s)$ before it, crosses an intermediate reward.
+The distinction between high and low rewards persists for large
+finite $J$. Indeed,
+$(V-V_J)'\le V_J/J\le1.32/J$ since $F(1,V)\le F(1,V_J)$,
+so $V_J(1)>Q(0)$ for all sufficiently large $J$.
 
 For the denominator we need a lower bound that approaches the limiting prophet value as $J$ grows. Let $P_b$ be the expected maximum of $d$ and the intermediate rewards. Substituting $v=\lambda_{\rm int}(1-u)$ into \eqref{eq:prophet-rank-value} gives
 \begin{equation}\label{eq:upperprophet}
  P:=1+P_b=1+e^{-\lambda_{\rm int}}d+\lambda_{\rm int}\int_0^1 e^{-\lambda_{\rm int}(1-u)}Q(u)\,\mathrm{d}u.
 \end{equation}
-The prophet takes $J$ if any jackpot arrives and otherwise receives $P_b$ in expectation, by independence. Using $J(e^{1/J}-1)\ge1$ gives
+In \eqref{eq:prophet-rank-value} the first $1/J$ units of
+rank now contribute $J\int_0^{1/J}e^{-v}\,\mathrm{d}v$.
+Every other rank shifts by $1/J$, multiplying its weight
+by $e^{-1/J}$, and the weight of the constant changes by
+the same factor. Thus the prophet takes $J$ if any jackpot
+arrives and otherwise receives $P_b$ in expectation.
+The bound $J(e^{1/J}-1)\ge1$~gives
 \[
  P_J=J(1-e^{-1/J})+e^{-1/J}P_b\ge e^{-1/J}P\ge(1-1/J)P .
 \]
 Consequently any strict gap $W(1)<\bar c P$, where $\bar c=\certhigh$, suffices. For every $J$ larger than both $Q(1)$ and $\bar c P/(\bar c P-W(1))$, the loss $\bar c P/J$ is smaller than this gap, so $U_J(1)\le W(1)<\bar c P_J$.
 
-\subsection{Computing the bounds}
+\subsection{Computing the bounds}\label{sec:compute-upper}
+We need only exhibit one law with $W(1)<\bar cP$.
+Choosing a piecewise polynomial quantile allows us to
+integrate each piece exactly in the calculation of $F$.
+We make no assumption on the form, or even the existence,
+of an extremal law.
+
 \step{Polynomial upper bounds for the online value.}
-On a step $[a,a+h]$, write $s=a+hx$ with $0\le x\le1$. We start at time zero and carry upper bounds for $V(a),W(a)$ from one step to the next. Let $v,w$ be trial polynomials in $x$ whose values at zero dominate these bounds. To turn $v$ into an upper solution, it suffices to add a linear term whose slope covers the largest deficit in its derivative. Choose $b_v\ge0$ so that
+There is no need for the numerical solution to follow the
+stopping boundary exactly. Suppose on a step $[a,a+h]$ we
+have polynomial approximations $v,w$ to $V,W$ in the local
+variable $x=(s-a)/h$. Require only that their initial values
+dominate the upper bounds carried over from the preceding
+step (both zero on the first step). If the slope of $v$ is
+too small somewhere, increasing it throughout the step by
+the largest deficit suffices. In fact the resulting increase
+in $v$ can only reduce the gain from an ordinary offer.
+Choose $b_v\ge0$ with
 \[
  b_v\ge h\big(1+F(1,v)\big)-v'
 \]
-throughout the step, with primes denoting derivatives in $x$. Then $\bar v=v+b_v x$ satisfies $\bar v'\ge h(1+F(1,\bar v))$ because raising the value cannot increase the gain. For the second equation we must allow for either choice at the constant offer. We take $b_w\ge0$ with
+on $[0,1]$, with derivatives in $x$. Then $\bar v=v+b_vx$
+satisfies $\bar v'\ge h(1+F(1,\bar v))$. The correction
+to $v$ does have a cost in the second equation, since it
+makes rejection of $d$ more attractive. Accordingly we use
+the \emph{corrected} value in choosing $b_w\ge0$ with
 \[
  b_w\ge h\big(s+F(s,w)+m\big)-w'
  \qquad\text{for both }m=d\text{ and }m=\bar v.
@@ -73,7 +174,16 @@ throughout the step, with primes denoting derivatives in $x$. Then $\bar v=v+b_v
 The two inequalities give the required differential inequality for $\bar w=w+b_w x$ with $\max(d,\bar v)$. Comparing first with $\bar v$ and then with $\bar w$ as in Section~\ref{sec:prizelimit} shows that $\bar v(1),\bar w(1)$ bound $V(a+h),W(a+h)$.
 
 \step{Bounding the gain on a whole step.}
-Even for polynomial $t,y$, the set on which $tQ(u)-y$ is positive may vary with $x$. On each corrected piece write $q(z)=Q(e_i+(e_{i+1}-e_i)z)$ and $A(z)=\int_0^zq(u)\,\mathrm{d}u$. For either $(t,y)=(1,v)$ or $(s,w)$ we approximate the crossing by a polynomial cutoff $z=z(x)$ with values in $[0,1]$. We bound the error by choosing $\epsilon\ge0$ so that
+It remains to bound $F(t,y)$ for $(t,y)=(1,v)$ and $(s,w)$.
+The difficulty is that even when $t,y$ are polynomials in
+$x$, the ranks worth taking can change within the step.
+On a polynomial piece of $Q$ with endpoints $e_i,e_{i+1}$
+(Appendix~\ref{app:data}), write $q(z)=Q(e_i+(e_{i+1}-e_i)z)$
+and $A(z)=\int_0^zq(u)\,\mathrm{d}u$. We
+integrate as if all quantiles above a proposed polynomial
+cutoff $z(x)\in[0,1]$ were worth taking. To bound the cost of
+a mistake we need only a bound on the \emph{payoff} error
+at the cutoff. Choose $\epsilon\ge0$ so that
 \[
  tq(z)-y\le\epsilon\quad\text{if }z>0,\qquad
  y-tq(z)\le\epsilon\quad\text{if }z<1 .
@@ -83,7 +193,12 @@ Then
  \int_0^1(tq(u)-y)_+\,\mathrm{d}u
  \le t\big(A(1)-A(z)\big)+y(z-1)+\epsilon .
 \]
-The first two terms integrate $tq(u)-y$ from $z$ to one. By monotonicity, on the omitted interval to the left the positive part is at most $\epsilon$ pointwise. On the included interval to the right the negative part is at most $\epsilon$ pointwise. The two errors thus sum to at most $z\epsilon+(1-z)\epsilon$. At either endpoint one interval is empty, which accounts for the one-sided conditions on $z$.
+The first two terms integrate $tq(u)-y$ from $z$ to one.
+A misplaced cutoff either omits a positive contribution or
+includes a negative one. By monotonicity the respective losses
+are bounded by $z\epsilon$ and $(1-z)\epsilon$, giving at most
+$\epsilon$ in all. At an endpoint, test only the nonempty
+interval.
 
 Weighting these bounds by $\lambda_{\rm int}(e_{i+1}-e_i)$ and summing gives a polynomial upper bound for each gain, even on a step where the crossing moves from one piece to the next. Appendix~\ref{app:interval} describes how to bound the resulting polynomials on $[0,1]$. The certificate uses $591$ steps to reach $s=1$.
 
@@ -102,4 +217,7 @@ where both displayed bounds are exact decimals. Write $\bar u$ and $\underline p
 \[
  9.51\cdot10^{-37}<\bar c\,\underline p-\bar u<9.52\cdot10^{-37}.
 \]
-Thus $W(1)<\bar c P$. The finite jackpot chosen in Section~\ref{sec:prizelimit} gives $\CP\le U_J(1)/P_J<\bar c$, proving Proposition~\ref{prop:upper}.
+Thus $W(1)<\bar c P$. We bounded the optimal reward from above
+and the expected maximum from below with enough room to use a
+finite jackpot. For $J$ as in Section~\ref{sec:prizelimit},
+$\CP\le U_J(1)/P_J<\bar c$, proving Proposition~\ref{prop:upper}.

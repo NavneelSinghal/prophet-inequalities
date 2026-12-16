@@ -7,7 +7,7 @@
 \definecolor{ink}{HTML}{153653}
 \definecolor{accent}{HTML}{116760}
 \colorlet{navy}{ink}\colorlet{sea}{accent}\definecolor{rust}{HTML}{923D24}
-\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
   pdfauthor={},pdftitle={The sharp free-order prophet inequality},
   pdfsubject={Optimal stopping with order selection},bookmarksnumbered]{hyperref}
 \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
@@ -42,60 +42,81 @@
 {\LARGE\bfseries The sharp free-order prophet inequality\par}
 \end{center}
 \begin{abstract}
-A player knows the laws of $n$ independent nonnegative offers,
-chooses their order before seeing their values, and may accept one
-offer on inspection. Suppose the expected maximum is finite and
-positive. We prove that the sharp guarantee, as a fraction of this
-benchmark, equals the sharp i.i.d.\ constant $\ga\approx0.74544033$.
-At every finite horizon the player can guarantee at least
-$\ga+3\cdot10^{-8}/n$.
+Given independent nonnegative random variables with known laws,
+a player chooses their order and may stop at one of them.
+Assume the expected maximum is positive and finite. We prove
+that the best guaranteed fraction of this benchmark is the classical
+constant $\ga\approx0.74544033$ for independent, identically distributed (IID) offers.
+For $n$ variables, some fixed order and stopping rule guarantee
+the larger fraction $\ga+3\cdot10^{-8}/n$.
 
-We first treat laws with positive densities and assign each offer
-an independent random inspection time.
-For a target ratio $g$, we ask that, conditional on its value,
-each offer be taken with probability $g$ times its chance of being
-the largest. This prescribes how much probability mass to assign
-to finite inspection times for each offer. If any mass exceeds
-one, the rule is infeasible. A fixed point determines how fast
-the acceptance regions grow so that the largest mass is arbitrarily
-close to a weighted mean. Computer-assisted
-bounds on the mean give the guarantee, and averaging over the
-inspection times yields a fixed order. Approximation extends the
-guarantee to arbitrary laws.
+We use the arrival-time construction of Peng and Tang.
+For continuous laws with positive densities, each variable
+is to be selected, conditional on its value, with a prescribed
+fraction of its probability of being the largest. The resulting
+inspection measures may have mass greater than one. We vary
+the speeds at which the acceptance regions grow, choosing them
+jointly by a fixed point argument so that a weighted average
+of the masses is arbitrarily close to the largest. At the
+IID constant the average tends to one for equally fast
+IID offers. Analytic and computer-assisted estimates give
+a strict margin for every finite family.
 \end{abstract}
 
 \section{Introduction}\label{intro}
-Consider two offers, a constant $1$ and a gamble paying $2$ or $0$
-with equal probabilities. If the constant comes first, accepting and
-waiting both give expected reward $1$. If the gamble comes first, the
-player can take $2$ on success and fall back on $1$ otherwise. This
-order lets the player match the prophet on every outcome.
+With just two offers, choosing the order can eliminate the
+prophet's advantage entirely. Suppose one offer is worth $1$ for
+certain and the other pays $0$ or $2$ with equal probabilities.
+If the player sees the $1$ first, accepting it and waiting for
+the second offer are both worth $1$. In the reverse order the
+player always gets the larger of the two.
 
-Let $X_1,\ldots,X_n$ be independent nonnegative random variables with
-known laws. Assume $0<M:=\E\max_i X_i<\infty$. Call $i$ the
-\emph{label} of offer $X_i$. A player fixes a permutation of the
-labels before observing the offers, then sees them one at a time in
-that order. Each offer must be accepted immediately, ending the game,
-or rejected irrevocably. The reward is the accepted value, or zero
-if no offer is accepted. Let $V$ be the supremum of the expected
-reward over all permutations and stopping rules.
+For IID offers the player gains nothing
+from choosing the order. This suggests that the IID case
+might be the worst one. The difficulty with this reasoning
+is that different laws also change the stopping problem.
+We prove that the freedom to order the offers compensates
+for this change, in the sense that the two problems have
+the same sharp constant.
 
-For identically distributed offers, every order gives the same value.
-Hill and Kertz \cite{hk} determined the sharp ratios at fixed horizons
-in this case. Kertz \cite{kertz} identified their limit
-$\ga\approx0.74544033$, and Correa et al.\ \cite{correa} proved the
-guarantee $\ga$ for every horizon. Since the player cannot improve on
-the i.i.d.\ ratio by choosing the order, $\ga$ is an upper bound on
-any universal guarantee. We prove the matching lower bound.
+Let $X_1,\ldots,X_n$ be independent nonnegative random variables.
+The player knows their distributions. We assume
+\[
+                  0<M:=\E\max_{1\le i\le n} X_i<\infty .
+\]
+Before observing any values, a player chooses a permutation of
+the indices (or \emph{labels}) and then inspects the offers in
+that order. At each inspection the player may stop and take the
+current offer or reject it irrevocably. Taking nothing pays zero.
+Write $V$ for the supremum of the expected reward over all
+permutations and stopping rules.
 
-To specify the constant, we use the following functions.
-For $0<g<1$, $0\le t\le1$, and $r\ge0$, define
-\begin{equation}\label{rootdef}
- P_g(t)=\frac{g}{1-gt},\qquad
- t_0(r)=1-(1+r)\ee^{-r},\qquad
- J(g)=\int_0^\infty\ee^{-r}P_g(t_0(r))\dd r .
-\end{equation}
-Then $\ga$ is the unique solution of $J(g)=1$.
+For IID offers, Hill and Kertz~\cite{hk} determined the
+infimum of $V/M$ at each fixed horizon. Kertz~\cite{kertz}
+identified the limit $\ga\approx0.74544033$ of these infima,
+and Correa et al.~\cite{correa} established the guarantee $\ga$
+for every horizon. In particular, no choice of order can give
+a higher guarantee uniformly over all horizons.
+
+Peng and Tang \cite{pt22} used independent random inspection times
+and a common value threshold at each time to guarantee about
+$0.7251$ for atomless offers. Bubna and
+Chiplunkar \cite{bc} raised the guarantee to $0.7258$. These bounds
+already distinguish order selection from the model with a uniformly
+random order unknown to the player, for which Giambartolomei,
+Mallmann-Trenn, and Saona \cite{separation} give an upper bound of
+$0.7235$. Peng and Tang \cite[Proposition 4.1 and Theorem 6.1]{pt}
+subsequently achieved the selection identity of
+Section~\ref{qualifying} with a guaranteed fraction $g=0.74500001$
+for atomless offers. Their construction and ours allow a separate
+threshold for each offer. Here the qualifying fractions
+grow linearly until they reach one, and we choose their slopes
+jointly to make the inspection measures feasible.
+
+The classical equation for $\ga$ is
+\[
+ \int_0^1\frac{\dd u}{\ga^{-1}-1+u(1-\log u)}=1 .
+\]
 
 \begin{theorem}\label{main}
 For every family of $n\ge1$ independent nonnegative offers with
@@ -113,142 +134,84 @@ where both infima are over families as above and the second
 also requires identical laws.
 \end{theorem}
 
-Thus the horizon must tend to infinity along any sequence of
-instances whose ratios approach $\ga$. The coefficient in \eqref{result}
-comes from the slack in the estimates of Section~\ref{finish}.
+\pdfbookmark[2]{How the proof works}{proof-outline}
+\subsection*{How the proof works}
 
-To check the characterization of $\ga$, fix $0<b<1$. For $0<g\le b$
-the integrand of $J$ is bounded by $\ee^{-r}b/(1-b)$, so $J$ is
-continuous by dominated convergence. It is strictly increasing
-since $P_g(t)$ increases strictly with $g$ at every $t\in[0,1]$.
-Appendix~\ref{root} gives $J(0.74544032)<1<J(0.74544034)$.
-Thus there is exactly one solution, and it lies between the two
-endpoints. With $u=\ee^{-r}$ the equation $J(\ga)=1$ becomes
-\[
- \int_0^1\frac{\dd u}{\ga^{-1}-1+u(1-\log u)}=1 .
-\]
-This is the i.i.d.\ equation \cite{kertz,correa}.
+We seek the IID guarantee for unequal laws. Suppose first
+that the offers have positive densities. Following Peng and Tang,
+we ask that, given its value, each offer be taken a prescribed
+fraction as often as it is the largest. Averaging gives us that
+fraction of the expected maximum
+(Section~\ref{qualifying}).
 
-\subsection{Why a fixed permutation suffices}
-In the free-order problem, also called order selection \cite{hill}, one
-could allow the player to choose the next label after each rejection.
-To see why this gives the same value, let $V(S)$ be the optimal
-expected reward under this more general rule when the labels in $S$
-remain. Independence implies that the values already rejected tell
-us nothing about the offers in $S$. In particular, if the next
-label is $i$, induction on $|S|$ bounds the reward after observing
-$X_i$ by $\max\{X_i,V(S\setminus\{i\})\}$ in conditional expectation.
-Choosing the better of acceptance and optimal continuation attains
-this bound. Randomizing the next label can only average the values
-of these choices. Thus
-\[
- V(\varnothing)=0,\qquad
- V(S)=\max_{i\in S}\E\max\{X_i,V(S\setminus\{i\})\}.
-\]
-Choose a maximizing label $i(S)$ for each nonempty set. If the
-player rejects $i(S)$, the remaining set is $S\setminus\{i(S)\}$
-regardless of the rejected value. Following these rejections from
-the full set down to the empty set gives a single permutation.
-In that order, accepting whenever $X_{i(S)}\ge V(S\setminus\{i(S)\})$
-attains the displayed value.
+We draw inspection times independently in advance and take the
+first offer above its own falling threshold. A late inspection
+often goes to waste because we have stopped already. Once we allow
+for these missed inspections, the probabilities we need to assign
+to an offer's possible inspection times can add up to more than
+one (Section~\ref{arrivalsection}). We call the sum its \emph{load}.
+Rescaling can cost the offer its share.
 
-\subsection{Outline of the proof}
+Let the fraction of each offer's law above its threshold grow
+at a constant rate until it reaches one. Call that rate the
+offer's \emph{speed}. Among inspections we reach at a given time,
+an offer with twice the speed is twice as likely to be accepted.
+Thus the distribution of the stopping time gives the expected
+number of inspections we reach, weighted by speed. Allowing for missed
+inspections gives a bound on the average load with those weights
+(Section~\ref{arrivalsection}).
 
-For $n\ge2$ we begin with absolutely continuous laws with positive densities on
-$(0,\infty)$. Almost surely, exactly one offer \emph{wins}, meaning
-that it has the largest value. A sufficient condition for a guarantee
-$g\in(0,1)$ is to match a fraction $g$ of the prophet's probability
-of taking each offer at each value. More precisely, we seek a rule
-such that for each $i$ and almost every $x$ under the law of $X_i$,
-\[
- \Prob(\text{take }i\mid X_i=x)=g\,\Prob(i\text{ wins}\mid X_i=x).
-\]
-Indeed, multiplying by $x$, integrating against the law of $X_i$
-and summing over $i$ gives an expected reward of $gM$.
+Our idea is to choose the speeds jointly so that this average
+is arbitrarily close to the \emph{largest} load. We aim first
+for the IID constant and assign nearly all the weight to
+offers whose loads at that target are close to the largest.
+Changing one speed changes the competition for all the others,
+so this choice requires a fixed point (Lemma~\ref{fp}).
 
-Peng and Tang \cite{pt22} used independent random inspection times
-to guarantee about $0.7251$ for atomless offers. Bubna and
-Chiplunkar \cite{bc} raised the guarantee to $0.7258$. These bounds
-already distinguish order selection from the model with a uniformly
-random order unknown to the player, for which Giambartolomei,
-Mallmann-Trenn, and Saona \cite{separation} give an upper bound of
-$0.7235$. Peng and Tang \cite[Proposition 4.1 and Theorem 6.1]{pt}
-subsequently achieved the displayed identity at $g=0.74500001$
-for atomless offers. We use their arrival identity. Our choice of
-the acceptance regions allows us to reach the i.i.d.\ constant.
+If one speed dominates, even the most heavily loaded offer faces
+so little competition that its load stays below one
+(Section~\ref{ranges}). Otherwise we bound the average.
+With many small speeds the load can approach one even for IID
+offers, so we subtract the limit exactly before estimating the
+difference (Section~\ref{smallclock}). At intermediate speeds
+we can sharpen the bound by giving a fastest offer extra weight
+(Sections~\ref{biganalytic}--\ref{partitiondp}).
 
-\paragraph{Choosing when each offer qualifies.}
-At time $r$ the player will take offer $i$ if its value lies in
-the top $\min(\alpha_i r,1)$ fraction of its law. We call $\alpha_i$
-its \emph{speed} and normalize the positive speeds to sum to one.
-For a given value $x$ of offer $i$, we can compute its chance
-of selection by integrating over the times when $x$ qualifies.
-At each such time we weight the arrival measure of $i$ by the
-probability that no other offer has yet been taken. Equating
-this integral to $g$ times the winning probability determines a
-measure of finite inspection times for each label. Its total mass $L_i$ is the \emph{load} of
-label $i$. If all loads are at most one, we put the remaining mass
-$1-L_i$ at $+\infty$, draw the times independently before play,
-and inspect in increasing order of time. We can put skipped labels
-last and reject them. Averaging over the times shows that some
-fixed permutation and rule earn at least $gM$.
+The estimates, with the numerical bounds of Appendix~\ref{appendix},
+leave room to raise the target by the amount in~\eqref{result}.
+Some fixed order achieves at least the expected reward of this randomized schedule
+(Lemma~\ref{arrival}). Section~\ref{finish} extends the argument
+from positive densities to general laws. The IID examples in
+Section~\ref{iid} show that no larger constant works for all horizons.
 
-Changing one speed can affect every load. Even if the average
-load is less than one, a single label with $L_i>1$ makes the
-construction infeasible.
-In Section~\ref{clocks} we choose the speeds by a fixed point,
-giving each label a weight that grows exponentially with its load. At the fixed point the speeds and loads have the same ordering, and the
-weighted mean $\sum_i\alpha_iL_i$ is within any prescribed tolerance
-$\delta>0$ of the largest load. We can therefore bound the largest
-load by estimating a mean. We may even increase the relative weights
-of the faster labels, since doing so can only increase the mean.
-
-\paragraph{Bounding the mean.}
-The i.i.d.\ case shows how tight the estimate must be.
-With equal speeds, the number of offers that qualify at time
-$r\in[0,n]$ has the binomial law with parameters $n$ and $r/n$.
-For fixed $r$, the probability that at least two qualify tends to
-$t_0(r)$ in \eqref{rootdef}. Substitution in the arrival identity
-then gives $L_i\to J(g)$ (Section~\ref{arrivalsection}).
-Since $J(\ga)=1$, the gap we seek at $g=\ga$ must be allowed to
-shrink with $n$.
-
-Two quantities describe how concentrated the speeds are,
-$d=\max_i\alpha_i$ and $q=\sum_i\alpha_i^2$. We use three bounds.
-\begin{itemize}
-\item If $d\ge 0.802$, a direct estimate in Section~\ref{ranges}
-bounds the load at a fastest label.
-\item If $q\le 0.01$, Section~\ref{smallclock} shows that a reweighted
-mean falls short of one by at least a fixed positive multiple of $q$.
-\item In the remaining range, Section~\ref{biganalytic} replaces
-the individual laws by one nonincreasing function subject to bounds on
-its integrals over $[0,x]$. Section~\ref{partitiondp} bounds the
-resulting objective by a finite recurrence over intervals.
-\end{itemize}
-
-The inequality $q\ge 1/n$ lets us retain a margin proportional
-to $1/n$ in all three cases. Section~\ref{finish} uses this margin
-to increase $g$ while keeping the speeds fixed, then passes to
-general laws by approximation. Section~\ref{iid} constructs i.i.d.\
-examples whose ratios tend to $\ga$. Appendix~\ref{appendix} gives
-the finite calculations and the error bounds for the computer-assisted
-part of the lower bound. All certificate checks use integer arithmetic.
+The accompanying Lean~4 formalization covers all numbered results,
+including the certificate checks (see \texttt{lean/THEOREMS.md}).
 
 \section{Arrival times, loads, and the choice of speeds}\label{clocks}
 
-\subsection{Winning and qualifying}
-We first treat $n\ge2$ and absolutely continuous laws with positive
-densities on $(0,\infty)$. We return to general laws in
-Section~\ref{finish}. For an offer $X_i$ with distribution function
-$F_i$, its upper quantile $p_i$ and the value $x_i(p)$ at upper
-quantile $p$ are given by
+\subsection{Winning and qualifying}\label{qualifying}
+Until Section~\ref{finish} we assume that $n\ge2$ and that
+the laws are absolutely continuous with positive densities
+on $(0,\infty)$. The largest offer,
+which we call the \emph{winner}, is almost surely unique.
+For a target $g\in(0,1)$ our requirement is that,
+for each $i$ and almost every $x$ under the law of $X_i$,
+\[
+ \Prob(\text{take }i\mid X_i=x)=g\,\Prob(i\text{ wins}\mid X_i=x).
+\]
+Multiplying by $x$, integrating, and summing over $i$ then
+gives expected reward $gM$.
+
+We number quantiles from the top, so that
+for an offer $X_i$ with distribution function $F_i$ the
+quantile of the realized offer and the value at quantile
+$p$ are, respectively,
 \[
  p_i=1-F_i(X_i),\qquad x_i(p)=F_i^{-1}(1-p),\quad 0<p<1 .
 \]
-The $p_i$ are independent and uniform on $[0,1]$. For each label,
-smaller quantiles correspond to larger values. The conditional
-probability of winning at quantile $p$ and its integral over the
-top fraction $b$ of the law are
+The $p_i$ are independent uniforms on $[0,1]$. We shall
+need both the chance of winning \emph{at} a given quantile
+and the chance of winning \emph{with} a quantile in $[0,b]$,
 \[
  \pi_i(p)=\Prob(i\text{ wins}\mid p_i=p)
    =\prod_{j\ne i}F_j(x_i(p)),\qquad
@@ -269,46 +232,57 @@ qualifies. Independence gives
  \qquad u_+=\max(u,0).
 \end{equation}
 
-Fix speeds $\alpha_i>0$ summing to one and let the cutoffs grow
-with time, $b_i=\alpha_i r$ for $r\ge0$. Write
-$\phi_i(r)=\pi_i(\alpha_i r)$ for the winning probability at the
-cutoff, extended by zero as above. Then $C(r)=\sum_i C_i(\alpha_i r)$
-is the probability that the winner qualifies if we test \emph{all}
-offers at time $r$.
+We retain Peng and Tang's selection identity and their prescription
+for the inspection times once the thresholds are given.
+Our choice of thresholds is joint. Measure the size of each
+acceptance region in probability under that offer's own law.
+At time $r$ we admit the top $\min(\alpha_i r,1)$ fraction
+of the law of $X_i$. Thus each label has just one parameter,
+its speed $\alpha_i>0$, and we normalize the speeds to sum
+to one. The reason for leaving these parameters free is a
+constraint on the inspection times.
+
+As the cutoffs $b_i=\alpha_i r$ increase, let
+\[
+ \phi_i(r)=\pi_i(\alpha_i r),\qquad C(r)=\sum_i C_i(\alpha_i r).
+\]
+If we tested all
+offers at time $r$, the probability that the largest would
+qualify is $C(r)$. In the stopping rule we test each offer
+only at its own arrival.
 
 \subsection{Deriving the arrival measures}\label{arrivalsection}
-The stopping rule tests each offer it reaches just once, at its
-own arrival time. It takes the first label $i$ whose finite arrival time $u$
-satisfies $p_i\le\alpha_i u$. We seek independent arrival times,
-also independent of the offers, such that conditional on $p_i=p$
-the rule takes $i$ with probability $g\pi_i(p)$, for a given $0<g<1$.
+Our rule takes the first offer that qualifies on arrival.
+For a prescribed fraction $0<g<1$, we seek independent
+arrival times, drawn independently of the offers, that give
+each offer its share of the winning probability. Since every
+value of $X_i$ qualifies by time $1/\alpha_i$, we look for
+an atomless measure $\dd G_i$ on $[0,1/\alpha_i]$, with any
+remaining probability at $+\infty$ (we skip that offer).
 
-Let $\dd G_i$ be the measure of finite arrival times for label $i$.
-We require it to be atomless and supported on $[0,1/\alpha_i]$,
-by the end of which every value qualifies. Any remaining probability
-goes to $+\infty$, in which case we skip the label.
-Let $S_i(r)$ be the probability that $i$ has made no qualifying
-arrival by $r$. By independence, the probability of no qualifying
-arrival at all by $r$ is $S(r)=\prod_j S_j(r)$.
-
-We can condition on either the arrival time or the quantile
-(Figure~\ref{fig:arrival}). Given arrival at $r$ in the support
-of $\dd G_i$, label $i$ qualifies with probability $\alpha_i r$.
-Given quantile $p=\alpha_i r$, it qualifies at every finite
-arrival time $u\ge r$. To be selected at $u$ it must also face
-no earlier qualifying arrival. Thus
+Consider two IID offers of speed $1/2$. Conditional on its
+upper quantile $p$, offer $i$ beats its rival $j$ with probability
+$1-p$ and qualifies from time $2p$ onwards. If $S_j(u)$ is the
+probability that $j$ has made no qualifying arrival by $u$, the
+desired selection probability for $i$ requires
 \[
- -\dd S_i(r)=\alpha_i r\,\dd G_i(r),\qquad
- \int_r^\infty\prod_{j\ne i}S_j(u)\dd G_i(u)=g\phi_i(r).
+  \int_{2p}^2 S_j(u)\,\dd G_i(u)=g(1-p).
 \]
-The second equation couples the arrival measure of each label to
-all the others. We can eliminate the arrival measures by solving
-first for $S$. Indeed, differentiating the tail integral gives
-$\prod_{j\ne i}S_j\,\dd G_i=g(-\dd\phi_i)$, where differentials
-denote Lebesgue--Stieltjes measures. Multiplying by $\alpha_i r$
-and using the first equation gives
-$-(\prod_{j\ne i}S_j)\,\dd S_i=g\alpha_i r(-\dd\phi_i)$,
-the contribution of label $i$ to $-\dd S$ in the product rule.
+Thus the weighted measure $S_j(u)\,\dd G_i(u)$ has constant
+density $g/2$ on $[0,2]$. The later we inspect $i$, the less likely we are
+to reach it, and the more mass we must assign to its inspection.
+
+For a fixed $i$, let $R_i$ be the first time the largest of its
+rivals clears the threshold for $i$. If $X_i=x$ begins to qualify
+at time $r$, then $i$ wins exactly when $R_i>r$, up to ties.
+The law of $R_i$ prescribes how much inspection probability
+must \emph{reach} $i$. We require
+\[
+ \Prob(\text{reach a finite inspection of $i$ at or after $r$})
+       =g\,\Prob(R_i>r).
+\]
+For a given threshold the right side depends only on the rivals'
+laws. The schedule must also allow for earlier stops.
 
 \begin{figure}[htbp]
 \centering
@@ -343,23 +317,85 @@ the contribution of label $i$ to $-\dd S$ in the product rule.
 \caption{Two labels at the same upper quantile $p=1/2$. The
 qualifying fraction $\min(\alpha_i u,1)$ reaches $p$ at $u=p/\alpha_i$
 (left). The intervals on the right end at $1/\alpha_i$, the last
-possible finite arrival time. Within its interval, a label is
-selected if no rival has already arrived and qualified.}
+possible finite arrival time. A label inspected in its interval
+is selected if no rival has already arrived and qualified.}
 \label{fig:arrival}
 \end{figure}
 
-After division by $g$, these contributions depend only on the
-offer laws and speeds. Denote their cumulative masses by $T_i$
-and their sum by $T$. Writing $\alpha_i u$ as the length of
-$(0,\alpha_i u)$ and exchanging the integrals gives
+For general laws and speeds, write $S_i(r)$ for the probability
+that $i$ has made no qualifying arrival by $r$, and
+$S(r)=\prod_j S_j(r)$ for the probability that none has.
+We can read the region in Figure~\ref{fig:arrival} in either
+direction. At a given time $r$ in the support of
+$\dd G_i$, a fraction $\alpha_i r$ of its values qualify.
+For a given quantile $p=\alpha_i r$, every finite arrival
+from $r$ onwards qualifies. Hence
+\[
+ -\dd S_i(r)=\alpha_i r\,\dd G_i(r),\qquad
+ \int_r^\infty\prod_{j\ne i}S_j(u)\dd G_i(u)=g\phi_i(r).
+\]
+In particular $-\dd\phi_i$ is the law of the time
+\[
+ R_i=\frac{1-F_i(\max_{j\ne i} X_j)}{\alpha_i}.
+\]
+Indeed, $\phi_i(r)$ is the probability that all rivals fall
+below the value at upper quantile $\alpha_i r$ of $X_i$.
+Thus the second equation specifies the inspection measure
+after discounting inspections preempted by a rival.
+
+\paragraph{The time of stopping.}
+To recover the inspection measures we need the probability
+of reaching each time. It is already determined by the
+selection requirement, before we solve for a single $G_i$.
+
+Suppose $p_i=p\le\alpha_i r$. The chance of taking $i$ at
+\emph{any} time must be $g\pi_i(p)$. The chance of taking it
+\emph{after} $r$ is the same for every such $p$, since the
+offer then qualifies regardless of its precise value. By the
+second equation this chance is $g\phi_i(r)$. The difference
+gives the conditional probability of taking $i$ by $r$.
+
+Now $\pi_i(p)-\phi_i(r)$ has a meaning in the original sample.
+For $0<\alpha_i r<1$, it is the probability that the largest
+rival lies between $x_i(\alpha_i r)$ and $x_i(p)$. In that
+event $i$ wins and the second largest value also clears
+\emph{the winner's threshold}. Use threshold zero once
+$\alpha_i r\ge1$, and $+\infty$ at $r=0$.
+
+Let $T_i(r)$ be the probability that $i$ wins and the two largest
+values both clear the threshold for $i$. Averaging over $p$ shows
+that the probability of stopping at $i$ by $r$ must be $gT_i(r)$,
+where
 \begin{align}
- T_i(r)&=\int_0^r\alpha_i u\,(-\mathrm d\phi_i(u))
-       =C_i(\alpha_i r)-\alpha_i r\phi_i(r),\nonumber\\
- T(r)&=\sum_iT_i(r)=C(r)-rC'(r).
+ T_i(r)&=\int_0^{\min(\alpha_i r,1)}[\pi_i(p)-\phi_i(r)]\dd p
+       = C_i(\alpha_i r)-\alpha_i r\phi_i(r),\nonumber\\
+ T(r)&=\sum_i T_i(r)=C(r)-rC'(r).
  \label{T}
 \end{align}
-Indeed, for $0<p<\alpha_i r$ the mass of $(p/\alpha_i,r]$
-under $-\dd\phi_i$ is $\pi_i(p)-\phi_i(r)$.
+Thus $C$ tests the largest value and $T$ tests the second
+largest against the same threshold. In particular, the required
+probability of still waiting is
+\[
+              S(r)=1-gT(r)\ge1-g>0 .
+\]
+
+To recover the individual arrival laws, note that a stop at
+$i$ requires a qualifying arrival of $i$ and no earlier
+qualifying arrival of any rival. In Lebesgue--Stieltjes notation,
+\[
+ -\Bigl(\prod_{j\ne i}S_j\Bigr)\dd S_i=g\,\dd T_i,\qquad
+ \dd T_i(r)=\alpha_i r(-\dd\phi_i(r)).
+\]
+For the second identity, integrate $\alpha_i u$ against
+$-\dd\phi_i(u)$ up to $r$. Write $\alpha_i u$ as the length
+of $0<p<\alpha_i u$. Integrating first in $u$ gives
+$\phi_i(p/\alpha_i)-\phi_i(r)$ for each $0<p<\alpha_i r$,
+which recovers $T_i(r)$ in \eqref{T}.
+Equivalently, differentiating the selection tail gives
+$(\prod_{j\ne i}S_j)\dd G_i=g(-\dd\phi_i)$ and multiplying
+by $\alpha_i r$ counts exactly the arrivals that qualify.
+Summing over $i$ recovers $-\dd S=g\,\dd T$ by the product rule.
+
 Since $\pi_i$ is strictly decreasing, $-\dd\phi_i$ gives positive
 mass to every interval of positive length in $[0,1/\alpha_i]$.
 Thus $T_i$ increases continuously and strictly from zero to
@@ -375,20 +411,19 @@ $C(r)\le\sum_i\alpha_i r=r$. For the integral, division of
 $\dd T_i=\alpha_i r(-\dd\phi_i)$ by $r$ recovers $\alpha_i$
 times a probability measure, since $-\dd\phi_i$ has no atom at zero.
 
-Summing the contributions to $-\dd S$ now gives
+Divide the probability of stopping at $i$ by the probability of
+still waiting. All rival factors cancel. With $P_g(t)=g/(1-gt)$
+for $0<g<1$ and $0\le t\le1$, this gives
 \[
- -\dd S=g\sum_i\alpha_i r(-\mathrm d\phi_i)=g\,\dd T .
+          -\dd\log S_i=\frac{g\,\dd T_i}{1-gT}=P_g(T)\dd T_i.
 \]
-Since $S(0)=1$ and $T(0)=0$, we must have $S=1-gT\ge1-g>0$.
-We can therefore divide the individual equations
-$-(S/S_i)\,\dd S_i=g\,\dd T_i$ by $S$. This isolates each factor,
-giving $-\dd\log S_i=P_g(T)\dd T_i$. With $S_i(0)=1$, the solution is
+The initial conditions $S_i(0)=1$ now give
 \[
  H_i(r)=\int_0^r P_g(T(u))\dd T_i(u),\qquad S_i(r)=\ee^{-H_i(r)}.
 \]
-Conversely, we can verify these formulas by a change of variables
-that we will use several times. If $A$ is continuous and nondecreasing
-with $A(0)=0$, then
+To check that these functions have the required product, use the
+following change of variables. For continuous nondecreasing $A$
+with $A(0)=0$,
 \[
  \int_0^r f(A(u))\dd A(u)=\int_0^{A(r)} f(v)\dd v
 \]
@@ -396,28 +431,29 @@ for continuous $f$. Indeed, for $0\le v\le A(r)$, the set of
 $u\in[0,r]$ with $A(u)\le v$ has $\dd A$-mass $v$, even when
 $A$ has flat intervals. Taking $A=T$ gives
 $\sum_i H_i=\int_0^{T} P_g(v)\dd v=-\log(1-gT)$, so
-$\prod_i S_i=1-gT$. Substituting $\prod_{j\ne i}S_j=(1-gT)/S_i$
-in the differentiated tail identity determines the candidate arrival
-measures. Writing $L_i$ for the load of label $i$, we obtain
+$\prod_i S_i=1-gT$. We now know the correction for preemption
+at every time. With the expectation taken over $R_i$ alone,
 \begin{equation}\label{loads}
- \dd G_i=P_g(T)S_i(-\mathrm d\phi_i),\qquad
- L_i=G_i([0,\infty)).
+ \dd G_i=\frac{g(-\dd\phi_i)}{\prod_{j\ne i}S_j}
+    =P_g(T)S_i(-\dd\phi_i),\qquad
+ L_i=G_i([0,\infty))=g\,\E\!\left[\frac1{\prod_{j\ne i}S_j(R_i)}\right].
 \end{equation}
-The formulas make sense for every choice of speeds. To use the
-measures as the finite parts of probability laws, we need precisely
-the inequalities $L_i\le1$.
+We call the total mass $L_i$ the \emph{load} on $i$.
+These are candidate measures for \emph{any} speeds. Only after
+checking $L_i\le1$ for all $i$ may we interpret the $S_j$ as
+survival probabilities for independent arrivals.
 
 \begin{lemma}[Arrival identity {\cite[Section 2]{pt}}]\label{arrival}
 If $L_i\le1$ for every label, then $V\ge gM$.
 \end{lemma}
 \begin{proof}
 Before observing the offers, draw the arrival times independently
-from \eqref{loads}, assigning time $+\infty$ to label $i$ with
-probability $1-L_i$. Inspect in increasing time order, breaking
-ties by label, and accept the first offer that qualifies at its
-arrival. Place labels assigned $+\infty$ last and ignore them.
-Equivalently, we could put all skipped labels first and reject
-them unconditionally.
+from \eqref{loads}, skipping label $i$ with probability $1-L_i$.
+For a skipped label we can equally well record time $-1$ in
+place of $+\infty$.
+Inspect in increasing time order, breaking ties by label.
+Reject all skipped labels and take the first remaining offer
+that qualifies.
 
 The probability that label $i$ has made a qualifying arrival by $r$ is
 \[
@@ -425,41 +461,40 @@ The probability that label $i$ has made a qualifying arrival by $r$ is
  =\int_0^r\ee^{-H_i(u)}\dd H_i(u)
  =1-S_i(r).
 \]
-For a lower bound on the reward, count $i$ if it makes a finite
-qualifying arrival strictly before every qualifying rival. Given its
-arrival at $r$,
-the probability that no rival has qualified by then is
-$\prod_{j\ne i}S_j(r)=(1-gT(r))/S_i(r)$ by independence.
-This factor cancels $P_g(T)S_i$ in \eqref{loads} up to the
-constant $g$. Conditional on $p_i=p$, the probability of counting
-$i$ is
+Count the reward from $i$ only when it qualifies and no rival
+qualifies at or before its arrival. This can only underestimate
+the reward, since in a tie for first place we count nothing.
+Given $p_i=p$, the offer qualifies for $r\ge p/\alpha_i$.
+By independence, the probability that no rival has qualified
+by $r$ is $\prod_{j\ne i}S_j(r)=(1-gT(r))/S_i(r)$.
+The conditional contribution of $i$ is therefore
 \[
- \int_{p/\alpha_i}^\infty\frac{1-gT(r)}{S_i(r)}\dd G_i(r)
- =g\int_{p/\alpha_i}^\infty(-\mathrm d\phi_i(r))=g\pi_i(p).
+ x_i(p)\int_{p/\alpha_i}^\infty\frac{1-gT(r)}{S_i(r)}\dd G_i(r)
+ =g x_i(p)\int_{p/\alpha_i}^\infty(-\mathrm d\phi_i(r))
+ =g x_i(p)\pi_i(p).
 \]
-Weighting by the offer value and summing over labels gives an
-expected reward of at least
+Summing these contributions gives an expected reward of at least
 \[
  g\sum_i\int_0^1 x_i(p)\pi_i(p)\dd p
- =g\sum_i\E[X_i\one_{\{X_i=\max_j X_j\}}]\ge gM.
+ =g\sum_i\E[X_i\one_{\{X_i=\max_j X_j\}}]\ge gM,
 \]
-The last sum counts every maximizer. In fact both comparisons are
-equalities, since the offers are independent and atomless and the
-independent times have no finite atoms.
+since the sum counts every offer attaining the maximum.
 
-Conditional on the arrival times, the permutation and stopping
-rule are fixed and the offers retain their original joint law.
-The conditional expected reward is thus at most $V$. Averaging
-over the times gives $gM\le V$.
+Conditional on the arrival times, the permutation and
+stopping rule are fixed and the offers retain their original joint
+law. The conditional expected reward is at most $V$, so $gM\le V$.
+Some fixed order does at least as well as this average.
 \end{proof}
 
-\paragraph{Two labels.}
-Consider two independent draws from the same continuous law, with
-\(\alpha_1=\alpha_2=1/2\). On \(0\le r\le2\), the common cutoff is
-\(r/2\). A draw at the cutoff wins if its rival has upper quantile
-larger than \(r/2\). Moreover, since the smaller quantile wins,
-the winner qualifies whenever either draw qualifies, an event of
-probability \(1-(1-r/2)^2\). Hence
+\paragraph{The constraint on the mass.}
+The measures in \eqref{loads} have no free normalizing
+constants. Reducing the mass assigned to a label also
+makes it easier to reach its rivals, and these two changes
+need not compensate even under perfect symmetry.
+
+Return to the two IID offers of speed $1/2$. The smaller
+quantile wins, so the winner qualifies whenever either offer
+qualifies. For $0\le r\le2$ this gives
 \[
  \phi_i(r)=1-r/2,\qquad C(r)=r-r^2/4,\qquad T(r)=r^2/4 .
 \]
@@ -469,64 +504,88 @@ Symmetry gives \(S_i(r)=\sqrt{1-gr^2/4}\), so \eqref{loads} prescribes
  L_i=\int_0^1\frac{g}{\sqrt{1-gu^2}}\dd u
      =\sqrt g\,\arcsin(\sqrt g).
 \]
-The increasing factor $1/\sqrt{1-gr^2/4}=1/S_j(r)$ compensates for
-the decreasing probability of reaching $i$ before its rival $j$
-has arrived and qualified.
-When the loads are feasible, the probability of selecting $i$
-conditional on upper quantile $p$ is
+At $g=\ga$, each load is about $0.900$ and we skip each offer
+with probability about $0.100$. But as $g$ increases to one,
+the common load $L$ tends to $\pi/2>1$.
+
+For $L>1$, dividing both measures by $L$ changes the chance of
+reaching either offer. Indeed, $1-S_j(r)=\int_0^r(u/2)\dd G_j(u)$
+is divided by $L$, so the new survival probability is
+$1-(1-S_j(r))/L$. Consider the highest offers. At $p=0$ the
+new selection probability minus $g$ is
 \[
- \int_{2p}^2 S_j(r)\,\mathrm dG_i(r)
- =\int_{2p}^2 \frac g2\dd r=g(1-p),\qquad j\ne i .
+ \int_0^2\left(1-\frac1L+\frac{S_j(r)}L\right)
+       \frac{\dd G_i(r)}L-g
+ =\frac{L-1}{L^2}\bigl[L-g(L+1)\bigr]<0 .
 \]
-At $g=\ga$, the common load $L$ is about $0.900$, so each label is
-skipped with probability about $0.100$. As $g$ increases to one,
-however, $L$ tends to $\pi/2>1$. When $L>1$, dividing both arrival
-measures by $L$ produces probability laws but spoils the cancellation.
+Here $\int S_j\,\dd G_i=g$, and the integral for $L$ gives
+$L\le g\pi/2<2g<g(L+1)$. By continuity the shortfall persists
+on an interval. Thus even a lower bound on the conditional
+selection probability can be lost on rescaling. To use
+Lemma~\ref{arrival} we must choose speeds that keep the
+masses within their limits to begin with.
 
-Indeed, rescaling $\dd G_j$ divides
-$\int_0^r (u/2)\,\dd G_j(u)=1-S_j(r)$ by $L$, so the probability of
-no qualifying rival arrival becomes $1-(1-S_j(r))/L$. At $r=0$
-this is still one, while rescaling $\dd G_i$ lowers its density
-there from $g/2$ to $g/(2L)$. Since the lower limit is $2p$,
-the right derivative of the selection probability at $p=0$ is
-now $-g/L$, strictly greater than the derivative $-g$ of the target
-$g(1-p)$. The integrand is continuous, so the difference between
-the selection probability and the target increases strictly near
-zero. It can vanish at most once there. Thus the identity fails
-for all sufficiently small positive $p$.
-
-\paragraph{Why the limiting load is $J(g)$.}
-For i.i.d. offers with $\alpha_i=1/n$, the formulas on $0\le r\le n$ become
+\paragraph{The limiting load for equal speeds.}
+For IID offers with $\alpha_i=1/n$, the formulas on $0\le r\le n$ become
 \[
  \phi_i(r)=(1-r/n)^{n-1},\qquad C(r)=1-(1-r/n)^n,\qquad
  T(r)=C(r)-r\phi_i(r).
 \]
-Here $C$ is the probability that at least one label qualifies,
-and $r\phi_i(r)$ is the probability that exactly one qualifies.
-Thus $T$ is the probability that at least two qualify, which tends
-to $t_0(r)$ for fixed $r$ as $n\to\infty$. By symmetry,
+All labels have the same threshold. Thus $C$ counts the event
+that at least one offer qualifies, $r\phi_i(r)$ that exactly
+one qualifies, and $T$ that at least two qualify. The number
+qualifying has the binomial law with parameters $n$ and $r/n$,
+so $T(r)$ tends to the probability $t_0(r)=1-(1+r)\ee^{-r}$
+that a Poisson variable of mean $r$ is at least two.
+By symmetry,
 $S_i(r)=(1-gT(r))^{1/n}\to1$. Finally, $-\dd\phi_i$ has density
 $(1-1/n)(1-r/n)^{n-2}$ on $(0,n)$ and zero beyond $n$. This
 density converges to $\ee^{-r}$ and for $n\ge4$ is bounded by
 $\ee^{-(n-2)r/n}\le\ee^{-r/2}$. Consequently the load integrand
 in \eqref{loads} converges to $\ee^{-r}P_g(t_0(r))$ and is bounded
-by $P_g(1)\ee^{-r/2}$. Dominated convergence gives $L_i\to J(g)$.
-In particular, at $g=\ga$ the loads approach one.
+by $P_g(1)\ee^{-r/2}$. Dominated convergence gives
+\begin{equation}\label{rootdef}
+ L_i\longrightarrow J(g)=\int_0^\infty\ee^{-r}P_g(t_0(r))\dd r .
+\end{equation}
+The substitution $u=\ee^{-r}$ in the classical equation
+\cite{kertz,correa} gives $J(\ga)=1$. For $0<g<g'<1$ and $0\le t\le1$,
+the difference $P_{g'}(t)-P_g(t)$ is at least $g'-g$, so
+$J(g')-J(g)\ge g'-g>0$. Continuity follows by dominated convergence,
+since $\ee^{-r}b/(1-b)$ bounds the integrand for $0<g\le b<1$.
+Appendix~\ref{root} proves $J(0.74544032)<1<J(0.74544034)$,
+locating the unique root.
 
-For unequal laws, the winner can fail to qualify even if another
-label qualifies. We will compare with the i.i.d.\ limit using
-the inequality \eqref{border} in place of the formula for $C$.
+With unequal laws, the second largest value may clear the
+winner's threshold even though it fails its own test, or
+conversely. We shall use \eqref{border} to control $C$ and
+then recover information about $T$ from \eqref{T}.
 
 \subsection{Choosing speeds by a fixed point}
-The inequality $\sum_i\alpha_i L_i<1$ alone cannot rule out
-$L_i>1$ for a label of small weight. We therefore want the speeds
-$\alpha_i$, used as weights, to concentrate on labels with loads
-near the maximum.
-The difficulty is that changing the speeds also changes the loads
-$L_i=L_i(g,\alpha)$ through $T$ in \eqref{loads}. A fixed point
-lets us choose the speeds according to the loads they produce.
-Once the speeds are fixed, the multipliers $\lambda_i$ below let
-us give faster labels even more weight in the mean.
+The linear growth of the acceptance regions gives the speeds
+a second use. When we add the probabilities of stopping at
+different labels, the qualifying fraction $\alpha_i r$ at
+time $r$ supplies exactly the weight $\alpha_i$, apart from
+the common factor $r$. This gives us access to the average
+$\sum_i\alpha_i L_i$. Yet we have to bound \emph{every} $L_i$.
+
+For the average load the identity
+$\alpha_i(-\dd\phi_i)=\dd T_i/r$ gives us a common measure
+after summation. For instance, replacing $S_i$ by one in
+\eqref{loads} gives
+\[
+        \sum_i\alpha_i L_i\le\int_0^\infty P_g(T)\,\frac{\dd T}r .
+\]
+We shall need a refinement of this bound. For now suppose
+we can control the average uniformly in the speeds. To
+make it close to the largest load we might try putting
+all the weight on a label of largest load. This would
+leave its rivals with zero speeds, and the choice would
+be discontinuous at ties.
+
+We can give every label positive weight and still make the
+weight of $i$ negligible compared with that of $j$ whenever
+$L_i$ falls appreciably below $L_j$. Give them relative weights
+$\exp(k(L_i-L_j))$ and look for speeds unchanged by this update.
 
 \begin{lemma}[Choice of speeds]\label{fp}
 For $0<g<1$ and $\delta>0$, there are positive speeds summing
@@ -561,23 +620,20 @@ Both integrands lie between zero and $P_g(1)$. Dominated convergence
 therefore gives continuity first of $H_i(p/\alpha_i)$ for each
 $p\in[0,1]$ and then of $L_i$.
 
-For fixed loads, exponential weights concentrate on the largest
-loads as $k$ grows while remaining positive and continuous even at
-ties. For $k>0$, consider the map
+For each $k>0$ the update is therefore a continuous map
 \[
  \alpha\longmapsto
  \left(\frac{\exp(kL_i(g,\alpha))}
  {\sum_j\exp(kL_j(g,\alpha))}\right)_{i=1}^n.
 \]
-Every output coordinate is at least $\eta=\exp(-kP_g(1))/n$ by
-the load bound. To apply Brouwer's theorem on $[0,1]^n$, first
-replace each input coordinate $x_i$ by $\max(x_i,\eta)$ and
-normalize the resulting vector to sum to one. Then apply the
-displayed map. This continuous map of the cube into itself has a
-fixed point. At that point the preliminary operation changes
-nothing, since the output already sums to one and has all coordinates
-at least $\eta$. The speeds thus have exactly the order of the loads,
-including ties, because the exponential is strictly increasing.
+The image stays away from the boundary, since every coordinate
+is at least $\eta=\exp(-kP_g(1))/n$. Thus we can apply Brouwer's
+theorem even though the loads have been defined only for positive
+speeds. On the cube $[0,1]^n$, replace $x_i$ by $\max(x_i,\eta)$,
+normalize to get a probability vector, and apply the displayed
+map. At a fixed point the preliminary operations have no effect.
+The exponential is strictly increasing, so the speeds have the
+same order as the loads, including ties.
 
 At any such fixed point, take a label $j$ of maximal load. The
 inequality $t\le\ee^t$ and the fixed point equations give
@@ -586,10 +642,14 @@ inequality $t\le\ee^t$ and the fixed point equations give
  \le\alpha_i\ee^{k(L_j-L_i)}=\alpha_j\le1 .
 \]
 Summing over $i$ bounds the gap between the maximum and the mean
-by $n/k$. Taking $k=n/\delta$ proves \eqref{ordered}.
+by $n/k$. Thus the fastest offers have the largest loads, and
+the weighted average comes arbitrarily close to the largest load
+as $k$ increases. Taking $k=n/\delta$ proves \eqref{ordered}.
 
-It remains to show that reweighting can only increase the mean.
-The change, multiplied by $\sum_i\alpha_i\lambda_i$, is
+Regard $\alpha$ as a probability distribution on labels. The
+change in the mean on reweighting, multiplied by
+$\sum_i\alpha_i\lambda_i$, is the covariance of the load and
+the multiplier under this distribution,
 \[
  \sum_i\alpha_i \lambda_i L_i-
  \left(\sum_i\alpha_i \lambda_i\right)\left(\sum_i\alpha_i L_i\right)
@@ -602,6 +662,11 @@ $\sum_i\alpha_i\lambda_i$ and applying \eqref{ordered} proves
 \eqref{reweight}.
 \end{proof}
 
+The second weighting in \eqref{reweight} can only increase
+the mean load. Its advantage is in the estimate. By separating
+the effect of earlier stops we shall obtain a deduction depending
+only on the speeds, even after bounding the unknown arrival laws.
+
 \subsection{The three ranges of speeds}\label{ranges}
 At $g=\ga$ we seek a margin below one for $L_{\max}$ large enough
 to allow the increase in $g$ required by Theorem~\ref{main}.
@@ -610,51 +675,94 @@ The choice of estimate depends on two quantities,
  d=\max_i\alpha_i,\qquad q=\sum_i\alpha_i^2,\qquad
  \frac1n\le q,\quad d^2\le q\le d.
 \]
-Cauchy--Schwarz gives $q\ge1/n$. Keeping the largest term gives
+Indeed, $\sum_i(n\alpha_i-1)^2=n^2q-n\ge0$. Keeping the largest term gives
 $q\ge d^2$, and summing $\alpha_i^2\le d\alpha_i$ gives $q\le d$.
 
 \paragraph{One speed is at least $0.802$.}
-At the fixed point a fastest label has maximal load. When its
-rivals have small total speed, we can estimate its load directly
-by isolating the rivals' contribution $T-T_i$. Indeed, for any
-label $i$, integrating $P_g(T)\ge P_g(T_i)$ against $\dd T_i$
-gives $H_i\ge-\log(1-gT_i)$ and hence $S_i\le1-gT_i$.
-Subtracting $g$ from the integrand in \eqref{loads} now gives
-$P_g(T)S_i-g\le g^2(T-T_i)/(1-gT)$.
+Take a fastest label $i$, so that $L_i=L_{\max}$ at the fixed
+point. By the time $i$ admits a fraction $p$ of its values,
+its rivals admit fractions totaling at most $(1-d)p/d$.
+We want the same small factor in the excess $L_i-g$ due to
+preemption.
 
-At $p=\alpha_i r\le1$, the numerator involves
-$T-T_i\le(1-\alpha_i)p/\alpha_i$ by summing
-$T_j(r)\le C_j(\alpha_j r)\le\alpha_j r$ over $j\ne i$.
-For the denominator we use $T=C-rC'\le1-p\pi_i(p)$, since $C\le1$
-and label $i$ alone contributes $p\pi_i(p)$ to $rC'$.
-Integrating with respect to $-\dd\phi_i$ and changing variables
-to $p$ yields
+The mass of stops attributed to $i$ by time $r$ is $gT_i(r)$.
+Thus at least this much mass must qualify at $i$, since some
+qualifying inspections may never be reached. This inequality
+holds even for the candidate measures, before feasibility is
+known. Indeed,
+\[
+ H_i(r)\ge\int_0^r P_g(T_i)\dd T_i=-\log(1-gT_i(r)),
+ \qquad S_i(r)\le 1-gT_i(r).
+\]
+It follows that
+\[
+ P_g(T)S_i-g\le\frac{g^2(T-T_i)}{1-gT}.
+\]
+At $r=p/d$ the numerator contains only the rivals' terms,
+$T-T_i\le\sum_{j\ne i}\alpha_j r=(1-d)p/d$. In the denominator
+we retain just the contribution of $i$ to $rC'$ in
+$T=C-rC'\le1-p\pi_i(p)$. Thus, by \eqref{loads},
 \begin{align*}
  L_i-g
- &\le g^2\frac{1-\alpha_i}{\alpha_i}
+&\le g^2\frac{1-d}{d}
   \int_0^1\frac{p}{1-g+gp \pi_i(p)}\,(-\mathrm d\pi_i(p))\\
- &\le g^2\frac{1-\alpha_i}{\alpha_i}
+&\le g^2\frac{1-d}{d}
   \int_0^1\frac{\dd y}{1-g+gy}
-  =g\frac{1-\alpha_i}{\alpha_i}\log\frac{1}{1-g}.
+=g\frac{1-d}{d}\log\frac{1}{1-g}.
 \end{align*}
 For the second inequality, $p/(1-g+gpy)$ increases with $p$ for
 fixed $y$, so we may bound it by its value at $1$ and then
-substitute $y=\pi_i(p)$. For a fastest label, $\alpha_i=d$.
-Using $g<0.7456$ and $-\log(1-g)<1.37$ from Appendix~\ref{root}
-gives
+substitute $y=\pi_i(p)$. With the elementary bounds $g<0.7456$
+and $-\log(1-g)<1.37$ from Appendix~\ref{root}, taking $d=0.8$
+would give an upper bound just above one. At $d\ge0.802$ we have
 \[
  L_{\max}\le g\left(1+\frac{1-d}{d}\log\frac1{1-g}\right)
  <0.7456\left(1+\frac{0.198}{0.802}\,1.37\right)<0.998 .
 \]
 
 \paragraph{The two remaining estimates.}
-For $d\le 0.802$ we estimate the \emph{weighted excess}
-$\sum_i\alpha_i\lambda_i(L_i-1)$, the numerator in
-\eqref{reweight}. The estimates at $g=\ga$ hold for every positive
-speed vector summing to one in the indicated ranges. We use the
-fixed point only when passing from these estimates to $L_{\max}$
-in Section~\ref{finish}.
+Thus when one speed dominates, the fastest offer's load alone
+settles the question. When $d\le0.802$ we bound the numerator
+$\sum_i\alpha_i\lambda_i(L_i-1)$ in \eqref{reweight}.
+The multipliers are ours to choose.
 
+For unequal laws we still have a Poisson approximation when
+the speeds are small. Indeed, for fixed $r$, as $q\to0$,
+\[
+ \Prob(\text{some offer qualifies at }r)
+ =1-\prod_i(1-\alpha_i r)_+=1-\ee^{-r}+O_r(q).
+\]
+Unfortunately, the largest offer can fail to qualify even
+when a smaller one qualifies. All we have here is an upper
+bound on the probability that the winner qualifies, and we
+need information about the \emph{second} largest offer.
+We recover it from the tangents to the probability curve
+for the winner. The comparison must keep track of two effects
+of order $q$. Counting all offers as possible competitors
+can put our estimate above the limiting load. Excluding
+each offer from its own competition saves enough to come
+out strictly below one (Section~\ref{smallclock}).
+
+When $q\le0.01$ every speed is at most $0.1$. We call these
+speeds \emph{dispersed}. Taking $\lambda_i=(1-\kappa\alpha_i)^{-1}$
+adds $\kappa\alpha_i^2/(1-\kappa\alpha_i)$ to the weight of $i$.
+The total change is of order $q$, the scale of the margin we seek.
+The numerical choice $\kappa=1.45$ lets the saving just outweigh
+the extra term. See the sensitivity calculation at the end of
+Section~\ref{smallclock}.
+
+For $q\ge0.01$ we have $d\ge q$, so a fastest label carries at
+least one percent of the weight. We estimate its contribution
+separately and reduce the rest to an integral of one nonincreasing
+function. On each rectangle of fastest speeds and sums of the
+remaining squared speeds we choose the parameters afresh and
+bound the integral by a finite recursion
+(Sections~\ref{biganalytic} and~\ref{partitiondp}).
+Both the dispersed and intermediate estimates hold at $g=\ga$
+for arbitrary positive speeds summing to one. Only the passage
+to $L_{\max}$ in Section~\ref{finish} needs a fixed point.
+
+\section{A relative bound for dispersed speeds}\label{smallclock}
 \begin{prop}[Dispersed speeds]\label{smallclockprop}
 If $q\le 0.01$, then
 \begin{equation}\label{casesmall}
@@ -662,103 +770,9 @@ If $q\le 0.01$, then
 \end{equation}
 \end{prop}
 
-Here $q$ can be arbitrarily small, and the margin in
-\eqref{casesmall} is proportional to $q$. Once $q\ge0.01$ we
-obtain a fixed margin by allowing a separate multiplier for
-one fastest label.
-
-\begin{prop}[A distinguished largest speed]\label{bigclockprop}
-If $q\ge 0.01$ and $d\le 0.802$, index any fastest label by $1$. There exists $B\in[2d,12]$ such that
-\begin{equation}\label{casebig}
- (1+B)\alpha_1(L_1-1)+\sum_{i\ne1}(1+2\alpha_i)\alpha_i(L_i-1)
- <-4\cdot10^{-6}.
-\end{equation}
-\end{prop}
-
-The multipliers and the boundaries between ranges are chosen for
-these estimates. In both propositions the multipliers are bounded,
-so division by their weighted mean in \eqref{reweight} still leaves
-a margin of at least a constant times $1/n$ since $q\ge1/n$.
-
-\subsection{Lower bound assuming Propositions~\ref{smallclockprop} and~\ref{bigclockprop}}\label{finish}
-\begin{proof}[Proof of the lower bound in Theorem~\ref{main}]
-For $n=1$ we have $V=M$. Assume $n\ge2$ and retain the density
-assumptions for now. Choose speeds by Lemma~\ref{fp} at $g=\ga$
-with $\delta=10^{-7}/n$.
-
-If $d\ge 0.802$, Section~\ref{ranges} gives $L_{\max}<0.998$.
-For $d<0.802$ we use \eqref{reweight}. Since the numerator is
-negative in both propositions, an upper bound on the denominator
-gives an upper bound on the quotient.
-\begin{itemize}
-\item If $q\le 0.01$, take $\lambda_i=(1-1.45\alpha_i)^{-1}$.
-These multipliers increase with speed and are at most $1/0.855$
-since $\alpha_i\le d\le\sqrt q\le0.1$. Proposition~\ref{smallclockprop}
-bounds the numerator by $-10^{-4}q$.
-\item If $q>0.01$, index a fastest label by $1$ and take $B$ from
-Proposition~\ref{bigclockprop}. The multipliers $\lambda_1=1+B$
-and $\lambda_i=1+2\alpha_i$ for $i\ne1$ respect the speed order
-since $B\ge2d$. A tie for the largest speed causes no problem
-by Lemma~\ref{fp}. All multipliers are at most $13$, and
-\eqref{casebig} bounds the numerator by $-4\cdot10^{-6}$.
-\end{itemize}
-The denominator $\sum_i\alpha_i\lambda_i$ is at most the largest
-multiplier. Thus for $d<0.802$, using $q\ge1/n$ and $n\ge2$,
-\[
-\begin{aligned}
- 1-L_{\max}
- &\ge\min\left\{\frac{0.855\cdot10^{-4}}{n},\frac{4\cdot10^{-6}}{13}\right\}
-       -\frac{10^{-7}}n\\
- &\ge\left(\frac8{13}-\frac1{10}\right)\frac{10^{-6}}n
-   =\frac{67}{130}\,\frac{10^{-6}}n
-   >16\,\frac{3\cdot10^{-8}}n .
-\end{aligned}
-\]
-When $d\ge0.802$, the margin exceeds $0.002$, so the last strict
-inequality holds in that case as well.
-
-We can now increase $g$ to $g'=g+3\cdot10^{-8}/n$ while keeping
-the speeds fixed. This leaves $T$ and the measures $-\dd\phi_i$
-unchanged. Since $g'<3/4$ by Appendix~\ref{root}, for $0\le t\le1$
-we have
-\[
- 0\le P_{g'}(t)-P_g(t)=\frac{g'-g}{(1-g't)(1-gt)}\le16(g'-g).
-\]
-The other factor $S_i=\ee^{-H_i}$ in \eqref{loads} is at most one
-and can only decrease, since $H_i$ is nondecreasing in $g$.
-Integrating against the probability measure $-\dd\phi_i$ therefore
-bounds the increase in each load by $16\cdot3\cdot10^{-8}/n$,
-regardless of the new order of the loads. All loads remain below
-one, so Lemma~\ref{arrival} proves \eqref{result} under the density
-assumptions.
-
-For general laws, let $0<\xi<1$. Add independent uniform
-perturbations on $[0,\xi]$ to obtain absolutely continuous laws.
-Then independently for each label, with probability $\xi$ replace
-the perturbed offer by a fresh exponential draw of mean one.
-This makes each density positive on $(0,\infty)$ and preserves
-independence.
-
-Both $M$ and $V$ can be compared through the maps
-$s\mapsto\E\max(s,X_i)$. Uniformly in $s$, the change in the
-$i$th map is at most $\xi/2+\xi(1+\E X_i)$. Indeed, adding the
-noise changes the maximum by at most the noise itself, and on
-replacement the change from the original maximum is at most the
-sum of the original offer and the fresh draw.
-
-For $M$, change one law at a time and condition on all other
-offers. Their maximum plays the role of $s$, so the errors add.
-For $V$, fix a permutation. Backward induction from zero computes
-the optimal value by composing the maps in that order. Each map
-is $1$-Lipschitz in $s$, so no step enlarges the error from later
-steps. The same sum of errors thus applies to every permutation
-and survives maximization over permutations. For fixed $n$ this
-sum tends to zero, so the perturbed expected maximum is positive
-for all sufficiently small $\xi$. Applying the density case and
-letting $\xi\downarrow0$ proves \eqref{result}.
-\end{proof}
-\section{A relative bound for dispersed speeds}\label{smallclock}
-We prove Proposition~\ref{smallclockprop}. Throughout this section, assume
+The first of the two estimates still to be proved concerns
+the case in which no label accounts for much of the total
+speed. In the notation of Proposition~\ref{smallclockprop},
 \[
  q\le 0.01,\qquad d\le\sqrt q\le d_*:=0.1,\qquad
  g=\ga,\qquad P=P_g,\qquad \kappa=1.45 .
@@ -769,37 +783,37 @@ subtract $J(g)=1$ exactly and divide the difference by $q$ before
 estimating it numerically.
 
 \subsection{Separating the mean from the individual corrections}
-By \eqref{T} and \eqref{loads}, the mean load
-$\sum_i\alpha_i L_i$ equals $\sum_i\int S_i(r)\dd H_i(r)/r$.
-Replacing the survival factors $S_i$ by one lets us sum the
-measures $\dd H_i$ and leaves a term depending only on $T$,
+Recall the estimate of the average that led to the choice of
+speeds. When we count \emph{all} offers as competitors of $i$,
+even $i$ itself, the denominator $\prod_{j\ne i}S_j$ in
+\eqref{loads} drops to $1-gT$. The resulting overestimate
+of $\alpha_i L_i$ and its sum over labels are
 \[
- U=\sum_i\int_0^\infty\frac{\dd H_i(r)}r
-   =\int_0^\infty P(T(r))\frac{\dd T(r)}r .
+ U_i=\int_0^\infty\frac{\dd H_i}r,\qquad
+ U=\sum_i U_i=\int_0^\infty P(T(r))\frac{\dd T(r)}r .
 \]
-For i.i.d.\ offers with equal speeds, $U\to J(g)=1$ by the
-domination in Section~\ref{arrivalsection}.
+We have used $\dd H_i=P(T)\alpha_i r(-\dd\phi_i)$. Thus $U$
+depends only on the distribution $T$ of the time at which the
+second largest value clears the winner's threshold. In the
+equal-speed IID case it tends to $J(g)=1$ by the domination
+in Section~\ref{arrivalsection}.
 
-Two corrections take us from $U-1$ to the weighted excess in
-\eqref{casesmall}. Write $U_i=\int\dd H_i/r$ and $\eta_i=1-S_i$.
-Restoring $S_i$ lowers $U_i$ by $\int\eta_i\,\dd H_i/r$.
-Reweighting by $1/(1-\gamma_i)$, with $\gamma_i=\kappa\alpha_i$,
-can increase the excess. It adds
-$\kappa\alpha_i^2/(1-\kappa\alpha_i)$ to the weight of label $i$,
-so the total added weight is of order $q$ since
-$1-\kappa\alpha_i\ge0.855$.
-
-To compare the two corrections under the same integral, we express
-$U_i-\alpha_i$ in terms of $T$. Integrating
-$(1-gT)\dd H_i=g\dd T_i$ with weight $1/r$ and using \eqref{norm}
-gives
+An offer cannot prevent its own inspection. With
+$\eta_i=1-S_i$ we recover exactly
+\[
+  \alpha_i L_i=U_i-\int_0^\infty \eta_i\,\frac{\dd H_i}r.
+\]
+Multiplying by $1/(1-\gamma_i)$, where $\gamma_i=\kappa\alpha_i$,
+magnifies both the saving and $U_i-\alpha_i$. Split this last
+difference into the contribution of earlier stops and a fixed
+deduction. The latter acquires an extra factor proportional to
+$\alpha_i$, so its sum will involve $q$.
+By $(1-gT)\dd H_i=g\dd T_i$ and \eqref{norm},
 \[
  \int_0^\infty\frac{\dd H_i}r-\alpha_i
  =g\int_0^\infty T\frac{\dd H_i}r-(1-g)\alpha_i.
 \]
-Since $\alpha_i L_i=U_i-\int\eta_i\,\dd H_i/r$, we can separate
-out $U_i-\alpha_i$ and apply this identity only to the extra term
-from reweighting. We get
+Consequently
 \[
  \begin{aligned}
  \frac{\alpha_i(L_i-1)}{1-\gamma_i}
@@ -815,13 +829,20 @@ The terms $U_i-\alpha_i$ sum to $U-1$. Thus
  \Xi_i&=\int_0^\infty (g\gamma_iT(r)-\eta_i(r))\frac{\dd H_i(r)}r .
  \label{tiltsmall}
 \end{align}
-In $\Xi_i$ the two corrections have opposite signs. Put
-$b_i=g\gamma_i$ and $u=\eta_i(r)/b_i$. Since
-$\dd\eta_i=(1-\eta_i)\dd H_i$, the integrand against $\dd\eta_i$
-is $b_i(T(r)-u)/[r(1-b_i u)]$. Its denominator is positive for
-$r>0$ because $1-b_i u=S_i(r)$. We can discard the nonpositive
-contribution from $u>1$. On $0\le u\le1$ we bound the quotient
-$(T(r)-u)/r$ by the same function for every label. Define
+In $\Xi_i$ the extra term $g\gamma_i T$ from earlier stops
+is offset by $\eta_i$ because $i$ cannot preempt itself.
+The integrand is positive only for $T>u=\eta_i/(g\gamma_i)$,
+and an early excess matters more because of the factor $1/r$.
+
+In fact, writing $b_i=g\gamma_i$ and using
+$\dd\eta_i=(1-\eta_i)\dd H_i$ gives
+\[
+ (g\gamma_i T-\eta_i)\frac{\dd H_i}r
+    =\frac{b_i^2}{1-b_i u}\,\frac{T(r)-u}{r}\,\dd u .
+\]
+For an upper bound maximize $(T(r)-u)/r$ separately at each
+$u$, even if the maximizing times are inconsistent. For
+$u>1$ we simply discard the nonpositive contribution. Define
 \[
  W(u)=\sup_{z>0}\frac{T(z)-u}{z},\qquad
  B_0(y)=\int_0^1\frac{W(u)}{1-g\kappa yu}\dd u
@@ -829,9 +850,9 @@ $(T(r)-u)/r$ by the same function for every label. Define
 \]
 For $0\le u\le1$, we have $0\le W(u)\le1-u$. For the lower
 bound, let $z\to\infty$. For the upper bound, use $T(z)\le z$
-when $z\le1$ and $T(z)\le1$ when $z\ge1$. The measure
-$\dd\eta_i$ has no atoms, so its cumulative mass $\eta_i(r)$
-sends it to length measure on $[0,\eta_i(\infty)]$. Thus
+when $z\le1$ and $T(z)\le1$ when $z\ge1$. As in
+Section~\ref{arrivalsection}, continuity of $\eta_i$ justifies
+the substitution even across flat intervals. We obtain
 \[
  \Xi_i\le b_i^2\int_0^{\min(1,\eta_i(\infty)/b_i)}
          \frac{W(u)}{1-b_i u}\dd u
@@ -849,38 +870,62 @@ average
 \]
 It suffices to evaluate $B_0$ at the two endpoints of $[0,d_*]$.
 Indeed, $1/(1-g\kappa yu)$ is convex in $y$ and $W\ge0$, so $B_0$
-lies below its chord. Substituting the chord gives a ratio of
-affine functions with positive denominator. Its derivative has
-constant sign, possibly zero, so it attains its maximum at an
-endpoint, where the chord is exact. Hence
+lies below its chord. At each endpoint the numerator is at most
+the larger of the two endpoint ratios times the denominator.
+This remains true throughout the interval, since the numerator
+lies below its chord and the denominator is affine and positive. Hence
 \begin{equation}\label{smallgoal}
  \frac1q\sum_i\frac{\alpha_i(L_i-1)}{1-\kappa\alpha_i}
  \le \frac{U-1}q+
  \max_{y\in\{0,d_*\}}\frac{g^2\kappa^2B_0(y)-\kappa(1-g)}{1-\kappa y}.
 \end{equation}
 
-Both terms on the right depend on $T$. A large value of $T(z)$
-at a small $z$ can make $W$ large. It also forces $T$ to reach
-every smaller height before $z$. We will use this restriction to
-sharpen the estimate of $U$.
+The crude bound $W(u)\le1-u$ would give $B_0(0)\le1/2$.
+At that value even the $y=0$ correction on the right is
+positive. To do better we must use the fact that \emph{the same}
+$T$ occurs in $U$ and $W$. We shall see that a large value
+of $(T(z)-u)/z$ at an early time $z$ can cost us a whole
+interval of contributions to the upper bound on $U$.
 
-\subsection{Comparing the aggregate term with the i.i.d. limit}
-The integral for $U$ involves $T$, while \eqref{border} bounds
-$C$. The link is the tangent line to the graph of $C$ at $z$.
-Its vertical intercept is $C(z)-zC'(z)=T(z)$ by \eqref{T}.
-Thus for intercept $0<t<1$ the point of tangency has horizontal
-coordinate $z_t=T^{-1}(t)$, which increases with $t$.
+\subsection{Comparing the aggregate term with the IID limit}
+The bound \eqref{border} concerns the probability $C$ that
+the winner qualifies. We need the probability $T=C-rC'$
+that the second largest value also clears the winner's
+threshold. Differentiating the upper bound on $C$ would be
+invalid. Instead, the integral defining $U$ allows us to
+use slopes of lines lying above the whole graph of $C$.
 
-Write the limiting curve and the upper bound in \eqref{border} as
+Recall that $R_i$ is the time at which the largest rival
+first clears the threshold for $i$. If we choose $i$ with
+probability $\alpha_i$ and then sample $R_i$, the resulting
+law $\mu$ turns $U$ into an expectation. Indeed,
+\[
+ \dd\mu=\sum_i\alpha_i(-\dd\phi_i),\qquad
+ \dd T(r)=r\dd\mu(r),\qquad U=\int_0^\infty P(T(r))\dd\mu(r),
+\]
+since $\dd T_i=\alpha_i r(-\dd\phi_i)$. For $0<t<1$ let
+$z_t$ be the time at which $T$ reaches $t$. Then
+\[
+ \mu\{r:T(r)>t\}=\mu((z_t,\infty))
+   =\sum_i\alpha_i\phi_i(z_t)=C'(z_t).
+\]
+This last probability is the slope of the tangent to $C$
+with intercept $t$, since $C(z_t)-z_t C'(z_t)=t$. In other
+words, among all lines through $(0,t)$ lying above $C$,
+we want the one of least slope. Raising the curve can
+only increase this least slope.
+
+For comparison with the IID limit write
 \[
  C_0(r)=1-\ee^{-r},\qquad E_\alpha(r)=1-\prod_i(1-\alpha_i r)_+ .
 \]
-We have $C\le E_\alpha$ by \eqref{border} and $C_0\le E_\alpha$
-by $(1-\alpha_i r)_+\le\ee^{-\alpha_i r}$ and $\sum_i\alpha_i=1$.
-We can therefore compare both curves with the same upper bound
-without assuming a pointwise order between them.
+Both curves lie below $E_\alpha$, by \eqref{border} for $C$
+and by $(1-\alpha_i r)_+\le\ee^{-\alpha_i r}$ and
+$\sum_i\alpha_i=1$ for $C_0$. We need no pointwise ordering
+of $C$ and $C_0$.
 
-For $F=C$ or $F=C_0$, define
+For either curve $F$, the least slope of a line through $(0,t)$
+lying above its graph is
 \[
  Q_F(t)=\sup_{z>0}\frac{F(z)-t}{z}.
 \]
@@ -891,23 +936,17 @@ therefore gives $Q_C(t)=C'(z_t)$. The same argument for $C_0$,
 whose tangent intercept at $r$ is $t_0(r)$, gives
 $Q_{C_0}(t)=\ee^{-t_0^{-1}(t)}$.
 
-To see how these slopes enter the integral, write
-$\dd\mu=\sum_i\alpha_i(-\dd\phi_i)$. This is a probability
-measure and $\dd T(r)=r\dd\mu(r)$. The mass of the times at which
-$T(r)>t$ is
-\[
- \mu((z_t,\infty))=\sum_i\alpha_i\phi_i(z_t)=Q_C(t).
-\]
-Expanding $P(T(r))=g+\int_0^{T(r)}P(t)^2\dd t$ and interchanging
-the nonnegative integrals now gives
+We can now subtract the limiting integral \emph{at each height}.
+Expand $P(s)=g+\int_0^s P(t)^2\dd t$ and use Tonelli's theorem.
+For $U$ the tail at height $t$ is $Q_C(t)$, and for $J(g)$ it
+is $\int_{t_0^{-1}(t)}^\infty\ee^{-r}\dd r=Q_{C_0}(t)$. Hence
 \begin{equation}\label{dual}
- U=\int_0^\infty P(T(r))\dd\mu(r)
- =g+\int_0^1 P(t)^2 Q_C(t)\dd t .
+ \begin{aligned}
+ U&=g+\int_0^1 P(t)^2 Q_C(t)\dd t,\\
+ 1=J(g)&=g+\int_0^1 P(t)^2 Q_{C_0}(t)\dd t.
+ \end{aligned}
 \end{equation}
-For $C_0$ the measure $\ee^{-r}\dd r$ has mass
-$Q_{C_0}(t)$ above $t_0^{-1}(t)$. The same expansion in $J(g)$
-therefore gives \eqref{dual} with $U$ replaced by $J(g)=1$ and
-$Q_C$ by $Q_{C_0}$. Subtracting cancels $g$ and gives
+In particular,
 \[
  \frac{U-1}{q}=\int_0^1 P(t)^2 Z(t)\dd t,\qquad
  Z(t)=\frac{Q_C(t)-Q_{C_0}(t)}q .
@@ -952,38 +991,56 @@ bound. Since $\sum_i w_i^2=qz^2$, we obtain \eqref{smprod} from
  \le\ee^{-z}qz^2\left(\tfrac12+\tfrac u3+\tfrac{u^2}6\right).
 \]
 
-\subsection{Using a loss in the aggregate term}
-We keep the slope loss $D(r,z)$ in the estimate of $Z(t)$.
-For $0<t=t_0(r)<1$ and $z>0$, \eqref{border}, \eqref{smprod}
-and $q\le0.01$ give
+\subsection{How an early increase in \texorpdfstring{$T$}{T} restricts the slopes}
+Suppose $T$ has already reached a height $t$ at time $z$
+when the limiting curve $t_0$ has yet to reach it. The
+two tangents with intercept $t$ must then touch their
+respective graphs on opposite sides of $z$,
+\[
+ t_0(z)<t\le T(z)\quad\Longrightarrow\quad
+ w=z_t\le z<r=t_0^{-1}(t).
+\]
+Thus the loss $D(r,w)$ is strictly positive \emph{for every
+height in this interval}. Moreover, in estimating $Z$ we
+can deduct at least a hundred times this loss, since we
+have divided by $q$.
+
+More precisely, \eqref{border}, \eqref{smprod} and $1/q\ge100$
+give, at any trial point $w>0$ and height $0<t=t_0(r)<1$,
 \begin{equation}\label{point}
- \frac1q\left(\frac{C(z)-t}{z}-Q_{C_0}(t)\right)
- \le R_0(z)-\frac{D(r,z)}q \le R_0(z)-100D(r,z).
+ \frac1q\left(\frac{C(w)-t}{w}-Q_{C_0}(t)\right)
+ \le R_0(w)-\frac{D(r,w)}q \le R_0(w)-100D(r,w).
 \end{equation}
-Whenever $T(z)\ge t$, the tangent at $z$ bounds every trial
-slope beyond $z$. Indeed, for $w\ge z>0$,
+Maximizing over $w$ bounds $Z(t)$. If $T$ has reached $t$ by
+time $z$, it suffices to consider $w\le z$. Indeed the tangent
+to $C$ at $z$ gives, for $w\ge z$,
 \[
  \frac{C(w)-t}{w}\le C'(z)+\frac{T(z)-t}{w}
  \le C'(z)+\frac{T(z)-t}{z}=\frac{C(z)-t}{z}.
 \]
-Thus we can bound $Z(t)$ by maximizing $R_0(w)-100D(r,w)$
-over just $0<w\le z$. In particular,
-if $z<r$ this excludes $w=r$, the only point of zero slope loss.
 
-Partition the possible values of the limiting optimizer $r$ into
-rows and the possible trial points $z$ into columns. Each axis
-ends with an unbounded interval. In row $h$ and column $j$, let
-$A^{\rm cell}_{hj}$ bound $R_0(z)-100D(r,z)$ from above, including
-all finite endpoints in its domain. Put
+We use this observation in both directions. A proposed value
+of $T(z)$ rules out late points of tangency at all lower heights.
+Conversely, if $U$ is close to the upper bound found by allowing
+all points of tangency, $T(z)$ cannot be so large as to rule
+out too many good choices. This is how we shall control $W$.
+
+To carry out the comparison once for all $z$, make a table
+whose rows describe the limiting time $r$ and whose columns
+describe the possible times of tangency $w$ for $C$. Partition
+each axis into intervals ending with an unbounded one. In cell
+$(h,j)$ use an upper bound $A^{\rm cell}_{hj}$ on
+$R_0(w)-100D(r,w)$, valid also at finite endpoints in the
+domain. We need the best value in a whole row and the best
+value if only the first $j$ columns are available,
 \[
  A_h=\max_j A^{\rm cell}_{hj},\qquad A_{hj}=\max_{k\le j}A^{\rm cell}_{hk},
  \qquad A(t)=A_h\quad\text{when }t_0^{-1}(t)\text{ lies in row }h.
 \]
-The unrestricted maximum $A_h$ bounds $Z(t)$ throughout row $h$.
-At a shared endpoint either row gives a valid bound. If $z_t$ lies
-in column $j$ or earlier, $A_{hj}$ also bounds $Z(t)$ and can be
-smaller. To measure how much we gain from such restrictions, define
-the slack in the unrestricted integral bound by
+If $T$ reaches $t$ in or before column $j$, we may replace
+$A_h$ by $A_{hj}$ in the bound $Z(t)\le A_h$ (at a row
+boundary either bound applies). To account for all such
+improvements together, denote the total slack by
 \[
  \epsilon=\int_0^1P(t)^2[A(t)-Z(t)]\dd t\ge0 .
 \]
@@ -1002,16 +1059,11 @@ Let $r'$ be the right endpoint of a finite row. For any $z$ in column $j$, if $T
 where $r_h,r_{h+1}$ are the endpoints of row $h$.
 \end{lemma}
 \begin{proof}
-Write $A^{(j)}(t)=A_{hj}$ when $t_0^{-1}(t)$ lies in row $h$.
-For every $0<t\le t_0(r')$ we have $t\le T(z)\le z$. The tangent
-comparison therefore restricts all trial points to $(0,z]$,
-giving $Z(t)\le A^{(j)}(t)$ throughout these rows. The remaining
-rows contribute nonnegative slack since $Z(t)\le A(t)$. Therefore
-\[
- \epsilon\ge\int_0^{t_0(r')} P(t)^2[A(t)-A^{(j)}(t)]\dd t .
-\]
-On each row the bracket is constant and $P'=P^2$, so integration
-gives \eqref{prefixloss}.
+For every height $0<t\le t_0(r')$ the hypothesis implies
+$z_t\le z$. Thus in each of the indicated rows
+$A(t)-Z(t)\ge A_h-A_{hj}$. Integrating against $P'=P^2$
+gives the sum in \eqref{prefixloss}, and the omitted rows
+contribute nonnegative slack.
 \end{proof}
 
 \begin{figure}[htbp]
@@ -1048,7 +1100,7 @@ gives \eqref{prefixloss}.
 \end{scope}
 \end{tikzpicture}
 \end{center}
-\caption{The left panel illustrates the tangent for two i.i.d.
+\caption{The left panel illustrates the tangent for two IID
 offers with equal speeds. At $z=1$, the tangent to $C(z)=z-z^2/4$
 has intercept $t=1/4$ and slope $Q_C(t)=1/2$. This example has
 $q=1/2$, outside the range of Proposition~\ref{smallclockprop}.
@@ -1058,52 +1110,83 @@ $r'$ needs only columns through $j$. We can replace $A_h$ by
 $A_{hj}$ for each such row.}
 \end{figure}
 
-We use Lemma~\ref{loss} in reverse. Suppose $\epsilon$ lies in an
-interval $[e_-,e_+]$, called a bin. If the sum in \eqref{prefixloss}
-exceeds $e_+$, then no $z$ in column $j$ can have $T(z)\ge t_0(r')$.
-Combining these restrictions with $T(z)\le\min(1,z)$ in each
-column bounds $W(u)=\sup_{z>0}(T(z)-u)/z$ and hence both
-$B_0(0)$ and $B_0(d_*)$ in \eqref{smallgoal}.
+Suppose now that $\epsilon$ is known only to lie in a bin
+$[e_-,e_+]$. In each column $j$ go down the rows until the sum
+in \eqref{prefixloss} first exceeds $e_+$. If this happens at
+$r'$, we know that $T(z)<t_0(r')$ throughout the column. Use
+this bound whenever it improves $T(z)\le\min(1,z)$. We can
+now maximize $(T(z)-u)/z$ over the columns and integrate the
+resulting upper bound on $W(u)$ to estimate both $B_0(0)$
+and $B_0(d_*)$.
 
-Thus a small $e_+$ limits how much an early rise of $T$ can add
-to the correction. For bins allowing a larger correction, we can
-subtract $e_-$ from the unrestricted integral in \eqref{identityloss}.
-In each bin we add the two resulting bounds before taking the
-maximum over bins.
+Thus the right endpoint of the bin limits the correction in
+\eqref{smallgoal}, while the left endpoint is an amount we may
+deduct from the unrestricted estimate of $(U-1)/q$. We add
+the two estimates \emph{within} a bin before maximizing over
+bins.
 
 \begin{proof}[Conclusion of Proposition~\ref{smallclockprop}]
 The finite calculation in Appendix~\ref{smcheck} bounds the right
 side of \eqref{smallgoal} by $-0.00056<-10^{-4}$ over all bins
 and in the remaining case $\epsilon\ge4/5$. Multiplying by $q>0$
-proves \eqref{casesmall}.
+proves \eqref{casesmall}. Thus even when all speeds are small
+the weighted average stays strictly below one, with a margin
+proportional to $q$.
 \end{proof}
 
+There is some latitude in $\kappa$. In \eqref{smallgoal} the
+benefit in the numerator is linear in $\kappa$, the cost at
+least quadratic. With the same table, the upper bounds at
+$\kappa=1.43,1.45,1.47$ are respectively about $0.000175$,
+$-0.000561$, and $-0.00124$ (replace $1.45$ in the last
+integration of Appendix~\ref{smcheck}). Thus even this small
+change can affect the sign of the estimate. Only $1.45$ is
+used in the proof.
+
 \section{Reduction to a nonincreasing function}\label{biganalytic}
+\begin{prop}[A distinguished largest speed]\label{bigclockprop}
+If $q\ge 0.01$ and $d\le 0.802$, index any fastest label by $1$. There exists $B\in[2d,12]$ such that
+\begin{equation}\label{casebig}
+ (1+B)\alpha_1(L_1-1)+\sum_{i\ne1}(1+2\alpha_i)\alpha_i(L_i-1)
+ <-4\cdot10^{-6}.
+\end{equation}
+\end{prop}
+
+The reason for imposing $B\ge2d$ is that we may then give the
+largest multiplier to label $1$ without reversing the order of
+any two distinct speeds. The upper bounds on the multipliers
+serve a different purpose. When we divide by their weighted
+mean in \eqref{reweight}, we must still have a margin of order
+at least $1/n$.
+
 In Proposition~\ref{bigclockprop} we have $q\ge0.01$ and
 $d\le 0.802$. Index a fastest label by $1$ and put
 \[
  \alpha_1=d,\qquad v=\sum_{i\ne1}\alpha_i^2=q-d^2 .
 \]
-Even for fixed $d$ and $v$, the weighted excess in \eqref{casebig}
-depends on how the laws divide $\dd T$ among arbitrarily many
-labels. We know one moment of each $\dd T_i$ from \eqref{norm}.
-We will use these moments to estimate the excess in terms of
-the sum $\dd T$ and the speeds alone.
+There is now a label of speed at least $0.01$, since
+$d\ge q$. We can give it considerable extra weight. To
+benefit from doing so, however, we must keep track of the
+fact that this particular label cannot preempt itself.
+The estimate for dispersed speeds allowed each label to
+incur its cost at the worst possible time for that label.
+Here we use the common distribution $T$ more directly.
 
-The resulting bound \eqref{boxgoal} takes the same form throughout
-each rectangle of values of $(d,v)$. It is a constant plus the
-integral of $f(x,\T(x))$, with the same function $f$ from
-\eqref{monoslope} for the whole rectangle. The laws and speeds
-enter only through the nonincreasing profile $\T(x)=T(1/x)$.
-It has area one, and \eqref{border} will bound how much of this
-area can lie to the left of each $x$.
+Recall that $S_i=\exp(-H_i)$, where $H_i$ is the cumulative
+hazard of a qualifying arrival of $i$ if the measures are
+feasible. The sum $\sum_i H_i=-\log(1-gT)$ is known as
+soon as we know $T$. For each individual $H_i$ the normalization
+\eqref{norm} gives one integral. Using it to estimate the extra
+weight leaves a common integrand against $\sum_i\dd H_i$.
+Thus $T$ is the only unknown function supplied by the laws.
+We are free to choose the tangents used to bound the integrals.
 
 \paragraph{Working at a slightly larger target.}
 We prove \eqref{casebig}, with its fixed margin below zero, at
 the upper bound $a=0.74544034$ on $\ga$ from Appendix~\ref{root}.
 To see why this suffices, consider the factor $P_g(T)S_i$ in
 \eqref{loads}. For $0<g<1$, writing $P_g(T)=g\exp(\sum_j H_j)$
-and cancelling the term $H_i$ in the exponent gives
+and canceling the term $H_i$ in the exponent gives
 \[
  P_g(T(r))S_i(r)
  =g\exp\left(\int_0^r P_g(T(u))\dd(T-T_i)(u)\right).
@@ -1117,10 +1200,20 @@ $g=a$. Write $H(t)$ for the sum of the $H_i$ at height $t$, so
 \]
 
 \subsection{Reciprocal coordinates}
-In the coordinate $x=1/r$, a time $r>0$ contributes to the
-profile $\T(x)=T(1/x)$ over an interval of length $1/r$. This
-is the weight in \eqref{norm}. Set $\T(0)=1$ by continuity.
-For $x>0$,
+A contribution at time $r$ enters an integral up to $1/x$
+precisely for $0<x\le1/r$. Thus in both $\int\dd T_i/r=\alpha_i$
+and $\alpha_i L_i=\int S_i\,\dd H_i/r$, the factor $1/r$ can be
+read as a length. Since $T$ is the law of the time when the second
+largest value clears the winner's threshold, the tail of its
+reciprocal is the nonincreasing function we call the \emph{profile},
+\[
+              \T(x)=T(1/x)\quad(x>0),\qquad \T(0)=1 .
+\]
+
+The area under the profile is the mean of $1/r$, already
+computed in \eqref{norm} on summing over the labels. Better
+still, the area up to any $x>0$ is determined by the chance
+that the \emph{winner} qualifies at $1/x$. We have
 \begin{equation}\label{prefix}
  \int_0^x\T(w)\dd w=xC(1/x)\le
  x\left[1-\prod_i(1-\alpha_i/x)_+\right],\qquad
@@ -1148,75 +1241,87 @@ $\int\dd H_i(r)/r\le P(1)\alpha_i$, which ensures integrability
 when we use the moment in \eqref{hboth}.
 
 \subsection{Eliminating the individual measures}
-To use the known moment in \eqref{hboth}, we need a bound on the
-load that is linear in $\dd H_i$. We obtain one by taking a
-tangent to the concave function $h\mapsto1-\ee^{-h}$.
-
-Fix $B\in[2d,12]$ and write the multipliers in \eqref{casebig} as
-$1+\beta_i$, where
+At fixed $x$, the integrand in \eqref{hboth} is $1-\ee^{-h}$
+with $h=H_i(1/x)$. The bound $1-\ee^{-h}\le h$ sums to
+$H(\T(x))$ for unit weights. With unequal weights the sum of
+the linear terms still depends on the individual $H_i$. Fix
+$B\in[2d,12]$ and write the weights as $1+\beta_i$, where
 \[
  \beta_1=B,\qquad \beta_i=2\alpha_i\ (i\ne1),\qquad
  \theta_i=\frac{\beta_i}{1+\beta_i}.
 \]
 In particular, $0\le\beta_i\le B$ for all $i$.
 
-To choose the tangent slopes for all labels, take a single
-nonincreasing function $y:[0,\infty)\to[0,1]$ with compact
-support, to be specified for each rectangle. Write
+At $h=-\log(1-u)$, $0\le u<1$, the tangent bound reads
 \[
- Y(x)=\int_0^x y(w)\dd w,\quad \rho(x)=1-Y(x)/x\ (x>0),\quad
- \Psi(u)=u+(1-u)\log(1-u)\quad(0\le u<1).
+ 1-\ee^{-h}\le (1-u)h+\Psi(u),\qquad
+ \Psi(u)=u+(1-u)\log(1-u) \qquad(h\ge0).
 \]
-Set $\rho(0)=1-y(0)$. The tangent at $h=-\log(1-u)$
-gives $1-\ee^{-h}\le(1-u)h+\Psi(u)$ for $h\ge0$.
-Choosing $u=\theta_i y(x)$ makes the weighted slope
-$(1+\beta_i)(1-u)=1+\beta_i(1-y(x))$. For each $r>0$ write
-$s=1/r$ and $t=T(r)$. Exchanging the order of integration as
-in \eqref{hboth}, the linear term in the bound on
-$(1+\beta_i)\alpha_i L_i$ becomes
+The choice $u=\theta_i$ would cancel the extra multiplier
+in the linear term, since $(1+\beta_i)(1-u)=1$. Unfortunately,
+it would leave a constant positive intercept to integrate
+over the whole half-line. Far out, where $H_i(1/x)$ is small,
+we can instead take the tangent at zero. This eliminates the
+intercept at the expense of the full slope $1+\beta_i$.
+
+Allow a gradual transition by taking $u=\theta_i y(x)$, where
+$y$ is any nonincreasing function from $[0,\infty)$ to $[0,1]$
+with compact support. The intercept is now integrable. Writing
+$s=1/r$ and $Y(s)=\int_0^s y(x)\dd x$, we obtain for the linear term
 \[
  \int_0^\infty [1+\beta_i(1-y(x))]H_i(1/x)\dd x
  =\int_0^\infty \{s+\beta_i[s-Y(s)]\}\dd H_i(r).
 \]
-Replacing $\beta_i$ by $B$ here would give the same coefficient
-for every label, even those with small speeds. We can retain the
-exact coefficient on a multiple of $s(1-at)$, whose integral
-we know for each $i$. For any $0<c\le1$,
+The first term sums as desired. We could replace $\beta_i$
+in the second by $B$, but then even an arbitrarily slow label
+would have the multiplier of the fastest one. The second
+identity of \eqref{hboth} lets us keep the true multiplier on
+part of this term. In the new variables that identity reads
+\[
+          \int s(1-at)\dd H_i(r)=a\alpha_i,\qquad
+          s=1/r,\quad t=T(r).
+\]
+We subtract a multiple of $s(1-at)$ and use the bound
+$\beta_i\le B$ only where the remainder is positive.
+For $0<c\le1$,
 \begin{align*}
  \beta_i[s-Y(s)]
  &=c\beta_i s(1-at)+\beta_i[s(1-c+cat)-Y(s)]\\
  &\le c\beta_i s(1-at)+B[s(1-c+cat)-Y(s)]_+ .
 \end{align*}
-The inequality uses $0\le\beta_i\le B$ for either sign of the
-bracket. We integrate the first term using \eqref{hboth} and
-sum the common terms using $\sum_i\dd H_i=P(T)\dd T$.
-The moments contribute $ca\sum_i\beta_i\alpha_i=ca(Bd+2v)$,
-and the tangent intercepts sum to
-$K(x)=\sum_i(1+\beta_i)\Psi(\theta_i y(x))$. Subtracting
-$\sum_i(1+\beta_i)\alpha_i=1+Bd+2v$ from the bound on the
-weighted loads yields
+The last term is independent of $i$, and the moment terms sum
+to $ca(Bd+2v)$. Subtracting the extra weight $Bd+2v$ in
+\eqref{casebig} leaves a known negative term. With
+$K(x)=\sum_i(1+\beta_i)\Psi(\theta_i y(x))$ the sum of the
+intercepts, $\sum_i\dd H_i=P(T)\dd T$ gives
 \begin{align}
  \sum_i(1+\beta_i)\alpha_i(L_i-1)
  &\le -1-(1-ca)(Bd+2v)+\int_0^\infty K(x)\dd x\nonumber\\
  &\quad +\int_0^\infty P(t)\{s+B[s(1-c+cat)-Y(s)]_+\}\dd T(r) .
  \label{dualbig}
 \end{align}
-Both integrals are finite. The function $K$ is bounded with compact
-support, and the last integrand is bounded by $(1+B)P(1)/r$.
+Increasing $B$ enlarges the deduction $(1-ca)Bd$ but also the
+first intercept and the coefficient of the common remainder.
+A larger $Y(s)$ can make that remainder vanish. Both integrals
+are finite since $K$ is bounded with compact support and the
+last integrand is at most $(1+B)P(1)/r$.
 
 \subsection{Expressing the bound as a local integral}\label{local}
-For fixed speeds and $B,c,y$, only the last integral in
-\eqref{dualbig} depends on the laws. To express it in terms of
-$\T(x)$ at each position $x$, we first write the positive part
-as an integral over $0<x\le s$.
-For $0\le t'\le1$, define
+To evaluate \eqref{dualbig} directly from the profile we must
+eliminate the times at which $T$ reaches each height. For fixed
+height $t'$ the first term $s=1/r$ in braces is the length
+of $(0,s]$. The positive part contributes only on a terminal
+portion of this interval. To locate it, vary the endpoint $x$
+and compare the average of $1-y$ up to $x$ with $c(1-at')$.
+Writing $\rho(x)=1-Y(x)/x$ and $\rho(0)=1-y(0)$, we have
 \[
  \mathcal A(x,t')=[x(1-c+cat')-Y(x)]_+
        =x[\rho(x)-c(1-at')]_+\quad (x>0),\qquad \mathcal A(0,t')=0.
 \]
-Because $y$ is nonincreasing, its average $Y(x)/x$ decreases
-weakly with $x$ and is at least $y(x)$. Thus $\rho$ is
-nondecreasing and $\rho(x)\le 1-y(x)$. Put
+Since $y$ is nonincreasing, $\rho$ is nondecreasing and
+$\rho(x)\le1-y(x)$. Once the average exceeds $c(1-at')$,
+the derivative of $\mathcal A$ almost everywhere depends on the
+current value of $y$. Both cases are described by
 \[
  m(x,t')=[1-y(x)-c(1-at')]\one_{\{\rho(x)>c(1-at')\}}.
 \]
@@ -1283,15 +1388,30 @@ gives
 \end{equation}
 
 \subsection{Uniform estimates on a parameter rectangle}
-The individual speeds still enter $K$ in \eqref{dualbig}.
-Fix a rectangle
+Two terms in \eqref{dualbig} still depend on the speeds even
+after we specify the profile. One is the deduction proportional
+to $Bd+2v$. The other is the cost $K$ of the tangents.
+Both can be large for the same reason, namely that the
+slower labels have a large sum of squared speeds $v$. We
+combine the terms in $v$ before bounding $v$ on the rectangle.
+
+Since $q\le d\sum_i\alpha_i=d$ and $q\ge0.01$,
+we have $d\ge0.01$ and $0.01-d^2\le v=q-d^2\le d(1-d)\le1/4$.
+Also $v\le(\sum_{i\ne1}\alpha_i)^2=(1-d)^2$. Thus the pairs
+we have to consider lie in the region
 \[
- 0<d_0\le d\le d_1\le 0.802,\qquad 0\le v_0\le v\le v_1.
+ 0.01\le d\le0.802,\qquad
+ \max(0,0.01-d^2)\le v\le\min\{1/4,d-d^2,(1-d)^2\}.
 \]
-Choose $B\in[2d_1,12]$, $c$, and $y$ once for the entire
-rectangle. The contribution of label $1$ is then fixed, with
-$\theta=B/(1+B)$. To estimate the other terms using $v$, we
-separate the quadratic term in the series for $\Psi$. For $0\le u<1$,
+We cover this region by closed rectangles. For a given rectangle
+\[
+0<d_0\le d\le d_1\le 0.802,\qquad 0\le v_0\le v\le v_1,
+\]
+we are free to choose $B\in[2d_1,12]$, $c$ and $y$ afresh.
+This fixes the contribution of label $1$ to $K$, with
+$\theta=B/(1+B)$. For the remaining labels, the quadratic
+term of $\Psi$ gives a sum we can estimate in terms of $v$.
+For $0\le u<1$,
 \[
  \Psi(u)=\sum_{j\ge2}\frac{u^j}{j(j-1)}
  \le \frac{u^2}2+\frac{u^3}{6(1-u)} .
@@ -1301,22 +1421,25 @@ For $i\ne1$, substituting $u=\theta_i y$ and using $1-\theta_i y\ge1/(1+2\alpha_
  (1+2\alpha_i)\Psi(\theta_i y)
  \le 2\alpha_i^2 y^2\frac{1+2\alpha_i y/3}{1+2\alpha_i}.
 \]
-Bounding the fraction by one would give $2vy^2$ after summation.
-We keep the improvement by writing the fraction as
-$1-2(1-y/3)\alpha_i/(1+2\alpha_i)$, which gives
+The crude bound $2vy^2$ obtained by dropping the fraction
+would be convenient if we could afford its integral. What
+we can afford in \eqref{dualbig} is $2v(1-ca)$. We therefore
+keep the difference between the fraction and one, writing
+the fraction as $1-2(1-y/3)\alpha_i/(1+2\alpha_i)$. This gives
 \[
  \sum_{i\ne1}(1+2\alpha_i)\Psi(\theta_i y)
  \le 2v y^2-4y^2(1-y/3)\sum_{i\ne1}\frac{\alpha_i^3}{1+2\alpha_i}.
 \]
 The last sum is subtracted, so we need a lower bound on it.
-By Cauchy--Schwarz,
+We use Cauchy--Schwarz in the following form. For
+$z=v/(1-d+2v)$, expand $\alpha_i[\alpha_i-z(1+2\alpha_i)]^2\ge0$,
+divide by $1+2\alpha_i$ and sum over $i\ne1$ to obtain
 \[
- v^2=\left(\sum_{i\ne1}
- \frac{\alpha_i^{3/2}}{\sqrt{1+2\alpha_i}}
- \sqrt{\alpha_i(1+2\alpha_i)}\right)^2
- \le(1-d+2v)\sum_{i\ne1}\frac{\alpha_i^3}{1+2\alpha_i}.
+ \sum_{i\ne1}\frac{\alpha_i^3}{1+2\alpha_i}
+ \ge 2zv-z^2(1-d+2v)
+ =\frac{v^2}{1-d+2v}.
 \]
-The lower bound $v^2/(1-d+2v)$ lets us factor out $2vy^2$.
+This lets us factor out $2vy^2$.
 In the remaining factor we subtract a nonnegative multiple of
 $v/(1-d+2v)$. This ratio is nondecreasing in both $v$ and $d$,
 so using its value at $(d_0,v_0)$ gives
@@ -1324,8 +1447,7 @@ so using its value at $(d_0,v_0)$ gives
  K(x)\le (1+B)\Psi(\theta y(x))
  +2v\,y(x)^2\frac{1-d_0+2v_0 y(x)/3}{1-d_0+2v_0}.
 \]
-We combine the term linear in $v$ with $-2v(1-ca)$ in
-\eqref{dualbig}. Write
+We can now collect the terms in $v$. Put
 \begin{align*}
  K_1&=\int_0^\infty (1+B)\Psi(\theta y(x))\dd x,\\
  \tau&=2\left[1-ca-\int_0^\infty
@@ -1340,21 +1462,53 @@ upper bound on the weighted excess in \eqref{dualbig} becomes
 \end{equation}
 
 \subsection{A common prefix bound}
-The constant term in \eqref{boxgoal} uses the lower endpoints
-$d_0,v_0$. We now use $d_1,v_1$ to bound $\int_0^x\T$ for every
-profile in the rectangle. By \eqref{prefix} we need a lower bound
-on a product, given an upper bound on each speed and on their
-sum of squares.
+We still have to specify which profiles to allow in
+\eqref{boxgoal}. By \eqref{prefix} their mass up to $x$ is
+bounded by $x$ times the probability of at least one qualifying
+offer. With just a bound $d_1$ on the speeds we could make this
+probability as large as possible by concentrating the speeds.
+But that might give a sum of squares far larger than the
+rectangle allows.
 
-Let $j=\lfloor1/d_1\rfloor$ and
-$q_+=\min\{d_1^2+v_1,jd_1^2+(1-jd_1)^2\}$. The first bound on
-$q$ follows from $q=d^2+v$. For the second, take two speeds
-strictly between zero and $d_1$ and transfer mass from the smaller
-to the larger, breaking ties arbitrarily. Stop when one reaches
-zero or $d_1$. Each transfer increases the sum of squares and
-leaves fewer speeds strictly between the bounds. Since the total
-mass stays one, we end with $j$ speeds of size $d_1$ and the
-remainder $1-jd_1$. Thus $q\le q_+$. Put
+For $x>d_1$ consider instead
+\[
+  -\log\prod_i(1-\alpha_i/x)
+      =\frac1x+\sum_i F(\alpha_i^2),\qquad
+  F(u)=-\log(1-\sqrt u/x)-\sqrt u/x.
+\]
+The linear term uses the total speed exactly. We can now
+concentrate the \emph{squares} without having to preserve the
+total speed a second time. Indeed, $F(0)=0$ and
+$F'(u)=1/[2x(x-\sqrt u)]$ is positive and increasing on
+$(0,d_1^2)$. By continuity $F$ is nonnegative and convex on
+the closed interval.
+
+We shall use the same elementary argument twice, first
+to bound the available sum of squares and then to bound
+the sum of $F$ at these squares. Suppose the coordinates lie
+in $[0,b]$ and their sum is at most $kb+w$, where $k$ is a
+nonnegative integer and $0\le w\le b$. For any nonnegative
+convex function $h$ on $[0,b]$ with $h(0)=0$, the sum of
+its values at the coordinates is at most $kh(b)+h(w)$.
+
+To see this, induct on the number of coordinates. For the
+empty sum use nonnegativity. If the first coordinate $u$
+is at most $w$, the remaining sum is at most $kb+(w-u)$.
+Apply induction and use $h(u)+h(w-u)\le h(0)+h(w)$.
+If $u>w$, then $k\ge1$ and the remaining sum is at most
+$(k-1)b+(b+w-u)$. This time use
+$h(u)+h(b+w-u)\le h(w)+h(b)$. Both inequalities follow
+from convexity, since the two arguments on the left lie
+between those on the right and have the same sum.
+
+First apply this to the speeds, with the function $u^2$ and
+$b=d_1$. Together with the rectangle bound we obtain
+\[
+ j=\lfloor1/d_1\rfloor,\qquad
+ q\le q_+:=\min\{jd_1^2+(1-jd_1)^2,\ d_1^2+v_1\}.
+\]
+Next distribute $q_+$ among squared speeds capped at $d_1^2$.
+The resulting speeds and unused linear mass are given by
 \[
  k=\lfloor q_+/d_1^2\rfloor,\qquad
  \omega=\sqrt{q_+-kd_1^2},\qquad \ell=1-kd_1-\omega .
@@ -1368,12 +1522,22 @@ to choose $k\ge1$ and $0\le\omega\le d_1$ with
 \]
 This allows us to round the square root up in Appendix~\ref{polygon}.
 
-For $x>d_1$ the negative logarithm of the product in \eqref{prefix}
-has linear term $1/x$. We will bound the higher powers using $k$
-speeds of size $d_1$ and one of size $\omega$. These contribute
-only $(1-\ell)/x$ to the linear term. The remaining $\ell/x$
-accounts for the exponential factor in the following upper bound
-on the right side of \eqref{prefix},
+The original sum of speeds has already contributed $1/x$.
+For the remainder $F$ we need only the upper bound
+$\sum_i\alpha_i^2\le kd_1^2+\omega^2$. Applying the argument
+above with $h=F$, $b=d_1^2$ and $w=\omega^2$~gives
+\[
+\begin{aligned}
+ -\log\prod_i(1-\alpha_i/x)
+ &\le 1/x+kF(d_1^2)+F(\omega^2)\\
+ &=-k\log(1-d_1/x)-\log(1-\omega/x)+\ell/x .
+\end{aligned}
+\]
+The last term is the part of the original $1/x$ left over
+after accounting for the concentrated speeds. Thus the product
+is at least $(1-d_1/x)^k(1-\omega/x)\ee^{-\ell/x}$. For
+$x\le d_1$ we use only $\T\le1$. By \eqref{prefix}, a common
+upper bound for $\int_0^x\T$ throughout the rectangle is
 \begin{equation}\label{common}
  C_+(x)=
  \begin{cases}
@@ -1381,46 +1545,10 @@ on the right side of \eqref{prefix},
  x[1-(1-d_1/x)^k(1-\omega/x)\exp(-\ell/x)],&x>d_1.
  \end{cases}
 \end{equation}
-For $0<x\le d_1$, the product in \eqref{prefix} is nonnegative,
-so the right side is at most $x$. For $x>d_1$, removing the
-linear term from each negative logarithm gives a function of
-the squared speed,
-\[
- F(u)=-\log(1-\sqrt u/x)-\sqrt u/x\qquad (0\le u\le d_1^2).
-\]
-Its derivative $1/[2x(x-\sqrt u)]$ on the interior is positive
-and increasing. Thus $F$ is convex and nonnegative since it is
-continuous at both ends and $F(0)=0$.
-Start with the squared speeds $u_i=\alpha_i^2$. Append finitely many
-coordinates in $[0,d_1^2]$ summing to $kd_1^2+\omega^2-q$. The function
-is nonnegative, so this cannot decrease the sum of its values.
-Whenever $0<u_i\le u_{i'}<d_1^2$ for two distinct indices,
-put $\epsilon=\min(u_i,d_1^2-u_{i'})$ and replace
-\[
- (u_i,u_{i'})\quad\text{by}\quad (u_i-\epsilon,u_{i'}+\epsilon).
-\]
-The sum of the two coordinates stays fixed. By convexity, the gain
-on the larger coordinate is at least the loss on the smaller one.
-Each step sets one coordinate to zero or the other to $d_1^2$.
-Continuing until at most one coordinate lies strictly between these
-bounds leaves $k$ copies of $d_1^2$ and the remainder $\omega^2$.
 
-The transfers need not preserve $\sqrt{u_i}+\sqrt{u_{i'}}$.
-Restoring the original linear term $1/x$ leaves
-$(1-kd_1-\omega)/x=\ell/x$ after cancellation, so
-\[
- \sum_i-\log(1-\alpha_i/x)
- \le -k\log(1-d_1/x)-\log(1-\omega/x)+\ell/x.
-\]
-Negating reverses the inequality. Exponentiating gives the required
-lower bound
-\[
- \prod_i(1-\alpha_i/x)\ge
- (1-d_1/x)^k(1-\omega/x)\ee^{-\ell/x}.
-\]
-
-We will need lines above $C_+$ to construct a polygon.
-For $x>0$ put
+A numerical grid will require upper bounds \emph{between}
+sample points as well. We prove that we can use the tangents
+to $C_+$, including across $d_1$. For $x>0$ put
 \[
  \Theta(x)=(1-d_1/x)_+^k(1-\omega/x)_+\ee^{-\ell/x},
  \qquad C_+(x)=x[1-\Theta(x)].
@@ -1429,15 +1557,19 @@ The lines $x$ and $1$ both bound $C_+$ from above. Indeed, the factors lie in
 $[0,1]$, so $1-\Theta(x)$ is bounded by the sum of their deficits
 from one, at most $(kd_1+\omega+\ell)/x=1/x$.
 
-At any $z>d_1$ the tangent also bounds $C_+$ from above. To see
-this, use the change in reciprocal coordinate $h=1/z-1/x$.
-Each factor of $\Theta(x)$ has a lower bound $u+hv$, where
-$u$ is its value at $z$. For $(1-b/x)_+$ take $v=b$, and for
-$\ee^{-\ell/x}$ take $v=\ell\ee^{-\ell/z}$ by $\ee^{h\ell}\ge1+h\ell$.
-Suppose two products $A,B$ of such factors have bounds $u+hv$
-and $w+hy$, with $u=A(z)$ and $w=B(z)$. Then
-$(A-u)(B-w)\ge0$ because both products are nondecreasing in $x$.
-It follows that
+For $z>d_1$ it suffices to bound $\Theta$ from below by an
+affine function of $1/x$, with equality at $z$, since then
+our upper bound on $x(1-\Theta)$ will be affine in $x$.
+Each factor separately admits such a bound $u+hv$, where
+$u$ is its value at $z$ and $h=1/z-1/x$. For $(1-b/x)_+$
+we have $v=b$, and for $\ee^{-\ell/x}$ we can take
+$v=\ell\ee^{-\ell/z}$ by $\ee^{h\ell}\ge1+h\ell$.
+
+We cannot simply multiply the bounds, which may be negative.
+Observe, however, that the increments of the factors from
+$z$ all have the same sign. Thus if two products $A,B$ have lower
+bounds $u+hv,w+hy$ with $u=A(z),w=B(z)$, then
+$(A-u)(B-w)\ge0$, whence
 \[
  AB\ge uw+w(A-u)+u(B-w)\ge uw+h(wv+uy).
 \]
@@ -1452,14 +1584,24 @@ that $C_+$ is nondecreasing, since a negative secant slope would
 eventually force it below zero. It tends to one since the
 coefficient of $1/x$ in $\Theta(x)$ is $-(kd_1+\omega+\ell)=-1$.
 
-Every profile induced by the offers is nonincreasing,
-has mass one, and satisfies $\int_0^x\T(u)\dd u\le C_+(x)$ for
-all $x\ge0$. Taking the supremum of the integral in \eqref{boxgoal}
-over all such profiles can only enlarge the bound.
+For a given rectangle, the constant in \eqref{boxgoal} and $f$
+are now fixed. All dependence on the unknown laws has been
+reduced to a single nonincreasing function $\T$. We can maximize
+over all such profiles of mass one satisfying
+$\int_0^x\T(u)\dd u\le C_+(x)$ for every $x\ge0$, including
+profiles that no family of offers realizes.
 
 \section{An upper bound by interval partitions}\label{partitiondp}
-To bound the integral in \eqref{boxgoal} by a finite calculation,
-we first enlarge the class of profiles by replacing $C_+$ with a
+The unknown in \eqref{boxgoal} is now the way one unit of
+mass is distributed along the half-line. The prefix constraint
+limits how far left the mass can be placed. Taking equality
+everywhere would concentrate it as far to the left as possible.
+But a given increase in height is worth more farther to the
+right, by increasing differences. Thus even though the integrand
+is convex in height, we have to allow some averaging of the
+slopes of the prefix bound.
+
+We first enlarge the class of profiles by replacing $C_+$ with a
 concave polygon $\C\ge C_+$. Chords of $C_+$ lie below its graph,
 so Appendix~\ref{polygon} constructs $\C$ from tangents. Write
 the grid as $0=x_0<x_1<\cdots<x_m=X$, with $m$ cells and $X\ge1$.
@@ -1473,124 +1615,15 @@ are allowed. Consider any nonincreasing $\T:[0,\infty)\to[0,1]$ with
  \int_0^s \T(x)\dd x\le\C(s)\quad(s\ge0).
 \end{equation}
 
-The polygon has only finitely many slopes, but a feasible profile
-can change height anywhere, even beyond $X$. Convexity will let
-us restrict to profiles whose prefix integrals follow chords of
-$\C$ on successive intervals, called blocks. The endpoints of
-these chords can still lie between grid points. We will account
-for this freedom in a recurrence on the grid.
+If the prefix integral of $\T$ meets $\C$ at $s$ and $e$,
+the mass between these points is prescribed. The simplest
+way to distribute it is uniformly, making the prefix integral
+follow the chord from $s$ to $e$. We call such an interval a
+\emph{block}. We shall show that it suffices to consider
+profiles made up of finitely many blocks, even though
+\eqref{polymajor} allows infinitely many changes of height.
 
-We use $f$ from \eqref{monoslope}. For this section we may take
-any $0<a<1$, $B\ge0$, $0<c\le1$ and nonincreasing $y$ with
-values in $[0,1]$, even without compact support. As shown in
-Section~\ref{local}, $f$ vanishes at $t=0$, is nonnegative,
-convex and uniformly Lipschitz in $t$,
-and has increasing differences. Thus $f(x,t_2)-f(x,t_1)$ is
-nondecreasing in $x$ whenever $t_1\le t_2$. We also have
-\[
- f(x,t)\le(1+B)H(t)-B c a t .
-\]
-
-\subsection{Why it suffices to consider blocks}\label{blocks}
-Within each grid cell we want the contribution of an interval
-of constant height to depend only on its length and height.
-We therefore average $f$ in the first variable. For
-$w_j=x_j-x_{j-1}$, set
-\[
- f_j(t)=\frac1{w_j}\int_{I_j} f(x,t)\dd x .
-\]
-Let $\bar f$ equal $f_j$ on cell $I_j$ and $f$ beyond $X$.
-It remains convex in height and has the same Lipschitz bound
-$L=(1+B)P(1)$. We first compare the two scores for a nonincreasing
-step profile. For fixed height $t$ let
-\[
- E(x,t)=\int_0^x[\bar f(w,t)-f(w,t)]\dd w.
-\]
-This vanishes at every grid point and beyond $X$. For $t\le u$,
-the primitive of $f(w,u)-f(w,t)$ is convex in $x$ by increasing
-differences. Averaging replaces this primitive on a cell by its
-chord, so $E(x,u)-E(x,t)\ge0$ everywhere. When we sum the score
-changes over the constant pieces, a drop from $u$ to $t$ at $x$
-contributes precisely this difference. Thus on any $[0,L_*]$
-with $L_*\ge X$, averaging can only increase the integral for a
-nonincreasing step profile.
-
-\paragraph{Reduction to averages of slopes.}
-We claim that an upper bound on $\int_0^\infty\bar f(x,\T(x))\dd x$
-for the following profiles suffices. Partition $[0,X_*)$, for
-some finite $X_*\ge X$, into finitely many blocks. On each
-block $[s,e)$, give $\T$ the constant height
-\[
- t(s,e)=\frac{\C(e)-\C(s)}{e-s}
-       =\frac1{e-s}\int_s^e \C'(x)\dd x
-\]
-and set $\T$ to zero for $x\ge X_*$. Then the prefix integral
-agrees with $\C$ at the block endpoints and follows its chord
-between them (Figure~\ref{fig:chord}). Concavity of $\C$ puts
-these chords below $\C$ and makes their slopes nonincreasing.
-
-The block description is related to the extreme points under
-majorization studied in \cite{kms}. We obtain it by transferring
-mass between adjacent steps. First we show that a bound for
-finite step profiles suffices.
-
-\emph{Approximation on a finite mesh.} Fix $L_*\ge X$ and divide
-$[0,L_*]$ into intervals of width $\delta=L_*/n$. On each interval
-$[s,e)$ replace $\T$ by its mean. These heights are nonincreasing,
-and the prefix integrals at mesh points are unchanged. Between
-mesh points the new prefix is affine and lies below $\C$ by
-concavity. The mesh need not contain the polygon nodes.
-
-The mean on $[s,e)$ lies between $\T(e)$ and $\T(s)$, so the
-change in the integral of $f$ there is at most
-$L\delta[\T(s)-\T(e)]$ in absolute value. Summing gives an error
-at most $L\delta$. We can now pass to $\bar f$ by the comparison
-above. To restore the mass $\sigma=\int_{L_*}^\infty \T(x)\dd x$
-when $\sigma>0$, append a step of height $\T(L_*)$ and length
-$\sigma/\T(L_*)$. The height is positive by monotonicity.
-If $\sigma=0$, no step is needed. The extended profile still
-satisfies \eqref{polymajor} since $\C=1$ beyond $L_*$, and the
-appended score is nonnegative. Thus a uniform bound for the
-averaged scores of finite step profiles bounds the original
-integral through $L_*$ up to $L\delta$. Let $n\to\infty$ and
-then $L_*\to\infty$. The integrand is bounded by $L\T(x)$.
-
-\emph{Transferring mass.} Consider a finite step profile ending
-at $X_*\ge X$. Call a point tight if the prefix integral equals
-$\C$ there. Both $0$ and $X_*$ are tight. Starting at a tight
-point $s$, we show by induction on the number of remaining steps
-that we can replace them by blocks without decreasing the score.
-If the first step ends at a tight point $e$, its height is
-$t(s,e)$ and we continue from $e$. This includes the case of
-one remaining step.
-
-Otherwise take the first two steps, of lengths $a_1,a_2$ and
-combined mass $M_*$. Let $w$ be the next height, or zero if there
-is no third step. Write $C_*=\C(s+a_1)-\C(s)$. Vary the first
-height $u$ and set the second to $v=(M_*-a_1u)/a_2$. The constraints
-$u\ge v\ge w$ and $a_1u\le C_*$ give exactly the interval
-\[
- \frac{M_*}{a_1+a_2}\le u\le
- \min\left\{\frac{C_*}{a_1},\frac{M_*-a_2w}{a_1}\right\}.
-\]
-It contains the current height. All choices satisfy $u\le1$
-because $C_*\le a_1$, and the prefix bound between endpoints
-again follows by concavity.
-
-The sum of the two scores is convex in $u$, so one endpoint
-gives at least the current score. At the lower endpoint the two
-steps merge. At the upper endpoint either the first step ends
-at a tight point or the second height equals $w$ and the second
-and third steps merge. If there is no third step and $v=0$,
-the first step already brings the mass to one, forcing tightness.
-Each case reduces the number of steps left to consider.
-
-When we continue after a tight point, the new first height is
-at most the slope of $\C$ over its interval. By concavity it
-cannot exceed the slope of the preceding block. Hence all the
-resulting blocks together give a nonincreasing profile, as claimed.
-
-\begin{figure}[tb]
+\begin{figure}[!hb]
 \centering
 \begin{tikzpicture}[x=0.93cm,y=0.86cm,font=\small]
  \draw[->,thin] (-.08,0)--(5.67,0) node[below] {$x$};
@@ -1630,18 +1663,158 @@ the last step. Either endpoint can lie inside a grid cell.}
 \label{fig:chord}
 \end{figure}
 
-\subsection{How to bound every partition}
-Call $\int_s^e\bar f(x,t(s,e))\dd x$ the \emph{score} of the
-block $[s,e)$. To bound the sum of the scores independently of
-the partition, we seek a function $\widetilde D$ with
-$\widetilde D(0)=0$, constant after $X$, such that
+We use $f$ from \eqref{monoslope}. For this section we may take
+any $0<a<1$, $B\ge0$, $0<c\le1$ and nonincreasing $y$ with
+values in $[0,1]$, even without compact support. As shown in
+Section~\ref{local}, $f$ vanishes at $t=0$, is nonnegative,
+convex and uniformly Lipschitz in $t$,
+and has increasing differences. Thus $f(x,t_2)-f(x,t_1)$ is
+nondecreasing in $x$ whenever $t_1\le t_2$. We also have
+\[
+ f(x,t)\le(1+B)H(t)-B c a t .
+\]
+
+\subsection{Why it suffices to consider blocks}\label{blocks}
+To move a block endpoint inside a cell, we want its integral
+at fixed height to change linearly with the distance moved.
+We can arrange this by averaging $f$ over the cell. To see
+the direction of the error, think of a drop from $u$ to $t$
+inside the cell. The extra reward from height $u$ instead
+of $t$ is earned on the left of the drop, precisely where
+$f(x,u)-f(x,t)$ is smallest. Replacing this difference by
+its cell average can only help.
+
+For $w_j=x_j-x_{j-1}$ set
+\[
+ f_j(t)=\frac1{w_j}\int_{I_j} f(x,t)\dd x .
+\]
+Let $\bar f$ equal $f_j$ on cell $I_j$ and $f$ beyond $X$.
+It remains convex in height and has the same Lipschitz bound
+$L=(1+B)P(1)$. We call the integral over an interval its
+\emph{score}, specifying whether we use $f$ or $\bar f$ when
+necessary. To compare the two scores for a nonincreasing step
+profile, consider first a fixed height $t$ and put
+\[
+ E(x,t)=\int_0^x[\bar f(w,t)-f(w,t)]\dd w.
+\]
+At grid points and beyond $X$ this error vanishes. Elsewhere
+we only need to know how it changes with the height. In fact,
+a drop from $u$ to $t$ at $x$ contributes $E(x,u)-E(x,t)$ to
+the change in score when we sum over the constant pieces.
+
+Each such contribution is nonnegative. By increasing
+differences, the primitive of $f(w,u)-f(w,t)$ is convex,
+and averaging over a cell replaces that primitive by its
+chord. This proves the desired inequality on any $[0,L_*]$
+with $L_*\ge X$ for a nonincreasing step profile.
+
+\paragraph{Reduction to averages of slopes.}
+More precisely, partition $[0,X_*)$, for some finite $X_*\ge X$,
+into finitely many blocks. On $[s,e)$ take the height
+\[
+ t(s,e)=\frac{\C(e)-\C(s)}{e-s}
+       =\frac1{e-s}\int_s^e \C'(x)\dd x
+\]
+and set $\T$ to zero for $x\ge X_*$. Then the prefix integral
+agrees with $\C$ at the block endpoints and follows its chord
+between them (Figure~\ref{fig:chord}). Concavity of $\C$ puts
+these chords below $\C$ and makes their slopes nonincreasing.
+
+Suppose we can find a function $\widetilde D$, vanishing at
+zero and constant after $X$, such that the score of each block
+satisfies
 \[
  \int_s^e\bar f(x,t(s,e))\dd x\le \widetilde D(e)-\widetilde D(s)
  \qquad(0\le s<e).
 \]
-The differences then telescope to $\widetilde D(X)$, since
-$X_*\ge X$. We will choose values $D_j=\widetilde D(x_j)$
-on the grid and interpolate linearly between them.
+For a partition into blocks these differences sum to
+$\widetilde D(X)$. We claim that this same bound holds for
+the original integral of $f$ for every $\T$ satisfying
+\eqref{polymajor}. This reduction is related to the description
+of extreme points under majorization in \cite{kms}.
+
+\emph{Approximation on a finite mesh.} Fix $L_*\ge X$ and divide
+$[0,L_*]$ into intervals of width $\delta=L_*/n$. On each interval
+$[s,e)$ replace $\T$ by its mean. These heights are nonincreasing,
+and the prefix integrals at mesh points are unchanged. Between
+mesh points the new prefix is affine and lies below $\C$ by
+concavity. Only this mesh is refined. The polygon stays fixed,
+and its nodes need not be mesh points.
+
+The loss in the integral of $f$ on $[s,e)$ is at most
+$L\delta[\T(s)-\T(e)]$, since the mean lies
+between these two heights. These errors sum to at most $L\delta$.
+Passing to $\bar f$ can now only increase the score through $L_*$.
+
+The step profile may still be missing mass
+$\sigma=\int_{L_*}^\infty\T(x)\dd x$. If $\sigma>0$, monotonicity
+gives $\T(L_*)>0$, so we can append one step of height $\T(L_*)$
+and length $\sigma/\T(L_*)$. Beyond $L_*$ the polygon is constant
+at one. Hence we preserve \eqref{polymajor}, and the additional
+score is nonnegative. If $\sigma=0$ no extension is needed.
+
+It remains to bound the score of the resulting step profile
+for $\bar f$. Denote its right endpoint by $X_*\ge L_*$.
+
+\emph{Transferring mass.} Draw the prefix integral of the step
+profile under $\C$. At a point of contact we can cut the
+problem in two, since the mass on each side is fixed. If the
+next corner lies strictly below $\C$, lowering it transfers
+mass from the first step to the second until they merge.
+Raising it transfers mass the other way until we reach $\C$
+or the second step merges with its successor. By convexity it
+suffices to bound the score at both extremes.
+
+Starting at any point of contact $s$, we show that the remaining
+score is at most $\widetilde D(X_*)-\widetilde D(s)$ by induction
+on the number of steps left. Both $0$ and $X_*$ are contact
+points, also called tight points. At $X_*$ the remaining score
+is zero. If the first step ends at a tight point $e$, its
+height is $t(s,e)$. Add the assumed block bound to the
+induction bound from $e$ onwards to obtain the claim.
+Otherwise take the first two steps, of lengths $a_1,a_2$ and
+combined mass $M_*$. Let $w$ be the next height, or zero if there
+is no third step. Write $C_*=\C(s+a_1)-\C(s)$. Vary the first
+height $u$ and set the second to $v=(M_*-a_1u)/a_2$. The constraints
+$u\ge v\ge w$ and $a_1u\le C_*$ give exactly the interval
+\[
+ \frac{M_*}{a_1+a_2}\le u\le
+ \min\left\{\frac{C_*}{a_1},\frac{M_*-a_2w}{a_1}\right\}.
+\]
+It contains the current height. All choices satisfy $u\le1$
+because $C_*\le a_1$, and the prefix bound between endpoints
+again follows by concavity.
+
+At the lower endpoint the two steps merge, so induction applies
+from $s$. At the upper endpoint either the first step ends
+at a tight point, as above, or the second height equals $w$.
+In the latter case the second and third steps merge and induction
+again applies from $s$. If there is no third step and $v=0$,
+the first step already brings the mass to one, forcing tightness.
+Thus the bound holds at both endpoints. The sum of the two
+scores is convex in $u$ and the score beyond them is unchanged,
+so the bound holds throughout the interval.
+
+Taking $s=0$ gives the bound $\widetilde D(X)$ for the step
+profile. The original integral through $L_*$ is therefore at
+most $\widetilde D(X)+L\delta$. Let $n\to\infty$ and then
+$L_*\to\infty$, using $f(x,\T(x))\le L\T(x)$.
+
+\subsection{How to bound every partition}
+Suppose first that every block ends on the grid. Once we know
+where the last block starts, its height is determined, and we
+can choose the preceding blocks independently. Indeed, the
+slopes of successive chords of $\C$ are automatically in
+nonincreasing order. The maximum up to $x_j$ can therefore be
+found by trying the $j$ possible starts of the last block
+and adding its integral to the maximum up to that point.
+
+The actual partition may have endpoints anywhere, even beyond
+$X$. Moreover, there is no bound on the number of blocks,
+so a fixed rounding error per block would be of little use.
+We construct the function $\widetilde D$ of Section~\ref{blocks}
+by linear interpolation from values $D_j$ at the grid points,
+extending it constantly beyond $X$.
 
 \paragraph{Grid endpoints.}
 For $0\le i<j\le m$, define the width, mean slope, and integrated
@@ -1651,36 +1824,49 @@ score at height $t$ for $[x_i,x_j)$ by
  t_{ij}=\frac{\C(x_j)-\C(x_i)}{w_{ij}},\qquad
  \mathcal F_{ij}(t)=\sum_{k=i+1}^j w_k f_k(t).
 \]
-For blocks with endpoints on the grid it suffices to require
-$D_j-D_i\ge\mathcal F_{ij}(t_{ij})$ for every $i<j$. We must
-allow also for endpoints inside cells and beyond $X$.
+For the grid alone, the least possible $D_j$ given the earlier
+values would be $\max_{i<j}\{D_i+\mathcal F_{ij}(t_{ij})\}$.
+We determine how much to increase the block scores
+$\mathcal F_{ij}(t_{ij})$ so that the interpolated bound
+also holds between nodes and past the last node.
 
 \paragraph{Partial cells.}
-The difficulty with linear interpolation is that extending a
-block changes its height along its entire length. Suppose a block
-of length $w_{\rm s}$ gains a fraction $\xi$ of an adjacent cell.
-Write $w_{\rm f}$ for its length if it gains the whole cell.
-As the endpoint moves, $\widetilde D(e)-\widetilde D(s)$
-interpolates between the differences for the short and full
-blocks with weights $1-\xi,\xi$. The mass and length interpolate
-with the same weights, but the height is their ratio. It averages
-the two heights with weights proportional to
-$(1-\xi)w_{\rm s},\xi w_{\rm f}$. For example, with lengths $1$
-and $2$ and $\xi=1/2$, the heights get weights $1/3$ and $2/3$,
-while the differences of $\widetilde D$ get equal weights.
+The difficulty with interpolating $D_j$ is that a small
+change of endpoint affects the height everywhere on a block.
+As we extend a block by a fraction $\xi$ of an adjacent
+cell, its length and mass, as well as the proposed bound
+$\widetilde D(e)-\widetilde D(s)$, interpolate with weights
+$1-\xi,\xi$ between their values for the short and full
+blocks. The height, however, is a ratio. If the two lengths
+are $w_{\rm s}$ and $w_{\rm f}$, the two heights enter with
+weights proportional to $(1-\xi)w_{\rm s},\xi w_{\rm f}$.
 
-We add a correction $\Delta_{ij}$ to the score of the full block
-$[x_i,x_j)$. Under interpolation this gives an allowance of
-$\xi\Delta_{ij}$ for the discrepancy. A single cell has constant
-slope, so $\Delta_{i,i+1}=0$. For $j\ge i+2$, write $k$ for
-the cell added to the shorter block $[x_p,x_r)$. The choices are
+For example, halfway between lengths $1$ and $2$, the full
+block gets half the weight in the bound but two thirds in
+the height.
+
+It suffices to correct for \emph{one} partial cell. Indeed,
+if both endpoints are interior to cells, we can move them
+together so as to keep the height fixed. Both the score and
+the proposed bound then vary linearly until an endpoint hits
+the grid. We give the details in the proof below.
+
+For one partial cell we add a correction $\Delta_{ij}$ to the
+score of the full block $[x_i,x_j)$. Interpolation then allows
+an error of $\xi\Delta_{ij}$. A single cell has constant slope,
+so $\Delta_{i,i+1}=0$. For $j\ge i+2$, write $k$ for the cell
+added to the shorter block $[x_p,x_r)$. The choices are
 \[
  (k,p,r)=(j,i,j-1)\quad\text{and}\quad(i+1,i+1,j)
 \]
-for an extension on the right or left, respectively. In each
-case we compare the effect of changing the height from $t_{ij}$
-to $t_{pr}$ on cell $k$ with its average effect on the shorter
-block. Let $\Delta_{ij}$ be the maximum of zero and the two numbers
+for an extension on the right or left, respectively.
+
+At height $t$, compare the score per unit length on the added
+cell with the average on the short block. Their difference is
+$E(t)=f_k(t)-\mathcal F_{pr}(t)/w_{pr}$. The interpolation error
+depends on the \emph{change} in this difference between the two
+heights. Take $\Delta_{ij}$ to be the maximum of zero and the
+two values of $w_k[E(t_{pr})-E(t_{ij})]$, namely
 \begin{equation}\label{blockcorrection}
  w_k\left[f_k(t_{pr})-f_k(t_{ij})
       -\frac{\mathcal F_{pr}(t_{pr})-\mathcal F_{pr}(t_{ij})}{w_{pr}}\right].
@@ -1688,9 +1874,11 @@ block. Let $\Delta_{ij}$ be the maximum of zero and the two numbers
 
 \paragraph{Blocks extending beyond $X$.}
 Once the right endpoint reaches $X$, moving it farther right
-leaves the block mass unchanged. We can bound the score in
-terms of this mass because the height is at most $1/X$, as
-shown below. Averaging preserves \eqref{tailf}, so at positive
+leaves the block mass unchanged. For $s<X\le e$,
+concavity puts $\C(s)$ above the chord from $(0,0)$ to $(e,1)$,
+so $\C(s)\ge s/e$. Hence $t=(1-\C(s))/(e-s)\le1/e\le1/X$.
+For $s\ge X$ the height is zero.
+Averaging preserves \eqref{tailf}, so at positive
 height $t$ the score per unit mass is at most
 $(1+B)H(t)/t-B c a$. Convexity and $H(0)=0$ make $H(t)/t$
 increasing, giving the uniform bound
@@ -1740,9 +1928,8 @@ bound $D_j-D_i\ge\mathcal F_{ij}(t_{ij})+\Delta_{ij}$.
 \smallskip
 \noindent\emph{An endpoint beyond the grid.}
 Suppose $e\ge X$. If $s\ge X$, both sides vanish. Otherwise
-concavity puts $\C(s)$ above the chord from $(0,0)$ to $(e,1)$,
-so $\C(s)\ge s/e$. Hence $t=(1-\C(s))/(e-s)\le1/e\le1/X$,
-and the score is at most $(1-\C(s))\Lambda_{\rm tail}$.
+the bound for blocks extending beyond $X$ gives a score of
+at most $(1-\C(s))\Lambda_{\rm tail}$.
 At every node $x_i$ the recurrence gives
 $D_m-D_i\ge(1-\C(x_i))\Lambda_{\rm tail}$, with equality for
 $i=m$. Since $D_m-\widetilde D(s)$ and $(1-\C(s))\Lambda_{\rm tail}$
@@ -1755,25 +1942,23 @@ Within one cell, \eqref{arbitraryblock} follows by scaling the bound
 for the whole cell. The slope of $\C$ is constant there, as are
 $\bar f(\cdot,t)$ and the slope of $\widetilde D$.
 
-For a block meeting two or more cells, consider all positions
-of the endpoints that preserve the height $t$. Let $u_{\rm L},u_{\rm R}$
-be the lengths used in the first and last cells, whose slopes are
-$\C'_{\rm L},\C'_{\rm R}$. Keep all intervening cells full, with
-total width $w_{\rm mid}$ and mass $\mu_{\rm mid}$ under $\C'$.
-Equating the mass of the block to $t$ times its length gives
+For a block meeting several cells, we would like to slide one
+endpoint to a grid point. Moving just that endpoint changes
+the height everywhere. So let the other endpoint move as well,
+holding $t$ fixed. If $u_{\rm L},u_{\rm R}$ are the lengths
+used in the outer cells, with slopes $\C'_{\rm L},\C'_{\rm R}$,
+and $w_{\rm mid},\mu_{\rm mid}$ the width and mass under $\C'$
+of the intervening full cells, this requires just
 \[
  (\C'_{\rm L}-t)u_{\rm L}+(\C'_{\rm R}-t)u_{\rm R}
      =t w_{\rm mid}-\mu_{\rm mid}.
 \]
-Each length ranges from zero to its cell width. At fixed $t$,
-both sides of \eqref{arbitraryblock} are affine in these two
-lengths. From an interior point move along a line preserving the
-displayed equation. Such a line exists even if both coefficients
-vanish. Choose its direction so that the left side minus the
-right side of \eqref{arbitraryblock} does not decrease. Continue
-to the boundary, where at least one outer cell is empty or full.
-It suffices, then, to prove the inequality with one endpoint on
-the grid. A block of length zero contributes zero on both sides.
+The allowed lengths form a rectangle. Along the line just
+described (any line if both coefficients vanish), the score
+minus its proposed bound is affine. Its maximum is therefore
+attained on the boundary. There a cell is empty or full, so
+at least one endpoint is on the grid. If the entire block
+has vanished, both sides of \eqref{arbitraryblock} are zero.
 
 \smallskip
 \noindent\emph{The interpolation calculation.}
@@ -1789,46 +1974,37 @@ Both mass and length interpolate linearly, so the new height is
 \[
  t_\xi=\frac{(1-\xi)w_{\mathrm{s}}t_{\mathrm{s}}+\xi w_{\mathrm{f}}t_{\mathrm{f}}}{w_\xi}.
 \]
-At any fixed height the full block has score function
-$\mathcal F_{ij}=\mathcal F_{pr}+w_k f_k$, and the partial
-extension has score function $\mathcal F_{pr}+\xi w_k f_k$.
-Applying convexity of the latter with the weight
-$\zeta=\xi w_{\rm f}/w_\xi$ of $t_{\rm f}$ gives
+With $A(t)=\mathcal F_{pr}(t)/w_{\rm s}$ the short block's
+mean score per unit length, recall $E(t)=f_k(t)-A(t)$. The
+extended block has score
 \[
- (\mathcal F_{pr}+\xi w_k f_k)(t_\xi)
- \le (1-\zeta)(\mathcal F_{pr}+\xi w_k f_k)(t_{\rm s})
-       +\zeta(\mathcal F_{pr}+\xi w_k f_k)(t_{\rm f}).
+    w_\xi A(t)+\xi w_k E(t).
 \]
-The weight in the interpolation of $\widetilde D$ is $\xi$.
-Subtracting $(1-\xi)\mathcal F_{pr}(t_{\rm s})+\xi \mathcal F_{ij}(t_{\rm f})$
-from the right side leaves
-\[
- (\xi-\zeta)\big[\mathcal F_{pr}(t_{\rm s})-\mathcal F_{pr}(t_{\rm f})\big]
- +\xi(1-\zeta)w_k\big[f_k(t_{\rm s})-f_k(t_{\rm f})\big].
-\]
-Since $w_{\rm f}=w_{\rm s}+w_k$ and $w_\xi=w_{\rm s}+\xi w_k$,
-\[
- \zeta-\xi=\frac{\xi(1-\xi)w_k}{w_\xi},
- \qquad 1-\zeta=\frac{(1-\xi)w_{\rm s}}{w_\xi}.
-\]
-The two coefficients thus have a common factor, giving
-\[
- \xi(1-\zeta)w_k\left[
- f_k(t_{\rm s})-f_k(t_{\rm f})
- -\frac{\mathcal F_{pr}(t_{\rm s})-\mathcal F_{pr}(t_{\rm f})}{w_{\rm s}}\right].
-\]
-By \eqref{blockcorrection}, $w_k$ times the bracket is at most
-$\Delta_{ij}$. Since $\Delta_{ij}\ge0$ and $0\le1-\zeta\le1$,
-the interpolation error is at most $\xi\Delta_{ij}$. This is
-precisely the allowance from the full block in the recurrence.
-Using the uncorrected score for the short block and the corrected
-score for the full block therefore bounds the score at $t_\xi$ by
-$(1-\xi)(D_r-D_p)+\xi(D_j-D_i)$. This equals
-$\widetilde D(e)-\widetilde D(s)$, proving \eqref{arbitraryblock}.
+This \emph{sum} is convex in $t$ (it is the actual score).
+We need no convexity of $E$ alone.
 
-Summing over a partition gives $D_m$ by telescoping. By
-Section~\ref{blocks} this proves the required bound for the
-integral of $f$ for every admissible profile.
+Let $\zeta=\xi w_{\rm f}/w_\xi$. Apply convexity with weights
+$1-\zeta,\zeta$ at $t_{\rm s},t_{\rm f}$. On multiplying by
+$w_\xi$ the weights become $(1-\xi)w_{\rm s},\xi w_{\rm f}$,
+precisely those needed to price the $A$ part by ordinary
+interpolation. Hence the score at $t_\xi$ is at most
+\[
+\begin{aligned}
+ &(1-\xi)w_{\rm s}A(t_{\rm s})+\xi w_{\rm f}A(t_{\rm f})
+   +\xi w_k[(1-\zeta)E(t_{\rm s})+\zeta E(t_{\rm f})]\\
+ &\quad=(1-\xi)\mathcal F_{pr}(t_{\rm s})
+       +\xi\mathcal F_{ij}(t_{\rm f})
+       +\xi(1-\zeta)w_k[E(t_{\rm s})-E(t_{\rm f})].
+\end{aligned}
+\]
+Only the last term is left over. By \eqref{blockcorrection}
+it is at most $\xi\Delta_{ij}$, exactly the allowance obtained
+by interpolating the correction on the full block. This proves
+\eqref{arbitraryblock}, since
+$(1-\xi)(D_r-D_p)+\xi(D_j-D_i)=\widetilde D(e)-\widetilde D(s)$.
+
+By Section~\ref{blocks}, \eqref{arbitraryblock} gives the
+bound $\widetilde D(X)=D_m$ for every admissible profile.
 \end{proof}
 
 \subsection{Application to the load inequality}\label{checks}
@@ -1848,16 +2024,9 @@ In particular, $w_k f_k(t)=\mathcal F_{k-1,k}(t)$, so the corrections
 require no new integrals.
 
 \begin{proof}[Conclusion of Proposition~\ref{bigclockprop}]
-Since $q\le d\sum_i\alpha_i=d$ and $q\ge0.01$, we have $d\ge0.01$
-and $0.01-d^2\le v=q-d^2\le d(1-d)\le1/4$. Also $v\ge0$,
-and squaring the sum of the other speeds gives
-$v=\sum_{i\ne1}\alpha_i^2\le(\sum_{i\ne1}\alpha_i)^2=(1-d)^2$.
-It therefore suffices to cover
-\[
- 0.01\le d\le0.802,\qquad
- \max(0,0.01-d^2)\le v\le\min\{1/4,d-d^2,(1-d)^2\}.
-\]
-Appendix~\ref{bigcheck} covers this region by $2014$ closed rectangles.
+Appendix~\ref{bigcheck} verifies that $2014$ closed rectangles
+cover the region of possible pairs $(d,v)$ derived in
+Section~\ref{biganalytic}.
 For each rectangle, Appendices~\ref{polygon} and~\ref{partitioncheck}
 verify a choice of $B,c,y,\C$ with $2d_1\le B\le12$ and
 $1/2\le c\le1$. The function $y$ is nonincreasing with values
@@ -1870,50 +2039,203 @@ Lemma~\ref{partitionbound} bounds the integral in \eqref{boxgoal}
 by $D_m$. Thus the left side of \eqref{finalgap} bounds the
 weighted excess at $a$ for every profile in the rectangle.
 The same $B$ lies in $[2d,12]$ throughout the rectangle, and
-each load decreases as we pass from $a$ to $\ga<a$. This proves
-\eqref{casebig}.
+each load decreases as we pass from $a$ to $\ga<a$. The bound
+over all partitions therefore gives \eqref{casebig}, the required
+margin for intermediate speeds.
 \end{proof}
+
+\section{The lower bound for general laws}\label{finish}
+Since $q\ge1/n$, even the margin proportional to $q$ allows
+an increase in $g$ of order $1/n$. The coefficient in
+\eqref{result} comes from using one increase that works
+in all three cases.
+
+The fixed point is needed only once, at the IID constant.
+With speeds chosen there, we can increase the target a little
+even if the largest load subsequently moves to another label.
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{main}]
+For $n=1$ we have $V=M$. Assume $n\ge2$ and retain the density
+assumptions for now. Choose speeds by Lemma~\ref{fp} at $g=\ga$
+with $\delta=10^{-7}/n$.
+
+If $d\ge 0.802$, Section~\ref{ranges} gives $L_{\max}<0.998$.
+For $d<0.802$ we use \eqref{reweight}. Since the numerator is
+negative in both propositions, an upper bound on the denominator
+gives an upper bound on the quotient.
+\begin{itemize}
+\item If $q\le 0.01$, take $\lambda_i=(1-1.45\alpha_i)^{-1}$.
+These multipliers increase with speed and are at most $1/0.855$
+since $\alpha_i\le d\le\sqrt q\le0.1$. Proposition~\ref{smallclockprop}
+bounds the numerator by $-10^{-4}q$.
+\item If $q>0.01$, index a fastest label by $1$ and take $B$ from
+Proposition~\ref{bigclockprop}. The multipliers $\lambda_1=1+B$
+and $\lambda_i=1+2\alpha_i$ for $i\ne1$ respect the speed order
+since $B\ge2d$. A tie for the largest speed causes no problem
+by Lemma~\ref{fp}. All multipliers are at most $13$, and
+\eqref{casebig} bounds the numerator by $-4\cdot10^{-6}$.
+\end{itemize}
+The denominator $\sum_i\alpha_i\lambda_i$ in \eqref{reweight}
+is at most the largest multiplier. Thus for $d<0.802$ the
+available margin at $g$, using $q\ge1/n$ and $n\ge2$, satisfies
+\[
+\begin{aligned}
+ 1-L_{\max}
+ &\ge\min\left\{\frac{0.855\cdot10^{-4}}{n},\frac{4\cdot10^{-6}}{13}\right\}
+       -\frac{10^{-7}}n\\
+ &\ge\left(\frac8{13}-\frac1{10}\right)\frac{10^{-6}}n
+   =\frac{67}{130}\,\frac{10^{-6}}n
+   \ge16\,\frac{3\cdot10^{-8}}n .
+\end{aligned}
+\]
+When $d\ge0.802$, the margin exceeds $0.002$, so the last
+inequality holds in that case as well.
+
+Now increase the target to $g'=g+3\cdot10^{-8}/n$, keeping the
+speeds fixed. Neither $T$ nor $-\dd\phi_i$ changes. Since
+$g'<3/4$ by Appendix~\ref{root}, for $0\le t\le1$ we have
+\[
+ 0\le P_{g'}(t)-P_g(t)=\frac{g'-g}{(1-g't)(1-gt)}\le16(g'-g).
+\]
+The other factor $S_i=\ee^{-H_i}$ in \eqref{loads} is at most one
+and can only decrease, since $H_i$ is nondecreasing in $g$.
+Integrating against the probability measure $-\dd\phi_i$ therefore
+bounds the increase in each load by $16\cdot3\cdot10^{-8}/n$.
+This is at most the margin just obtained for the largest load.
+All loads therefore remain at most one, so Lemma~\ref{arrival}
+proves \eqref{result} under the density
+assumptions.
+
+For general laws we use two independent perturbations. First
+add independent uniform variables on $[0,\xi]$, $0<\xi<1$,
+to obtain absolutely continuous laws. Then, independently for
+each offer, replace it with probability $\xi$ by an independent
+exponential draw $Y$ of rate one. The resulting densities are
+positive throughout $(0,\infty)$.
+
+Both $M$ and $V$ can be compared through the maps
+$s\mapsto\E\max(s,X_i)$. Uniformly in $s$, the change in the
+$i$th map is at most $\xi/2+\xi(\E Y+\E X_i)$. Indeed, adding the
+noise changes the maximum by at most the noise itself. On
+replacement, compare both maxima with $\max(s,0)$. The original
+maximum differs from it by at most $X_i$, the new one by at most $Y$.
+
+For the prophet the errors simply add, as we see by changing
+one law at a time and taking for $s$ the maximum of all the
+other offers, conditional on their values.
+
+The same bound holds for the player, uniformly in the order.
+Indeed, the value for any permutation is the composition of
+the corresponding maps evaluated at zero, and each map is
+$1$-Lipschitz, so the earlier decisions cannot amplify an
+error in a continuation value. We may thus maximize over
+permutations. For fixed $n$ the sum of errors tends to zero
+(and in particular the perturbed expected maximum is eventually
+positive). Letting $\xi\downarrow0$ removes the density assumption
+and proves \eqref{result}. Thus the number of offers must tend to
+infinity along any sequence approaching $\ga$.
+\end{proof}
+
+\subsection{Adaptive order selection}
+It makes no difference whether the player chooses the whole
+permutation in advance or is free to choose the next label
+after each rejection~\cite{hill}.
+
+Whatever the player has observed, the remaining
+offers still have their original joint law. If $S$ is the
+set of their labels, the optimal expected reward from now
+on is therefore given by the recursion
+\[
+ V(\varnothing)=0,\qquad
+ V(S)=\max_{i\in S}\E\max\{X_i,V(S\setminus\{i\})\}.
+\]
+Indeed, if we start with $i$, the best conditional expected
+reward after seeing $X_i$ is the inner maximum, by induction
+on $|S|$. Randomizing the first choice can give at most the
+outer maximum. Choose a maximizer $i(S)$ for each nonempty $S$.
+Under this policy the next choice is already determined,
+for every rejection of $i(S)$ leaves the same set
+$S\setminus\{i(S)\}$. Thus we can list the successive choices
+before seeing a single offer and attain $V$ by stopping as
+soon as $X_{i(S)}\ge V(S\setminus\{i(S)\})$.
+
 \section{Sharpness}\label{iid}
-The upper bound follows from the classical i.i.d. comparison
-\cite{hk,kertz}. We give a direct construction in which $J(g)$,
-the limiting load for equal speeds, also measures the time it takes
-the continuation value to reach a prescribed level.
+For the reverse inequality the classical IID results
+\cite{hk,kertz} suffice. We give a direct construction in which the limiting
+load $J(g)$ reappears as the time required for the continuation
+value to reach a prescribed level.
 \begin{proof}[Proof of the upper bound in Theorem~\ref{main}]
 Set $g=\ga$. At horizon $n$ we will choose a common law for the
-$n$ independent offers so that $V_n\to b$ and $M_n\to b/g$, where
+$n$ independent offers so that, for some positive constant $b$,
+$V_n\to b$ and $M_n\to b/g$, where
 $V_n$ and $M_n$ denote $V$ and $M$ for this law. Count backwards
 from the end of play, assigning time $k/n$ to a game with $k$
 observations remaining. If the continuation value is $y$, prepending
 one offer $X$ increases the value by $\E(X-y)_+$. Thus the rate of
 increase over this step of length $1/n$ is $n\E(X-y)_+$.
 
-To choose the law, we first prescribe a curve for the continuation
-values. In \eqref{rootdef} put $u=\ee^{-r}$ and write
+\paragraph{Choosing the common law.}
+We are free to change the common law with $n$. It is easier
+to prescribe a law that stays fixed for the \emph{maximum}
+of $n$ bounded draws and then add a rare large prize. The
+bounded draws will determine how fast the continuation value
+slows down as it grows, while the prize will keep it growing
+even at the top of the bounded support.
+
+Let $B$ be the quantile function of that bounded maximum,
+increasing from $0$ to $b$. Each draw must
+then fall below $B(u)$ with probability $u^{1/n}$. This choice
+determines the slope of the rate of increase in the preceding
+paragraph. In fact, bounded convergence of the difference
+quotients gives
 \[
- p(u)=\frac{g}{1-g+g u(1-\log u)}\quad(0<u\le1),\qquad p(0)=\frac{g}{1-g}.
+ \frac{\mathrm d^+}{\mathrm dy}\,n\E(X-y)_+
+       =-n\Prob(X>y).
 \]
-Since $\int_0^1 p(u)\dd u=J(g)=1$, we can use $p$ to parametrize
-the full unit of time. We want the rate at parameter $u$ to be
-$p(u)$ as well. This gives the time $\tau(u)$, the value $B(u)$
-and the final level $b$ as
+For the bounded draws alone the right side at $y=B(u)$ is
+$-n(1-u^{1/n})\to\log u$. Thus if $p(u)$ is the desired
+limiting rate at $B(u)$, we want $p'(u)=B'(u)\log u$.
+
+The bounded maximum contributes $\int_0^1(1-u)B'(u)\dd u$ in
+expectation. Allow also a rare prize above $b$, contributing
+$p(1)$ both to the limiting rate at $b$ and to the limiting
+expected maximum. For the latter to equal $b/g$ we need
+\[
+ \int_0^1(g^{-1}-1+u)B'(u)\dd u=p(1).
+\]
+To express this condition entirely in terms of the bounded
+part of the law, write the prize contribution $p(1)$ as the
+integral of $(up(u))'=p(u)+uB'(u)\log u$, using boundedness
+of $p$ at zero. Equating the two integrands suffices and gives
+\[
+       \frac{B'(u)}{p(u)}=\frac{1}{g^{-1}-1+u(1-\log u)} .
+\]
+At rate $p(u)$ the time needed to gain $B'(u)\dd u$ is
+$B'(u)\dd u/p(u)$. The equation defining the IID
+constant says precisely that these times add up to one.
+Moreover, the logarithmic derivative $p'/p$ must be
+$(B'/p)\log u$. This is the logarithmic derivative of
+the fraction on the right. We may therefore take $p$
+equal to that fraction, fixing the scale of the prizes,
+\[
+ p(u)=\frac{g}{1-g+g u(1-\log u)}\quad(0<u\le1),\qquad p(0)=\frac{g}{1-g},
+\]
+and define
 \[
  \tau(u)=\int_0^u p(s)\dd s,\qquad
  B(u)=\int_0^u p(s)^2\dd s,\qquad b=B(1).
 \]
-Both functions increase strictly on $[0,1]$ and $B'/\tau'=p$.
-The reason for this choice appears when we differentiate the rate
-with respect to the value. For $0<u<1$,
+We have $\tau(1)=J(g)=1$. Both functions increase strictly, and
+$B'/\tau'=p$. Direct differentiation for $0<u<1$ gives
 \[
  p'(u)=\log u\,p(u)^2,\qquad \frac{p'(u)}{B'(u)}=\log u .
 \]
-The right derivative of $n\E(X-y)_+$ is $-n\Prob(X>y)$, by
-dominated convergence of the bounded difference quotients. Thus we
-want $n\Prob(X>B(u))$ to approach $-\log u$. We also need a gain
-at the top level, since $p(1)=g>0$.
+At $b$ the required rate is still $p(1)=g>0$, whereas a draw
+bounded by $b$ would give rate zero there.
 
 \paragraph{The examples and the expected maximum.}
-For each offer, draw $U$ uniformly on $[0,1]$ and put $Y=B(U^n)$.
-This bounded draw gives the desired tail behavior, since
+For the bounded part, draw $U$ uniformly on $[0,1]$ and put
+$Y=B(U^n)$. Indeed,
 \[
  \Prob(Y\le B(u))=u^{1/n},\qquad
  n(1-u^{1/n})\longrightarrow-\log u\quad (0<u\le1).
@@ -1935,18 +2257,19 @@ $1-g/H\le(1-a)^k\le1$. Hence
  (1-g/H)g\le [1-(1-a)^n]H
  =aH\sum_{k=0}^{n-1}(1-a)^k\le g .
 \]
-It follows that $M_n\to m+g=b/g$. For the last equality, the
-difference between the integrands of $b/g$ and $m$ is
+Thus $M_n\to m+g$. To see that $m+g=b/g$, integrate the identity
 \[
  \bigl(g^{-1}-1+u\bigr)p(u)^2
  =p(u)+up'(u)=\frac{\mathrm d}{\mathrm du}[u p(u)].
 \]
 The product $u p(u)$ is continuous at zero and equals $g$ at one,
-so this difference integrates to $g$.
+so the left side integrates to $b/g-m=g$.
 
 \paragraph{The continuation values.}
-We next bound the error in the rate uniformly along the curve.
-For the bounded draw, integration of its tail gives
+We need the continuation value after $n$ iterations, so a
+pointwise approximation to a single step would leave open the
+possibility of accumulating error near $u=0$. For the bounded
+draw, integration of its tail gives
 \[
  n\E(Y-B(u))_+=\int_u^1 n(1-s^{1/n})p(s)^2\dd s .
 \]
@@ -1980,35 +2303,23 @@ values gives
  p(u_{k+1})\le n(B_{k+1}-B_k)\le p(u_k).
 \]
 Thus $n|F_n(B_k)-B_{k+1}|\le p(u_k)-p(u_{k+1})+e_n$.
-Every order has the same value $V_n=F_n^{\,n}(0)$, where the
-superscript denotes iteration. Since $F_n$ is $1$-Lipschitz, the
-error from one step cannot grow in the remaining steps. Summing
-from $B_0=0$ to $B_n=b$ makes the rate differences telescope,
+Recall that $V_n=F_n^{\,n}(0)$ in any order, where the
+superscript denotes iteration. Since $F_n$ is $1$-Lipschitz,
+an error at step $k$ costs us at most that much at the end.
+The differences of rates telescope, leaving
 \[
  |V_n-b|\le\frac{p(0)-p(1)}{n}+e_n\longrightarrow0.
 \]
-Together with $M_n\to b/g>0$, this gives $V_n/M_n\to g=\ga$.
-The lower bound applies to all families, including these i.i.d.\
-examples, so both infima in Theorem~\ref{main} equal $\ga$.
+Since $M_n\to b/g>0$, the ratios of these IID examples with
+a rare large prize satisfy $V_n/M_n\to g=\ga$. The lower bound
+applies to all families, so both infima in Theorem~\ref{main}
+equal $\ga$.
 \end{proof}
 
+\clearpage
 \appendix
 
 \section{Finite certificates}\label{appendix}
-The enclosure of the root of $J(g)=1$ in the first row of
-Table~\ref{tab:cert} enters both subsequent estimates. For
-$q\le0.01$ we use both endpoints to bound the right side of
-\eqref{smallgoal}. For $q\ge0.01$ and $d\le0.802$ we take the
-upper endpoint as the target $a$ in \eqref{finalgap}. Only this
-last calculation requires external data, the rectangles in
-\texttt{boxes.txt}. The file and the two implementations of
-the bounds are in \texttt{lean/inputs/free-order/}.
-
-The reference calculations use arbitrary-precision integers and
-rational numbers. At scale $S$, an integer $k$ represents $k/S$.
-When bounding a quotient, we take the floor for a lower bound
-and the ceiling for an upper bound, even for negative numerators.
-
 \begin{table}[ht]
 \centering
 \small
@@ -2025,6 +2336,20 @@ Left side of \eqref{finalgap} & $<-4\cdot10^{-6}$ & Proposition~\ref{bigclockpro
 The third is an absolute bound.}
 \label{tab:cert}
 \end{table}
+
+The enclosure of the root of $J(g)=1$ in the first row of
+Table~\ref{tab:cert} enters both subsequent estimates. For
+$q\le0.01$ we use both endpoints to bound the right side of
+\eqref{smallgoal}. For $q\ge0.01$ and $d\le0.802$ we take the
+upper endpoint as the target $a$ in \eqref{finalgap}. Only this
+last calculation requires external data, the rectangles in
+\texttt{boxes.txt}. The file and the two implementations of
+the bounds are in \texttt{lean/inputs/free-order/}.
+
+The reference calculations use arbitrary-precision integers and
+rational numbers. At scale $S$, an integer $k$ represents $k/S$.
+When bounding a quotient, we take the floor for a lower bound
+and the ceiling for an upper bound, even for negative numerators.
 
 \subsection{Root enclosure}\label{root}
 Since $J$ is strictly increasing, it suffices to bound $J$ from
@@ -2061,11 +2386,11 @@ $x\le1/2$ and exactness of the first power give
  \varepsilon_{j+1}\le\varepsilon_j/2+1,\qquad
  \varepsilon_j<2 .
 \]
-Rounding down after division by $j$ costs at most one further unit
-per term. The omitted tail is at most $\sum_{j>96}2^{-j}=2^{-96}<1/S$. Each sum
-therefore underestimates its series by at most $96(2+1)+1=289$
-units. Adding $289(k+1)$ units to the computed lower bound on
-$L=-\log u$ gives an upper bound.
+There is at most one more unit of error per term from the
+division by $j$, and one for the entire tail, since
+$\sum_{j>96}2^{-j}=2^{-96}<1/S$. Thus each sum is low by
+at most $96(2+1)+1=289$ units, so an allowance of $289(k+1)$
+units suffices for an upper bound on $L=-\log u$.
 
 Since the denominator $1-g+gu(1+L)$ increases with $L$, the
 trapezoidal upper sum uses the lower bound on $L$, and the midpoint
@@ -2078,11 +2403,15 @@ The numerical inequalities for $d\ge 0.802$ in Section~\ref{ranges}
 also follow by rational arithmetic, using the degree-ten Taylor
 polynomial of $\exp(1.37)$ as a lower bound.
 \subsection{The normalized estimate for dispersed speeds}\label{smcheck}
-For $q\le0.01$, the two terms on the right of \eqref{smallgoal}
-are linked by the slack $\epsilon$. We first bound the integral
-in \eqref{identityloss} before subtracting $\epsilon$. The same
-calculation gives lower bounds on the sums in \eqref{prefixloss},
-which restrict the correction term for each range of $\epsilon$.
+Recall that $\epsilon$ is the difference between the bound
+obtained by using the best estimate in each row and the
+actual value of $(U-1)/q$. The two terms in \eqref{smallgoal}
+must be estimated for the \emph{same} slack $\epsilon$.
+A large slack improves the first
+term directly. A small slack restricts the heights $T$ can
+reach, and hence reduces the second term. We compute an upper
+bound on the integral in \eqref{identityloss} and, from the
+same cells, lower bounds on the sums in \eqref{prefixloss}.
 
 We take $g=\ga$ as enclosed in Appendix~\ref{root}, $\kappa=1.45$,
 $d_*=0.1$, and $S=10^{20}$. With $N=256$, each of the $r$ and
@@ -2124,84 +2453,79 @@ we take $A(t)=1$ since $R_0\le1$. This last row contributes
 nothing to the sums in \eqref{prefixloss}, which end at finite
 row endpoints.
 
-We form $A_h$ and $A_{hj}$ from the same cell bounds in both
-calculations. Thus $A_h-A_{hj}\ge0$, and $A_h\ge0$ by the
-$z$ tail bound. The row mass $P(t_0(r_{h+1}))-P(t_0(r_h))$
-increases with $g$ because it integrates $P^2$ over a fixed
-interval. For \eqref{prefixloss} we use the lower endpoint
-$0.74544032$ for $g$, round the right value of $P$ down and
-the left value up, and take the maximum of the difference and
-zero. This gives a lower bound to multiply by $A_h-A_{hj}$.
-For \eqref{identityloss} we use $0.74544034$ and the opposite
-rounding directions. In both cases we enclose the arguments
-$t_0(r)$ first, using that $P$ is increasing. Multiplying the
-upper masses by $A_h$ and summing gives
+Using the same table for the unrestricted estimate and the
+slack ensures $A_h-A_{hj}\ge0$. Also $A_h\ge0$ by the bound
+for the last $z$ cell. The mass of row $h$ is
+\[
+ P(t_0(r_{h+1}))-P(t_0(r_h))
+   =\int_{t_0(r_h)}^{t_0(r_{h+1})}P(t)^2\dd t,
+\]
+which increases with $g$. We enclose $t_0$ at each endpoint
+before evaluating the increasing function $P$.
+
+For the slack in \eqref{prefixloss}, we multiply $A_h-A_{hj}$
+by a \emph{lower} bound on the row mass. Take $g=0.74544032$,
+round the right value of $P$ down and the left value up, and
+replace a negative difference by zero. For the unrestricted
+integral in \eqref{identityloss}, we multiply $A_h$ by an
+\emph{upper} bound. Taking $g=0.74544034$, reversing both
+rounding directions and summing gives
 \[
  \int_0^1 P(t)^2 A(t)\dd t\le 0.21548271207093034812 .
 \]
 
-\paragraph{Finite assertion for the correction.}
-Write $A^+$ for this upper bound. For the integral defining $B_0$ we use
-the nodes $u_k=(k/N)^2$, $0\le k\le N$. With $e_k=4u_k/5$, the
-intervals $[e_k,e_{k+1}]$, $0\le k<N$, form the bins for
+\paragraph{Bounding the correction for a given slack.}
+Write $A^+$ for this upper bound. Integrate for $B_0$ at nodes
+$u_\ell=(\ell/N)^2$, $0\le\ell\le N$. For slack use bins
+$[e_k,e_{k+1}]$, $0\le k<N$, with $e_k=4u_k/5$, covering
 $0\le\epsilon\le4/5$.
 
-Fix a bin. Its lower endpoint gives $(U-1)/q\le A^+-e_k$ by
-\eqref{identityloss}. Its upper endpoint limits the possible
-values of $T$ in each column. For $1\le j<16N$, we may use
-any finite row endpoint $r'$ at which a lower bound on the sum
-in \eqref{prefixloss} for column $j$ strictly exceeds $e_{k+1}$.
-Take $\overline T_j$ to be an upper bound on $t_0(r')$, rounded
-outwards and capped at one. We may always use $\overline T_j=1$
-without checking a prefix. At each node $u$ we bound $W(u)$ by
+There are two uses of a bin. Its lower endpoint gives
+$(U-1)/q\le A^+-e_k$. Its upper endpoint tells us how far
+down the table to look for a bound on $T$. For column
+$1\le j<16N$ sum the lower bounds in \eqref{prefixloss}
+until the sum exceeds $e_{k+1}$. If we reach this point at
+row endpoint $r'$, then $T(z)\ge t_0(r')$ anywhere in the
+column would force $\epsilon>e_{k+1}$. Use $t_0(r')$ rounded
+up and capped at one as the column bound $\overline T_j$.
+If the test never succeeds, use $\overline T_j=1$.
+
+For $0<z\le1/N$ use $T(z)\le z$, giving
+$(T(z)-u)/z\le1-Nu$. For $z\ge16$ use $T(z)\le1$, giving
+$(1-u)/16$. In an intervening column with $\overline T_j\ge u$
+we may replace the denominator by its lower bound $j/N$.
+A negative numerator cannot improve on $(1-u)/16$. Thus,
+including the general upper bound $1-u$, we obtain
+$W(u)\le\widehat W^{[k]}(u)$, where
 \[
  \widehat W^{[k]}(u)=\min\!\left\{1-u,\ \max\!\left\{1-Nu,\ \frac{1-u}{16},
   \ \max_{1\le j<16N}\frac{N(\overline T_j-u)}{j}\right\}\right\}.
 \]
-For $y\in\{0,d_*\}$, we integrate chords between consecutive nodes
-and bound $1/(1-g\kappa yu)$ on each interval. This gives the
-upper bound on $B_0(y)$
+The lines for columns 0 and 1 have the same slope $-N$ and
+combine to $N(\max(\overline T_1,1/N)-u)$. The minimum in this
+formula need not preserve convexity. It is $W$ itself that
+is convex, as a supremum of affine functions, so the chord
+between successive upper bounds dominates $W$.
+Integrating this chord and bounding
+the increasing factor $1/(1-g\kappa yu)$ at the right endpoint
+(using $W\ge0$) gives $B_0(y)\le\widehat B^{[k]}(y)$ for
+$y\in\{0,d_*\}$, where
 \[
  \widehat B^{[k]}(y)=\sum_{\ell=0}^{N-1}
  \frac{(u_{\ell+1}-u_\ell)[\widehat W^{[k]}(u_{\ell+1})+\widehat W^{[k]}(u_\ell)]}
  {2(1-g\kappa y u_{\ell+1})}.
 \]
-For $\epsilon\ge4/5$ we set $k=N$ and
-$\widehat B^{[N]}(y)=1/[2(1-g\kappa y)]$. We check the resulting
-inequality over all cases at $g=\ga$,
+For $\epsilon\ge4/5$ use $W(u)\le1-u$ on the entire interval.
+This gives $\widehat B^{[N]}(y)=1/[2(1-g\kappa y)]$, and we may
+subtract $e_N=4/5$ from $A^+$. The following single test now
+covers all cases at $g=\ga$,
 \[
  \max_{0\le k\le N}\left[A^+-e_k+
    \max_{y\in\{0,d_*\}}\frac{g^2\kappa^2 \widehat B^{[k]}(y)-\kappa(1-g)}{1-\kappa y}
                     \right]\le-0.00056 .
 \]
 
-\paragraph{Why this bounds the correction.}
-Suppose $k<N$. If we use a prefix ending at $r'$, then $T(z)\ge t_0(r')$ anywhere
-in column $j$ would imply $\epsilon>e_{k+1}$ by \eqref{prefixloss}.
-Hence $T(z)\le\overline T_j$ throughout the column. This holds
-also when $\overline T_j=1$.
-
-To bound the supremum of $(T(z)-u)/z$ defining $W(u)$, consider
-first the two ends of the grid. For $0<z\le1/N$, the bound
-$T(z)\le z$ gives $(T(z)-u)/z\le1-Nu$. For $z\ge16$ the bound
-$T(z)\le1$ gives $(T(z)-u)/z\le(1-u)/16$. In each remaining
-column $j$ we can replace the numerator by $\overline T_j-u$.
-If this is nonnegative, replacing $z$ by the left endpoint $j/N$
-gives the upper bound $N(\overline T_j-u)/j$. If it is negative,
-the quotient is already below the nonnegative bound $(1-u)/16$.
-The lines for columns $0$ and $1$ have the same slope $-N$, so
-their maximum is $N(\max(\overline T_1,1/N)-u)$. Taking the maximum
-over all columns and using $W(u)\le1-u$ gives $\widehat W^{[k]}(u)$.
-
-As a supremum of affine functions, $W$ is convex. The chord joining
-the two upper bounds at consecutive nodes therefore dominates $W$
-throughout the interval. Its integral is the interval length times
-the average of its endpoint heights. Since $W\ge0$, we can also
-replace $1/(1-g\kappa yu)$ by its value at the right endpoint.
-This proves $B_0(y)\le\widehat B^{[k]}(y)$. For $\epsilon\ge4/5$
-the same argument over the whole interval uses $W(u)\le1-u$,
-giving $B_0(y)\le1/[2(1-g\kappa y)]$ and allowing us to subtract
-$e_N=4/5$.
+\paragraph{Rounding and grouping the bins.}
 
 For either choice of $y$, the bound on $B_0(y)$ is nondecreasing
 in $g$ with the column bounds fixed. At a fixed nonnegative bound
@@ -2223,15 +2547,19 @@ each node where we improve on $1-u$. For the prefix tests we can
 omit any nonnegative row contributions, provided the retained
 lower bound still strictly exceeds the threshold.
 
-The grouped checks certify the bound $-0.00056$ in the second row
-of Table~\ref{tab:cert}; the separate case $\epsilon\ge4/5$ is
-checked with $k=N$ as above. These bounds suffice for
-Proposition~\ref{smallclockprop}.
+The grouped checks, together with the test at $k=N$ for
+$\epsilon\ge4/5$, give $-0.00056$ as in Table~\ref{tab:cert}.
+This proves the bound used in Proposition~\ref{smallclockprop}.
 
 \subsection{The cover and the rectangle records}\label{bigcheck}
-For Proposition~\ref{bigclockprop} we must check \eqref{finalgap}
-at $a=0.74544034$ on a family of rectangles covering all admissible
-pairs $(d,v)$. Each record of \texttt{boxes.txt} specifies one
+For Proposition~\ref{bigclockprop} it suffices to find one
+choice of parameters per rectangle for which \eqref{finalgap}
+holds at $a=0.74544034$. We need no guarantee that the search
+found the best parameters. What we do need is that the verified
+rectangles cover every possible fastest speed $d$ and sum $v$
+of squared speeds of the other labels.
+
+Each record of \texttt{boxes.txt} specifies one
 rectangle. We reduce the coverage check to a collection of interval
 inclusions by sorting all distinct horizontal endpoints $d_0,d_1$.
 The outermost are $0.01$ and $0.802$.
@@ -2251,19 +2579,6 @@ For example, start at the upper bound and take a rectangle reaching
 it. Continue downwards, requiring each next rectangle to reach
 the lower edge of the preceding one, until the lower bound is
 covered. Closed rectangles include the strip boundaries.
-
-For each rectangle in Figure~\ref{fig:cover}, the record gives
-$B,c$, the grid data, and the values of the step function $y$,
-which we extend by zero beyond the grid. The supplement specifies
-the field order and units. We check $2d_1\le B\le12$,
-$1/2\le c\le1$, $0\le y\le1$, that $y$ is nonincreasing, and
-that $\tau\ge0$.
-
-The smallest right endpoint $d_1$ in the records is
-$25000\cdot10^{-6}=0.025$. Each record specifies points $z$ where
-we take tangents to its bound $C_+$ from \eqref{common}. We check
-$z>d_1$ for that rectangle, so $z>0.025$ throughout the construction
-in Appendix~\ref{polygon}.
 
 \begin{figure}[htbp]
 \centering
@@ -2310,6 +2625,33 @@ in Appendix~\ref{polygon}.
 suffices. The right panel shows the region $q=d^2+v\le0.01$ of Proposition~\ref{smallclockprop}. The rectangles can extend beyond the required region because the bounds in \eqref{coverinterval} apply to whole strips.}
 \label{fig:cover}
 \end{figure}
+
+For each rectangle in Figure~\ref{fig:cover}, the record gives
+$B,c$, the grid data, and the values of the step function $y$,
+which we extend by zero beyond the grid. The supplement specifies
+the field order and units. We check $2d_1\le B\le12$,
+$1/2\le c\le1$, $0\le y\le1$, that $y$ is nonincreasing, and
+that $\tau\ge0$.
+
+The smallest right endpoint $d_1$ in the records is
+$25000\cdot10^{-6}=0.025$. Each record specifies points $z$ where
+we take tangents to its bound $C_+$ from \eqref{common}. We check
+$z>d_1$ for that rectangle, so $z>0.025$ throughout the construction
+in Appendix~\ref{polygon}.
+
+\paragraph{The multiplier on the fastest label.}
+The extra weight on one label can affect even the sign
+of the estimate. Consider line $1981$ of \texttt{boxes.txt}, with
+$d\in[0.5975,0.6]$ and $v\in[0.082059,0.162007]$.
+Taking $B=2d_1=1.2$ would give label $1$ the smallest
+extra weight permitted uniformly on this rectangle. With
+the other choices on that line unchanged, the upper bound
+computed by \texttt{large.py} in \eqref{finalgap} is then
+about $0.03260$. With the recorded $B=9.6$ it is about
+$-0.000166$. The larger deduction in \eqref{dualbig} more
+than pays for the increased costs. This comparison concerns
+one bound with $c,y$ and the grid fixed. It does not rule
+out proving the result with a common multiplier rule.
 
 \subsection{A rational polygon above the prefix bound}\label{polygon}
 Joining points of the concave curve $C_+$ in \eqref{common} would
@@ -2359,29 +2701,28 @@ choices for the upper sum. After checking positivity of the lower
 sum, we square both endpoints seven times, rounding outwards at
 each step, to bound $\exp(-\ell/z)$.
 
-We order the affine upper bounds on the tangents by increasing $z$,
-precede them by the line $x$ and end with the constant line $1$.
-Both additional lines bound $C_+$ since $C_+(x)\le\min(x,1)$.
-We check that the slopes decrease strictly and the intercepts
-increase strictly in this list.
+The exact intersections are no longer needed once we have
+the upper lines. Order the lines by increasing $z$, insert
+$x$ at the beginning and append the constant $1$. Both bound
+$C_+$ because $C_+(x)\le\min(x,1)$. We check that slopes
+decrease strictly and intercepts increase strictly.
 
-For each adjacent pair of lines, we round the abscissa of their
-intersection to a multiple of $1/S$. At that abscissa we take
-the larger ordinate and round it up. To keep the first vertex
-on the line $x$, we round the first abscissa up, so the steeper
-line is at least as high as its neighbor. We round all remaining
-abscissas down, so the second line in each pair is at least as
-high as the first. In particular the last vertex has ordinate
-$1$. The first and last ordinates are already exact.
+The danger in rounding an intersection is that the segment
+joining two rounded vertices might dip below the curve.
+Two consecutive vertices, however, have one upper line in
+common. If \emph{both} lie above that line or on it, so
+does the whole segment between them.
 
-To verify the polygon it suffices to check each segment against
-one line. The first segment lies on the line $x$. Every two
-successive intersections come from pairs sharing a line. We
-check at both rounded vertices that the ordinate is at least
-the value of this common upper line, clearing positive denominators.
-Linearity gives the same inequality throughout the segment.
-Since the line bounds $C_+$, we obtain $\C\ge C_+$ even after
-rounding.
+We therefore round the abscissa of each intersection to a
+multiple of $1/S$ and round up the \emph{larger} of the two
+ordinates there. At the first intersection we round the
+abscissa up to stay on the steeper line $x$. Elsewhere
+we round it down, choosing the second line of the pair.
+Thus the first and last ordinates are exact and the last
+is $1$. At both ends of each intervening segment we check
+the inequality against the common line by clearing positive
+denominators. The initial segment lies on $x$, so this proves
+$\C\ge C_+$ throughout.
 
 The record specifies $N$ tangent abscissas and $p$ initial cells.
 We divide the initial segment into $p$ equal pieces and round the
@@ -2393,11 +2734,12 @@ cross products. The slopes are nonincreasing and lie in $[0,1]$.
 The last abscissa $X$ satisfies $1\le X\le2048$.
 
 \subsection{Arithmetic for the partition bound}\label{partitioncheck}
-In \eqref{partitionrecurrence} an upper bound on each $S_{ij}$
-gives an upper bound on $D_m$. The correction in
+The recurrence \eqref{partitionrecurrence} uses only upper
+bounds for $S_{ij}$. Inside a single block calculation the
+direction of rounding matters. The correction
 \eqref{blockcorrection} subtracts some scores and adds others,
-so we need bounds in both directions on the individual scores.
-We derive a single absolute error bound valid on every rectangle.
+so each score needs a two-sided enclosure. The absolute error
+bound below is valid on every rectangle.
 
 \paragraph{Logarithms.}
 To reuse the same table of logarithms for all scores, write
@@ -2406,34 +2748,37 @@ $1-u=(1-u_0)(1-w)$ with $w=(u-u_0)/(1-u_0)\le1/60$, so
 $\mathcal L(u)=\mathcal L(u_0)+\mathcal L(w)$.
 We tabulate $1200$-term lower sums for the first term. For the
 second, we round $w$ down to scale $S$ and use $15$ terms.
-Both omitted tails are less than $1/S$, by the bound
-$u^{j+1}/[(j+1)(1-u)]$ after $j$ terms at argument $u$.
+Both omitted tails are at most $1/S$, even with the geometric
+bound $u^{j+1}/(1-u)$ after $j$ terms at argument $u$.
 
 For either series at its rounded argument, each multiplication
 loses less than one unit of $1/S$ and cannot magnify earlier errors.
 The $j$th power thus loses less than $j$ units. Dividing by $j$
 reduces this to less than one unit, and rounding down costs less
-than one more. The initial rounding of $w$ costs less than two
-units since $\mathcal L'(w)\le60/59$. Including both tails, the
-total loss is less than $2(1200+15)+2+2=2434$ units. The calculation
+than one more. For $0\le v\le u<1$ we have
+$\mathcal L(u)-\mathcal L(v)=\log((1-v)/(1-u))\le(u-v)/(1-u)$.
+Thus rounding $w\le1/60$ down costs at most two units.
+Including both tails, the total loss is at most
+$2(1200+15)+2+2=2434$ units. The calculation
 uses the looser bound of $40000$ units throughout.
 
 \paragraph{Integrated scores.}
-Recall $H(t)=\mathcal L(at)$. At a grid node $x>0$, the integrand
-$[\rho(x)-c\ee^{-u}]_+$ defining $R$ is positive when
-$1-\ee^{-u}>1-\rho(x)/c$. On $0\le u\le H(1)$, the quantity
-$1-\ee^{-u}$ increases from zero to $a$. We therefore restrict the
-threshold to this range by setting $b=\min(a,\max(0,1-\rho(x)/c))$.
-If $H(t)\le\mathcal L(b)$, the integral vanishes. Otherwise we
-integrate from $\mathcal L(b)$ to $H(t)$, where $1-\ee^{-u}$ takes
-the endpoint values $b$ and $at$. Both cases give
+Recall $H(t)=\mathcal L(at)$. At a grid node $x>0$, the positive
+part in $\mathcal A(x,t')$ contributes to $R(x,t)$ only when
+$at'>1-\rho(x)/c$. Restrict the threshold to $[0,a]$ by setting
+$b=\min(a,\max(0,1-\rho(x)/c))$. If $at\le b$, the integral
+vanishes. Otherwise, on $b/a<t'<t$ we have
+$P(t')\mathcal A(x,t')=x\rho(x)P(t')-xca$ since
+$P(t')(1-at')=a$. Integrating from $b/a$ to $t$ gives a formula
+valid in both cases,
 \begin{equation}\label{primitive}
  R(x,t)=x\{\rho(x)[H(t)-\mathcal L(b)]_+-c[at-b]_+\}.
 \end{equation}
 As before, $R(0,t)=0$. The products $x\rho(x)=x-Y(x)$ are exact
-at scale $S^2$. Rounding $at$ and $b$ down to scale $S$ before
-taking logarithms costs at most four additional units per logarithm
-since $\mathcal L'\le4$ on $[0,a]$. Thus $E_{\rm err}/S$, with
+at scale $S^2$. We round $at$ and $b$ down to scale $S$ before
+taking logarithms. The rounding bound above applies with
+$u\le a$, so we allow ten additional units per logarithm since
+$1/(1-a)\le10$. Thus $E_{\rm err}/S$, with
 $E_{\rm err}=40010$, bounds the error in each logarithm.
 
 Taking a positive part cannot increase absolute error. In
@@ -2471,10 +2816,13 @@ For blocks ending at $X$ we also need an upper bound on
 $\Lambda_{\rm tail}$, which we obtain by adding $E_{\rm err}/S$
 to the approximation of $H(1/X)$.
 
-Let $\widehat S_{ij}$ be the resulting upper bounds. The reference
-calculation works from right to left, choosing the first block
-of each remaining interval. To certify its result it suffices to
-supply suffix bounds $D^{\rm tail}_i$ satisfying
+In \eqref{partitionrecurrence} we maximized over the last
+block. The certificate runs the same argument backwards.
+It retains one upper bound for each starting node and tests
+it against every possible \emph{first} block from that node,
+with the rest of the interval already accounted for. Writing
+$\widehat S_{ij}$ for the upper bounds just obtained, the
+right-to-left recurrence uses suffix bounds satisfying
 \[
  D^{\rm tail}_m=0,\qquad
  D^{\rm tail}_i-D^{\rm tail}_j\ge\widehat S_{ij}
@@ -2494,11 +2842,14 @@ full integral.
 \paragraph{The other terms.}
 The terms $K_1$ and $-\tau v_0$ in \eqref{finalgap} require an
 upper bound on $K_1$ and a lower bound on $\tau$, since $v_0\ge0$.
-For $K_1$ we round $\theta y$ up, which can only increase $\Psi$
-since $\Psi'(u)=\mathcal L(u)\ge0$. The rounded value is below
-$0.94$ because $\theta\le12/13$ and $y\le1$. At this argument
-we use a lower bound on $\mathcal L(u)=-\log(1-u)$ since its
-coefficient in $\Psi(u)=u-(1-u)\mathcal L(u)$ is nonpositive.
+For $K_1$ we round $\theta y$ up, which can only increase $\Psi$.
+Indeed, for $0\le x\le u<1$, applying the tangent bound with
+parameter $u$ at $h=\mathcal L(x)$ gives
+$\Psi(u)-\Psi(x)\ge(u-x)\mathcal L(x)\ge0$.
+The rounded value $u$ is below $0.94$ because $\theta\le12/13$
+and $y\le1$. We use a lower bound on
+$\mathcal L(u)=-\log(1-u)$ since its coefficient in
+$\Psi(u)=u-(1-u)\mathcal L(u)$ is nonpositive.
 
 The integral subtracted in $\tau$ is a rational sum because $y$
 is a step function. At scale $S^4$ we round this sum up, check
@@ -2524,6 +2875,7 @@ The code supplement also includes a separate implementation using
 different grids for the small-$q$
 calculation and different enclosures for the polygon and block scores.
 
+\clearpage\pdfbookmark[1]{References}{fo-references}
 \begingroup\raggedright\small
 \begin{thebibliography}{9}
 
@@ -2532,37 +2884,37 @@ A.~Bubna and A.~Chiplunkar.
 \href{https://doi.org/10.1145/3580507.3597687}{Prophet inequality:
 Order selection beats random order}.
 \emph{Proceedings of the 24th ACM Conference on Economics and Computation},
-2023.
+2023, 302--336.
 
 \bibitem{correa}
 J.~Correa, P.~Foncea, R.~Hoeksma, T.~Oosterwijk, and T.~Vredeveld.
-\href{https://www.dii.uchile.cl/~jcorrea/papers/Journals/2021CFHOV.pdf}{Posted price mechanisms and optimal threshold strategies for random arrivals}.
-\emph{Mathematics of Operations Research} \textbf{46} (2021), 1452--1478.
+\href{https://doi.org/10.1287/moor.2020.1105}{Posted price mechanisms and optimal threshold strategies for random arrivals}.
+\emph{Mathematics of Operations Research} \textbf{46}(4) (2021),~1452--1478.
 
 \bibitem{separation}
 G.~Giambartolomei, F.~Mallmann-Trenn, and R.~Saona.
 \href{https://arxiv.org/abs/2304.04024}{Prophet inequalities: Separating random order from order selection}.
-arXiv:2304.04024.
+arXiv:2304.04024, 2023.
 
 \bibitem{hill}
-T.~P. Hill.
+T.~P.~Hill.
 \href{https://doi.org/10.1090/S0002-9939-1983-0691293-4}{Prophet inequalities
 and order selection in optimal stopping problems}.
 \emph{Proceedings of the American Mathematical Society} \textbf{88}
 (1983), 131--137.
 
 \bibitem{hk}
-T.~P. Hill and R.~P. Kertz.
+T.~P.~Hill and R.~P.~Kertz.
 \href{https://www.jstor.org/stable/2243434}{Comparisons of stop rule
 and supremum expectations of i.i.d. random variables}.
-\emph{Annals of Probability} \textbf{10} (1982), 336--345.
+\emph{Annals of Probability} \textbf{10}(2) (1982), 336--345.
 
 \bibitem{kertz}
-R.~P. Kertz.
+R.~P.~Kertz.
 \href{https://doi.org/10.1016/0047-259X(86)90095-3}{Stop rule and
 supremum expectations of i.i.d. random variables: A complete comparison
 by conjugate duality}.
-\emph{Journal of Multivariate Analysis} \textbf{19} (1986), 88--112.
+\emph{Journal of Multivariate Analysis} \textbf{19}(1) (1986), 88--112.
 
 \bibitem{kms}
 A.~Kleiner, B.~Moldovanu, and P.~Strack.
@@ -2570,15 +2922,15 @@ A.~Kleiner, B.~Moldovanu, and P.~Strack.
 \emph{Econometrica} \textbf{89} (2021), 1557--1593.
 
 \bibitem{pt22}
-B.~Peng and Z.~G. Tang.
+B.~Peng and Z.~G.~Tang.
 \href{https://arxiv.org/abs/2204.01425}{Order selection prophet inequality:
 From threshold optimization to arrival time design}.
 \emph{Proceedings of the 63rd IEEE Symposium on Foundations of Computer
-Science}, 2022, 171--178.
+Science}, 2022,~171--178.
 
 \bibitem{pt}
-B.~Peng and Z.~G. Tang.
-Order-selection prophet inequality (almost) goes i.i.d.
-\href{https://arxiv.org/abs/2610.34892v1}{\mbox{arXiv:2610.34892v1}}, 2026.
+B.~Peng and Z.~G.~Tang.
+\href{https://arxiv.org/abs/2610.34892v1}{Order-selection prophet inequality (almost) goes i.i.d.}
+\mbox{arXiv:2610.34892v1},~2026.
 \end{thebibliography}\endgroup
 \end{document}

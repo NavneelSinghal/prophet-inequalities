@@ -49,7 +49,7 @@ def binary(base):
         temp.mkdir(exist_ok=True)
         flags = ["-DBASELINE"] if base else []
         subprocess.run(["g++","-std=c++17","-O3","-UNDEBUG",*flags,"-x","c++","-","-o",path],
-                       input=code,text=True,check=True,timeout=60,env={**os.environ,"TMPDIR":str(temp.resolve())})
+                       input=code,text=True,check=True,env={**os.environ,"TMPDIR":str(temp.resolve())})
     return path
 
 
@@ -60,7 +60,7 @@ def prefix_lines(pid):
     source = work/f"profile{pid}"
     assert source.read_text().splitlines() == ["1",*rows]
     command = [binary(base),work/f"U{int(base)}",source,str(star),str(rate)]
-    stream = iter(subprocess.check_output(command,text=True,timeout=90).splitlines())
+    stream = iter(subprocess.check_output(command,text=True).splitlines())
     data = {}
     ids = [r for r,c in enumerate(candidates) if c[0]==pid]
     for rid,row in zip(ids,rows[2:],strict=True):

@@ -95,7 +95,7 @@ theorem affine_T (r : ℕ) (hr : r ≤ m) {x : ℝ} (hl : (low r:ℝ) ≤ x)
   push_cast
   ring
 
-/-- Both upward roundings in witness.cpp are retained here. The real
+/-- The two roundings in the draw update are upward. The real
 argument of ceil is always nonnegative when used in these recurrences. -/
 def draw (x : ℝ) : ℝ := ⌈T x⌉₊
 

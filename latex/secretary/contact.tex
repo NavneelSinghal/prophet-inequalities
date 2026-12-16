@@ -1,11 +1,10 @@
-The lower bound on $d$ gives an upper bound on the gap
-$\Delta_a=a-d$. An ordinary trial at $a$ beats all its rivals exactly when
-$D=d$ and no other ordinary offer is positive. Its margin on that
-event is $\Delta_a$. Thus both the probability of winning and the
-expected positive margin are proportional to $p=\PP(D=d)$.
-Calibration applies at support points. If no source pays $a$ with
-positive probability, we approach $a$ through such points, possibly
-on different sources.
+Write $\Delta_a=a-d$. At the lower endpoint $a$, an ordinary offer
+wins strictly if and only if $D=d$ and no other ordinary offer is
+positive. In that case its winning margin is exactly $\Delta_a$.
+For an atom at $a$ these two observations determine the selection
+probability and the gain from a trial by Lemma~\ref{lem:cal}.
+The same conclusion holds in the limit even if we have to use
+different sources to approach $a$.
 
 \begin{lemma}[Trials at the lower endpoint of ordinary amounts]\label{lem:contact}
 If an ordinary source has an atom at $a$, use $y=a$ and keep that
@@ -22,17 +21,20 @@ Both errors are zero for an atom at $a$. Conditional on reaching
 and accepting the trial at $y$, the mean rejection price tends to $d$.
 \end{lemma}
 \begin{proof}
-By independence, the event $\{D=d,\ \text{no other ordinary success}\}$
-has probability $p q_i$. On it the trial wins by $y-d$. Any other
-strict win requires an offer in $(d,y)$, which is impossible at
-$y=a$.
+The difficulty is that $a$ need not belong to the support
+of any one source. Calibration applies at the varying $y$,
+whereas the later estimates use a common trial amount $a$.
 
-In the absence of an atom at $a$, consider the full sample before
-omitting any label. Almost surely it has only finitely many positive
-offers, and each one above $d$ strictly exceeds $a$. Hence for all
-sufficiently late terms of the sequence there is no offer in
-$(d,y)$, whichever source we omit. By bounded convergence the
-probability of any other strict win tends to zero. Thus
+At $y$ we know a set of wins of probability exactly $p q_i$.
+On $\{D=d,\ \text{no other ordinary success}\}$ the trial
+wins by $y-d$. Any other strict win requires a rival in
+$(d,y)$. This is impossible at $y=a$, and when no source
+has an atom at $a$ its probability tends to zero uniformly
+in the source omitted. Indeed, the \emph{full} sample
+almost surely has only finitely many positive offers, and
+each one above $d$ strictly exceeds $a$. Eventually there
+are none in $(d,y)$ even before we omit label $i$.
+Bounded convergence therefore gives
 \[
  \PP(M_{-i}<y)=p q_i+o(1).
 \]
@@ -45,19 +47,26 @@ and no win has margin greater than $y-d$. Consequently
  cp q_i\le R_i(y),\qquad
  \Delta_a cp q_i\le A_i(y)\le(y-d)R_i(y).
 \]
-Thus $R_i(y)=cp q_i+o(1)$ and $A_i(y)=\Delta_a cp q_i+o(1)$.
-When $y=a$ both formulas are exact, since there are no other strict wins.
-
-To replace $y$ by $a$ we need estimates uniform in $i$. Since
-$A_i'=R_i\in[0,1]$ on $(0,\infty)$, $A_i$ changes by at most $y-a$.
-The change in $R_i$ is at most the expected time for which the
-rejection price lies between $a$ and $y$. Since
-$\mu((0,\infty))<\infty$ by Theorem~\ref{thm:attain}, the slope
-bound of Lemma~\ref{lem:slope} holds up to expiry. As time passes,
-labels can only leave the pending set, so the price spends at
-most $(y-a)/\kappa$ in this interval.
-
-On selection the gain is the trial amount minus the rejection
-price. Since $p q_i\ge pq>0$, the conditional mean rejection price is
+Together the bounds give, at the actual support points,
+\[
+ R_i(y)=cp q_i+o(1),\qquad A_i(y)=\Delta_a cp q_i+o(1).
+\]
+At $y=a$ both are exact. Conditional on selection, the mean
+excess over the rejection price is $A_i(y)/R_i(y)$. Since
+$p q_i\ge pq>0$, the mean price on these trials is therefore
 $y-A_i(y)/R_i(y)=a-\Delta_a+o(1)=d+o(1)$.
+
+It remains to lower the trial from $y$ to $a$.
+The gain changes by at most $y-a$, since $A_i'=R_i\in[0,1]$.
+For the probability of acceptance we must count times when
+the rejection price lies between $a$ and $y$. If $t<t'$
+are two such times, the pending set at $t'$ is a subset
+of the one at $t$. Keeping just this smaller set at both
+times gives $W_i(t)-W_i(t')\ge\kappa(t'-t)$ by
+Lemma~\ref{lem:slope}. The same $\kappa$ works up to
+expiry since $\mu((0,\infty))<\infty$ by
+Theorem~\ref{thm:attain}.
+Thus $R_i$ changes by at most $(y-a)/\kappa$, independently
+of $i$.
+
 \end{proof}

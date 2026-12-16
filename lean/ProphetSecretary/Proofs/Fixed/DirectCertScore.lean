@@ -12,7 +12,7 @@ namespace Sharp.Fixed.Cert.Direct
 open IID.Middle DirectCheck
 
 
-/-! Band::cell and Band::corrections in fixed/direct.cpp. The pair
+/-! The score and correction terms for a mark cell. The pair
 penalty uses the lower cutoff and spent duration, the upper rate and
 the upper bound on the cap. The three other terms use the same moment
 enclosures as the raised comparison. -/

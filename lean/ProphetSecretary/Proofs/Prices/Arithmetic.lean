@@ -6,7 +6,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
-/-! Scale and outward rounding from random/exclude.cpp. Natural subtraction
+/-! Scale and outward rounding for the price exclusion tests. Natural subtraction
 implements the positive part. Whenever an unclipped difference is needed,
 its order hypothesis is passed explicitly. -/
 

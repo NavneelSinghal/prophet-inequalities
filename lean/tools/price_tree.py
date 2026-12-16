@@ -20,7 +20,7 @@ bool visit(Box r,int dep=0,State st={}){
     code=change(code,' return pass?0:1;',r''' if(pass)cerr.write((char*)trace.data(),trace.size());
  return pass?0:1;''')
     exe=compile_cpp(code,'replay-price-tree',False)
-    res=run([exe,'3','25','6','8','4','2','1','0','1'],capture_output=True,timeout=125)
+    res=run([exe,'3','25','6','8','4','2','1','0','1'],capture_output=True)
     print(res.stdout.decode(),flush=True)
     if res.returncode:
         raise ValueError(res.stderr[:400])

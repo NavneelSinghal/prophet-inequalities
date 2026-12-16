@@ -1,27 +1,93 @@
 \section{Finite and Poisson ratios coincide}\label{sec:compare}
-Fix $n\ge2$. To prove $c_n\ge\CP$, we pass from a finite instance to a Poisson instance with the same expected maximum and no larger optimal online value. The construction applies when the chance that an ordinary offer beats $d$ lies strictly between zero and one. A limiting argument covers the case in which every ordinary offer beats $d$.
-
-Kehne and Kesselheim~\cite[Section 2.3, Lemmas 2.1--2.2]{kehnekess} give approximate comparisons in both directions for ordinary IID arrivals. Here we need an exact inequality in the direction above, since even one finite horizon with $c_n<\CP$ would give $C<\CP$. In the reverse direction it suffices to approximate each fixed Poisson instance as $n\to\infty$. This will also prove $c_n\to\CP$. We deal with $n=1$ separately by showing $c_1\ge c_2$.
+We will approximate each Poisson instance by finite ones to bound
+$\limsup_n c_n$ from above (Proposition~\ref{prop:reverse}
+and Corollary~\ref{cor:equal}). This leaves open the possibility that
+finite instances with a different scaling give a smaller ratio.
+To exclude this possibility, we compare the models at a fixed
+horizon. For $n\ge2$ and $0<\Pr(X>d)<1$, we associate to the finite
+instance a Poisson instance with
+\[
+                      \PP=P_n,\qquad \VP\le U_n .
+\]
+An error tending to zero with $n$ would still allow a single
+finite horizon to give $C<\CP$. In the reverse comparison such
+an error suffices. For approximate bounds in both directions
+for ordinary IID arrivals see Kehne and Kesselheim
+\cite[Section 2.3, Lemmas 2.1--2.2]{kehnekess}.
 
 \subsection{From finite to Poisson instances}
 \begin{proposition}[Finite-to-Poisson comparison]\label{prop:finite}
 For every $n\ge2$, $c_n\ge\CP$.
 \end{proposition}
 \begin{proof}
-Fix a finite instance with $P_n>0$ and let $p=\Pr(X>d)$. If $p=0$, the observer can take $d$ and obtain the maximum. Otherwise Lemma~\ref{lem:reduce} allows us to assume that the instance is reduced. We first suppose $0<p<1$. The Poisson rate we construct tends to infinity as $p\uparrow1$, so we will treat $p=1$ by thinning the finite sample.
+Fix a finite instance with $P_n>0$. By Lemma~\ref{lem:reduce}
+we may assume it is reduced. If $p=\Pr(X>d)$ is zero, taking
+$d$ gives the maximum. First suppose $0<p<1$. The rate below
+diverges as $p\uparrow1$, so we handle $p=1$ by thinning.
 
-When we differentiate the average of the finite recursions, one ordinary label supplies the next offer and the other $n-1$ labels remain in the average. We therefore choose the rank scale to match the probability of beating those $n-1$ rivals. This leaves a discrepancy when we compare the two prophets, since the finite prophet compares $d$ with the best of \emph{all} $n$ draws. We compensate by rescaling the rewards. The same rescaling will let us compare a single step of the finite recursion with the Poisson equations.
+We shall preserve the prophet's expectation and compare the
+observers at every time, first with the constant gone and
+then with it pending. In each state we want the average finite
+continuation value to dominate the Poisson value weighted
+by a survival probability. In the finite average we count a
+history as zero if an auxiliary cutoff would already have
+stopped play. Initially both weights are one, giving $U_n\ge\VP$.
+At expiry the weighted values vanish, so we can work backwards
+by comparing their rates of decrease.
 
-\step{Ranks for the finite game.} Give each ordinary label a rank $\zeta$ by \eqref{eq:randomrank}, with independent randomization across labels. The ranks are independent uniforms on $[0,1]$. The reward is nonincreasing in $\zeta$ and almost surely beats $d$ exactly when $\zeta<p$.
+\step{Choosing the rank scale.}
+For the prophet we need the best rank among all draws.
+For a proposed draw we need the best among its rivals.
+In the Poisson model the rivals of an independently inserted
+point have the law of the untouched process (Lemma~\ref{lem:insert}).
+In the finite game we must choose between matching the best of
+$n$ draws and the best of $n-1$.
 
-For a cutoff $z\ge0$ on the new rank scale, write $F(z)$ for the corresponding cutoff on the uniform scale. The probability that all $n-1$ rivals lie above the cutoff is $(1-F(z))^{n-1}$. Equating this to the Poisson void probability $e^{-z}$ gives $F(z)=1-e^{-z/(n-1)}$. Inverting $F$ and transforming the cutoff $p$ in the same way, we obtain
+Starting with independent uniform ranks $\zeta$, we can
+recover the draws from their quantiles. The best fraction
+$p$ of ranks pays more than $d$. Suppose we change the rank
+scale so that a single rank has density $f$ and tail $w$.
+The best of $n$ ranks then has tail $w^n$ and hence density
+\[
+ n f(v)\,w(v)^{n-1}.
+\]
+Of these two factors we should like to keep $n f(v)$ in
+the observer's calculation, since any one of the $n$ draws
+can supply the reward. We can do so by multiplying the
+reward itself by $n f(v)$, provided the remaining factor
+is the prophet's Poisson density $e^{-v}$.
+
+This determines the change of rank. We require
+$w(v)^{n-1}=e^{-v}$, where $w(v)=1-\zeta$, so
 \[
  v=-(n-1)\log(1-\zeta),\qquad r=\frac{n-1}{n},\qquad
  \lambda=-(n-1)\log(1-p),\qquad w(z)=e^{-z/(n-1)}\quad(z\ge0).
 \]
-A single transformed rank has tail $\Pr(v>z)=w(z)$ and density $w(v)/(n-1)$. The tail of the smallest rival rank is $w(z)^{n-1}=e^{-z}$, whereas the tail of the smallest of all $n$ ranks is $w(z)^n=e^{-z/r}$. By Section~\ref{sec:ranks}, the ranks that beat $d$ are almost surely those below $\lambda$, with nonincreasing reward $x(v)=Q_X(e^{-v/(n-1)})$ for $0<v<\lambda$. The value assigned at $\lambda$ has no effect on any probability.
+Here $\lambda$ corresponds to the cutoff $\zeta=p$.
+The density of a single rank is $f(v)=w(v)/(n-1)$.
+On $0<v<\lambda$, invert the tail of the law of $X$
+restricted to $(d,\infty)$ at $1-w(v)$, as in
+Section~\ref{sec:ranks}. This gives $x(v)=Q_X(w(v))>d$.
+For $z\ge d$, the ranks with $x(v)>z$ are precisely those
+with $1-w(v)<\Pr(X>z)$. They form the interval $(0,b)$
+with $w(b)=1-\Pr(X>z)$. For any $m\ge1$,
+\[
+ \int_0^b m f(v)w(v)^{m-1}\,\mathrm{d}v
+ =1-w(b)^m=1-(1-\Pr(X>z))^m .
+\]
+Thus for $m=1$ the density $f$ on $(0,\lambda)$ gives
+exactly the part of the draw law above $d$. For $m=n$
+we obtain the law of the maximum above $d$, with the
+remaining probability $w(\lambda)^n=e^{-\lambda/r}$ at $d$
+when we include the constant.
 
-\step{A Poisson instance with the same prophet value.} Use the rectangle $[0,1]\times[0,\lambda]$ for the Poisson game. On $(0,\lambda)$ the best finite rank has density $e^{-v/r}/r$, while the best Poisson rank has density $e^{-v}$. Their ratio is $w(v)/r$. If no rank lies in $[0,\lambda]$, the prophet takes the constant in either game, breaking a possible tie at zero in the finite game. The ratio of the probabilities of this event is $e^{-\lambda/r}/e^{-\lambda}=w(\lambda)$.
+\step{A Poisson instance with the same prophet value.}
+On the rectangle $[0,1]\times[0,\lambda]$, the requisite
+factor for an ordinary reward is $nf(v)=w(v)/r$.
+The finite prophet takes the constant with probability
+$e^{-\lambda/r}$, breaking a possible tie at zero in its
+favor. The Poisson prophet does so with probability
+$e^{-\lambda}$. The ratio is $w(\lambda)$.
 
 To match the contributions to the two expected maxima at each rank and at the constant, assign the Poisson rewards
 \[
@@ -33,78 +99,237 @@ Both factors in $w(v)x(v)$ are nonnegative and nonincreasing. Also $w(v)\ge w(\l
  =\frac1r\int_0^\lambda e^{-v/r}x(v)\,\mathrm{d}v+e^{-\lambda/r}d=P_n .
 \]
 
-\step{Comparing a single update.} Let $V(s),W(s),U(s)$ and $G$ refer to the Poisson rewards $\widetilde x,\widetilde d$, and retain $V_k,U_k$ for the finite game. At a Poisson continuation value $c\ge0$, let $b$ be the length of the initial interval in $(0,\lambda)$ on which $\widetilde x(v)>c$. Ties contribute zero to $G(c)$. We can use this cutoff in the finite game whatever the finite continuation value $y\ge0$. This gives
+\step{Using the Poisson cutoff on a finite draw.}
+In what follows $V(s),W(s),U(s)$ and $G$ refer to the transformed
+Poisson game, and $V_k,U_k$ to the original game.
+We compare the reward from accepting a draw first, leaving
+its continuation value arbitrary.
+
+Indeed, at a Poisson continuation value $c\ge0$, take the interval
+$(0,b)$ on which $\widetilde x(v)>c$, ignoring endpoints.
+Using this same cutoff for a finite draw with continuation
+value $y\ge0$ earns
+\[
+ \int_0^b x(v)\frac{w(v)}{n-1}\,\mathrm{d}v+w(b)y.
+\]
+The gain over $y$ is at most the integral of $(x(v)-y)_+$
+against the density $f$ on $(0,b)$. Extending the integral to
+the whole draw law gives $\mathcal M_X(y)-y$. Consequently
 \[
  n\big(\mathcal M_X(y)-w(b)y\big)
  \ge \int_0^b \widetilde x(v)\,\mathrm{d}v=G(c)+bc.
 \]
-Indeed, $\mathcal M_X(y)-y=\E(X-y)_+$ dominates the integral of $x(v)-y$ over $(0,b)$ against the single-rank density $w(v)/(n-1)$. This interval has probability $1-w(b)$, and $nx(v)w(v)/(n-1)=\widetilde x(v)$. Rearranging gives the inequality. Subtracting $c$ from the integrand on the accepted interval gives exactly $G(c)$. The freedom to use one $b$ for all $y$ lets us average this inequality over the number of offers remaining.
+Here ties contribute zero to $G(c)$, and subtracting $c$ from
+each accepted reward accounts for $bc$. We shall average this
+inequality over several possible values of $y$, all with the
+\emph{same} cutoff $b$.
 
-\step{Averaging the recursions.} Assign independent uniform arrival times to the finite labels. For a sequence $Y=(Y_k)$ define the homogeneous Bernstein polynomial
+\step{Averaging over the remaining draws.}
+Assign independent uniform times to the finite draws.
+An auxiliary cutoff will determine which histories receive
+weight at a given time. On each of them we use the \emph{optimal}
+finite value for the number of draws left. No finite observer
+has to know these times or follow this cutoff.
+
+Fix a deterministic time-dependent cutoff. At time $1-s$
+each draw is either unseen (probability $s$), already rejected
+by this cutoff (probability $z$, say), or would have qualified.
+In averaging a finite continuation value $Y_k$ we give zero
+weight to histories in which any of the $m$ draws under
+consideration would have qualified. Thus we use the
+\emph{unnormalized} average
 \[
  B_m[Y](s,z)=\sum_{k=0}^m\binom mk s^k z^{m-k}Y_k .
 \]
-For a single ordinary label, $s$ is the probability that it is still to come. Interpret $z$ as the probability that it arrived earlier and failed the cutoff in force at its arrival. For fixed cutoffs depending on time, the coefficient of $Y_k$ is then the probability that $k$ labels remain and that every earlier label failed its cutoff. For $s<1$ we can write $z=(1-s)q$, where the average rejection probability $q$ lies in $[w(\lambda),1]$ for cutoffs in $[0,\lambda]$.
+The weights sum to $(s+z)^m$. For $s<1$ we have $z=(1-s)q$,
+where $q$ is the average rejection probability conditional
+on arrival. Cutoffs in $[0,\lambda]$ give $w(\lambda)\le q\le1$.
 
-Using cutoff $b$ for the next $t$ units of time moves $(s,z)$ to $(s-t,z+tw(b))$. Write $\mathcal D_b$ for the derivative along this line at $t=0$. Differentiation singles out one of the $n$ labels, leaving $n-1$ in the average, and gives
+If we separate one draw from the others, its two possible
+contributions give the recursion
+\[
+ B_0[Y]=Y_0,\qquad
+ B_{m+1}[Y]=zB_m[Y]+sB_m[(Y_{k+1})_k].
+\]
+Keeping the survival probability in $B_m$ lets us account
+for paths on which we stop simply by differentiating.
+Continue with cutoff $b$ for the next $t$ units of time.
+For each draw the probability of being unseen falls by $t$,
+of which $tw(b)$ reappears as probability of rejection.
+Write $\mathcal D_b$ for the derivative along $(s-t,z+tw(b))$
+at $t=0$. We claim that
 \[
  \mathcal D_b B_n[Y]=-n B_{n-1}\big[(Y_{k+1}-w(b)Y_k)_k\big].
 \]
-Put $F_V=B_n[(V_k)_k]$ and $F_W=sB_n[(U_k)_k]$. The extra factor $s$ is the probability that the constant is still pending. Writing $H_b(y)=\mathcal M_X(y)-w(b)y$, we obtain from \eqref{eq:finitebellman}
+For $n=1$ this is the derivative of $zY_0+sY_1$. In the
+step from $m$ to $m+1$, differentiating the two outside
+weights gives $B_m[(w(b)Y_k-Y_{k+1})_k]$. By induction,
+the derivatives of the two inner averages, weighted by
+$z$ and $s$, give $m$ more copies of this same expression
+by the recursion.
+
+After rejection of the constant only the ordinary draws remain.
+In the pending state we must also include the probability $s$
+that the constant has yet to arrive. The finite counterparts of
+$V(s)$ and $W(s)=sU(s)$ are therefore
+\[
+             F_V=B_n[(V_k)_k],\qquad F_W=s B_n[(U_k)_k].
+\]
+With $H_b(y)=\mathcal M_X(y)-w(b)y$, the derivative formula
+and \eqref{eq:finitebellman} yield
 \begin{align*}
  \mathcal D_b F_V&=-nB_{n-1}[(H_b(V_k))_k],\\
  \mathcal D_b F_W&=-snB_{n-1}[(H_b(U_k))_k]-B_n[(\max(d,V_k))_k].
 \end{align*}
-In the formula for $\mathcal D_b F_W$, differentiating the factor $s$ contributes $-B_n[(U_k)_k]$. By $B_n[(kY_k)_k]=nsB_{n-1}[(Y_{k+1})_k]$, the terms involving $-U_{k+1}$ contribute $-B_n[(kU_k)_k]$. Together these give the coefficient $-(k+1)$ of $U_k$ needed to apply the pending recursion.
+In the second line, differentiating the outside factor $s$
+contributes $-B_n[(U_k)_k]$. The powers of $s$ inside contribute
+$-nsB_{n-1}[(U_{k+1})_k]=-B_n[(kU_k)_k]$. Indeed, the
+recursion counts the unseen draws by adding one to the count
+among the remaining draws in the term with weight $s$. Induction
+thus gives one copy of $sB_{n-1}[(U_{k+1})_k]$ per draw.
+Together the two derivative terms give
+the factor $k+1$ in the recursion for $U_k$, hence the separate
+term involving $\max(d,V_k)$.
 
-\step{A common lower bound.} We seek a factor $S$ such that $F_V\ge SV(s)$ and $F_W\ge SW(s)$. The average of the single-update bound carries the total weight $(s+z)^{n-1}$ of $B_{n-1}$. We need $S$ no larger than this weight, with a derivative that accounts for the extra term $bc$ in that bound. We therefore replace the weighted arithmetic mean $s+z=s+(1-s)q$ by the geometric mean of $1$ and $q$ with the same weights. Set
+\step{Matching the survival probabilities.}
+We seek $F_V\ge SV$ and $F_W\ge SW$ with a common survival
+weight $S$. Consider first the state after rejection of $d$.
+At the cutoff $b$ for $c=V(s)$ our estimate for a single draw gives
+\[
+ -\mathcal D_b F_V\ge(s+z)^{n-1}\big(V'(s)+bV(s)\big),
+\]
+since the weights of the other $n-1$ draws sum to $(s+z)^{n-1}$.
+To compare this with the decrease of $SV$, the product rule
+gives two requirements. For the $V'$ term we want
+$S\le(s+z)^{n-1}$. For the $V$ term we want $S$ to decay at
+relative rate at most $b$, the arrival rate of qualifying
+Poisson points. Thus $\mathcal D_b\log S$ should be at least
+$-b$. The rivals' own survival probability
+$(s+z)^{n-1}$ can decay too fast. Its logarithmic derivative
+is
+\[
+ -\frac{(n-1)(1-w(b))}{s+z},
+\]
+which is less than $-b$ for small positive $b$ whenever
+$s+z<1$, since $(n-1)(1-w(b))/b\to1$.
+
+Consider instead a constant cutoff, chosen to reproduce
+the \emph{average} rejection probability $q=z/(1-s)$ so far.
+Such a cutoff is $-(n-1)\log q$. Its Poisson survival
+probability up to time $1-s$ is
 \[
  S(s,z)=q^{(n-1)(1-s)},\qquad q=\frac z{1-s}.
 \]
-The arithmetic--geometric mean inequality gives $S\le(s+z)^{n-1}$. Moreover,
+This choice has the required size by the arithmetic--geometric
+mean inequality,
+\[
+ S^{1/(n-1)}=q^{1-s}\le s+(1-s)q=s+z.
+\]
+Moreover, as we continue with an arbitrary cutoff $b$,
 \[
  \mathcal D_b\log S=(n-1)\big(\log q+w(b)/q-1\big)\ge(n-1)\log w(b)=-b
 \]
 by $\log u\le u-1$ at $u=w(b)/q$. In particular, the logarithmic derivative is exactly $-b$ when $q=w(b)$.
 
-Consider either $(F,L)=(F_V,V)$ or $(F_W,W)$. Suppose that at each point with $0<s<1$ and $w(\lambda)\le q\le1$ we can choose a cutoff $b$ such that
+\step{Comparing the two values.}
+We need only one direction of comparison at each point.
+Its cutoff can be chosen afresh to suit the Poisson
+continuation value there.
+
+Take $(F,L)=(F_V,V)$ or $(F_W,W)$. We claim that $F\ge SL$
+provided that at every point with $0<s<1$ and
+$w(\lambda)\le q\le1$ there is a cutoff $b\in[0,\lambda]$ with
 \[
  \mathcal D_b F\le -S\big(L'(s)+bL(s)\big).
 \]
 Since $\mathcal D_b s=-1$ and $L\ge0$, the bound on $\mathcal D_b\log S$ gives $\mathcal D_b(SL)\ge-S(L'+bL)$. Hence $\mathcal D_b(F-SL)\le0$.
 
-The choice of $b$ may vary from point to point. To use just the derivative at a single point, fix $0<T<1$ and $\varepsilon>0$ and minimize
+It is unnecessary to construct a path of cutoffs along
+which to integrate this inequality. Suppose $F<SL$ at some
+point with $s=T\in(0,1)$. Take $\varepsilon$ to be half
+the deficit there and minimize
 \[
  F(s,z)-S(s,z)L(s)+\varepsilon s
 \]
-on the compact region $0\le s\le T$, $(1-s)w(\lambda)\le z\le1-s$. The expression vanishes at $s=0$. At a minimum with $s>0$, take the direction given by the chosen $b$. For small $t>0$ it stays in the region, even on a sloping boundary, since the new $q$ is $((1-s)q+tw(b))/(1-s+t)$. The derivative in this direction is at most $-\varepsilon$, contradicting minimality. Thus the minimum is zero. Letting $\varepsilon\downarrow0$ and varying $T$ proves $F\ge SL$ for $s<1$.
-
-For $F_V$, take the cutoff $b$ corresponding to $c=V(s)$. Averaging the single-update inequality with the weights of $B_{n-1}$ and using $V'=G(V)$ gives
+on the compact region $0\le s\le T$, $(1-s)w(\lambda)\le z\le1-s$.
+The minimum is negative, since the perturbation at the given
+point is at most half the deficit. At $s=0$ the expression
+is zero in either state. At any point
+with $s>0$ we can move a little in the chosen direction, even
+on a sloping boundary. Indeed, the new value
 \[
- -\mathcal D_b F_V\ge(s+z)^{n-1}(G(c)+bc)\ge S(V'(s)+bV(s)).
+ q_{\rm new}=\frac{(1-s)q+tw(b)}{1-s+t}
 \]
-This proves $F_V\ge SV(s)$. We can now bound both alternatives at the constant offer in the derivative of $F_W$. Averaging the maximum dominates the average of either argument, so
+is a convex combination of two numbers in $[w(\lambda),1]$.
+The derivative of the perturbed expression in this direction is
+at most $-\varepsilon$, contradicting minimality. Thus $F\ge SL$
+for $s<1$.
+
+\step{Applying the comparison.}
+After rejection of the constant we have already shown
+$-\mathcal D_b F_V\ge(s+z)^{n-1}(V'+bV)$ at the cutoff for
+$V(s)$. Since $V',V\ge0$ and $(s+z)^{n-1}\ge S$, the comparison
+gives $F_V\ge SV(s)$.
+
+When the constant arrives, the observer can now choose
+between taking and rejecting it. We have just bounded the
+value of rejection. As for acceptance, recall that the
+Poisson observer gets only $\widetilde d=w(\lambda)d$.
+Since the finite observer can make the choice separately
+for each $k$, we have
 \[
  B_n[(\max(d,V_k))_k]\ge\max\big((s+z)^nd,F_V\big)
  \ge S\max(\widetilde d,V(s)),
 \]
-where $(s+z)^n\ge S(s+z)\ge Sw(\lambda)$ accounts for $\widetilde d=w(\lambda)d$. Choosing the cutoff for $c=U(s)$ in the ordinary term and applying \eqref{eq:poissonbellman} now gives
+where $(s+z)^n\ge S(s+z)\ge Sw(\lambda)$. For the ordinary
+draws use the cutoff for $c=U(s)$. The same estimate as before,
+now with the extra factor $s$ for the pending constant, gives
+by \eqref{eq:poissonbellman}
 \[
  -\mathcal D_b F_W\ge S\big(sG(c)+sbc+\max(\widetilde d,V(s))\big)
  =S(W'(s)+bW(s)).
 \]
-Thus $F_W\ge SW(s)$. Along $q=1$ we have $S=1$ and $z=1-s$. As $s\uparrow1$, only the term $k=n$ survives in the average. Hence $U_n=F_W(1,0)\ge W(1)=\VP$. Since $P_n=\PP>0$, this gives $U_n\ge\CP P_n$.
+This proves $F_W\ge SW(s)$.
 
-\step{The case $p=1$.} The following approximation works for any $p>0$. Independently keep each ordinary draw with probability $\rho\in(0,1)$ and replace it by zero otherwise. Write $U_n^\rho,P_n^\rho$ for the resulting values. This can only decrease the update at each continuation value, so $U_n^\rho\le U_n$ by \eqref{eq:finitebellman}. To bound the loss to the prophet, fix $y\ge d$ and put $h=\Pr(X>y)$. Since $1-\rho h\ge1-h$, the geometric sum formula gives
+To recover the game we started with, all $n$ draws must
+still be unseen. Approach $(s,z)=(1,0)$ along $z=1-s$,
+so that $q=S=1$ throughout and only the term $k=n$ survives
+in the limit. We obtain
 \[
- 1-(1-\rho h)^n=\rho h\sum_{j=0}^{n-1}(1-\rho h)^j
- \ge\rho h\sum_{j=0}^{n-1}(1-h)^j=\rho[1-(1-h)^n].
+ U_n=F_W(1,0)\ge W(1)=\VP .
+\]
+Thus matching ranks by their chance of beating the other draws
+and rescaling the rewards preserves the prophet's expectation
+without increasing the observer's value. In particular
+$U_n\ge\CP P_n$.
+
+\step{The case $p=1$.} The following approximation works for any $p>0$. Independently keep each ordinary draw with probability $\rho\in(0,1)$ and replace it by zero otherwise. Write $U_n^\rho,P_n^\rho$ for the resulting values. This can only decrease the update at each continuation value, so $U_n^\rho\le U_n$ by \eqref{eq:finitebellman}. To bound the loss to the prophet, fix $y\ge d$ and put $h=\Pr(X>y)$. The probability of at least one draw above $y$ retains at least a fraction $\rho$ of its former value. This is immediate for zero draws. For the induction step, use $1-\rho h\ge1-h$ to obtain
+\[
+ \begin{aligned}
+ 1-(1-\rho h)^{n+1}
+ &=\rho h+(1-\rho h)[1-(1-\rho h)^n]\\
+ &\ge\rho h+(1-h)\rho[1-(1-h)^n]
+ =\rho[1-(1-h)^{n+1}].
+ \end{aligned}
 \]
 Below $d$ both maxima exceed the level with probability one. Integration gives $P_n^\rho\ge\rho P_n$. Since a modified draw beats $d$ with probability $\rho p\in(0,1)$, the preceding comparison gives $U_n\ge U_n^\rho\ge\CP P_n^\rho\ge\rho\CP P_n$. Letting $\rho\uparrow1$ proves the claim.
 \end{proof}
 
 \subsection{From Poisson to finite instances}
-For the reverse comparison we divide time into cells and retain only the first ordinary arrival in each nonempty cell, as in Kehne and Kesselheim~\cite[Appendix B, proof of Lemma 2.2]{kehnekess}. We need an upper bound on the resulting finite online value and a lower bound on the finite prophet value. Both bounds involve the average probability that no ordinary offer has yet arrived in a cell with expected count $z$, namely
+For the reverse inequality the rate can be held fixed
+as $n$ grows. We can now afford to lose the occasional
+second arrival in a short interval. What needs more care
+is the position of $d$, since the finite observer sees it
+in one of exactly $n+1$ equally likely positions.
+
+Following Kehne and Kesselheim~\cite[Appendix B, proof of Lemma 2.2]{kehnekess},
+divide time into $n+1$ equal cells. Reserve the cell containing
+$d$ for the constant, and use the first ordinary arrival in
+each other cell. The reserved position is uniform but unknown
+to the observer. An ordinary arrival before $d$ there could
+be mistaken for that cell's draw. For a cell of expected count
+$z$, the probability of no arrival before an independent uniform
+time in it is
 \[
  f(z)=\frac{1-e^{-z}}z=\int_0^1e^{-tz}\,\mathrm{d}t\quad(z>0),\qquad f(0)=1 .
 \]
@@ -123,7 +348,15 @@ Divide $[0,1]$ into $n+1$ cells of length $\vartheta=1/(n+1)$ and put $h=f(\lamb
 \]
 Write $U_j,V_j$ for the continuation values of this finite instance. Let $U_{\rm cell}=U_n$ be its optimal online value and $P_{\rm cell}$ its expected maximum.
 
-\step{Online comparison.} With $j$ ordinary offers left, the finite game has $j$ offers after rejection of the constant and $j+1$ while it is pending. Comparing with the same numbers of cells in the Poisson game, we claim that for $0\le j\le n$,
+\step{Online comparison.}
+The probability that $d$ comes first in its cell is $h$,
+independently of the cell index and draws elsewhere. This
+factor appears directly in the comparison of the two recursions.
+With the constant and $j$ draws pending, the next rejection leaves $j$ offers,
+either $j$ draws or $j-1$ draws and the constant. We must
+therefore compare $V_j$ and $U_{j-1}$ at the \emph{same}
+remaining time $j\vartheta$. With $W(s)=sU(s)$ we claim
+that for $0\le j\le n$,
 \[
  V(j\vartheta)\ge V_j,\qquad
  W((j+1)\vartheta)\ge(j+1)\vartheta h U_j .
@@ -168,7 +401,39 @@ One factor of $f(\lambda\vartheta)$ in \eqref{eq:reverse} comes from the weight 
 $c_n\to\CP$ as $n\to\infty$, and $C=\CP$.
 \end{corollary}
 \begin{proof}
-Proposition~\ref{prop:finite} gives $c_n\ge\CP$ for $n\ge2$. For any $b>\CP$, Lemma~\ref{lem:reduce} gives a reduced Poisson instance with $\VP/\PP<b$. Keep this instance fixed as $n$ grows. Since $e^{-z}\le f(z)\le1$ for $z\ge0$, the positive factor $q_n=\frac n{n+1}f(\frac\lambda{n+1})^2$ tends to one. Thus \eqref{eq:reverse} gives $q_n c_n\le\VP/\PP<q_n b$ and hence $c_n<b$ for all sufficiently large $n$. This proves $c_n\to\CP$ and hence $C=\inf_nc_n\le\CP$.
+Proposition~\ref{prop:finite} gives $c_n\ge\CP$ for every
+$n\ge2$. To include the single draw, recall that $c_1=3/4$ by
+Proposition~\ref{prop:one}. It therefore suffices to get
+down to $3/4$ with two draws, for which we already know
+$c_2\ge\CP$.
 
-Only $n=1$ remains for the inequality $C\ge\CP$. Since $c_1=3/4$ by Proposition~\ref{prop:one} and $c_2\ge\CP$, it suffices to exhibit two-draw instances with limiting ratio at most $3/4$. Take $d=1$ and let $X$ pay $J=1/(2p)$ with probability $0<p<1/2$ and zero otherwise. The bound $\mathcal M_X(z)\le z+1/2$ for $z\ge0$ gives $V_2\le1$, $U_1\le5/4$ and $U_2\le(2\cdot7/4+1)/3=3/2$ by \eqref{eq:finitebellman}. Meanwhile $P_2=1+(J-1)[1-(1-p)^2]=2-5p/2+p^2$. Letting $p\downarrow0$ in $c_2P_2\le3/2$ gives $2c_2\le3/2$. Thus $c_1\ge c_2\ge\CP$, proving $C=\CP$. Proposition~\ref{prop:two} gives the matching lower bound $c_2\ge3/4$.
+Let $d=1$ and let $X$ pay $J=1/(2p)$ with probability
+$0<p<1/2$ and zero otherwise. From $\mathcal M_X(z)\le z+1/2$
+for $z\ge0$ and \eqref{eq:finitebellman},
+\[
+ V_2\le1,\qquad U_1\le5/4,\qquad U_2\le(2\cdot7/4+1)/3=3/2.
+\]
+The prophet, on the other hand, earns
+\[
+ P_2=1+(J-1)[1-(1-p)^2]=2-5p/2+p^2.
+\]
+Hence $2c_2\le3/2$ on letting $p\downarrow0$ in
+$c_2P_2\le3/2$. This gives $c_1\ge c_2\ge\CP$.
+
+Now fix any $b>\CP$. By Lemma~\ref{lem:reduce} there is a
+reduced Poisson instance of positive rate with $\VP/\PP<b$.
+Keep this instance fixed as $n$ grows. Since $e^{-z}\le f(z)\le1$
+for $z\ge0$, the factor multiplying $c_n$ in \eqref{eq:reverse}
+tends to one. Thus for all sufficiently large $n$,
+\[
+ \frac{n}{n+1} f\Big(\frac{\lambda}{n+1}\Big)^2 c_n
+ \le\frac{\VP}{\PP}
+ <\frac{n}{n+1} f\Big(\frac{\lambda}{n+1}\Big)^2 b .
+\]
+Hence $c_n<b$ eventually. Together with the lower bound this
+proves $c_n\to\CP$. Since every $c_n\ge\CP$, their infimum
+also equals $\CP$.
 \end{proof}
+
+We will prove the matching lower bound on $c_2$ in
+Proposition~\ref{prop:two}.

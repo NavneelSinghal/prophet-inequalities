@@ -1,5 +1,13 @@
 \section{Validated numerics}\label{app:numerics}
-For the upper bound we must control the difference between the required slope and the derivative of each trial polynomial throughout a step. We therefore keep time as a polynomial variable. For the lower bound we must control the schedules and the probability of taking nothing as the rate varies. We enclose these quantities and the required derivatives on intervals of rates.
+The two computations require different kinds of control.
+In the upper example a polynomial need only lie above the
+solution. We can correct its slope by the largest deficit
+on each time step, provided we bound this deficit over
+the \emph{whole} step. For the lower bound the probability
+of taking nothing has to be small enough for every rate.
+Near $\lambda_a$ we also need the curvature of the function
+$H$ in \eqref{eq:short-residual}. We therefore enclose the
+solution and its rate derivatives together.
 
 \subsection{Interval and polynomial bounds}\label{app:interval}
 For the lower bound we use closed intervals with endpoints given by integers divided by a fixed scale. At each operation we round the lower endpoint down and the upper endpoint up. For sums we add the corresponding endpoints. For products we take the extremes of the four endpoint products. Before division we check that the denominator interval is strictly positive, so we can take the extremes of the endpoint quotients. Induction over the operations shows that the resulting interval contains every value of the expression on the input intervals.
@@ -23,35 +31,89 @@ since $1/j\le1/49$ in the tail of the series for $-\log(1-z)$.
 For the two cutoffs in Section~\ref{sec:critical}, we check $|y|\le1$ and use the degree-$36$ Taylor polynomial for $e^y$ with error at most $3/37!<10^{-40}$. For $\log y$ we check $3/5\le y\le1$ and put $z=(y-1)/(y+1)$. Then $|z|\le1/4$ and $\log y=\log(1+z)-\log(1-z)$. Writing $L(z)=\sum_{j=1}^{67} z^j/j$, we obtain
 \[
  \left|\log y-\big(L(z)-L(-z)\big)\right|
- \le\frac{2(1/4)^{68}}{1-1/4}<10^{-40}.
+ \le\frac{2(1/4)^{68}}{1-1/4}<10^{-40}
 \]
-by bounding the two series tails separately. For both functions we evaluate the approximating polynomials exactly at the input endpoints, round outwards and allow one additional unit of $10^{-40}$ at each end for the error. Monotonicity of the functions being approximated then covers the whole interval.
+by summing the two tails separately. For both functions, evaluate
+the approximating polynomial exactly at the endpoints, round
+outwards, and widen the enclosure by $10^{-40}$ at each end.
+Monotonicity then covers the entire input interval.
 
 \subsection{Bernstein bounds}\label{app:bernstein}
 A polynomial $p(z)=\sum_{i=0}^mp_iz^i$ of degree at most $m$ has the Bernstein representation
 \[
  p(z)=\sum_{j=0}^mb_j\binom mjz^j(1-z)^{m-j},\qquad b_j=\sum_{i=0}^j p_i\binom ji\Big/\binom mi,
 \]
-obtained by multiplying $z^i$ by $(z+(1-z))^{m-i}$ and expanding. The basis functions are nonnegative on $[0,1]$ and sum to one, so $\min_jb_j\le p\le\max_jb_j$ there. For the positivity check we first clear denominators. Subtracting $p(0)(1-z)^m$ removes the first term, and dividing by $z$ lowers the degree of the remaining terms by one. Repeating extracts the coefficients $\binom mjb_j$ in order using only integer arithmetic.
+as one sees by expanding $z^i(z+(1-z))^{m-i}$.
+Since the basis functions are nonnegative on $[0,1]$ and
+sum to one, $\min_j b_j\le p\le\max_j b_j$ there.
+
+For the quantile in Section~\ref{sec:instance}, $p$ is
+the derivative on one piece. We need only the signs of
+the $b_j$, so we may clear denominators. The constant
+term is $b_0$. After subtracting $b_0(1-z)^m$ and
+dividing by $z$, the new constant term is $m b_1$.
+Repeating with the degree reduced by one each time gives
+the successive $\binom mjb_j$ by integer arithmetic alone.
 
 \subsection{Enclosing solutions of differential equations}\label{app:ode}
-For a step $[s_0,s_0+\Delta]$ of $y'=F(s,y)$, $\Delta>0$, suppose a box $Y_0$ (a Cartesian product of closed intervals) contains the initial vector $y(s_0)$. We need an enclosure at $s_0+\Delta$ to start the next step. To control the Taylor remainder there we first need a box containing the solution throughout the step. Assume $F$ is continuous and uniformly Lipschitz in the state on the boxes used below, and write $\mathcal F(I,Y)$ for a box enclosing the range of $F$ on $I\times Y$.
+On a step $I=[s_0,s_0+\Delta]$ of $y'=F(s,y)$, $\Delta>0$,
+we use two boxes (products of closed intervals). A narrow box
+$Y_0$ contains $y(s_0)$. A second box $Y$ must contain the
+entire path on $I$. We need the larger box only for the Taylor
+remainder. Using it for the lower coefficients too would lose
+the accuracy of the initial enclosure at every step.
 
-\emph{A priori box.} On $I=[s_0,s_0+\Delta]$, we check the inclusion
+Assume $F$ is continuous and uniformly Lipschitz in the state
+on the boxes below. Write $\mathcal F(I,Y)$ for an enclosure of
+its range on $I\times Y$.
+
+\emph{A priori box.} We check the inclusion
 \[
  Y_0+[0,\Delta]\mathcal F(I,Y)\subseteq Y .
 \]
-To justify this test without assuming in advance that the solution stays in $Y$, project each state coordinate onto its interval in $Y$ before evaluating $F$. The modified field is bounded and globally Lipschitz in the state, so its equation has a unique solution throughout $I$. Its derivative lies in $\mathcal F(I,Y)$. The mean value theorem in each coordinate puts the solution in $Y_0+[0,\Delta]\mathcal F(I,Y)$ throughout the step. By the inclusion, the projection then fixes every point of the solution, so it solves the original equation.
+To justify the derivative bound before knowing that the
+solution stays in $Y$, project each state coordinate onto its
+interval in $Y$ before evaluating $F$. The resulting field is
+bounded and globally Lipschitz in the state, so its equation
+has a unique solution throughout $I$. Its derivative belongs to
+$\mathcal F(I,Y)$ everywhere. By the mean value theorem applied
+coordinatewise, the path lies in $Y_0+[0,\Delta]\mathcal F(I,Y)$,
+hence in $Y$ by the inclusion above. Projection therefore
+fixes the path, which solves the original equation.
 
-\emph{Taylor step.} Suppose $F$ is analytic on a neighborhood of $[s_0,s_0+\Delta]\times Y$. Substitution of a power series into $y'=F(s,y)$ determines the coefficients successively. For $j\ge1$ the term of degree $j-1$ on the right depends only on the coefficients already known. Dividing its coefficient by $j$ gives $y^{(j)}(s)/j!$. The computations use products and quotients of series and the identity $(e^u)'=u'e^u$.
+\emph{Taylor step.} Suppose $F$ is analytic on a neighborhood of $[s_0,s_0+\Delta]\times Y$. At a point $s$ in this interval, write $y_j=y^{(j)}(s)/j!$. Comparing coefficients of $h^{j-1}$ in $y'(s+h)=F(s+h,y(s+h))$ gives
+\[
+ j y_j=[h^{j-1}]F\bigl(s+h,y_0+y_1h+\cdots+y_{j-1}h^{j-1}\bigr)
+ \qquad(j\ge1).
+\]
+Thus we can compute the coefficients in order, using products and quotients of series and the identity $(e^u)'=u'e^u$.
 
 For each component, Taylor's theorem gives the endpoint value as the polynomial of degree $p-1$ at $s_0$ evaluated at $s_0+\Delta$, plus $\Delta^p$ times the degree-$p$ coefficient at an intermediate point. We enclose coefficients of degrees $0$ through $p-1$ at $s_0$ using $Y_0$. For degree $p$ we use all of $[s_0,s_0+\Delta]\times Y$, since the intermediate point can differ from one component to the next.
 
-\emph{Parameter derivatives.} In Section~\ref{sec:critical} we include $\lambda$ among the state coordinates. Its derivative in the rescaled rank $r$ is zero and its initial derivative with respect to the rate is one. Differentiating at fixed $r$ gives the equation for $u=\partial_\lambda y$,
+\emph{Parameter derivatives.} In Section~\ref{sec:critical}
+the independent variable is a rescaled rank $r$. We include
+the rate $\lambda$ in the state, with derivative zero in $r$.
+A change of rate now affects only the initial data, where the
+derivative of the rate coordinate is one. Differentiating at
+fixed $r$ gives the equation for $u=\partial_\lambda y$,
 \[
  u'=D_yF(r,y)u
 \]
-with initial data obtained by differentiating the initial state. Here the prime denotes differentiation in $r$. To justify the differentiation, note that all denominators stay positive, so the field is smooth on a neighborhood of the boxes. Gronwall's inequality first bounds the change in the solution by a constant times the change in rate. On each compact box the first-order Taylor error of the field is uniformly $o(\|\Delta y\|)$ as the state increment $\Delta y$ tends to zero. Dividing this error by the change in rate therefore gives a term tending uniformly to zero. A second application of Gronwall's inequality shows that the rate difference quotient converges uniformly to $u$. Applying the argument to the enlarged system $(y,u)$ gives the second derivative. We use the same box and Taylor tests for all coordinates and differentiate \eqref{eq:short-residual} by the chain rule.
+with initial data obtained by differentiating the initial state.
+Here the prime denotes differentiation in $r$.
+
+To justify the differentiation, recall that all denominators
+stay positive, so the field is smooth near the boxes. By
+Gronwall's inequality a change in rate changes the solution by
+at most a constant times the change in rate. Consequently the
+uniform first-order Taylor error $o(\|\Delta y\|)$ on a compact
+box, divided by the change in rate, tends uniformly to zero.
+The difference quotient therefore satisfies the equation for
+$u$ up to a uniformly vanishing error. A second application of
+Gronwall's inequality proves uniform convergence to $u$.
+Repeating the argument for $(y,u)$ gives the second derivative.
+We enclose all coordinates by the same box and Taylor tests
+and apply the chain rule to \eqref{eq:short-residual}.
 
 \paragraph{The middle interval in rank coordinates.}
 For Section~\ref{sec:critical} write $v(r)=(\lambda-\delta)r$ on the first rank segment $[0,\lambda-\delta]$ and $v(r)=\lambda-\delta+\delta r$ on the second, $[\lambda-\delta,\lambda]$. Both now have $0\le r\le1$. A prime denotes differentiation in $r$ at fixed $\lambda$, while rate derivatives hold $r$ fixed. At rank $v(r)$ we need the pending admission time $\theta$ and the probability of being active after rejection at the generally different time $\sigma=S(v(r))$. Incorporating the change of variable in \eqref{eq:mid}, put
@@ -63,12 +125,48 @@ In this coordinate, the first three state equations are
  \theta'=\Omega/k,\qquad k'=-v\Omega,\qquad
  Z'=e^{\lambda\theta}\Omega+e^{\lambda \sigma}(\lambda-v)p_{\rm r}(\sigma)\sigma'.
 \]
-On the first segment $(\theta,k,Z)$ starts from $(0,1,0)$ and $v'=\lambda-\delta$. Since $\sigma'=0$, these three equations suffice. On the second segment $v'=\delta$ and $\sigma'=\tau\Pi'(r)$. We continue $\theta,k,Z$ from their terminal values on the first segment. The additional variables $(b,\Phi,p_{\rm r})$ start from $(0,1,0)$ because $\sigma=0$ at the join. Along this segment $a(\sigma)=v(r)$. Evaluating $b,\Phi,p_{\rm r}$ at $\sigma(r)$ and using the chain rule gives
+On the first segment $v'=\lambda-\delta$ and $\sigma'=0$,
+so the three equations above suffice, starting from
+$(\theta,k,Z)=(0,1,0)$.
+
+At the join there are two different initial conditions
+to consider. The variables $\theta,k,Z$ continue from
+their terminal values, whereas $(b,\Phi,p_{\rm r})$ must
+start at $(0,1,0)$ because the new time $\sigma$ is still
+zero. On this second segment $v'=\delta$,
+$\sigma'=\tau\Pi'(r)$ and $a(\sigma)=v(r)$. The equations
+for $b,\Phi,p_{\rm r}$ at $\sigma(r)$ therefore read
 \[
  b'=\sigma'(1-\sigma)\Phi e^b/g,\qquad \Phi'=-\sigma'b\Phi,\qquad
  p_{\rm r}'=\sigma'(\Phi-vp_{\rm r}).
 \]
 Although these equations run on the second rank segment, $\sigma\le\tau<\theta(\lambda-\delta)$ ensures that $b(\sigma)$ uses only the first segment of the pending schedule. As in Section~\ref{sec:critical}, we compute $\widetilde p_{\rm r}$ provisionally. The check $h>\tau$ then identifies it with $p_{\rm r}$ at every required time.
+
+\paragraph{Two trial rules at rate $0.407$.}
+The illustrative comparisons in Section~\ref{sec:critical}
+can be reproduced with the same Taylor estimate. Write
+$u=1-\theta$, $q=g e^{-v}$ and $y=e^{\lambda\theta}$.
+With $g=\cstar$, start $(u,k,q,y,Z)$ at $(1,1,g,1,0)$
+and integrate in rank $v$ from zero to $\lambda=0.407$,
+\[
+ u'=-w/k,\qquad k'=-vw,\qquad q'=-q,\qquad
+ y'=\lambda y w/k,\qquad Z'=yw.
+\]
+Use $w=q$ for the common cutoff and $w=q/u$ for $S\equiv0$.
+At the endpoint set $T=1-u$, $A=kyq/g$ and
+$h=1-\lambda^{-1}\log(1+\lambda q/A)$. In both cases
+$0<T<h<1$. The miss probabilities are $hA$ and
+$(q/g)Z+A(h-T)$ respectively, the second by
+\eqref{eq:short-residual} with no delayed ranks.
+Subtracting $1-g$ gives intervals
+$[1.7720,1.7721]\cdot10^{-4}$ and
+$[6.69,6.70]\cdot10^{-8}$.
+For these enclosures use $128$ equal steps of width $b$,
+a degree-four polynomial and degree-five remainder, enlarging
+each initial interval by $4b$ at both ends for the a priori
+box. Round outwards at scale $10^{32}$. For $\log(1+x)$
+use the alternating sums through terms $102$ and $101$
+($0<x<1/2$). Neither trial enters the lower bound.
 
 \subsection{Mean value enclosures and bisection}\label{app:mvt}
 For $F$ continuously differentiable on an interval $I$ with midpoint $m_I$, the mean value theorem gives $F(I)\subseteq F(m_I)+(I-m_I)F'(I)$, where $F'(I)$ encloses the range of $F'$. When this enclosure does not settle the inequality, we bisect $I$ and repeat the test on both halves. Since every bisection preserves the union, the tests on the final subintervals cover the entire initial interval.
@@ -80,7 +178,12 @@ For $F$ continuously differentiable on an interval $I$ with midpoint $m_I$, the 
 
 \emph{Middle interval.} The scale is $10^{40}$. We start with rate intervals of width $0.005$ and bisect as in Appendix~\ref{app:mvt}. We enlarge each final rate interval by $10^{-14}$ at both ends for the derivative bounds. On each of the two rescaled rank intervals we take four equal steps with a degree-$6$ Taylor polynomial and a degree-$7$ remainder. This step size and degree also apply to the midpoint evaluations.
 
-\emph{The anchor and its two neighbors.} At the same scale of $10^{40}$ we take $32$ equal steps on each rescaled rank interval, using a degree-$19$ polynomial and a degree-$20$ remainder.
+\emph{The three evaluations near the minimum.}
+For $H(\lambda_a)$ and $H(\lambda_a\pm10^{-16})$ we need
+to distinguish differences of order $10^{-34}$. Keeping the
+scale of $10^{40}$, we take $32$ equal steps on each rescaled
+rank interval with a degree-$19$ polynomial and a degree-$20$
+remainder.
 
 \subsection{Checking the certificates}\label{app:trust}
 Paths to proof files in Appendices~\ref{app:data} and~\ref{app:critical-schedule}

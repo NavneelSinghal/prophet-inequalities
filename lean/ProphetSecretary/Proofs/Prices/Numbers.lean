@@ -10,7 +10,7 @@ import Mathlib.Tactic.Ring
 open Real Set
 namespace Sharp.Prices.Cert
 
-/-! The exclusion tests of random/exclude.cpp. The comparisons use
+/-! The exclusion tests of lean/inputs/secretary/prices/exclude.cpp. The comparisons use
 natural numbers. To avoid truncating signed intermediate results,
 subtracted terms in the final tests are moved to the opposite side.
 The sign of a clipped difference in an upper bound is harmless. -/

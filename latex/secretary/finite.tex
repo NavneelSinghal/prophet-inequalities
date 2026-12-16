@@ -1,21 +1,22 @@
 \section{One finite example below the comparison threshold}\label{app:witness}
 
-The proof in Section~\ref{sec:assembly} requires the strict inequality
-$C<0.72263539$. We give a finite instance that proves it independently
-of the companion's evaluation of $C$. Its size would make a
-step-by-step calculation expensive. We will bound both recursions
-for the player over whole intervals of the number of draws remaining.
+The stronger window guarantee can rule out a range of games
+only if it exceeds $C$. Here we check the strict inequality
+$C<0.72263539$ independently of the sharper numerical bounds
+in the companion paper. A finite example suffices.
 
-Take one constant offer $d=0.822$ and $n=10^8$ IID draws.
-Here $n$ counts only the random draws, as in the companion.
-We use $m=1000$ intermediate prize levels, and $H=H_{\rm prize}=10^{10}$ is the large prize. A draw pays $H$
-with probability $1/(nH)$. Each intermediate prize has probability
+Take a constant $d=0.822$ and $n=10^8$ IID draws. Each draw pays
+$H=H_{\rm prize}=10^{10}$ with probability $1/(nH)$. There are
+$m=1000$ intermediate prizes, each with probability
 $p_{\rm mid}=0.407/(nm)$ and amount
 \[
  y_j=1.2236+0.1924 t_j+0.0247 t_j^2,\qquad
  t_j=\frac{2j-1}{2m},\quad 1\le j\le m .
 \]
 Thus $d<y_1<\cdots<y_m<1.5$. All other outcomes pay zero.
+The rare large prize supplies almost one unit of expected reward
+to the prophet, but contributes at most $1/n$ per remaining
+draw to the player.
 
 \paragraph{The player.}
 If rejecting an offer leaves continuation value $x\ge0$, the
@@ -25,18 +26,21 @@ draw followed by this continuation is at most
 \[
  T_{\rm up}(x)=x+\frac1n+p_{\rm mid}\sum_{j=1}^m(y_j-x)_+ .
 \]
-Each slope of $T_{\rm up}$ is at least $1-mp_{\rm mid}>0$, so we can replace a
-continuation value by any upper bound. With $i$ draws left, write
-$v_i$ for an upper bound on the online value after rejection of the
-constant and $u_i$ for the corresponding bound while it is pending.
-With no draws left, $v_0=0$ and $u_0=d$.
-While the constant is pending, it comes next with probability
-$1/(i+1)$. The player can take $d$ or reject it and keep all
-$i$ draws. In the other case an IID draw arrives, so rejection
-leaves $i-1$ draws and the constant.
+Writing $(y_j-x)_+=\max(y_j,x)-x$ leaves a term
+$(1-mp_{\rm mid})x$ with positive coefficient and a sum of
+nondecreasing terms. Thus an upper bound on the continuation
+value gives an upper bound one step earlier. With $i$ draws
+left write $v_i$ for the bound
+after the constant has passed and $u_i$ for the bound while it
+is still to come. Thus $v_0=0$ and $u_0=d$.
 
-We round both the value of a draw and the average over the two
-possible types of arrival upwards.
+While the constant is pending it comes next with probability
+$1/(i+1)$, and rejection leaves all $i$ draws, with bound $v_i$.
+Otherwise an IID draw comes next, and rejection leaves $i-1$
+draws and the constant, with bound $u_{i-1}$.
+
+We round up the update for an ordinary draw and then the average
+over the two possible types of arrival.
 Put $h=10^{-18}$, write $\lceil x\rceil_h$ for rounding up to
 a multiple of $h$, and set $T_h(x)=\lceil T_{\rm up}(x)\rceil_h$.
 Thus for $i\ge1$ we can take
@@ -65,30 +69,41 @@ reward is bounded below by
 \]
 
 \paragraph{Bounding many steps at once.}
-The intermediate prizes divide $[0,\infty)$ into intervals on
-which $T_{\rm up}$ is affine. As long as the bounds on the two
-continuation values stay in their respective intervals, the same
-two affine formulas apply throughout a block of steps.
-We use two cubics on each block of consecutive steps, with local
-index $t$ starting at zero. At draw count $k=k_0+t$, the bounds to
-be proved are
+A direct computation would require $10^8$ rounded updates. For
+most of them even the set of prizes worth taking stays the same.
+Between successive changes of that set, $T_{\rm up}$ is affine.
+There is still a variable coefficient in the recursion for $u_k$,
+but it disappears if we sum over the $k+1$ possible positions of
+$d$ instead of averaging. Indeed,
+\[
+ (k+2)u_{k+1}\le (k+1)T_{\rm up}(u_k)+\max(d,v_{k+1})
+                    +(k+1)h+(k+2)h .
+\]
+If $T_{\rm up}(x)=ax+b$, its contribution here is just
+$a[(k+1)u_k]+(k+1)b$.
+
+There is no need to store an upper bound for every $k$.
+A pair of cubics suffices for a whole block of consecutive
+steps. In a block beginning at $k_0$, the proposed bounds
+at $k=k_0+t$ are
 \[
                v_k\le A(t),\qquad (k+1)u_k\le B(t).
 \]
-The factor $k+1$ clears the denominator in the average. For a block
-of $\ell$ steps, we check on $0\le t\le\ell-1$ that $A(t)$ and
-$B(t)/(k+1)$ lie in the prescribed pieces of $T_{\rm up}$, say
-$a_r x+b_r$ and $a_q x+b_q$, respectively. We then check that
+For $0\le t\le\ell-1$, where $\ell$ is the block length, we
+locate $A(t)$ and $B(t)/(k+1)$ in affine pieces $a_r x+b_r$
+and $a_q x+b_q$ of $T_{\rm up}$. It suffices to check that
 \[
  \begin{aligned}
  A(t+1)&\ge a_r A(t)+b_r+h,\\
  B(t+1)&\ge a_q B(t)+(k+1)(b_q+h)+\max(d,A(t+1))+(k+2)h .
  \end{aligned}
 \]
-By monotonicity these bounds propagate from $k$ to $k+1$.
-The two terms involving $h$ in the second line allow for rounding
-the draw and then the average. The first block starts at $(0,d)$,
-and each block ends at the starting values of the next.
+The point is that only the \emph{bounds} have to lie in
+the prescribed affine pieces. The actual values may lie
+elsewhere, since by monotonicity we can replace them by
+their upper bounds before applying the update. The first
+block starts at $(0,d)$, and the end of each block supplies
+the starting values of the next.
 
 Check the second line separately for each argument of the maximum.
 Together with the four inequalities locating the two affine pieces,

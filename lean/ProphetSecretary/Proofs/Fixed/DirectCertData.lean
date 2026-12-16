@@ -13,7 +13,7 @@ open IID.Middle DirectCheck
 
 
 /-! Each mark cell carries its two price inversion brackets and
-the rounded debit used in all four corner tests of fixed/direct.cpp. -/
+the rounded debit used in all four corner tests of the direct comparison. -/
 
 structure Entry where
   node : Node

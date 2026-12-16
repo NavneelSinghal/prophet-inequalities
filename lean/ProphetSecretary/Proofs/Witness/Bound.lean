@@ -9,9 +9,9 @@ open Sharp.IID.Finite
 
 namespace Sharp.PS.Witness
 
-/-- Use a slightly looser upper bound than witness.cpp. The polynomial
-certificate covers all of its rounding errors, and this much slack still
-leaves more than 5·10⁻⁹ in the final cross multiplication in original units. -/
+/-- The polynomial certificate accounts for the rounding errors. The
+upper bound below allows slack while retaining more than 5·10⁻⁹
+in the final cross multiplication in original units. -/
 theorem online_num : U μ d n ≤ 1440685047000000000 := by
   have h := Certificate.final_state (by norm_num [Holds,v,u,d,S])
   have hw := h.2

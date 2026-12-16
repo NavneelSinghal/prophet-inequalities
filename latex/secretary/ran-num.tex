@@ -1,22 +1,26 @@
 \section{Ruling out a second distinguished amount}
 \label{ran:num}
 
-To prove Lemma~\ref{ran:finite}, we exclude every candidate with
-$d<a<b$ for $0.72\le c\le c_+$ and $0.04\le\lambda\le0.65$.
-We subdivide only the five coordinates $(w,d,\Delta_a,\Delta_b,
-\vartheta)$. In each box we keep upper bounds on $V,M_o,K_O$ and
-lower bounds on $r,I$. These bounds link the price comparisons
-\eqref{ran:18} and \eqref{ran:17} to the density estimate.
+If $D$ were nonconstant, the constraints of Lemma~\ref{ran:finite}
+would hold with $d<a<b$. We exclude this possibility throughout
+$0.72\le c\le c_+$ and $0.04\le\lambda\le0.65$. We subdivide in
+the probability of an ordinary success, the minimum of $D$,
+the two gaps and the relative position of the mean of $D$.
+There is no need to include the mass $p$ at $d$ as a sixth
+coordinate. The ordinary trial gives a lower bound on $p$
+that gets stronger as the gap $a-d$ shrinks. A second lower
+bound comes from switches at $D$ when the gap is large.
+We use the larger of the two in the surplus test.
 
-For example, an upper bound on the mean ordinary maximum $M_o$
-gives a lower bound on the time needed to reach each price.
-Integrating the resulting density estimate bounds the probability
-$r=\PP(0<O\le b)$ and the gain $I$ from below. In turn, increasing
-either lower bound can reduce the upper bound on $M_o$ in
-\eqref{ran:2}, since $z=w-r$ and $b\le V$. Each improvement is
-valid for every candidate in the box. We may therefore stop after
-any number of rounds and pass the bounds to both halves when
-subdividing.
+In each box we keep upper bounds on $V,M_o,K_O$ and lower
+bounds on $r,I$. The five bounds can improve one another. For example,
+an upper bound on the mean ordinary maximum $M_o$ gives a lower
+bound on the time needed to reach each price. Integrating the
+resulting density estimate bounds $r=\PP(0<O\le b)$ and $I$
+from below. Since $z=w-r$ and $b\le V$, either improvement can
+lower the upper bound on $M_o$ in \eqref{ran:2}. We may repeat
+the calculation with this better bound or subdivide at any stage.
+Both children inherit every bound proved on the parent.
 
 \subsection{Domains and arithmetic}\label{ran:arithmetic}
 
@@ -55,8 +59,8 @@ lower denominator. Subtraction of natural numbers takes the
 positive part. When the sign matters, we move the subtracted terms
 to the other side of the inequality. For square roots,
 $k^2\le Sx<(k+1)^2$ gives the bounds $k/S$ and $(k+1)/S$ on
-$\sqrt{x/S}$. In the moment and contact comparisons, five integer
-Newton steps give a trial value for $k$. We check both square
+$\sqrt{x/S}$. In the scalar tests we use five integer Newton
+steps to propose a value of $k$. We check both square
 inequalities and use the integer square root of $Sx$ if either fails.
 
 The rates $\lambda$ and $\lambda_b$ correspond to $x=w$ and $x=z$,
@@ -94,41 +98,12 @@ $\bar d_+$ at $1.93$. The initial bounds are $r_-=I_-=0$ and
  \end{aligned}
 \]
 The last bound uses \eqref{ran:12} and the fact that
-$-\log(1-w)-w$ increases with $w$. The duration test below can
-improve $K_{O,+}$ before we compute $M_{o,+}$. For each of these
+$-\log(1-w)-w$ increases with $w$. For each of these
 five quantities we keep the stronger of the initial bound and any
 bound inherited from the parent box.
 
-\paragraph{One round of updates.}
-A round first improves the upper bounds on $V,M_o,K_O$, in that
-order. We must account for the dependence of $z$ on $q$ and $r$.
-In \eqref{ran:11}, write $z=1-q-r$ before dividing by $1-cz$.
-Replacing $q,r$ by $q_-,r_-$ increases
-$q\bar d+rb+(1-q-r)V$ by
-\[
- (q-q_-)(V-\bar d)+(r-r_-)(V-b)\ge0,
-\]
-since $\bar d,b\le V$. We may thus take $z_+=w_+-r_-$ and solve
-for $V$ using the upper endpoints of $\bar d,b,c,\vartheta$ and
-the lower endpoint of $I$. The same reasoning applies to $M_o$
-in \eqref{ran:2}. Replacing $r$ by $r_-$ can only increase
-$zV+rb=wV-r(V-b)$.
-
-For $K_O$ in \eqref{ran:12}, write $\lambda_b V+(\lambda-\lambda_b)b$
-as $\lambda b+\lambda_b(V-b)$. Since $0\le b\le V$, increasing
-both rates to their upper endpoints gives an upper bound. To
-substitute for the amounts, group the terms again as
-\[
- \lambda_+ b+\lambda_{b,+}(V-b)
- =\lambda_{b,+} V+(\lambda_+-\lambda_{b,+})b .
-\]
-The cap in Section~\ref{ran:arithmetic} makes both coefficients
-nonnegative, so we can use $V_+$ for $V$ and $\min(b_+,V_+)$ for $b$.
-We retain each improvement. The second part of the round uses these
-upper bounds to improve $I_-$ and $r_-$ by integration, as described
-in Section~\ref{ran:integrate}.
-
 \paragraph{Duration test for the initial bounds.}
+We can sometimes improve $K_{O,+}$ before we compute $M_{o,+}$.
 When $d_+\le1$, we can use \eqref{ran:13} in reverse. A sufficiently
 large $K_O$ would force the duration $T_d$ to have mean below
 the lower bound $(\E T_d)_-=c_-q_-$ from calibration. To find
@@ -147,6 +122,34 @@ endpoint when the midpoint passes the strict test and the left
 endpoint otherwise. Only a final right endpoint that passes the
 test supplies a bound. The argument does not require the search
 to find the smallest possible $\delta$.
+
+\paragraph{One round of updates.}
+Update $V,M_o,K_O$ in that order. In \eqref{ran:11} keep
+$z=1-q-r$ until the whole weighted sum has been bounded.
+Replacing $q,r$ by $q_-,r_-$ in $q\bar d+rb+(1-q-r)V$
+increases it by
+\[
+ (q-q_-)(V-\bar d)+(r-r_-)(V-b)\ge0,
+\]
+since $\bar d,b\le V$. We may thus take $z_+=w_+-r_-$ and solve
+for $V$ using the upper endpoints of $\bar d,b,c,\vartheta$ and
+the lower endpoint of $I$. The same reasoning applies to $M_o$
+in \eqref{ran:2}. Replacing $r$ by $r_-$ can only increase
+$zV+rb=wV-r(V-b)$.
+
+For $K_O$ in \eqref{ran:12}, write $\lambda_b V+(\lambda-\lambda_b)b$
+as $\lambda\, b+\lambda_b(V-b)$. Since $0\le b\le V$, increasing
+both rates to their upper endpoints gives an upper bound. To
+substitute for the amounts, group the terms again as
+\[
+ \lambda_+ b+\lambda_{b,+}(V-b)
+ =\lambda_{b,+} V+(\lambda_+-\lambda_{b,+})b .
+\]
+The cap in Section~\ref{ran:arithmetic} makes both coefficients
+nonnegative, so we can use $V_+$ for $V$ and $\min(b_+,V_+)$ for $b$.
+We retain each improvement. The second part of the round uses these
+upper bounds to improve $I_-$ and $r_-$ by integration, as described
+in Section~\ref{ran:integrate}.
 
 \paragraph{Range tests.}
 We exclude a box if its bounds contradict any of $d\ge cq$,
@@ -169,13 +172,12 @@ $s_{a,-}+(b_--\max(a_-,M_{o,+}))_+\le1$.
 
 \subsection{Integrating the price estimates}\label{ran:integrate}
 
-We use $s_0=\sigma$ in \eqref{ran:23}. Although the endpoints
-$d,a,b$ vary within a box, the lengths of the two gaps are at
-least $\Delta_{a,-}$ and $\Delta_{b,-}$. We can therefore integrate
-over the initial part of each gap of this guaranteed length.
-Use grids on $[d_-,a_-]$ and $[a_-,b_-]$, translating the left
-endpoint to $d$ and $a$, respectively. A grid point $x$ represents
-the price
+Take $s_0=\sigma$ in \eqref{ran:23}. The intervals $(d,a)$
+for different points of a box need have no common point.
+Each, however, has length at least $\Delta_{a,-}$. Likewise
+$(a,b)$ has length at least $\Delta_{b,-}$. Measure distance
+from the start of each gap, using grids on $[d_-,a_-]$ and
+$[a_-,b_-]$. A grid point $x$ represents the price
 \[
  X=\begin{cases}
  d+x-d_- &\text{on the first interval},\\
@@ -198,12 +200,18 @@ $h$ is affine on every piece. Rounding its endpoint values down
 and interpolating still gives a lower bound.
 
 \paragraph{Two affine lower bounds.}
-On a piece $[x,y]$ with $x<y$, we bound the two factors in
-\eqref{ran:23} separately. Use the interpolated lower bound $h$
-on the time remaining, and put $N=(K_{O,+}-\lambda_-a_-)_+$
-and $H=H_{{\rm den},-}$. For the first factor we need an
-\emph{upper} bound on $J_X$. At $v=x,y$ take $J^+(v)$ by rounding
-up the corresponding expression
+We need a lower bound on the product in \eqref{ran:23}.
+For the first factor, which contains $1-J_X$, this requires
+an upper bound on $J_X$ throughout the piece $[x,y]$. On
+the first interval \eqref{ran:24} gives the minimum of two
+bounds. This minimum need not be convex, so interpolating
+its endpoint values could underestimate $J_X$. We use the
+second alternative on the whole piece.
+
+Write $h$ for the interpolated lower bound on the time
+remaining, $N=(K_{O,+}-\lambda_-a_-)_+$ and
+$H=H_{{\rm den},-}$. At each endpoint $v=x,y$, round up
+the corresponding expression below to obtain $J^+(v)$,
 \[
  \begin{cases}
  \lambda_+(a_+-v/2-h(v))_++N+
@@ -213,9 +221,7 @@ up the corresponding expression
        &\text{second interval}.
  \end{cases}
 \]
-The minimum in \eqref{ran:24} need not be convex, so on the first
-interval we use its second alternative throughout the piece.
-Both displayed expressions are convex in $v$, being sums of
+Both expressions are convex in $v$, being sums of
 positive parts of affine functions with nonnegative coefficients
 and a constant. Hence the chord through the rounded upper bounds
 majorizes $J_X$ everywhere on the piece. If either endpoint bound
@@ -242,22 +248,26 @@ piece. Thus the chord through the rounded lower bounds $U_x,U_y$
 lies below the second factor throughout.
 
 \paragraph{Integrals of the product.}
-Put $l=y-x$ and $t=(v-x)/l$. Multiplying the two lines gives
-$C_0(1-t)^2+C_1t(1-t)+C_2t^2$, where
+On a piece $[x,y]$ of length $l=y-x$, use the local
+coordinate $t=(v-x)/l$. The product of the two lines
+is $C_0(1-t)^2+C_1t(1-t)+C_2t^2$, where
 \[
  C_0=P_xU_x,\qquad C_1=P_xU_y+P_yU_x,\qquad C_2=P_yU_y .
 \]
-Integrating with weights $1$ and $b_--v=(b_--y)+l(1-t)$ gives
-the respective lower bounds
+We need both its integral and its first moment about
+$b_-$. Since $b_--v=(b_--y)+l(1-t)$, the two lower
+bounds are
 \[
  m_{xy}=l\,\frac{2C_0+C_1+2C_2}{6},\qquad
  I_{xy}=(b_--y)m_{xy}+l^2\,\frac{3C_0+C_1+C_2}{12}.
 \]
-Summing over the pieces of both intervals and rounding down gives
-$m_-$ and a lower bound on $I$. We take $I_-$ to be the largest
-of this sum, its previous value, and $T_{0,-}m_-^2/2$. Since
-$m=cr$ and $I\le m\Delta_b$ by \eqref{ran:1}, both integrals
-now give lower bounds on $r$, namely
+The sums over both intervals, rounded down, give $m_-$ and
+a lower bound on $I$. For $I_-$ we keep the largest of that
+bound, its previous value and the triangle bound
+$T_{0,-}m_-^2/2$.
+
+Recall that $m=cr$ and $I\le m\Delta_b$ by \eqref{ran:1}.
+Thus \emph{either} integral can improve the lower bound on $r$,
 \[
  r_-\ \gets\ \max\{r_-,\max(m_-,I_-/\Delta_{b,+})/c_+\}.
 \]
@@ -305,9 +315,12 @@ $\Delta_a\ge\Delta_{a,-}$. If $\Delta_{a,-}=0$, we use only
 the trivial lower bound zero for this second estimate.
 
 \paragraph{The comparison at the upper amount.}
-The right side of \eqref{ran:17} contains both gains and losses
-that depend on $z=\PP(O>b)$. To retain this dependence we shall
-bound it above by a single quadratic in $z$.
+The gain from rejecting $b$ and the loss from taking an earlier
+offer both depend on $z=\PP(O>b)$. Estimating them separately
+at opposite ends of the interval for $z$ could charge for a loss
+at one probability and credit a gain at another. We keep the
+same $z$ throughout by majorizing the right side of
+\eqref{ran:17} by one quadratic.
 
 We first need an upper bound on $p_*$ in \eqref{ran:17params}.
 Use $u_b=(1-\vartheta)(\Delta_a+\Delta_b)$ and write the second
@@ -322,9 +335,10 @@ increase $u_b$ first and then both rates. In the first alternative
 we lower $T_0$. Since $p_*\le1-T_0$ and $T_0(0.65)>0.735$,
 we have $r_0\ge T_0-c_+>0$. Choose nonnegative lower bounds
 $t,\underline r$ on $T_0,r_0$. To obtain an upper bound $\bar H$
-on $H_{\rm loss}$, increase $z,c$ to $z_+,c_+$ and enlarge the
-interval of maximization to $[0,V_+-b_-]$. By convexity it still
-suffices to evaluate at the two endpoints.
+on $H_{\rm loss}$, enlarge the interval of maximization to
+$[0,V_+-b_-]$. The secant bound in Lemma~\ref{ran:compare}
+again reduces the maximum to the two endpoints, where we
+increase $z,c$ to $z_+,c_+$.
 
 To replace $L_{\le}=4u_b^3/3$ by an upper bound $\bar L$, we
 must check that its multiplier in \eqref{ran:17} is nonnegative.
@@ -350,8 +364,11 @@ where
 We round $g_1$ up and replace a negative $g_1$ by zero, which can
 only increase the bound since $z\ge0$. We round $g_2$ down. The
 term $tc_+^2$ alone keeps $g_2$ positive since we can take
-$t\ge0.735$. The derivative $g_1-g_2z$ shows that the maximum on
-$[0,z_+]$ occurs at $\min(z_+,g_1/g_2)$. We round this argument up
+$t\ge0.735$. The maximum on $[0,z_+]$ occurs at
+$v=\min(z_+,g_1/g_2)$. For $z\le v$ the difference in favor
+of $v$ is $(v-z)(2g_1-g_2(v+z))/2\ge0$. If $z>v$, then
+$g_2v=g_1$ and the difference is $g_2(z-v)^2/2$.
+We round $v$ up
 in the linear term and down in the subtracted square. To allow for
 either sign of $g_0$, we move $t\underline r^2/2$ to the left
 of \eqref{ran:17} and round it down, along with $(1-c_+)b_-$.
@@ -359,10 +376,10 @@ On the right we round $\bar L(\lambda_+-\beta)_+$ up.
 
 \paragraph{The other two tests.}
 To test the surplus bound \eqref{ran:18}, first bound
-$Z=(qa+(1-q)s_a/6)/(1+q)$ from below. At fixed $a,s_a$ its
-derivative with respect to $q$ is $(a-s_a/3)/(1+q)^2\ge0$ since
-$s_a\le a$. Substituting $q_-$ first and then $a_-$ and $s_{a,-}$
-gives $Z_-$.
+$Z=(qa+(1-q)s_a/6)/(1+q)$ from below. Replacing $q$ by $q_-$
+can only decrease this fraction. After clearing denominators the
+difference is $(q-q_-)(a-s_a/3)\ge0$ since $s_a\le a$.
+Substituting $a_-$ and $s_{a,-}$ then gives $Z_-$.
 
 If $Z_-\le\Delta_{a,+}$, this test cannot exclude the box.
 Otherwise divide \eqref{ran:18} by $Z$. The factor
@@ -376,16 +393,18 @@ necessary inequality
 where $p_-$ is the larger of the lower bounds from \eqref{ran:mass}
 and \eqref{ran:29}.
 
-In the moment bound \eqref{ran:31}, increasing $q$ or $r$ raises
-both sides. We compare the rates of increase. Since $c\ge0.72$
-and $c/(1-c)$ increases with $c$, the right side is at least
-$f(q+r)$, where $f(x)=\sqrt{1+0.72x^2/0.28}-1$. By convexity,
-$f$ lies above its tangent at $x_0=q_-+r_-$. Let $l\le f'(x_0)$.
-If $q+r$ exceeds $x_0$ by $u$, then $q\bar d+rb$ exceeds
+In the last test the two sides of \eqref{ran:31} both increase
+with $q$ and $r$. As in the comparison at $b$, we allow the
+probabilities to vary together on the two sides. Write $x_0=q_-+r_-$ and
+$u=q+r-x_0$. The term $q\bar d+rb$ increases over
 $q_-\bar d+r_-b$ by at most $b_+u$, since $\bar d\le b$.
-The tangent increases by at least $lu$. Since $0\le u\le1-x_0$,
-the difference can increase by at most $(b_+-l)_+(1-x_0)$.
-Thus every candidate satisfies
+
+On the right, $c\ge0.72$ and monotonicity of $c/(1-c)$ give
+the lower bound $f(q+r)$, where
+$f(x)=\sqrt{1+0.72x^2/0.28}-1$. By convexity this is at
+least $f(x_0)+lu$ for any $l\le f'(x_0)$. Thus we need allow
+at most $(b_+-l)_+(1-x_0)$ for the difference, since
+$0\le u\le1-x_0$. Every candidate must therefore satisfy
 \[
  q_-\bar d_+ + r_-b_+ - \frac{(1-\vartheta_+)I_-}{c_+}
        +(b_+-l)_+(1-x_0)\ \ge\ f_-(x_0),
@@ -414,16 +433,29 @@ comparisons of Section~\ref{ran:quadratic} after updating $V,M_o,K_O$.
 If these tests still allow a candidate, we integrate and test
 $r_-\le w_+$ and $I_-\le c_+w_+\Delta_{b,+}$ once more.
 
-The tree generated by \texttt{repro/fo\_prices.py} specifies the
-subdivision and leaf tests. The checker in
-\texttt{Prices/Replay.lean} computes each split and each update
-from the parent box and its bounds. Within each block of the
-certificate a 16-bit word below $32$ gives a leaf's round count.
-A word $32+k$ specifies a split, with $k$ words for the upper
-half followed by the data for the lower half. These instructions
-alone cannot exclude a box. At a leaf the checker must find a
-failed necessary inequality. At a split, any candidate satisfying
-the parent bounds belongs to at least one child and satisfies the
-bounds passed to it. Hence exclusion of both children excludes the
-parent. Induction gives exclusion of the initial box and proves
-Lemma~\ref{ran:finite}.
+The tree generated by \texttt{repro/fo\_prices.py} records which
+tests to perform. Within each block a 16-bit word below $32$
+specifies a leaf's round count. A word $32+k$ specifies a split,
+with $k$ words for the upper half followed by the data for the
+lower half.
+
+To verify exclusion, \texttt{Prices/Replay.lean} recomputes every
+split and every update from the parent box and its bounds. A leaf
+is valid only if a necessary inequality fails. At an internal
+node any candidate satisfying the parent bounds belongs to at
+least one child and satisfies the bounds passed to it. Exclusion
+of both children therefore excludes the parent. Induction gives
+exclusion of the initial box and proves Lemma~\ref{ran:finite}.
+
+One can see which comparisons are still needed at the finest
+subdivisions by counting the first failed test in the generating
+program. Of the $15\,087$ leaves at depth at least $50$ (the
+maximum depth is $55$), $5156$ fail the comparison at $b$,
+$4071$ the moment test \eqref{ran:31}, $5734$ the surplus
+test \eqref{ran:18}, and $126$ the mass test at $d$.
+In each of the first three comparisons there are leaves in
+the full tree where the rounded sides differ by just one
+unit of $10^{-8}$. These counts depend on the order of
+testing. The differences measure the precision of the box
+exclusions, not the distance between the exact constraints
+at a putative extremal game.

@@ -1,13 +1,48 @@
 \section{Returning to finite games}\label{sec:finitegames}
 \label{sec:conclude}
-The extremal game in Section~\ref{sec:assembly} has one constant
-offer, a stream of ordinary offers and a running reward. To obtain
-finite instances with ratios approaching $c$, we replace the running
-reward by rare prizes and divide the combined stream among $m$
-independent draws. Larger prizes improve the first approximation
-but increase the cost of the second. For prize size $H_m$, the two
-errors are of orders $1/H_m$ and $H_m/\sqrt m$, respectively.
-Choosing $H_m=m^{1/4}$ balances them.
+
+\subsection{The sharp ratio and the strict gap at a fixed horizon}\label{sec:assembly}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Start with any sequence of finite instances with ratios tending to
+$c$. Theorem~\ref{thm:attain} now gives us a normalized game with
+$V=cP$. Let $q$ be the probability that no ordinary
+offer is positive. The percentile bound of Lemma~\ref{lem:rank} permits a
+window rule with guarantee $0.72$. With this much known about $c$,
+Lemma~\ref{lem:mass} supplies the extra mass at the distinguished
+minimum needed for the stronger window rule. If $q\le0.52205$ we
+would obtain $c\ge0.72263539>C$, which is impossible. Thus
+Corollary~\ref{cap:remaining} and Lemma~\ref{lem:moment} place
+the ordinary rate strictly between $0.04$ and $0.65$.
+
+In this range Lemma~\ref{lem:ranbase} makes $D$ constant.
+The comparison with a stream in Theorem~\ref{thm:fixed} therefore
+gives
+\[
+       CP\ge cP=V\ge CP+10^{-6}\sum_{i\ {\rm ordinary}}
+                      p_i[-\log(1-p_i)] .
+\]
+The expected number of positive offers is finite, so
+$\sum_i p_i<\infty$. Outside a finite set $p_i<1/2$, hence
+$-\log(1-p_i)\le\log 2\le1$ and the displayed sum converges.
+Every term is at least $p_i^2$. Hence $c=C$ and every ordinary
+label has success probability zero. All positive rivals come
+from the stream, which therefore has positive rate $\lambda$.
+
+A bounded number of offers cannot produce a stream of positive
+rate in the limit. Indeed, if the infimum at some fixed horizon
+were $c$, we could have started with a sequence at that horizon.
+The last assertion of Theorem~\ref{thm:attain} would then have
+given a game with no stream, a contradiction.
+\end{proof}
+
+\subsection{Approaching equality with IID draws}
+
+To obtain finite examples, replace the running reward by a rare prize and then
+approximate the combined stream by $m$ independent draws. A
+larger prize $H_m$ improves the first approximation but makes a
+discrepancy in the second more costly. The choice $H_m=m^{1/4}$
+balances the two error bounds, of orders $1/H_m$ and $H_m/\sqrt m$.
 
 \begin{corollary}[A limiting game and its finite approximations]\label{cor:finiteapprox}
 There exist $d>0$ and a finite measure $\nu$ on bounded positive
@@ -34,15 +69,22 @@ game is a restricted stream game, so Proposition~\ref{thm:restricted}
 gives the reverse bound $V\ge CP=cP$. This supplies the required
 pair, with the entire ordinary rate coming from the stream.
 
-Now fix any such pair.
-In \eqref{eq:jackpot}, take prize size $H_{\rm prize}=H_m$ and
-arrival rate $J/H_m=1/H_m$. For large $m$, $H_m$ exceeds a fixed
-upper bound $B$ on the regular amounts, including $d$. The combined
-stream has rate $\lambda+1/H_m$. Replacing it by $m$ slots while
-retaining the distinguished offer preserves the benchmark exactly.
-In the slot estimate we must bound every prize, including the
-rare one, so the bound on amounts is now $H_m$. By
-Lemma~\ref{lem:slots} the online value increases by at most
+For the approximation, fix \emph{any} pair as in the
+statement. It is useful to keep the two comparisons separate.
+Take $m$ large enough that the prize $H_m$ exceeds a fixed
+bound $B$ on all regular amounts, including $d$. Replacing
+the running reward by a stream of these prizes at rate
+$1/H_m$ leaves the player with at most $V$ and the prophet
+with at least $e^{-1/H_m}P$ by \eqref{eq:jackpot}
+and \eqref{eq:prizebounds}.
+
+The second replacement, of the combined stream by $m$
+independent draws, preserves this new benchmark exactly.
+Indeed, the maximum of the $m$ maxima is the maximum over
+the superposition, whose rate is $\lambda+1/H_m$. It is
+now the player's information that changes. In applying
+Lemma~\ref{lem:slots} we must use $H_m$ as the bound on
+all amounts. The possible increase in value is at most
 \[
  E_m=H_m\left(\frac{\pi(\lambda+1/H_m)}{2\sqrt m}
                   +\frac{(\lambda+1/H_m)^2}{2m}\right).
@@ -53,10 +95,11 @@ Since these are finite games, the definition of $c$ and
  c\le\frac{V_{m+1}}{P_{m+1}}
    \le\frac{V+E_m}{e^{-1/H_m}P}\longrightarrow\frac VP=c ,
 \]
-where $E_m=O(m^{-1/4})$ and $P>0$.
+where $E_m=O(m^{-1/4})$ and $P>0$. Thus one constant and IID
+draws approximate the worst game, including its reward for waiting.
 \end{proof}
 
-In any sequence of finite games whose ratios tend to $c$, the number of offers
-must tend to infinity. Otherwise, one fixed number of offers would
-occur infinitely often, contradicting the strict gap at that
-horizon in Theorem~\ref{thm:main}.
+Conversely, every sequence of finite games with ratios tending
+to $c$ must have horizons tending to infinity. Otherwise one
+horizon would recur infinitely often, contrary to the strict
+gap in Theorem~\ref{thm:main}.

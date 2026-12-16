@@ -7,7 +7,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 
-/-! Lower bound for the tangent weight in fixed/raised.cpp. The average
+/-! Lower bound for the raised-mark tangent weight. The average
 of exp over [0,k] is at least its average over [0,k₀], where k₀ is the
 left endpoint. The zero endpoint uses the limiting average 1. -/
 @[expose] public section

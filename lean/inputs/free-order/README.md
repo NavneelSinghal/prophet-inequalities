@@ -14,19 +14,19 @@ The default is one worker. Only the rectangle checks are parallelized. Both mode
 
 | Command | Paper | What is checked |
 | --- | --- | --- |
-| `python3 root.py` | Equation (1), Sections 2.4 and A.1 | Two one-sided quadratures and the scalar estimates for $d\ge0.802$ |
-| `python3 small.py` | Proposition 4, equations (12)–(17) and A.2 | The weighted excess divided by $q$ for $0<q\le0.01$ |
-| `python3 large.py 4` | Proposition 5, Lemma 7 and A.3–A.5 | The absolute weighted excess for $q\ge0.01$, $d\le0.802$ |
+| `python3 root.py` | Equation (6), Sections 2.4 and A.1 | Two one-sided quadratures and the scalar estimates for $d\ge0.802$ |
+| `python3 small.py` | Proposition 4, equations (11)–(16) and A.2 | The weighted excess divided by $q$ for $0<q\le0.01$ |
+| `python3 large.py 4` | Proposition 6, Lemma 7 and A.3–A.5 | The absolute weighted excess for $q\ge0.01$, $d\le0.802$ |
 
 All three scripts use integers of unbounded precision. The first two also use rational arithmetic. Every number in the log that is expressed in units of $10^{-k}$ must be multiplied by $10^{-k}$. Scaled integer division uses a floor or a ceiling, with the sign of the numerator taken into account. The proof of the error bounds appears in the appendix.
 
 ### Reading the checks
 
 1. In [root.py](root.py), `density` computes a one-sided value of the transformed integrand. The trapezoidal upper bound on $J(0.74544032)$ is $0.999999977472$. The midpoint lower bound on $J(0.74544034)$ is $1.000000015076$. The strict increase of $J$ then brackets its root.
-2. In [small.py](small.py), `aggregate` computes the array of prefix losses for the bin endpoints. The same row maximum is used for the positive aggregate term and the loss. The array of upper bounds on $T$ is passed to `envelope`, which computes bounds on $W$ at the integration nodes. The function `integrals` bounds the two integrals by chords. The largest upper bound in (12) is $-0.00056097642482787684$, below $-10^{-4}$. Its bin begins at $0.005908203125$. The unbounded bin is checked separately.
+2. In [small.py](small.py), `aggregate` computes the array of prefix losses for the bin endpoints. The same row maximum is used for the positive aggregate term and the loss. The array of upper bounds on $T$ is passed to `envelope`, which computes bounds on $W$ at the integration nodes. The function `integrals` bounds the two integrals by chords. The largest upper bound in (11) is $-0.00056097642482787684$, below $-10^{-4}$. Its bin begins at $0.005908203125$. The unbounded bin is checked separately.
 3. In [large.py](large.py), `parse` checks each record and `check_cover` verifies (32) using unions of closed intervals. For each record, `polygon` constructs an upper polygon for (25). The function `check_row` checks concavity and the tangent cost constraint, evaluates (33) and (30), and uses the larger of the two corrections in (27) when it is positive. For every starting node it also considers the tail bound. Its right-to-left recurrence computes the same maximum over partitions as (28). The largest upper bound on (31) is $-0.000004001549$, below $-4\cdot10^{-6}$.
 
-The last two numbers have different normalizations. Section 2.5 uses the strict bounds in Propositions 4 and 5 to control the largest load.
+The last two numbers have different normalizations. Section 6 uses the strict bounds in Propositions 4 and 6 to control the largest load.
 
 ## 2. The witness data
 
@@ -43,7 +43,7 @@ The last two numbers have different normalizations. Section 2.5 uses the strict 
 
 The counts `p N` are ordinary integers. Divide every other field by one million. For Figure 4, [cover-rectangles.tex](../../../latex/free-order/cover-rectangles.tex) lists the first four fields at that scale, as the corners $(d_0,v_0)$ and $(d_1,v_1)$. All checks read the original integers in [boxes.txt](boxes.txt).
 
-The code recomputes the polygon, its slopes, the function $Y$, the integrals, the error bounds and the partition maximum. No objective values are read from the file. The witnesses were found by numerical optimization. Their feasibility and the required bounds can be verified directly, so reproducing the search is unnecessary. Exploratory search scripts are omitted.
+The code recomputes the polygon, its slopes, the function $Y$, the integrals, the error bounds and the partition maximum. No objective values are read from the file. The witnesses were found by numerical optimization. The supplied witnesses and verification code establish feasibility and the required bounds independently of the exploratory optimization scripts, which are not part of the archive.
 
 The reference check covers 182 strips. The largest grid has 264 cells. In total, the recurrence evaluates 13,834,730 pairs of distinct grid endpoints. To inspect the record with the largest upper bound, run
 

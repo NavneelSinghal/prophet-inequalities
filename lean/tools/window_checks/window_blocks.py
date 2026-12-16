@@ -1,7 +1,7 @@
 """Integer recurrence with three Bernstein control values per time block.
 
 The probability grid stays unchanged. A dense C++ oracle supplies the
-charge majorant for now. This tests the recurrence in isolation.
+charge majorant used to test the recurrence in isolation.
 """
 from window_work import change, source, run
 from window_checks.window_time import fast
