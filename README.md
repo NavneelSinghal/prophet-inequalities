@@ -6,8 +6,8 @@ Let $M$ be the expected maximum, with $0 < M < \infty$. The **sharp ratio** is t
 
 | Paper (PDF) | Order of observation | Sharp ratio | Sources |
 | --- | --- | --- | --- |
-| [The sharp free-order prophet inequality](Free-order.pdf) | The player chooses the order in advance. | ≈ 0.74544033 | [LaTeX](latex/free-order/free-order.tex) · [Lean](lean/THEOREMS.md#free-order) |
-| [The sharp prophet secretary inequality](Prophet-secretary.pdf) | The order is uniformly random. | ≈ 0.72263538 | [LaTeX](latex/secretary/main.tex) · [Lean](lean/THEOREMS.md#prophet-secretary) |
+| [The sharp free-order prophet inequality](Free-order.pdf) | The player chooses the order in advance. | ≈ 0.74544033 | [arXiv](https://arxiv.org/abs/2612.26700) · [LaTeX](latex/free-order/free-order.tex) · [Lean](lean/THEOREMS.md#free-order) |
+| [The sharp prophet secretary inequality](Prophet-secretary.pdf) | The order is uniformly random. | ≈ 0.72263538 | [arXiv](https://arxiv.org/abs/2612.26657) · [LaTeX](latex/secretary/main.tex) · [Lean](lean/THEOREMS.md#prophet-secretary) |
 
 In free order, independent and identically distributed (IID) offers suffice to approach the sharp ratio ([Theorem 1](latex/free-order/free-order.tex#L123)). In random order, one constant offer and IID draws suffice ([Theorem 1.1](latex/secretary/intro.tex#L87)), and [Section 13.3](latex/secretary/conclusion.tex#L107) gives the ratio to 28 decimal places. In both problems the guarantee is strictly larger for every fixed number of offers.
 
@@ -17,13 +17,16 @@ In free order, independent and identically distributed (IID) offers suffice to a
 | --- | --- | --- |
 | [Initial release][initial] · [`7266890`][first] | 2026-12-14 15:23:12 | Published proofs of both sharp inequalities together with Lean 4 formalizations and numerical certificates. |
 | [v1][v1] · [`9672160`][second] | 2026-12-16 00:35:45 | Improved the exposition and added a “How the proof works” summary to each manuscript. |
+| [v2][v2] · [`76afe45`][third] | 2026-12-16 21:41:01 | Integrated the companion paper into the prophet secretary paper as Part II (Appendices F–M). |
 
-The **latest revision** incorporates the companion paper into [*The sharp prophet secretary inequality*](Prophet-secretary.pdf) as Part II (Appendices F–M).
+The **latest revision** links both papers to their arXiv records and each manuscript to this repository.
 
 [initial]: ../../releases/tag/initial-release
 [first]: ../../commit/72668900ffe7e4810dde47dc82efd2df1e1aa674 "Created main on 2026-12-14 at 15:12:03 UTC"
 [v1]: ../../releases/tag/v1
 [second]: ../../commit/9672160e9d59da4eb36fb8717f40949e48035e1a "Pushed to main on 2026-12-16 at 00:35:00 UTC"
+[v2]: ../../releases/tag/v2
+[third]: ../../commit/76afe454baa36f9bebc77323d209a87d2699dc64
 
 ## Verify the submission
 
@@ -57,6 +60,30 @@ With TeX Live installed, run these commands from the repository root. Each write
 ```sh
 (cd latex/free-order && for i in 1 2 3; do pdflatex -no-shell-escape -halt-on-error free-order.tex || exit 1; done)
 (cd latex/secretary && for i in 1 2 3; do pdflatex -no-shell-escape -halt-on-error main.tex || exit 1; done)
+```
+
+## Citing the papers
+
+```bibtex
+@misc{singhal2026freeorder,
+  author        = {Singhal, Navneel},
+  title         = {The sharp free-order prophet inequality},
+  year          = {2026},
+  eprint        = {2612.26700},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.DS},
+  url           = {https://arxiv.org/abs/2612.26700}
+}
+
+@misc{singhal2026secretary,
+  author        = {Singhal, Navneel},
+  title         = {The sharp prophet secretary inequality},
+  year          = {2026},
+  eprint        = {2612.26657},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.DS},
+  url           = {https://arxiv.org/abs/2612.26657}
+}
 ```
 
 ## Citing the repository

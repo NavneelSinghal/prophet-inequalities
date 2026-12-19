@@ -63,6 +63,9 @@ of the masses is arbitrarily close to the largest. At the
 IID constant the average tends to one for equally fast
 IID offers. Analytic and computer-assisted estimates give
 a strict margin for every finite family.
+
+The Lean~4 formalization and earlier versions of this work
+are available on \href{https://github.com/NavneelSinghal/prophet-inequalities}{GitHub}.
 \end{abstract}
 
 \section{Introduction}\label{intro}
@@ -107,7 +110,7 @@ Chiplunkar \cite{bc} raised the guarantee to $0.7258$. These bounds
 already distinguish order selection from the model with a uniformly
 random order unknown to the player, for which Giambartolomei,
 Mallmann-Trenn, and Saona \cite{separation} give an upper bound of
-$0.7235$. Peng and Tang \cite[Proposition 4.1 and Theorem 6.1]{pt}
+$0.7235$ (see~\cite{secretary} for the sharp ratio). Peng and Tang \cite[Proposition 4.1 and Theorem 6.1]{pt}
 subsequently achieved the selection identity of
 Section~\ref{qualifying} with a guaranteed fraction $g=0.74500001$
 for atomless offers. Their construction and ours allow a separate
@@ -187,7 +190,7 @@ from positive densities to general laws. The IID examples in
 Section~\ref{iid} show that no larger constant works for all horizons.
 
 The accompanying Lean~4 formalization covers all numbered results,
-including the certificate checks (see \texttt{lean/THEOREMS.md}).
+including the certificate checks (see \href{https://github.com/NavneelSinghal/prophet-inequalities/blob/main/lean/THEOREMS.md#free-order}{\texttt{lean/THEOREMS.md}}).
 
 \section{Arrival times, loads, and the choice of speeds}\label{clocks}
 
@@ -2346,7 +2349,7 @@ $q\le0.01$ we use both endpoints to bound the right side of
 upper endpoint as the target $a$ in \eqref{finalgap}. Only this
 last calculation requires external data, the rectangles in
 \texttt{boxes.txt}. The file and the two implementations of
-the bounds are in \texttt{lean/inputs/free-order/}.
+the bounds are in \href{https://github.com/NavneelSinghal/prophet-inequalities/tree/main/lean/inputs/free-order}{\texttt{lean/inputs/free-order/}}.
 
 The reference calculations use arbitrary-precision integers and
 rational numbers. At scale $S$, an integer $k$ represents $k/S$.
@@ -2877,18 +2880,23 @@ The code supplement also includes a separate implementation using
 different grids for the small-$q$
 calculation and different enclosures for the polygon and block scores.
 
-\phantomsection\pdfbookmark[1]{AI usage disclosure}{fo-disclosure}
-\section*{AI usage disclosure}
+\phantomsection\pdfbookmark[1]{AI usage disclosure and revision notes}{fo-disclosure}
+\section*{AI usage disclosure and revision notes}
 The author developed the main approach, and discussed mathematical ideas
 with large language models to help rule out some alternative approaches.
 The author used AI assistance in proving mathematical results and
 formalizing the proofs in Lean. The author also used large language models
 to help write the manuscript. The author takes full responsibility for
 the correctness of the mathematical results and their formalization.
+The Lean source code and development history are available at
+\url{https://github.com/NavneelSinghal/prophet-inequalities}.
+
+Future revisions are
+expected to improve the presentation further.
 
 \clearpage\pdfbookmark[1]{References}{fo-references}
 \begingroup\raggedright\small
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 
 \bibitem{bc}
 A.~Bubna and A.~Chiplunkar.
@@ -2943,5 +2951,9 @@ Science}, 2022,~171--178.
 B.~Peng and Z.~G.~Tang.
 \href{https://arxiv.org/abs/2610.34892v1}{Order-selection prophet inequality (almost) goes i.i.d.}
 \mbox{arXiv:2610.34892v1},~2026.
+
+\bibitem{secretary}
+Navneel Singhal. \href{https://arxiv.org/abs/2612.26657}{The sharp prophet secretary inequality}.
+arXiv:2612.26657, 2026.
 \end{thebibliography}\endgroup
 \end{document}

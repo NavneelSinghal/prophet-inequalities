@@ -8,13 +8,13 @@ The first two columns link to the statement and the argument in the paper. The L
 
 | Result | Paper proof | Lean proof | Reference | Key |
 |---|---|---|---|---|
-| [Theorem 1](../latex/free-order/free-order.tex#L123) | [Lower](../latex/free-order/free-order.tex#L2059) · [Upper](../latex/free-order/free-order.tex#L2169) | [Sharp.FO.sharp_free_order](ProphetSecretary/Proofs/FreeOrder.lean#L85) | [FreeOrder:17](ProphetSecretary/Challenge/FreeOrder.lean#L17) | `fo/main` |
-| [Lemma 2](../latex/free-order/free-order.tex#L448) | [free-order.tex:451](../latex/free-order/free-order.tex#L451) | [Sharp.FO.arrival](ProphetSecretary/Proofs/FreeOrder.lean#L33) | [FreeOrder:25](ProphetSecretary/Challenge/FreeOrder.lean#L25) | `fo/arrival` |
-| [Lemma 3](../latex/free-order/free-order.tex#L592) | [free-order.tex:607](../latex/free-order/free-order.tex#L607) | [Sharp.FO.speeds](ProphetSecretary/Proofs/FreeOrder.lean#L39) | [FreeOrder:30](ProphetSecretary/Challenge/FreeOrder.lean#L30) | `fo/fp` |
-| [Proposition 4](../latex/free-order/free-order.tex#L768) | [Analysis](../latex/free-order/free-order.tex#L767) · [free-order.tex:1130](../latex/free-order/free-order.tex#L1130) | [Sharp.FO.dispersed](ProphetSecretary/Proofs/FreeOrder.lean#L72) | [FreeOrder:40](ProphetSecretary/Challenge/FreeOrder.lean#L40) | `fo/smallclockprop` |
-| [Lemma 5](../latex/free-order/free-order.tex#L1054) | [free-order.tex:1063](../latex/free-order/free-order.tex#L1063) | [Sharp.FO.prefix_loss](ProphetSecretary/Proofs/FreeOrder.lean#L50) | [FreeOrder:51](ProphetSecretary/Challenge/FreeOrder.lean#L51) | `fo/loss` |
-| [Proposition 6](../latex/free-order/free-order.tex#L1149) | [Analysis](../latex/free-order/free-order.tex#L1148) · [free-order.tex:2028](../latex/free-order/free-order.tex#L2028) | [Sharp.FO.distinguished](ProphetSecretary/Proofs/FreeOrder.lean#L78) | [FreeOrder:45](ProphetSecretary/Challenge/FreeOrder.lean#L45) | `fo/bigclockprop` |
-| [Lemma 7](../latex/free-order/free-order.tex#L1911) | [free-order.tex:1917](../latex/free-order/free-order.tex#L1917) | [Sharp.FO.partition_bound](ProphetSecretary/Proofs/FreeOrder.lean#L62) | [FreeOrder:60](ProphetSecretary/Challenge/FreeOrder.lean#L60) | `fo/partitionbound` |
+| [Theorem 1](../latex/free-order/free-order.tex#L126) | [Lower](../latex/free-order/free-order.tex#L2062) · [Upper](../latex/free-order/free-order.tex#L2172) | [Sharp.FO.sharp_free_order](ProphetSecretary/Proofs/FreeOrder.lean#L85) | [FreeOrder:17](ProphetSecretary/Challenge/FreeOrder.lean#L17) | `fo/main` |
+| [Lemma 2](../latex/free-order/free-order.tex#L451) | [free-order.tex:454](../latex/free-order/free-order.tex#L454) | [Sharp.FO.arrival](ProphetSecretary/Proofs/FreeOrder.lean#L33) | [FreeOrder:25](ProphetSecretary/Challenge/FreeOrder.lean#L25) | `fo/arrival` |
+| [Lemma 3](../latex/free-order/free-order.tex#L595) | [free-order.tex:610](../latex/free-order/free-order.tex#L610) | [Sharp.FO.speeds](ProphetSecretary/Proofs/FreeOrder.lean#L39) | [FreeOrder:30](ProphetSecretary/Challenge/FreeOrder.lean#L30) | `fo/fp` |
+| [Proposition 4](../latex/free-order/free-order.tex#L771) | [Analysis](../latex/free-order/free-order.tex#L770) · [free-order.tex:1133](../latex/free-order/free-order.tex#L1133) | [Sharp.FO.dispersed](ProphetSecretary/Proofs/FreeOrder.lean#L72) | [FreeOrder:40](ProphetSecretary/Challenge/FreeOrder.lean#L40) | `fo/smallclockprop` |
+| [Lemma 5](../latex/free-order/free-order.tex#L1057) | [free-order.tex:1066](../latex/free-order/free-order.tex#L1066) | [Sharp.FO.prefix_loss](ProphetSecretary/Proofs/FreeOrder.lean#L50) | [FreeOrder:51](ProphetSecretary/Challenge/FreeOrder.lean#L51) | `fo/loss` |
+| [Proposition 6](../latex/free-order/free-order.tex#L1152) | [Analysis](../latex/free-order/free-order.tex#L1151) · [free-order.tex:2031](../latex/free-order/free-order.tex#L2031) | [Sharp.FO.distinguished](ProphetSecretary/Proofs/FreeOrder.lean#L78) | [FreeOrder:45](ProphetSecretary/Challenge/FreeOrder.lean#L45) | `fo/bigclockprop` |
+| [Lemma 7](../latex/free-order/free-order.tex#L1914) | [free-order.tex:1920](../latex/free-order/free-order.tex#L1920) | [Sharp.FO.partition_bound](ProphetSecretary/Proofs/FreeOrder.lean#L62) | [FreeOrder:60](ProphetSecretary/Challenge/FreeOrder.lean#L60) | `fo/partitionbound` |
 
 ## Prophet secretary
 
@@ -22,7 +22,7 @@ The first two columns link to the statement and the argument in the paper. The L
 
 | Result | Paper proof | Lean proof | Reference | Key |
 |---|---|---|---|---|
-| [Theorem 1.1](../latex/secretary/intro.tex#L87) | [conclusion.tex:6](../latex/secretary/conclusion.tex#L6) | [Sharp.PS.sharp_secretary](ProphetSecretary/Proofs/Assembly.lean#L33) | [Extremal:13](ProphetSecretary/Challenge/Extremal.lean#L13) | `ps/thm:main` |
+| [Theorem 1.1](../latex/secretary/intro.tex#L90) | [conclusion.tex:6](../latex/secretary/conclusion.tex#L6) | [Sharp.PS.sharp_secretary](ProphetSecretary/Proofs/Assembly.lean#L33) | [Extremal:13](ProphetSecretary/Challenge/Extremal.lean#L13) | `ps/thm:main` |
 | [Lemma 2.2](../latex/secretary/limits.tex#L332) | [limits.tex:364](../latex/secretary/limits.tex#L364) | [Sharp.PS.slots](ProphetSecretary/Proofs/Extremal.lean#L44) | [Extremal:28](ProphetSecretary/Challenge/Extremal.lean#L28) | `ps/lem:slots` |
 | [Proposition 2.3](../latex/secretary/limits.tex#L519) | [limits.tex:523](../latex/secretary/limits.tex#L523) | [Sharp.PS.universal](ProphetSecretary/Proofs/Extremal.lean#L90) | [Extremal:43](ProphetSecretary/Challenge/Extremal.lean#L43) | `ps/at:universal` |
 | [Proposition 2.4](../latex/secretary/limits.tex#L557) | [limits.tex:560](../latex/secretary/limits.tex#L560) · [Appendix A](../latex/secretary/finite.tex#L1) | [Sharp.PS.restricted_stream](ProphetSecretary/Proofs/Extremal.lean#L77) | [Extremal:20](ProphetSecretary/Challenge/Extremal.lean#L20) | `ps/thm:restricted` |
